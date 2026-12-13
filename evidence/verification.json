@@ -1,0 +1,72 @@
+[
+  {
+    "target": "lz4",
+    "seconds": 7.249,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "xxhash",
+    "seconds": 8.14,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "deflate",
+    "seconds": 0.423,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 16777216
+  },
+  {
+    "target": "utf8proc",
+    "seconds": 11.723,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "alaw",
+    "seconds": 1.293,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 256
+  },
+  {
+    "target": "flac",
+    "seconds": 0.255,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 65536
+  },
+  {
+    "target": "stb",
+    "seconds": 1.831,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 16777216
+  },
+  {
+    "target": "png",
+    "seconds": 0.28,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 16777216
+  },
+  {
+    "target": "fp16",
+    "seconds": 0.214,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 65536
+  },
+  {
+    "target": "zstd",
+    "seconds": 5.55,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  }
+]

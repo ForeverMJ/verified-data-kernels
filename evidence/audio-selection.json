@@ -1,0 +1,40 @@
+[
+  {
+    "file": "alaw.rs",
+    "sha256": "567ff32157fc9df24b1a8aa36dde609929704c7fb0e97f06e451a11be32c5a19",
+    "target": "alaw",
+    "seconds": 1.289,
+    "control": "detected",
+    "status": "different",
+    "input": 0,
+    "expected": 60032,
+    "actual": 5504
+  },
+  {
+    "file": "alaw-1.rs",
+    "sha256": "f4c8b8b38ef47cb64b67eff35d00342a0844467f3f37326d66ea041ba95af776",
+    "target": "alaw",
+    "seconds": 1.269,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 256
+  },
+  {
+    "file": "alaw-2.rs",
+    "sha256": "f4c8b8b38ef47cb64b67eff35d00342a0844467f3f37326d66ea041ba95af776",
+    "target": "alaw",
+    "seconds": 1.276,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 256
+  },
+  {
+    "file": "alaw-3.rs",
+    "sha256": "d8b7ffdc1b5f8b159abdc83a1380f8b1441de90674b74878670febd873b6805f",
+    "target": "alaw",
+    "seconds": 1.281,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 256
+  }
+]

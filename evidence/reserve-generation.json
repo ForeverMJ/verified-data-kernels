@@ -1,0 +1,68 @@
+[
+  [
+    {
+      "slot": 1,
+      "attempt": 1,
+      "model": "openai/gpt-6.2-sol",
+      "ms": 8041,
+      "exit": 0,
+      "usage": [
+        {
+          "total": 2899,
+          "input": 2705,
+          "output": 148,
+          "reasoning": 46,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        }
+      ],
+      "delivered": true
+    }
+  ],
+  [
+    {
+      "slot": 2,
+      "attempt": 1,
+      "model": "openai/gpt-6.2-sol",
+      "ms": 8032,
+      "exit": 0,
+      "usage": [
+        {
+          "total": 2908,
+          "input": 2705,
+          "output": 148,
+          "reasoning": 55,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        }
+      ],
+      "delivered": true
+    }
+  ],
+  [
+    {
+      "slot": 3,
+      "attempt": 1,
+      "model": "openai/gpt-6.2-sol",
+      "ms": 7727,
+      "exit": 0,
+      "usage": [
+        {
+          "total": 2899,
+          "input": 2705,
+          "output": 136,
+          "reasoning": 58,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        }
+      ],
+      "delivered": true
+    }
+  ]
+]

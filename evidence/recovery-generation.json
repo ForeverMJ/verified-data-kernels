@@ -1,0 +1,71 @@
+[
+  {
+    "target": "deflate",
+    "attempt": 1,
+    "model": "openai/gpt-6.2-sol",
+    "ms": 6156,
+    "exit": 0,
+    "usage": [
+      {
+        "total": 1202,
+        "input": 1101,
+        "output": 101,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "alaw",
+    "attempt": 1,
+    "model": "openai/gpt-6.2-sol",
+    "ms": 90276,
+    "exit": -1,
+    "usage": [],
+    "delivered": false
+  },
+  {
+    "target": "alaw",
+    "attempt": 2,
+    "model": "openai/gpt-6.2-sol",
+    "ms": 7867,
+    "exit": 0,
+    "usage": [
+      {
+        "total": 2899,
+        "input": 2703,
+        "output": 149,
+        "reasoning": 47,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "zstd",
+    "attempt": 1,
+    "model": "openai/gpt-6.2-sol",
+    "ms": 5226,
+    "exit": 0,
+    "usage": [
+      {
+        "total": 1259,
+        "input": 1204,
+        "output": 55,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      }
+    ],
+    "delivered": true
+  }
+]

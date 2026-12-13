@@ -1,0 +1,51 @@
+[
+  {
+    "target": "lz4",
+    "seconds": 7.869,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "xxhash",
+    "seconds": 8.724,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "utf8proc",
+    "seconds": 12.715,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 4294967296
+  },
+  {
+    "target": "flac",
+    "seconds": 0.275,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 65536
+  },
+  {
+    "target": "stb",
+    "seconds": 1.919,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 16777216
+  },
+  {
+    "target": "png",
+    "seconds": 0.283,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 16777216
+  },
+  {
+    "target": "fp16",
+    "seconds": 0.208,
+    "control": "detected",
+    "status": "exhaustive_match",
+    "inputs": 65536
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "target": "lz4",
+    "attempts": [
+      {
+        "exit": 0,
+        "ms": 5347,
+        "usage": [
+          {
+            "total": 1149,
+            "input": 1087,
+            "output": 62,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "xxhash",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 2307,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": 0,
+        "ms": 6184,
+        "usage": [
+          {
+            "total": 1186,
+            "input": 1096,
+            "output": 90,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "deflate",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 2356,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": -1,
+        "ms": 90319,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": false
+  },
+  {
+    "target": "utf8proc",
+    "attempts": [
+      {
+        "exit": 0,
+        "ms": 12048,
+        "usage": [
+          {
+            "total": 1815,
+            "input": 1450,
+            "output": 365,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "alaw",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 2417,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": 1,
+        "ms": 2429,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": false
+  },
+  {
+    "target": "flac",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 2332,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": 0,
+        "ms": 6781,
+        "usage": [
+          {
+            "total": 2591,
+            "input": 2476,
+            "output": 99,
+            "reasoning": 16,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "stb",
+    "attempts": [
+      {
+        "exit": 0,
+        "ms": 7259,
+        "usage": [
+          {
+            "total": 1103,
+            "input": 1039,
+            "output": 64,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "png",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 2226,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": 0,
+        "ms": 6286,
+        "usage": [
+          {
+            "total": 1383,
+            "input": 1302,
+            "output": 81,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "fp16",
+    "attempts": [
+      {
+        "exit": 0,
+        "ms": 9293,
+        "usage": [
+          {
+            "total": 2531,
+            "input": 2266,
+            "output": 184,
+            "reasoning": 81,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          }
+        ],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": true
+  },
+  {
+    "target": "zstd",
+    "attempts": [
+      {
+        "exit": 1,
+        "ms": 3202,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      },
+      {
+        "exit": 1,
+        "ms": 2121,
+        "usage": [],
+        "pure": true,
+        "model": "openai/gpt-6.2-sol"
+      }
+    ],
+    "delivered": false
+  }
+]
