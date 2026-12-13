@@ -1,0 +1,3 @@
+# Independent reserve proposals
+
+The first delivered A-law method failed both native integration and exhaustive comparison. Keep that rejection in the published record. Request three fresh proposals on the unchanged original prompt; do not provide the failed code, test data, counterexample or additional instructions. Keep each response, score all delivered methods using the frozen verifier and select the lowest numbered passing response for release. Service retries do not replace delivered responses. Report reserve costs separately. This is candidate selection, not a change to the first-draft result.
