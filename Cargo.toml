@@ -1,0 +1,8 @@
+[package]
+name = "verified-data-kernels"
+version = "0.1.0"
+edition = "2021"
+description = "Exhaustively compared Rust primitives for data and tensor processing"
+repository = "https://github.com/ForeverMJ/verified-data-kernels"
+license-file = "NOTICE.md"
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**", "Cargo.toml", "Cargo.lock"]

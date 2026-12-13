@@ -1,0 +1,255 @@
+[
+  {
+    "key": "lz4",
+    "repo": "lz4/lz4",
+    "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+    "module": "codec",
+    "signature": "pub fn lz4_compress_bound(size: i32) -> i32",
+    "bits": 32,
+    "source": "lib/lz4.c",
+    "ranges": [
+      [
+        810,
+        810
+      ]
+    ],
+    "preamble": "#include \"lib/lz4.c\"",
+    "reference": "return LZ4_compressBound((int32_t)x);",
+    "adapter": "lz4_compress_bound(x as i32) as u64",
+    "contract": "All signed i32 input sizes including negative and oversized values. Return zero on rejection.",
+    "includes": [],
+    "extra": [
+      [
+        "lib/lz4.h",
+        260,
+        261
+      ]
+    ],
+    "license": "lib/LICENSE"
+  },
+  {
+    "key": "xxhash",
+    "repo": "Cyan4973/xxHash",
+    "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+    "module": "codec",
+    "signature": "pub fn xxh32_avalanche(state: u32) -> u32",
+    "bits": 32,
+    "source": "xxhash.h",
+    "ranges": [
+      [
+        1857,
+        1858
+      ],
+      [
+        1891,
+        1899
+      ]
+    ],
+    "preamble": "#define XXH_INLINE_ALL\n#include \"xxhash.h\"",
+    "reference": "return XXH32_avalanche(x);",
+    "adapter": "xxh32_avalanche(x) as u64",
+    "contract": "All u32 accumulator states; the final mixing step of XXH32.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE"
+  },
+  {
+    "key": "deflate",
+    "repo": "madler/zlib",
+    "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
+    "module": "codec",
+    "signature": "pub fn reverse_deflate_code(code: u16, len: u8) -> Option<u16>",
+    "bits": 24,
+    "source": "trees.c",
+    "ranges": [
+      [
+        150,
+        162
+      ]
+    ],
+    "preamble": "#include \"trees.c\"",
+    "reference": "uint32_t n=x>>16; return n>=1 && n<=15 ? bi_reverse(x & 65535,n) : 65536;",
+    "adapter": "reverse_deflate_code(x as u16,(x>>16) as u8).map_or(65536,u64::from)",
+    "contract": "All u16 words and u8 lengths. Wrap the C precondition: return None unless len is 1 through 15.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE"
+  },
+  {
+    "key": "utf8proc",
+    "repo": "JuliaStrings/utf8proc",
+    "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+    "module": "text",
+    "signature": "pub fn encode_codepoint(code: i32) -> ([u8; 4], u8)",
+    "bits": 32,
+    "source": "utf8proc.c",
+    "ranges": [
+      [
+        177,
+        202
+      ]
+    ],
+    "preamble": "#include \"utf8proc.c\"",
+    "reference": "uint8_t b[4]={0}; unsigned n=utf8proc_encode_char((int32_t)x,b); return ((uint64_t)n<<32) | (uint32_t)b[0] | ((uint32_t)b[1]<<8) | ((uint32_t)b[2]<<16) | ((uint32_t)b[3]<<24);",
+    "adapter": "{let (b,n)=encode_codepoint(x as i32); (u64::from(n)<<32)|u64::from(u32::from_le_bytes(b))}",
+    "contract": "All signed i32 code points; zero-fill unwritten bytes and return length. Preserve upstream handling of surrogate values; callers get bytes, not a Rust str.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE.md"
+  },
+  {
+    "key": "alaw",
+    "repo": "mackron/dr_libs",
+    "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
+    "module": "audio",
+    "signature": "pub fn alaw_to_pcm16(sample: u8) -> i16",
+    "bits": 8,
+    "source": "dr_wav.h",
+    "ranges": [
+      [
+        6786,
+        6803
+      ],
+      [
+        6824,
+        6827
+      ]
+    ],
+    "preamble": "#define DR_WAV_IMPLEMENTATION\n#include \"dr_wav.h\"",
+    "reference": "return (uint16_t)drwav__alaw_to_s16(x);",
+    "adapter": "alaw_to_pcm16(x as u8) as u16 as u64",
+    "contract": "All 256 G.711 A-law byte values; signed PCM16 output.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE"
+  },
+  {
+    "key": "flac",
+    "repo": "xiph/flac",
+    "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+    "module": "audio",
+    "signature": "pub fn flac_crc8_update(state: u8, byte: u8) -> u8",
+    "bits": 16,
+    "source": "src/libFLAC/crc.c",
+    "ranges": [
+      [
+        40,
+        74
+      ],
+      [
+        366,
+        375
+      ]
+    ],
+    "preamble": "#include \"src/libFLAC/crc.c\"",
+    "reference": "return FLAC__crc8_table[(x>>8) ^ (x&255)];",
+    "adapter": "flac_crc8_update((x>>8) as u8,x as u8) as u64",
+    "contract": "Every CRC8 accumulator and next byte. This is the single-byte transition of FLAC frame header CRC.",
+    "includes": [
+      "include",
+      "src/libFLAC/include"
+    ],
+    "extra": [],
+    "license": "COPYING.Xiph"
+  },
+  {
+    "key": "stb",
+    "repo": "nothings/stb",
+    "pin": "21866938dc8288aec83f31bb02e655a0d3847cd7",
+    "module": "image",
+    "signature": "pub fn rgb8_luma(r: u8, g: u8, b: u8) -> u8",
+    "bits": 24,
+    "source": "stb_image.h",
+    "ranges": [
+      [
+        1810,
+        1813
+      ]
+    ],
+    "preamble": "#define STB_IMAGE_IMPLEMENTATION\n#include \"stb_image.h\"",
+    "reference": "return stbi__compute_y(x&255,(x>>8)&255,x>>16);",
+    "adapter": "rgb8_luma(x as u8,(x>>8) as u8,(x>>16) as u8) as u64",
+    "contract": "All RGB8 triples; match integer grayscale conversion.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE"
+  },
+  {
+    "key": "png",
+    "repo": "pnggroup/libpng",
+    "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
+    "module": "image",
+    "signature": "pub fn composite_channel(fg: u8, alpha: u8, bg: u8) -> u8",
+    "bits": 24,
+    "source": "png.h",
+    "ranges": [
+      [
+        2678,
+        2694
+      ],
+      [
+        2706,
+        2713
+      ]
+    ],
+    "preamble": "#include \"png.h\"",
+    "reference": "png_byte b; png_composite(b,x&255,(x>>8)&255,x>>16); return b;",
+    "adapter": "composite_channel(x as u8,(x>>8) as u8,(x>>16) as u8) as u64",
+    "contract": "All foreground, opacity, background bytes in gamma 1.0 space.",
+    "includes": [],
+    "extra": [],
+    "license": "LICENSE.md"
+  },
+  {
+    "key": "fp16",
+    "repo": "Maratyszcza/FP16",
+    "pin": "782eea126dc5c755827be751a099eb01826175cf",
+    "module": "tensor",
+    "signature": "pub fn fp16_to_fp32_bits(h: u16) -> u32",
+    "bits": 16,
+    "source": "include/fp16/fp16.h",
+    "ranges": [
+      [
+        33,
+        111
+      ]
+    ],
+    "preamble": "#include <fp16/fp16.h>",
+    "reference": "uint16_t h=x; if (!(h&0x7fff)) return (uint32_t)(h&0x8000)<<16; return fp16_ieee_to_fp32_bits(h);",
+    "adapter": "fp16_to_fp32_bits(x as u16) as u64",
+    "contract": "Preserve sign, subnormals and NaN payload. All nonzero-magnitude encodings compare to upstream integer conversion. Signed zeros use explicit IEEE signed zero bits to avoid __builtin_clz(0) in the C source.",
+    "includes": [
+      "include"
+    ],
+    "extra": [],
+    "license": "LICENSE"
+  },
+  {
+    "key": "zstd",
+    "repo": "facebook/zstd",
+    "pin": "2a704a1c0f13a427081651d3e0e1380adbab3999",
+    "module": "codec",
+    "signature": "pub fn zstd_skippable_magic(header: [u8; 4]) -> bool",
+    "bits": 32,
+    "source": "lib/decompress/zstd_decompress.c",
+    "ranges": [
+      [
+        416,
+        428
+      ]
+    ],
+    "preamble": "#include \"lib/decompress/zstd_decompress.c\"",
+    "reference": "uint8_t b[4]={x,x>>8,x>>16,x>>24}; return ZSTD_isSkippableFrame(b,4);",
+    "adapter": "zstd_skippable_magic(x.to_le_bytes()) as u64",
+    "contract": "All four-byte prefixes; recognize the sixteen skippable frame identifiers.",
+    "includes": [],
+    "extra": [
+      [
+        "lib/zstd.h",
+        265,
+        266
+      ]
+    ],
+    "license": "LICENSE"
+  }
+]
