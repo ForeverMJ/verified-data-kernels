@@ -1,0 +1,590 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "cases": [
+    {
+      "entry": "0x2fac",
+      "exit": "0x2fe4",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x31d4",
+      "exit": "0x320c",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x32ac",
+      "exit": "0x32e4",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x307c",
+      "exit": "0x30b5",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "r10",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x30d0",
+      "exit": "0x310a",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rcx",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x32fc",
+      "exit": "0x333b",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rax",
+      "data": "rdx",
+      "index": "r12",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x342d",
+      "exit": "0x3465",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rcx",
+      "data": "rsi",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3505",
+      "exit": "0x353d",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rcx",
+      "data": "rsi",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3557",
+      "exit": "0x3591",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rcx",
+      "data": "rsi",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x36ad",
+      "exit": "0x36ea",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "r8",
+      "data": "r13",
+      "index": "rcx",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x378d",
+      "exit": "0x37c5",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rsi",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x37dc",
+      "exit": "0x3817",
+      "lanes": 8,
+      "accumulator": "rdi",
+      "key": "rdx",
+      "data": "rsi",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 71,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x390c",
+      "exit": "0x3946",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x39e4",
+      "exit": "0x3a1e",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3e9c",
+      "exit": "0x3ed6",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x40f4",
+      "exit": "0x412e",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x41cc",
+      "exit": "0x4206",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3a38",
+      "exit": "0x3a74",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3bbd",
+      "exit": "0x3bfb",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdi",
+      "data": "r13",
+      "index": "rcx",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm3",
+        "xmm4"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3c9c",
+      "exit": "0x3cd6",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rcx",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm5",
+        "xmm6"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3ced",
+      "exit": "0x3d2a",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rdx",
+      "data": "rcx",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 71,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3f6c",
+      "exit": "0x3fa7",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "r8",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm7"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x3fc2",
+      "exit": "0x3ffe",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rcx",
+      "data": "rdx",
+      "index": "rax",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x421e",
+      "exit": "0x425d",
+      "lanes": 8,
+      "accumulator": "r9",
+      "key": "rax",
+      "data": "rdx",
+      "index": "r12",
+      "dataDisplacement": 64,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1",
+        "xmm2"
+      ],
+      "kind": "stripe"
+    },
+    {
+      "entry": "0x2ff7",
+      "exit": "0x3034",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rdx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x3223",
+      "exit": "0x3260",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rdx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x347c",
+      "exit": "0x34b9",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rcx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x3702",
+      "exit": "0x3740",
+      "lanes": 8,
+      "accumulator": "rcx",
+      "key": "r8",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x3c13",
+      "exit": "0x3c50",
+      "lanes": 8,
+      "accumulator": "rcx",
+      "key": "rdi",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x395d",
+      "exit": "0x399a",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rdx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x3ee9",
+      "exit": "0x3f26",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rdx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    },
+    {
+      "entry": "0x4145",
+      "exit": "0x4182",
+      "lanes": 8,
+      "accumulator": "rax",
+      "key": "rdx",
+      "data": null,
+      "index": null,
+      "dataDisplacement": 0,
+      "keyDisplacement": 0,
+      "changedVectors": [
+        "xmm0",
+        "xmm1"
+      ],
+      "kind": "scramble"
+    }
+  ],
+  "rustStripe": {
+    "loop": "rust",
+    "head": "0x15450",
+    "exit": "0x15539",
+    "returningPaths": 2,
+    "preserved": [
+      "rdx",
+      "rsi",
+      "rbp",
+      "rsp",
+      "r8",
+      "r10",
+      "r12",
+      "r15",
+      "xmm4"
+    ],
+    "lanes": 8,
+    "inputAdvance": 64,
+    "secretAdvance": 8
+  },
+  "rustBlock": {
+    "provider": "rust",
+    "entry": "0x15539",
+    "paths": 3,
+    "positiveProgress": true,
+    "exits": [
+      "0x15450",
+      "0x15565"
+    ]
+  },
+  "domain": "Eight arbitrary input lanes and all bytes of valid 64-byte operand windows. Accumulators aligned to 16. The scramble takes a vector filled with PRIME32_1.",
+  "observation": "At the listed entry registers each loop implements the specified eight-lane recurrence and exits after four SIMD steps. The outer controllers and public one-shot entry/return require separate checks."
+}

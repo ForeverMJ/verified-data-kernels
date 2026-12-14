@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "paths": {
+    "c": 2,
+    "rust": 2
+  },
+  "domain": "Two readable 16-byte Linux AMD64 hash objects at arbitrary nonnull addresses with nonwrapping ends, disjoint from the private stack. Operand bytes are unconstrained, which includes all consistent contents of overlapping or identical objects.",
+  "result": "Exact signed return -1, 0 or 1 from unsigned 128-bit order. No caller memory writes."
+}

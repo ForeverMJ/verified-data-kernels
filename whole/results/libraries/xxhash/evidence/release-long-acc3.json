@@ -1,0 +1,28 @@
+{
+  "rustSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "result": {
+    "initialLanes": [
+      "0xc2b2ae3d",
+      "0x9e3779b185ebca87",
+      "0xc2b2ae3d27d4eb4f",
+      "0x165667b19e3779f9",
+      "0x85ebca77c2b2ae63",
+      "0x85ebca77",
+      "0x27d4eb2f165667c5",
+      "0x9e3779b1"
+    ],
+    "preserved": [
+      "rsp",
+      "rbp",
+      "rbx",
+      "r12",
+      "r13",
+      "r14",
+      "r15"
+    ],
+    "finalLanes": 8
+  },
+  "prerequisite": "release-direct-update3.json",
+  "domain": "Rust long_acc for lengths 241..PTRDIFF_MAX and key sizes 136..PTRDIFF_MAX. Valid disjoint buffers with nonwrapping ends, output at 0x60001000.",
+  "observation": "Correct initialization, zero starting position, complete-stripe batch arguments, final unaligned input/key stripe, all eight output lanes and preserved caller registers."
+}
