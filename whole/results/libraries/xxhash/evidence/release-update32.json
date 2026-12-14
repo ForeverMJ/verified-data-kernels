@@ -3,6 +3,115 @@
   "cases": [
     {
       "initialBufferedBytes": 0,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 0,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -110,6 +219,115 @@
     },
     {
       "initialBufferedBytes": 1,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 1,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -217,6 +435,115 @@
     },
     {
       "initialBufferedBytes": 2,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 2,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -324,6 +651,115 @@
     },
     {
       "initialBufferedBytes": 3,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 3,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -431,6 +867,115 @@
     },
     {
       "initialBufferedBytes": 4,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 4,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -538,6 +1083,115 @@
     },
     {
       "initialBufferedBytes": 5,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 5,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -645,6 +1299,115 @@
     },
     {
       "initialBufferedBytes": 6,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 6,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -752,6 +1515,115 @@
     },
     {
       "initialBufferedBytes": 7,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 7,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -859,6 +1731,115 @@
     },
     {
       "initialBufferedBytes": 8,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 8,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -966,6 +1947,115 @@
     },
     {
       "initialBufferedBytes": 9,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 9,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1073,6 +2163,115 @@
     },
     {
       "initialBufferedBytes": 10,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 10,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1180,6 +2379,115 @@
     },
     {
       "initialBufferedBytes": 11,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 11,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1287,6 +2595,115 @@
     },
     {
       "initialBufferedBytes": 12,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 12,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1394,6 +2811,115 @@
     },
     {
       "initialBufferedBytes": 13,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 13,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1501,6 +3027,115 @@
     },
     {
       "initialBufferedBytes": 14,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 14,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1608,6 +3243,115 @@
     },
     {
       "initialBufferedBytes": 15,
+      "stateAddressMod8": 0,
+      "transitions": [
+        {
+          "inputBytes": 0,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 1,
+          "nextBufferedBytes": 0,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 2,
+          "nextBufferedBytes": 1,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 3,
+          "nextBufferedBytes": 2,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 4,
+          "nextBufferedBytes": 3,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 5,
+          "nextBufferedBytes": 4,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 6,
+          "nextBufferedBytes": 5,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 7,
+          "nextBufferedBytes": 6,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 8,
+          "nextBufferedBytes": 7,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 9,
+          "nextBufferedBytes": 8,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 10,
+          "nextBufferedBytes": 9,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 11,
+          "nextBufferedBytes": 10,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 12,
+          "nextBufferedBytes": 11,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 13,
+          "nextBufferedBytes": 12,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 14,
+          "nextBufferedBytes": 13,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 15,
+          "nextBufferedBytes": 14,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        },
+        {
+          "inputBytes": 16,
+          "nextBufferedBytes": 15,
+          "referencePaths": 1,
+          "candidatePaths": 1
+        }
+      ]
+    },
+    {
+      "initialBufferedBytes": 15,
+      "stateAddressMod8": 4,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1714,13 +3458,13 @@
       ]
     }
   ],
-  "domain": "Zero through one full stripe of arbitrary input bytes per call at fixed disjoint addresses, 0x60002000 for state and 0x60004001 for input. Any initial state with valid buffered count equal to total length modulo stripe size.",
-  "assumption": "Both ELF imports named memcpy implement the standard disjoint byte-copy contract.",
-  "theorem": "Return code is zero, all final state bytes match and the count/length invariant is preserved for the next call. Induction covers any finite sequence of updates with zero through one stripe per call at these addresses.",
-  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
-  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
   "resetPaths": [
     1,
     1
-  ]
+  ],
+  "domain": "Zero through one full stripe of arbitrary input bytes per call at arbitrary valid disjoint nonwrapping state and input addresses with native state alignment. Any initial state with valid buffered count equal to total length modulo stripe size.",
+  "assumption": "Both ELF imports named memcpy implement the standard disjoint byte-copy contract.",
+  "theorem": "Return code is zero, all final state bytes match and the count/length invariant is preserved for the next call. Induction covers any finite sequence of updates with zero through one stripe per call at valid addresses.",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
 }

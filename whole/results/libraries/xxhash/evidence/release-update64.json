@@ -3,6 +3,7 @@
   "cases": [
     {
       "initialBufferedBytes": 0,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -206,6 +207,7 @@
     },
     {
       "initialBufferedBytes": 1,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -409,6 +411,7 @@
     },
     {
       "initialBufferedBytes": 2,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -612,6 +615,7 @@
     },
     {
       "initialBufferedBytes": 3,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -815,6 +819,7 @@
     },
     {
       "initialBufferedBytes": 4,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1018,6 +1023,7 @@
     },
     {
       "initialBufferedBytes": 5,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1221,6 +1227,7 @@
     },
     {
       "initialBufferedBytes": 6,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1424,6 +1431,7 @@
     },
     {
       "initialBufferedBytes": 7,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1627,6 +1635,7 @@
     },
     {
       "initialBufferedBytes": 8,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -1830,6 +1839,7 @@
     },
     {
       "initialBufferedBytes": 9,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -2033,6 +2043,7 @@
     },
     {
       "initialBufferedBytes": 10,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -2236,6 +2247,7 @@
     },
     {
       "initialBufferedBytes": 11,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -2439,6 +2451,7 @@
     },
     {
       "initialBufferedBytes": 12,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -2642,6 +2655,7 @@
     },
     {
       "initialBufferedBytes": 13,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -2845,6 +2859,7 @@
     },
     {
       "initialBufferedBytes": 14,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -3048,6 +3063,7 @@
     },
     {
       "initialBufferedBytes": 15,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -3251,6 +3267,7 @@
     },
     {
       "initialBufferedBytes": 16,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -3454,6 +3471,7 @@
     },
     {
       "initialBufferedBytes": 17,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -3657,6 +3675,7 @@
     },
     {
       "initialBufferedBytes": 18,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -3860,6 +3879,7 @@
     },
     {
       "initialBufferedBytes": 19,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -4063,6 +4083,7 @@
     },
     {
       "initialBufferedBytes": 20,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -4266,6 +4287,7 @@
     },
     {
       "initialBufferedBytes": 21,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -4469,6 +4491,7 @@
     },
     {
       "initialBufferedBytes": 22,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -4672,6 +4695,7 @@
     },
     {
       "initialBufferedBytes": 23,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -4875,6 +4899,7 @@
     },
     {
       "initialBufferedBytes": 24,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -5078,6 +5103,7 @@
     },
     {
       "initialBufferedBytes": 25,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -5281,6 +5307,7 @@
     },
     {
       "initialBufferedBytes": 26,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -5484,6 +5511,7 @@
     },
     {
       "initialBufferedBytes": 27,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -5687,6 +5715,7 @@
     },
     {
       "initialBufferedBytes": 28,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -5890,6 +5919,7 @@
     },
     {
       "initialBufferedBytes": 29,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -6093,6 +6123,7 @@
     },
     {
       "initialBufferedBytes": 30,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -6296,6 +6327,7 @@
     },
     {
       "initialBufferedBytes": 31,
+      "stateAddressMod8": 0,
       "transitions": [
         {
           "inputBytes": 0,
@@ -6498,13 +6530,13 @@
       ]
     }
   ],
-  "domain": "Zero through one full stripe of arbitrary input bytes per call at fixed disjoint addresses, 0x60002000 for state and 0x60004001 for input. Any initial state with valid buffered count equal to total length modulo stripe size.",
-  "assumption": "Both ELF imports named memcpy implement the standard disjoint byte-copy contract.",
-  "theorem": "Return code is zero, all final state bytes match and the count/length invariant is preserved for the next call. Induction covers any finite sequence of updates with zero through one stripe per call at these addresses.",
-  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
-  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
   "resetPaths": [
     1,
     1
-  ]
+  ],
+  "domain": "Zero through one full stripe of arbitrary input bytes per call at arbitrary valid disjoint nonwrapping state and input addresses with native state alignment. Any initial state with valid buffered count equal to total length modulo stripe size.",
+  "assumption": "Both ELF imports named memcpy implement the standard disjoint byte-copy contract.",
+  "theorem": "Return code is zero, all final state bytes match and the count/length invariant is preserved for the next call. Induction covers any finite sequence of updates with zero through one stripe per call at valid addresses.",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
 }
