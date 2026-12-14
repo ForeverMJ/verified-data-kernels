@@ -1,0 +1,73 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "integerLemmas": 3,
+  "controllers": {
+    "64": {
+      "init": {
+        "0x36ad": 1,
+        "0x378d": 1
+      },
+      "full": {
+        "0x36ad": 1,
+        "0x3702": 1
+      },
+      "scramble": {
+        "0x36ad": 1,
+        "0x378d": 1,
+        "0x37dc": 1
+      },
+      "partial": {
+        "0x378d": 1,
+        "0x37dc": 1
+      }
+    },
+    "128": {
+      "init": {
+        "0x3bbd": 1,
+        "0x3c9c": 1
+      },
+      "full": {
+        "0x3bbd": 1,
+        "0x3c13": 1
+      },
+      "scramble": {
+        "0x3bbd": 1,
+        "0x3c9c": 1,
+        "0x3ced": 1
+      },
+      "partial": {
+        "0x3c9c": 1,
+        "0x3ced": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "XXH3_64bits_withSecret",
+      "pairedProducts": 6
+    },
+    {
+      "name": "XXH3_64bits_withSecretandSeed",
+      "pairedProducts": 6
+    },
+    {
+      "name": "XXH3_128bits_withSecret",
+      "pairedProducts": 12
+    },
+    {
+      "name": "XXH3_128bits_withSecretandSeed",
+      "pairedProducts": 12
+    }
+  ],
+  "prerequisites": [
+    "release-oneshot3-stripes.json",
+    "release-long-acc3.json",
+    "release-direct-update3.json"
+  ],
+  "maxSecretBytes": 2305843009213694015,
+  "domain": "Valid nonwrapping disjoint input and key ranges, disjoint from the private stack. Input length 241..PTRDIFF_MAX, key length at least 136, and 64 times floor((key length - 64)/8) representable as an unsigned 64-bit count. Arbitrary byte contents and seeds.",
+  "result": "Both full returns agree for both secret modes. The controllers use the same quotient, remainder, stripe order, key positions and final overlapping stripe."
+}
