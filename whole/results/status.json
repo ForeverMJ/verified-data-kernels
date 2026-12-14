@@ -10,6 +10,7 @@
       "LZ4_compressBound",
       "LZ4_decompress_safe"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1
   },
@@ -24,9 +25,9 @@
       "XXH32",
       "XXH64"
     ],
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 2,
-    "nativeReplacementAccepted": true,
     "wholeLibraryEvidence": "libraries/xxhash/evidence/qualification.json"
   },
   {
@@ -42,6 +43,7 @@
       "adler32_combine64",
       "adler32_z"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 3
   },
@@ -57,9 +59,9 @@
       "utf8proc_encode_char",
       "utf8proc_iterate"
     ],
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
-    "nativeReplacementAccepted": true,
     "wholeLibraryEvidence": "libraries/utf8proc/evidence/qualification.json"
   },
   {
@@ -77,6 +79,7 @@
       "drwav_mulaw_to_s16",
       "drwav_mulaw_to_s32"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1
   },
@@ -92,6 +95,7 @@
       "FLAC__format_sample_rate_is_subset",
       "FLAC__format_sample_rate_is_valid"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1
   },
@@ -106,6 +110,7 @@
       "stbi_zlib_decode_buffer",
       "stbi_zlib_decode_noheader_buffer"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 2
   },
@@ -124,12 +129,14 @@
       "png_save_uint_16",
       "png_save_uint_32"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1
   },
   {
     "key": "fp16",
     "pin": "782eea126dc5c755827be751a099eb01826175cf",
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": true,
     "evidence": "https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
     "candidate": "c44e1c6e788bcc4895e6cc840c36691da7113703"
@@ -146,6 +153,7 @@
       "ZSTD_getDictID_fromFrame",
       "ZSTD_getFrameContentSize"
     ],
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1
   }

@@ -1,0 +1,13 @@
+[package]
+name = "boulder-xxhash"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "Boulder-generated xxhash host implementation"
+repository = "https://github.com/ForeverMJ/verified-data-kernels"
+license-file = "LICENSE"
+include = ["Cargo.toml", "build.rs", "src/**", "include/**", "README.md", "LICENSE"]
+
+[lib]
+name = "xxhash"
+crate-type = ["rlib", "cdylib", "staticlib"]

@@ -31,5 +31,18 @@ for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
 args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
 results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),
     allValueBits=256,difference="unsat",bitFlipControl="sat")
+for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
+    seed=claripy.BVS("seed",bits,explicit_name=True)
+    cases=[]
+    for length in range(4):
+        data=claripy.BVS("bytes",8*length,explicit_name=True) if length else None
+        address=0x60001101 if length else 0
+        count=check("XXH"+str(bits),[address,length,seed],
+                    signature=f"{ct} f(void *,unsigned long,{ct})",width=bits,
+                    inputs=[seed,data] if length else [seed],
+                    buffer=(address,data) if length else None)
+        cases.append(dict(length=length,bufferAddress=hex(address),allInputBits=bits+8*length,
+                          cPaths=count[0],rustPaths=count[1]))
+    results["XXH"+str(bits)]=dict(cases=cases,difference="unsat",bitFlipControl="sat")
 report.write_text(json.dumps(dict(abi="Linux x86-64 System V",originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                                  candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),functions=results),indent=2)+"\n")

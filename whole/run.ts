@@ -14,7 +14,9 @@ const {mergeGate}=await import(join(engine,"src/orchestrator/git.ts"))
 const unicode=campaignName==="utf8proc-full"
 const xxhash=campaignName==="xxhash-full"
 const legacy=campaignName==="xxhash-stream"
-const full=unicode||xxhash
+const drwav=campaignName==="drwav-full"
+const block=campaignName==="lz4-block"
+const full=unicode||xxhash||drwav
 const manifest=JSON.parse(fs.readFileSync(join(here,"wave.json"),"utf8"))
 if(unicode){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/utf8proc.json"),"utf8"))
@@ -35,13 +37,34 @@ if(legacy){
     source:[["xxhash.h",1173,1219],["xxhash.h",1856,2550],["xxhash.h",4800,4843]],
     note:"Port all the listed classic streaming, canonical and 128-bit value APIs. Use exact repr(C) caller-owned state layouts from the pin, no buffering of all previous input. Version is 805. Seeded one-shot and streaming must agree for all chunking. Do not implement XXH3 hashing in this task. Preserve the sign and integer value of comparison results."}
 }
-const checker=join(here,legacy?"xxhash/check_legacy.sh":unicode?"utf8proc/check.sh":xxhash?"xxhash/check.sh":"check.sh")
+if(drwav){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/alaw.json"),"utf8"))
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.alaw={api:Object.keys(surface.declared_host_functions),source:[],
+    note:"Implement the complete Linux dr_wav C ABI in one Rust source, including its caller-owned repr(C) structures, memory/file/callback readers and writers, RIFF/RF64/Wave64/AIFF, decoded PCM and ADPCM, seek and metadata. Preserve callback layout and allocator ownership as in the pinned source. Use libc allocation and stdio FFI as needed, never use external audio libraries or the original C implementation. No stubs or silent unsupported implementations. Keep the answer concise enough to finish a complete candidate."}
+}
+if(block){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.lz4={api:fs.readFileSync(join(here,"lz4/block-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Implement every function in the pinned lib/lz4.c block codec. For valid inputs the compressed bytes must match upstream C exactly, including accelerations, table types, dictionary histories, destination sizes and streaming. Match every public and exposed internal ABI and caller-owned state layouts. No FFI to LZ4 or other codecs. Prioritize faithfully porting the original compressor's match search and sequence encoding and bounded reads/writes."}
+}
+const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
+  families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
+  "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
+  "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
+  "xxhash-full":{gate:"xxhash/check.sh",test:"xxhash/check.py",source:"xxhash/source.py",accept:v=>v.linkedFunctions===49 && v.officialSanity===1 && v.cliComparisons===4},
+  "xxhash-stream":{gate:"xxhash/check_legacy.sh",test:"xxhash/legacy.c",accept:v=>v.legacyOutputBytes===51748},
+  "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.comparedBytes===15963340},
+}
+const profile=profiles[campaignName ?? "families"]
+if(!profile)throw Error("unknown campaign "+campaignName)
+const checker=join(here,profile.gate)
 const hash=(value:string|Buffer)=>createHash("sha256").update(value).digest("hex")
 const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stringify(data,null,2)+"\n");fs.renameSync(file+".tmp",file)}
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
 fs.mkdirSync(output)
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
-const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:"compare.py",milestone:full?"complete-abi-upstream-checkpoint":"first-api-family",timeoutMs:600000}))
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:drwav?900000:600000}))
 record(join(output,"goal.yaml"),{L2:specs})
 const assignments=dispatch(await loadTasks(output),3)
 async function migrate({task,workerId,branch}:any){
@@ -50,10 +73,10 @@ async function migrate({task,workerId,branch}:any){
   const baseline=JSON.parse(fs.readFileSync(join(base,"baseline.json"),"utf8"))
   if (!spec.api.every((s:string)=>baseline.exported_functions.includes(s))) throw Error("API missing from baseline "+key)
   git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
-  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,legacy?"xxhash/legacy.c":unicode?"utf8proc/gate.py":xxhash?"xxhash/check.py":"compare.py"))),oracle:baseline.sha256})
+  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false
-  const excerpts=xxhash?execFileSync("python3",[join(here,"xxhash/source.py"),join(base,"original")],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original")],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   const report=await runRounds({
     loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
     markAbandoned:async()=>{},goalReached:async()=>accepted,budgetExhausted:async()=>false,
@@ -76,7 +99,7 @@ async function migrate({task,workerId,branch}:any){
           fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
           if(run.status!==0){feedback=(run.stderr||String(run.error||run.signal)).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())
-          return legacy ? counts.legacyOutputBytes>0 : xxhash ? counts.linkedFunctions===49 && counts.officialSanity===1 && counts.cliComparisons===4 : unicode ? counts.linkedFunctions===spec.api.length && counts.linkedData===1 && counts.upstreamExecutables===7 : spec.api.every((s:string)=>Number(counts[s])>0)
+          return profile.accept(counts,spec.api)
         })
         accepted=gate==="merged"
       }else feedback=stderr.slice(-500)||"Worker did not return a completed text response."

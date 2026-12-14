@@ -24,9 +24,15 @@ const env = {
   OPENCODE_DISABLE_AUTOUPDATE: "1", OPENCODE_DISABLE_CLAUDE_CODE: "1",
 }
 mkdirSync(work, { recursive: true })
+const prompt = readFileSync(promptFile, "utf8")
+const args = ["run", "--pure", "--format", "json", "--dir", resolve(work), "-m", model]
+// Linux limits one argv element to 128 KiB. OpenCode accepts a complete message
+// on stdin. Pass paths as separate argv elements and never interpolate source into shell code.
+const piped = Buffer.byteLength(prompt) > 100000
 const result = await runTree({
-  command: bin, args: ["run", "--pure", "--format", "json", "--dir", resolve(work),
-    "-m", model, readFileSync(promptFile, "utf8")], cwd: resolve(work), env, timeoutMs,
+  command: piped ? "/bin/bash" : bin,
+  args: piped ? ["-c", 'exec "$@" < "$0"', resolve(promptFile), bin, ...args] : [...args, prompt],
+  cwd: resolve(work), env, timeoutMs,
 })
 writeFileSync(join(work, "events.ndjson"), result.stdout)
 writeFileSync(join(work, "stderr.log"), result.stderr)

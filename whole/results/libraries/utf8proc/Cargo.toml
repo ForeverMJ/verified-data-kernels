@@ -1,0 +1,13 @@
+[package]
+name = "boulder-utf8proc"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "Boulder-generated utf8proc host implementation"
+repository = "https://github.com/ForeverMJ/verified-data-kernels"
+license-file = "LICENSE.md"
+include = ["Cargo.toml", "build.rs", "src/**", "include/**", "README.md", "LICENSE.md"]
+
+[lib]
+name = "utf8proc"
+crate-type = ["rlib", "cdylib", "staticlib"]

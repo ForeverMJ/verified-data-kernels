@@ -22,7 +22,7 @@ def collect(jobs,dest):
     for target in load(HERE.parent/"trial/targets.json"):
         key=target["key"]
         if key=="fp16":
-            rows.append(dict(key=key,pin=target["pin"],wholeLibraryAccepted=True,
+            rows.append(dict(key=key,pin=target["pin"],nativeReplacementAccepted=True,wholeLibraryAccepted=True,
                              evidence="https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
                              candidate="c44e1c6e788bcc4895e6cc840c36691da7113703"))
             continue
@@ -51,7 +51,7 @@ def collect(jobs,dest):
             shutil.copyfile(HERE.parent/"licenses"/(key+".txt"),path/"LICENSE.upstream")
         row=dict(key=key,upstream=inv["repo"],pin=inv["pin"],declaredHostFunctions=len(inv["declared_host_functions"]),
                  extraExports=len(inv["extra_exported_functions"]),dataExports=len(inv["data_exports"]),
-                 acceptedFamilyFunctions=accepted,wholeLibraryAccepted=False,attempts=len(attempts))
+                 acceptedFamilyFunctions=accepted,nativeReplacementAccepted=False,wholeLibraryAccepted=False,attempts=len(attempts))
         qualification=dest/"libraries"/key/"evidence/qualification.json"
         if qualification.exists():
             proof=load(qualification)
@@ -67,5 +67,6 @@ def collect(jobs,dest):
 if __name__=="__main__":
     cli=argparse.ArgumentParser();cli.add_argument("jobs",type=Path);cli.add_argument("destination",type=Path);a=cli.parse_args()
     rows=collect(a.jobs,a.destination)
-    print("complete libraries",sum(r["wholeLibraryAccepted"] for r in rows),"of",len(rows))
+    print("native whole-library replacements",sum(r["nativeReplacementAccepted"] for r in rows),"of",len(rows))
+    print("whole-library equivalence accepted for the declared domain",sum(r["wholeLibraryAccepted"] for r in rows),"of",len(rows))
     print("other accepted family symbols",sum(len(r.get("acceptedFamilyFunctions",[])) for r in rows))

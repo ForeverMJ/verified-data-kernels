@@ -41,3 +41,13 @@ The [utf8proc Rust replacement](results/libraries/utf8proc) has passed the compl
 ## xxHash full-library track
 
 Pass `xxhash-full` after the normal runner arguments to request all 49 exported symbols. The task supplies the scalar-preprocessed source from the pinned C revision and requires compatibility with caller-owned state. The gate removes the single definition that normally embeds C in the upstream sanity program, links the program externally and runs its 49,948 checks. It also compares the original and replacement versions of the xxhsum command in four modes. A passing suite is one checkpoint in the whole-library campaign.
+
+The [xxHash native replacement](results/libraries/xxhash) also passed 5,984 cross-provider XXH3 state sequences and a distinct downstream. LZ4 built against the replacement produced byte-identical checksummed frames in five cases and decoded the bundled provider's frames and vice versa. Four canonical encoders/decoders and the 128-bit equality function have symbolic checks on the same ELF artifact. XXH32 and XXH64 also agree for all seeds and all byte strings of length zero through three at the recorded addresses.
+
+## dr_wav
+
+Pass `drwav-full` to request the full pinned 94-function host ABI. The worker receives the pinned preprocessed C through stdin when its prompt exceeds the Linux single-argument limit. The initial gate checks every export and compares memory-backed RIFF, Wave64 and RF64 write, seek and conversion results. The separate whisper.cpp harness compiles its real read_wav function with the bundled, pinned and replacement providers, and checks the returned float sequences on file and stdin inputs. Native substitution is only recorded after qualifying a generated library.
+
+## LZ4 block codec
+
+Pass `lz4-block` to generate the 50 exports from lib/lz4.c. The gate compares output from standalone compression, decompression and streaming calls against the pinned upstream shared library. Frame, file and high-compression APIs require additional work before a whole-library acceptance.

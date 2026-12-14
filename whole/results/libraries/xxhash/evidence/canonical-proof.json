@@ -167,6 +167,74 @@
       "allValueBits": 256,
       "difference": "unsat",
       "bitFlipControl": "sat"
+    },
+    "XXH32": {
+      "cases": [
+        {
+          "length": 0,
+          "bufferAddress": "0x0",
+          "allInputBits": 32,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 1,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 40,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 2,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 48,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 3,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 56,
+          "cPaths": 1,
+          "rustPaths": 1
+        }
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64": {
+      "cases": [
+        {
+          "length": 0,
+          "bufferAddress": "0x0",
+          "allInputBits": 64,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 1,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 72,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 2,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 80,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 3,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 88,
+          "cPaths": 1,
+          "rustPaths": 1
+        }
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
     }
   }
 }
