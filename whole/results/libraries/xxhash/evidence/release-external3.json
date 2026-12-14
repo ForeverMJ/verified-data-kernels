@@ -1,0 +1,399 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "caseCount": 230,
+  "coverage": [
+    {
+      "bits": 64,
+      "secretBytes": 136,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 137,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 138,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 139,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 140,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 141,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 142,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 143,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 64,
+      "secretBytes": 144,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "terminalScrambleHighBitCheckPosition": 6
+    },
+    {
+      "bits": 64,
+      "secretBytes": 192,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "terminalScrambleHighBitCheckPosition": 12
+    },
+    {
+      "bits": 64,
+      "secretBytes": 201,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "terminalScrambleHighBitCheckPosition": 13
+    },
+    {
+      "bits": 128,
+      "secretBytes": 136,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 137,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 138,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 139,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 140,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 141,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 142,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 143,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "terminalScrambleHighBitCheckPosition": 5
+    },
+    {
+      "bits": 128,
+      "secretBytes": 144,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "terminalScrambleHighBitCheckPosition": 6
+    },
+    {
+      "bits": 128,
+      "secretBytes": 192,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "terminalScrambleHighBitCheckPosition": 12
+    },
+    {
+      "bits": 128,
+      "secretBytes": 201,
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "terminalScrambleHighBitCheckPosition": 13
+    }
+  ],
+  "finalSecretByte": "When the fourth stripe ends the block, flipping bit 7 of the final external secret byte leaves the eight pre-scramble lanes unchanged and flips exactly bit 63 of final accumulator lane seven.",
+  "stateAddress": "0x60002000",
+  "inputAddress": "0x60004001",
+  "secretAddress": "0x60008003",
+  "domain": "250 previously buffered bytes plus seven appended bytes. Every stripe position at each recorded external secret length. Arbitrary secret bytes, input bytes and lanes. Valid disjoint buffers; standard memcpy.",
+  "compared": "Return and complete updated state; all source and secret accesses confined to the declared read-only input regions or the other modeled ABI regions."
+}

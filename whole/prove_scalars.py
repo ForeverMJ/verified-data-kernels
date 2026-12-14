@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=()):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -31,8 +31,9 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
     if buffer is not None:
         address,initial=buffer
         state.memory.store(address,initial)
-    if read_buffer is not None:
-        state.memory.store(*read_buffer)
+    read_regions = ([read_buffer] if read_buffer is not None else []) + list(extra_read_buffers)
+    for region in read_regions:
+        state.memory.store(*region)
     if output_word is not None:
         state.memory.store(output_word,claripy.BVV(0x12345678,32))
     def memory(s,kind):
@@ -51,7 +52,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         if output_word is not None and output_word<=address and address+size<=output_word+4: return
         if buffer and buffer[0]<=address and address+size<=buffer[0]+buffer[1].size()//8:
             if kind=="read" or write: return
-        if read_buffer and kind=="read" and read_buffer[0]<=address and address+size<=read_buffer[0]+read_buffer[1].size()//8: return
+        if kind=="read" and any(start<=address and address+size<=start+data.size()//8 for start,data in read_regions): return
         if canary is not None and kind=="read" and address==canary and size==8: return
         if kind=="read" and module.contains_addr(address): return
         # VEX can issue memory events on the infeasible fall-through after
