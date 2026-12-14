@@ -1,0 +1,536 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "loops": [
+    {
+      "head": "0x47f0",
+      "exit": "0x4844",
+      "continuation": "remaining > 1",
+      "lanes": 4
+    },
+    {
+      "head": "0x175a0",
+      "exit": "0x17602",
+      "continuation": "remaining > 1",
+      "lanes": 4
+    }
+  ],
+  "cases": [
+    {
+      "tailBytes": 0,
+      "longInput": false,
+      "paths": [
+        2,
+        1
+      ]
+    },
+    {
+      "tailBytes": 0,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 1,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 1,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 2,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 2,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 3,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 3,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 4,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 4,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 5,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 5,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 6,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 6,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 7,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 7,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 8,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 8,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 9,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 9,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 10,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 10,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 11,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 11,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 12,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 12,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 13,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 13,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 14,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 14,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 15,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 15,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 16,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 16,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 17,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 17,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 18,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 18,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 19,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 19,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 20,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 20,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 21,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 21,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 22,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 22,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 23,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 23,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 24,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 24,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 25,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 25,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 26,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 26,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 27,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 27,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 28,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 28,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 29,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 29,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 30,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 30,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 31,
+      "longInput": false,
+      "paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "tailBytes": 31,
+      "longInput": true,
+      "paths": [
+        1,
+        1
+      ]
+    }
+  ],
+  "domain": "Linux AMD64 XXH64 one-shot, every 64-bit seed and length 0..PTRDIFF_MAX, valid readable input disjoint from the private stack with nonwrapping end; null allowed at zero length.",
+  "observation": "Same complete 64-bit return. Checked lane initialization from the exported entry, stripe induction and the actual lane merge, all remainder lengths and avalanche instructions through return."
+}
