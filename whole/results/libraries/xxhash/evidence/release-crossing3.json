@@ -1,0 +1,223 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "cases": {
+    "64": [
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 0,
+        "finalStripePosition": 4,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 1,
+        "finalStripePosition": 5,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 2,
+        "finalStripePosition": 6,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 3,
+        "finalStripePosition": 7,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 4,
+        "finalStripePosition": 8,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 5,
+        "finalStripePosition": 9,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 6,
+        "finalStripePosition": 10,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 7,
+        "finalStripePosition": 11,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 8,
+        "finalStripePosition": 12,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 9,
+        "finalStripePosition": 13,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 10,
+        "finalStripePosition": 14,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 1,
+        "inputBytes": 511,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 256
+      },
+      {
+        "initialBufferedBytes": 256,
+        "inputBytes": 1,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 128,
+        "inputBytes": 192,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 64
+      }
+    ],
+    "128": [
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 0,
+        "finalStripePosition": 4,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 1,
+        "finalStripePosition": 5,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 2,
+        "finalStripePosition": 6,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 3,
+        "finalStripePosition": 7,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 4,
+        "finalStripePosition": 8,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 5,
+        "finalStripePosition": 9,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 6,
+        "finalStripePosition": 10,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 7,
+        "finalStripePosition": 11,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 8,
+        "finalStripePosition": 12,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 9,
+        "finalStripePosition": 13,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 10,
+        "finalStripePosition": 14,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 250,
+        "inputBytes": 7,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 1,
+        "inputBytes": 511,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 256
+      },
+      {
+        "initialBufferedBytes": 256,
+        "inputBytes": 1,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 1
+      },
+      {
+        "initialBufferedBytes": 128,
+        "inputBytes": 192,
+        "initialStripePosition": 11,
+        "finalStripePosition": 15,
+        "finalBufferedBytes": 64
+      }
+    ]
+  },
+  "domain": "Fixed disjoint addresses; arbitrary input, buffered bytes, lanes and internal 192-byte secret. State count, internal-secret selection, secret length and stripe position as recorded.",
+  "boundary": "Four stripes consumed without a block-end accumulator scramble. Other chunk sizes and initial stripe positions require further checks.",
+  "compared": "Success code and all 576 final state bytes. Standard disjoint memcpy semantics."
+}

@@ -16,9 +16,11 @@ from bitvectors import normalize
 
 
 class Copy(angr.SimProcedure):
+    max_bytes = 32
+
     def run(self, dst, src, length):
         n = self.state.solver.eval_one(length)
-        assert 0 <= n <= 32
+        assert 0 <= n <= self.max_bytes
         if n:
             d, s = (self.state.solver.eval_one(arg) for arg in (dst, src))
             assert d+n <= s or s+n <= d
