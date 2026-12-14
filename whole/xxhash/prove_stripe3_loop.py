@@ -49,6 +49,14 @@ def check(image,kind):
             s.regs.r10=inp+384
             s.regs.rbp=i
             s.regs.rdi=n
+    # Preserve the enclosing batch controller's live registers. Memory
+    # monitoring below already confines writes to the eight lanes.
+    preserved={
+        "block":("rbx","rsp","rsi","rdi","r8","r9","r11","r12","r13","xmm1"),
+        "remainder":("rax","rbx","rsp","r8","r11","r15"),
+        "rust":("rdx","rsi","rbp","rsp","r8","r10","r12","r15","xmm4"),
+    }[kind]
+    frame={name:getattr(s.regs,name) for name in preserved}
     def memory(st,op):
         addr=getattr(st.inspect,"mem_"+op+"_address")
         width=getattr(st.inspect,"mem_"+op+"_length")
@@ -86,10 +94,11 @@ def check(image,kind):
         else:
             data,index,count=(regs.r14,regs.r15,regs.r10) if kind=="block" else (regs.r10,regs.rbp,regs.rdi)
             conditions=[data-384==inp+64,index==i+1,count==n,regs.rcx==key+8,regs.rdx==acc]
+        conditions.extend(getattr(regs,name)==value for name,value in frame.items())
         assert not state.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
     assert sat(vals[0]!=(expected[0]^1))
     return dict(loop=kind,head=hex(head-base),exit=hex(end-base),returningPaths=len(outcomes),
-                lanes=8,inputAdvance=64,secretAdvance=8)
+                preserved=list(preserved),lanes=8,inputAdvance=64,secretAdvance=8)
 
 
 if __name__=="__main__":
