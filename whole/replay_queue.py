@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import shutil
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -19,6 +20,7 @@ cli.add_argument("baselines", type=Path)
 cli.add_argument("rustc", type=Path)
 cli.add_argument("evidence", type=Path)
 cli.add_argument("--retry",action="store_true",help="Rerun an unchanged source set after a previous failure")
+cli.add_argument("--qualify",action="store_true",help="Run the standalone build and symbolic proofs once all modules are available")
 args = cli.parse_args()
 key = args.library
 base = args.baselines.resolve()
@@ -59,7 +61,7 @@ else:
 inputs = [*checker_files, Path(__file__), rustc,base/key/"original.so", *additional,
           *(required(name) for name in environment_inputs)]
 hashes = {str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
-stamp = hashlib.sha256(json.dumps([sources,hashes],sort_keys=True).encode()).hexdigest()
+stamp = hashlib.sha256(json.dumps([sources,hashes,args.qualify,platform.machine()],sort_keys=True).encode()).hexdigest()
 destination = evidence / stamp
 if (destination / "passed.json").exists():
     print(destination)
@@ -103,6 +105,9 @@ with tempfile.TemporaryDirectory(dir=evidence) as tmp:
     retained = record["retainedCObjects"]
     (stage/"passed.json").write_text(json.dumps(dict(sourceSetSha256=source_stamp, replaySha256=stamp, rustSources=sources,
         allConfiguredObjectsReplaced=not retained, binarySha256=record["binarySha256"]), indent=2)+"\n")
+    if args.qualify and not retained:
+        subprocess.run([sys.executable,here/key/"qualify.py",base/key,rustc,stage,
+                        stage/"qualification.json"],check=True)
     if not destination.exists():
         stage.rename(destination)
     print(destination)

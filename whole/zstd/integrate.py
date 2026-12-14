@@ -10,8 +10,7 @@ import tempfile
 base,rustc,report=(Path(arg).resolve() for arg in sys.argv[1:4])
 here=Path(__file__).resolve().parent
 ref=base/"original.so"
-groups={k:v["units"] for k,v in json.loads((here/"remaining.json").read_text()).items()}
-groups.update(common=["common/error_private.c","common/zstd_common.c"],ddict=["decompress/zstd_ddict.c"])
+from build import assemble, groups
 selected=sys.argv[4:] or ["common","ddict"]
 assert selected and len(set(selected))==len(selected)
 def digest(path):
@@ -22,29 +21,14 @@ def surface(path):
 
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
-    modules={}
-    archives=[]
     objects=sorted((base/"build/lib/CMakeFiles/libzstd_shared.dir").rglob("*.o"))
     assert sorted(obj.name for obj in objects)==sorted(Path(u).name+".o" for group in groups.values() for u in group)
-    omitted=set()
-    for name in selected:
-        src=here.parent/f"results/modules/zstd-{name}/lib.rs"
-        receipt=json.loads(src.with_name("boulder.json").read_text())
-        assert receipt["gate"]=="merged" and receipt["sourceSha256"]==digest(src)
-        archive=root/(name+".a")
-        subprocess.run([rustc,"--edition=2021","-O","--crate-type=staticlib","--crate-name","zstd_"+name,src,"-o",archive],check=True)
-        modules[name]=digest(src)
-        archives.append(archive)
-        omitted.update(Path(n).name+".o" for n in groups[name])
+    omitted={Path(unit).name+".o" for name in selected for unit in groups[name]}
     kept=[obj for obj in objects if obj.name not in omitted]
     soname="libzstd.so.1"
     hybrid=root/soname
     exports=surface(ref)
-    script=root/"exports.map"
-    script.write_text("{global:\n"+";\n".join(sorted(exports))+";\nlocal: *;};")
-    subprocess.run(["cc","-shared","-Wl,-z,defs","-Wl,-soname,"+soname,"-Wl,--version-script="+str(script),
-                    *["-Wl,-u,"+n for n in exports],*kept,"-Wl,--start-group",*archives,"-Wl,--end-group",
-                    "-lm","-ldl","-lpthread","-o",hybrid],check=True)
+    modules=assemble(rustc,root,selected,kept,exports,hybrid)
     assert surface(hybrid)==exports
     clients=["ddict","stream"]
     for client in clients:

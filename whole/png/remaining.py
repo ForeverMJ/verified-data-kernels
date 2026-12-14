@@ -6,6 +6,8 @@ import os
 import subprocess
 import sys
 
+from build import archive, link
+
 base=Path(sys.argv[1]).resolve()
 src,build=base/"original",base/"build"
 here=Path(__file__).resolve().parent
@@ -27,14 +29,8 @@ for name in selected:
     assert len(objects)==len(group["units"])
     replaced.extend(objects)
     if integrated:
-        module=here.parent/"results/modules"/("png-"+name)
-        source=module/"lib.rs"
-        receipt=json.loads((module/"boulder.json").read_text())
-        sources[name]=hashlib.sha256(source.read_bytes()).hexdigest()
-        assert receipt["gate"]=="merged" and receipt["sourceSha256"]==sources[name]
-        archive=Path.cwd()/(name+".a")
-        subprocess.run([sys.argv[3],"--edition=2021","-O","--crate-type=staticlib","--crate-name","png_"+name,source,"-o",archive],check=True)
-        candidates=[archive]
+        target,sources[name]=archive(sys.argv[3],Path.cwd(),name)
+        candidates=[target]
     else:
         candidates=[Path(x).resolve() for x in sys.argv[3:]] or objects
     dump=subprocess.check_output(["nm","-g","--defined-only",*candidates],stderr=subprocess.DEVNULL,text=True)
@@ -49,9 +45,8 @@ ref=base/"original.so"
 port=root/"libpng18.so.18"
 gcc=["cc","-O2","-I"+str(build),"-I"+str(src)]
 extern=exports(ref)
-subprocess.run([*gcc,"-shared","-Wl,-z,defs","-Wl,-soname,"+port.name,"-Wl,--version-script="+str(build/"libpng.vers"),
-                *["-Wl,-u,"+n.split("@")[0] for n,k in extern.items() if k=="T"],
-                *[o for o in all_objects if o not in replaced],"-Wl,--start-group",*archives,"-Wl,--end-group","-lz","-lm","-ldl","-lpthread","-o",port],check=True)
+link(port,build/"libpng.vers",[n.split("@")[0] for n,k in extern.items() if k=="T"],
+     [o for o in all_objects if o not in replaced],archives)
 assert exports(port)==extern
 cases={"pngtest":[[str(src/f),"out-"+f] for f in ("pngtest.png","pngbar.png","pngnow.png")],
        "pnggetset":[[]],"pngapngseq":[[]],"pngvalid":[["--standard"],["--standard","--progressive-read"],["--transform"]]}

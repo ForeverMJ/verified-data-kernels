@@ -1,0 +1,50 @@
+"""Verify a complete native Zstandard build and bounded-domain binary equivalence."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from build import groups
+
+here=Path(__file__).resolve().parent
+cli=argparse.ArgumentParser()
+for name in ("baseline","rustc","replay","report"):
+    cli.add_argument(name,type=Path)
+args=cli.parse_args()
+def read(path):
+    return json.loads(path.read_text())
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+inventory=read(here.parent/"inventory/zstd.json")
+ref=args.baseline/"original.so"
+assert digest(ref)==inventory["sha256"]
+integration=read(args.replay/"integration.json")
+passed=read(args.replay/"passed.json")
+assert integration["retainedCObjects"]==0 and len(integration["replacedCObjects"])==31
+assert passed["allConfiguredObjectsReplaced"] and integration["publicFunctions"]==186
+assert set(integration["rustSources"])==set(groups) and integration["rustSources"]==passed["rustSources"]
+assert integration["originalSha256"]==integration["upstreamCLI"]["referenceSha256"]==digest(ref)
+assert integration["dictionaryRoundTrips"]==15 and integration["streamedFrames"]==6
+assert integration["libarchive"]["archiveEntries"]==4 and len(integration["libarchive"]["tarZstdDigests"])==3
+assert len(integration["upstreamCLI"]["tests"])==11
+assert all(integration["upstreamCLI"]["results"][side]["exit"]==0 for side in ("reference","candidate"))
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    lib=root/"libzstd.so.1"
+    subprocess.run([sys.executable,here/"build.py",args.rustc,lib],check=True)
+    assert integration["binarySha256"]==passed["binarySha256"]==integration["upstreamCLI"]["candidateSha256"]==digest(lib)
+    proofs={}
+    for name,script,flags in (("common",here/"prove_common.py",[]),("ddict",here/"prove_ddict.py",[]),
+                              ("canonical",here.parent/"xxhash/prove.py",["--zstd","--canonical-only"])):
+        dest=root/(name+".json")
+        subprocess.run([sys.executable,script,ref,lib,dest,*flags],check=True)
+        proof=read(dest)
+        assert proof["candidateSha256"]==digest(lib)
+        proofs[name]=proof
+    args.report.write_text(json.dumps(dict(pin=inventory["pin"],generatedModules=integration["rustSources"],
+                 binarySha256=digest(lib),originalSha256=digest(ref),nativeReplacementAccepted=True,
+                 wholeLibraryAccepted=False,integration=integration,proofs=proofs),indent=2)+"\n")
