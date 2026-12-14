@@ -1,0 +1,241 @@
+{
+  "functions": {
+    "XXH3_64bits_reset": {
+      "nullState": [
+        1,
+        1
+      ],
+      "sameInitialBytes": [
+        1,
+        1
+      ],
+      "providerLocalInitialSecret": [
+        1,
+        1
+      ]
+    },
+    "XXH3_64bits_reset_withSeed": {
+      "nullState": [
+        1,
+        1
+      ],
+      "sameInitialBytes": [
+        4,
+        4
+      ],
+      "providerLocalInitialSecret": [
+        3,
+        3
+      ]
+    },
+    "XXH3_64bits_reset_withSecret": {
+      "nullState": [
+        2,
+        1
+      ],
+      "sameInitialBytes": [
+        2,
+        2
+      ],
+      "providerLocalInitialSecret": [
+        2,
+        2
+      ]
+    },
+    "XXH3_64bits_reset_withSecretandSeed": {
+      "nullState": [
+        2,
+        1
+      ],
+      "sameInitialBytes": [
+        2,
+        2
+      ],
+      "providerLocalInitialSecret": [
+        2,
+        2
+      ]
+    },
+    "XXH3_128bits_reset": {
+      "nullState": [
+        1,
+        1
+      ],
+      "sameInitialBytes": [
+        1,
+        1
+      ],
+      "providerLocalInitialSecret": [
+        1,
+        1
+      ]
+    },
+    "XXH3_128bits_reset_withSeed": {
+      "nullState": [
+        1,
+        1
+      ],
+      "sameInitialBytes": [
+        4,
+        4
+      ],
+      "providerLocalInitialSecret": [
+        3,
+        3
+      ]
+    },
+    "XXH3_128bits_reset_withSecret": {
+      "nullState": [
+        2,
+        1
+      ],
+      "sameInitialBytes": [
+        2,
+        2
+      ],
+      "providerLocalInitialSecret": [
+        2,
+        2
+      ]
+    },
+    "XXH3_128bits_reset_withSecretandSeed": {
+      "nullState": [
+        2,
+        1
+      ],
+      "sameInitialBytes": [
+        2,
+        2
+      ],
+      "providerLocalInitialSecret": [
+        2,
+        2
+      ]
+    }
+  },
+  "generateSecretFromSeed": {
+    "bytes": 192,
+    "seedBits": 64,
+    "alignments": [
+      {
+        "offset": 0,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 1,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 2,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 3,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 4,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 5,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 6,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 7,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 8,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 9,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 10,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 11,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 12,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 13,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 14,
+        "paths": [
+          1,
+          1
+        ]
+      },
+      {
+        "offset": 15,
+        "paths": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "stateBytes": 576,
+  "stateAddress": "0x60002000",
+  "domain": "Null state or a valid 64-byte aligned state at the recorded address with arbitrary initial bytes or corresponding provider-local default-secret pointers. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
+  "observation": "Return code and every final state byte. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
+  "defaultSecretSha256": "2cf2f88bf9b71283059b6df53e5bcde20adbfd9e8d6ce2c1ab106262bb283bed",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+}
