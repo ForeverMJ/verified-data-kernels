@@ -13073,6 +13073,6 @@
       "nullInput": false
     }
   ],
-  "domain": "Linux AMD64, lengths 0..240, every input byte at 0x60004001, null pointer also checked at length zero. All seeds, caller secrets of every valid size at 0x60008003 with arbitrary contents. ELF-local call binding.",
+  "domain": "Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
   "observation": "Complete 64-bit or 128-bit one-shot return, including XXH128 alias."
 }

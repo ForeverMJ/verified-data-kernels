@@ -15,21 +15,25 @@ def shot(projs,imgs,n,bits,mode,null=False):
     secret=claripy.BVS("key",136*8,explicit_name=True)
     raw=claripy.BVS("key_size",63,explicit_name=True).zero_extend(1)
     size=claripy.If(raw.ULT(136),claripy.BVV(136,64),raw)
-    source=0 if null else 0x60004001
+    message_address=claripy.BVS("message_address",64,explicit_name=True)
+    source=0 if null else claripy.If(claripy.Or(message_address==0,message_address.UGT((1<<64)-1-n)),
+                                     claripy.BVV(0x60004001,64),message_address)
+    raw_key=claripy.BVS("key_address",64,explicit_name=True)
+    key=claripy.If(claripy.Or(raw_key==0,raw_key.UGT(~size)),claripy.BVV(SECRET,64),raw_key)
+    windows=[(source,data,source,n)] if n else []
     args=[source,n]
     types=["void *","unsigned long"]
     name=f"XXH3_{bits}bits"+mode
     if mode=="alias":name="XXH128"
-    regions=[]
     if "Secret" in mode:
-        args.extend([SECRET,size])
+        args.extend([key,size])
         types.extend(["void *","unsigned long"])
-        regions=[(SECRET,secret)]
+        windows.append((key,secret,key,size))
     if "Seed" in mode or mode=="alias":
         types.append("unsigned long")
         args.append(seed)
     call=name,args,"unsigned long f("+", ".join(types)+")"
-    count=compare_products(projs,imgs,bits,call,(source,data) if n else None,regions,[data,seed,size])
+    count=compare_products(projs,imgs,bits,call,None,[],[data,seed,size,message_address,raw_key,secret],read_windows=windows)
     return dict(name=name,length=n,products=count,nullInput=null)
 
 
@@ -65,5 +69,5 @@ if __name__=="__main__":
         cases=[c for batch in pool.map(partition,[(imgs,range(i,241,workers)) for i in range(workers)]) for c in batch]
     cases.sort(key=lambda c:(c["name"],c["length"],c["nullInput"]))
     args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
-        domain="Linux AMD64, lengths 0..240, every input byte at 0x60004001, null pointer also checked at length zero. All seeds, caller secrets of every valid size at 0x60008003 with arbitrary contents. ELF-local call binding.",
+        domain="Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
         observation="Complete 64-bit or 128-bit one-shot return, including XXH128 alias."),indent=2)+"\n")
