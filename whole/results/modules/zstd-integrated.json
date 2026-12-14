@@ -25,9 +25,10 @@
     "zstd_double_fast.c.o",
     "zstd_fast.c.o",
     "zstd_ldm.c.o",
+    "zstd_opt.c.o",
     "zstd_preSplit.c.o"
   ],
-  "retainedCObjects": 5,
+  "retainedCObjects": 4,
   "rustSources": {
     "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
     "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
@@ -36,6 +37,7 @@
     "thread": "1a285c5598ec371c274d8d12e6130f74ba069419a6cba4bb84c42e448392de9c",
     "hash": "60d434aa2b19acbe9f0849fdef972bbf716765a8fee5e4902aac2909871e6efd",
     "fast": "a9a254f954f384ebfd61b617b8a2a708cb9ba49674bbd55fd05bd0288781360e",
+    "opt": "287e7ceaac1125d042fe82b152092cd5a1869d84fb07cb4754b21a06a2f701e4",
     "ldm": "1a5701ffe603878d39d5fc61a7b8e2f43378073c9960ce89e344c12606f03acc",
     "blocks": "90df9ffdcd9e7b926a7669ba7dedf3a771fa5f71146526fe3a3026485277a45f",
     "decode": "10edceacf67131abfa2831374306b58b5d55cf24362aac94c07f203883be7eff",
@@ -45,7 +47,7 @@
   },
   "publicFunctions": 186,
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-  "binarySha256": "2a8ae058c46050203ebd97c7007e430c2e631c5b0b01ffbb35e12380948db6bb",
+  "binarySha256": "d8d0f44bb6bcd28e5dd43d869d44a849ed755ef768458768f79599af2c5a9c53",
   "dictionaryRoundTrips": 15,
   "streamedFrames": 6,
   "frameBytes": 546231,
@@ -66,7 +68,7 @@
   "upstreamCLI": {
     "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
     "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-    "candidateSha256": "2a8ae058c46050203ebd97c7007e430c2e631c5b0b01ffbb35e12380948db6bb",
+    "candidateSha256": "d8d0f44bb6bcd28e5dd43d869d44a849ed755ef768458768f79599af2c5a9c53",
     "tests": [
       "compression/basic.sh",
       "compression/compress-literals.sh",

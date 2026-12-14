@@ -45,7 +45,7 @@ def publish(key,baseline,replay):
             "Symbolic proofs cover 28 getters, five setters and six integer conversion routines in their recorded input domains."
             if key=="png" else
             "Tests compare streamed frames and dictionaries and run the upstream CLI and libarchive clients. "
-            "Symbolic proofs cover two error APIs, dictionary size estimation and namespaced hash operations in their recorded input domains."
+            "Symbolic proofs cover error APIs, decoder and dictionary sizing, the encoder bound and namespaced hash operations in their recorded input domains."
         )
         (stage/"README.md").write_text(
             f"# Rust replacement for {inventory['repo']}\n\n"

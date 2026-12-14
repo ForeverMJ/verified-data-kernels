@@ -1,0 +1,31 @@
+{
+  "abi": "Linux AMD64 System V, internal calls bound to the tested ELF",
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "f6f93a1d1d11df3a25ebda330f9341a4ac7fb7fedbab02b283fc1645633101dd",
+  "functions": {
+    "ZSTD_estimateDCtxSize": {
+      "symbolicArgumentBits": 0,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "ZSTD_decodingBufferSize_min": {
+      "symbolicArgumentBits": 128,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "ZSTD_estimateDStreamSize": {
+      "symbolicArgumentBits": 64,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}
