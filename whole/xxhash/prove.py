@@ -12,7 +12,7 @@ cli=argparse.ArgumentParser()
 for arg in ("original","candidate","report"):
     cli.add_argument(arg,type=Path)
 cli.add_argument("--zstd",action="store_true",help="Check the namespaced legacy hash APIs in libzstd")
-cli.add_argument("--canonical-only",action="store_true",help="Prove just the four canonical conversions")
+cli.add_argument("--canonical-only",action="store_true",help="Prove just the canonical conversions")
 options=cli.parse_args()
 original,candidate,report=options.original,options.candidate,options.report
 prefix="ZSTD_" if options.zstd else ""
@@ -59,6 +59,19 @@ for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
         results[name]=dict(allValueBits=bits,bufferAddresses=[hex(0x60002000+i) for i in range(bits//8)],
                            paths=pcs,difference="unsat",bitFlipControl="sat")
 # System V AMD64 passes each 16-byte hash pair in two integer registers.
+if not options.zstd:
+    low,high=[claripy.BVS(name,64,explicit_name=True) for name in ("hash_low","hash_high")]
+    storage=claripy.BVS("canonical_bytes",128,explicit_name=True)
+    for write in (False,True):
+        name="XXH128_"+("canonicalFromHash" if write else "hashFromCanonical")
+        cases=[]
+        for offset in range(16):
+            ptr=0x60002000+offset
+            cases.append(check(name,[ptr,low,high] if write else [ptr],
+                               signature="void f(void *, unsigned long, unsigned long)" if write else "unsigned long f(void *)",
+                               buffer=(ptr,storage),width=128,write=write,inputs=[low,high,storage]))
+        results[name]=dict(allValueBits=128,bufferAddresses=[hex(0x60002000+i) for i in range(16)],
+                           paths=cases,difference="unsat",bitFlipControl="sat")
 if not options.zstd and not options.canonical_only:
     args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
     results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),

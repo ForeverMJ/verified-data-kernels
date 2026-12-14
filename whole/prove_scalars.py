@@ -60,7 +60,13 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                 assert output_word is not None and not write
                 result = s.memory.load(output_word, 4)
             else:
-                result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
+                if write:
+                    result=s.memory.load(buffer[0],buffer[1].size()//8)
+                elif width == 128:
+                    # System V returns two consecutive integer fields in RAX and RDX.
+                    result=claripy.Concat(s.regs.rdx,s.regs.rax)
+                else:
+                    result=s.regs.rax[width-1:0]
                 if include_write_return:
                     assert write and width > 0
                     result=claripy.Concat(s.regs.rax[width-1:0],result)
