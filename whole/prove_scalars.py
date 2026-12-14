@@ -16,8 +16,8 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None):
-    p=angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None):
+    p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
     symbol=module.get_symbol(name)
@@ -89,7 +89,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         assert not manager.errored and not manager.unconstrained and not manager.deadended
         if not manager.active: break
         for s in manager.active:
-            assert module.contains_addr(s.addr) and not p.is_hooked(s.addr), "external or modeled call"
+            assert (module.contains_addr(s.addr) and not p.is_hooked(s.addr)) or s.addr == permitted_hook, "external or modeled call"
         manager.step()
     else: raise RuntimeError("unexplored blocks remain")
     assert returns and not sat(claripy.Not(claripy.Or(*(condition for condition,_ in returns))))
