@@ -49,10 +49,17 @@ with tempfile.TemporaryDirectory() as tmp:
         proof=read(dest)
         assert proof["candidateSha256"]==digest(lib)
         proofs[name]=proof
+    frame_test=root/"short-frames"
+    subprocess.run(["cc","-O2","-I"+str(args.baseline/"original/lib"),here/"short_frames.c",
+                    "-ldl","-o",frame_test],check=True)
+    cases,frame_bytes=map(int,subprocess.check_output([frame_test,ref,lib],text=True).split())
+    assert cases==28*(1+256+65536) and frame_bytes>cases
+    short_frames=dict(lengths=[0,1,2],levels=[-5,22],cases=cases,comparedFrameBytes=frame_bytes,
+                      observations="complete encoded frames, both cross-decoded payloads")
     exhaustive=root/"bounds.json"
     subprocess.run([sys.executable,here/"check_bounds.py",args.baseline,lib,exhaustive],check=True)
     bounds=read(exhaustive)
     assert bounds["candidateSha256"]==digest(lib) and bounds["parameterIDsPerFunction"]==1<<32
     args.report.write_text(json.dumps(dict(pin=inventory["pin"],generatedModules=integration["rustSources"],
                  binarySha256=digest(lib),originalSha256=digest(ref),nativeReplacementAccepted=True,
-                 wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds),indent=2)+"\n")
+                 wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds,shortFrames=short_frames),indent=2)+"\n")

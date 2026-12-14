@@ -1,0 +1,42 @@
+{
+  "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "9c31180699032d3ab1217ed92ecb3a1ab73206e16447d9b734d0e36998e869ad",
+  "lengths": [
+    0,
+    1,
+    2
+  ],
+  "levels": [
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "cases": 1842204,
+  "comparedFrameBytes": 20257020,
+  "observations": "complete frames and both cross-decoded payloads, reused contexts for ordered enumeration"
+}

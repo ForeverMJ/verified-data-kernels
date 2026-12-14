@@ -42,10 +42,11 @@ def repair(name):
     output=job(args.repair_prefix,name)
     if not output.exists():
         seed=latest_attempt(run)
-        if not seed:
-            print(name,"no candidate source for a repair",flush=True)
-            return True
-        env=dict(os.environ,MIGRATION_REPAIR_ROUND=str(seed.resolve()),MIGRATION_REPLAY_GATE="1")
+        env=dict(os.environ)
+        if seed:
+            env.update(MIGRATION_REPAIR_ROUND=str(seed.resolve()),MIGRATION_REPLAY_GATE="1")
+        else:
+            print(name,"no recorded source; requesting a fresh Boulder generation",flush=True)
         subprocess.run(["bun",here.parent/"run.ts",args.boulder,args.baselines,output,"zstd-"+name,"zstd"],
                        env=env,check=True)
     fixed=output/"zstd/result.json"

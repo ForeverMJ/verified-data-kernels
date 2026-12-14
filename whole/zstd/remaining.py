@@ -23,8 +23,9 @@ if tag in slices:
     archives=[Path(x).resolve() for x in sys.argv[3:]] or [root/tag/"control.o"]
 dump=subprocess.check_output(["nm","-g","--defined-only",*archives],stderr=subprocess.DEVNULL,text=True)
 defined={r[2]:r[1] for line in dump.splitlines() if len(r:=line.split())==3}
-for name,kind in group["symbols"].items():
-    assert defined.get(name)==kind,(name,kind,defined.get(name))
+mismatches={name:{"expected":kind,"found":defined.get(name)} for name,kind in group["symbols"].items()
+            if defined.get(name)!=kind}
+assert not mismatches, f"Export the exact C ABI names owned by this group: {mismatches}"
 expected={}
 for side,units in (("original",originals),("candidate",[*controls,*archives])):
     for client in (("stream","ddict","training") if sys.argv[2] in ("dicttrain","dictsort") else ("stream","ddict")):
