@@ -1,0 +1,78 @@
+{
+  "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+  "generatedModules": {
+    "block": "53f822c57eb1a4219bc8177f0d92e4113d9332b1ff5814a36c0b3ca616c3096f",
+    "hc": "fdc90964b1bc8ac674a848949b33fccea8f9214ebb2fa51c9b53e46cd83ec30c",
+    "frame": "c31d635a171c9e6b4a5b5c8f1e648bada12aff769d16cb51fc0d4dd9e0abe61e",
+    "hash": "34d33173b09c2da2a6ab2ca43b2cc8d3c93999d242bf2761c1a1a0ea7015d1a8"
+  },
+  "binarySha256": "615e6644cc2f0725f38dbc1fb56a205530d85988413af212e8b8852f55213238",
+  "originalSha256": "0f6c6085391865c149c7413df734dbc2ac7134e0096212c7923a55250dab90cf",
+  "exportedFunctions": 149,
+  "corpora": {
+    "blocks": {
+      "bytes": 15963340,
+      "digest": "adc64627453262ac32feda22f6147d67166dfae1cb160e8a89da6ca78e659e9b"
+    },
+    "hc": {
+      "bytes": 91713,
+      "digest": "3db1126070e2778dfe4d99bdaa5f0fe2b622342fdcb2cf62530c0847074ebdf2"
+    },
+    "frames": {
+      "bytes": 785994,
+      "digest": "1124355967a33db98ed889e6c7e8f49c5206118cabf76cb0618d3c7b52c3f368"
+    },
+    "hash": {
+      "bytes": 459564,
+      "digest": "53df61e8b82a24425d9eca0992f2a3c0ebd24cb507981c0ca375b7044d5985c9"
+    }
+  },
+  "exhaustive": [
+    "LZ4_compressBound 4294967296 inputs agree",
+    "LZ4_decoderRingBufferSize 4294967296 inputs agree"
+  ],
+  "upstream": {
+    "unitTests": {
+      "reference/1": 230,
+      "reference/1027": 230,
+      "candidate/1": 230,
+      "candidate/1027": 230
+    },
+    "candidateSha256": "615e6644cc2f0725f38dbc1fb56a205530d85988413af212e8b8852f55213238"
+  },
+  "downstream": {
+    "downstream": "zstd CLI",
+    "consumerSha256": "a12a2075c96a32bc8172878142620d618e902e0dd4e0ad50f7999a20f3c9121d",
+    "candidateSha256": "615e6644cc2f0725f38dbc1fb56a205530d85988413af212e8b8852f55213238",
+    "cases": [
+      {
+        "bytes": 0,
+        "frameBytes": 15,
+        "sha256": "ff2d4fa25b032b9e88f09b73d8b58bf9b139945bbbe1735d10732636a36844be"
+      },
+      {
+        "bytes": 1,
+        "frameBytes": 20,
+        "sha256": "22c876877f59ee09dccc03f66aa1d190a963580725d556123e597503fd7e44d4"
+      },
+      {
+        "bytes": 65536,
+        "frameBytes": 541,
+        "sha256": "76217750561097b7ea5069297a6cae8784d73ea974e56aa93932edea6fd35f3a"
+      },
+      {
+        "bytes": 280009,
+        "frameBytes": 280044,
+        "sha256": "8770cf634eeb4b7e11777d2b78f6e5b6cb24e9327d067286b7b248192bc8515b"
+      },
+      {
+        "bytes": 899832,
+        "frameBytes": 3746,
+        "sha256": "2da04e84b68458c64d2b9443ac2713c96134bf32267bc8f75b33a5a9113d6566"
+      }
+    ]
+  },
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "scope": "Linux x86-64 host configuration. All 32-bit inputs for the two bound functions. General byte-string and streaming equivalence remains open."
+}

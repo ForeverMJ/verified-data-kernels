@@ -8,7 +8,7 @@
     "exit": 0,
     "timeout": false,
     "strays": 0,
-    "durationMs": 288424,
+    "durationMs": 287503,
     "config": {
       "model": "openai/gpt-6.2-sol",
       "plugin": [],
@@ -23,12 +23,13 @@
       ]
     }
   },
-  "promptSha256": "f282740e07ac86a613d15d77a869d091bf344ace8fb158760a75173b4f07d45a",
-  "responseSha256": "1337e26479803b2fe4c80948e5ac7976502065bcd5d23f6cef03e30e59bce8ce",
-  "sourceSha256": "133093e88dc449c6965e4b03c510ca205752cfdd6c59d6f43e4c857e2a4b6aa3",
+  "promptSha256": "175fbc5667df19ea14e13aff4142762166b1b534dad09e5b9483bdecd310cd5b",
+  "responseSha256": "0a21d9bb453fc4a9bf792dfd93c15caa5426afef50242c1fc377944f257cf2d6",
+  "sourceSha256": "53f822c57eb1a4219bc8177f0d92e4113d9332b1ff5814a36c0b3ca616c3096f",
   "gate": "merged",
   "counts": {
     "blockSymbols": 50,
+    "upstreamBlockTests": 59,
     "comparedBytes": 15963340
   }
 }

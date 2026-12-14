@@ -1,6 +1,6 @@
 # Whole-library migration campaign
 
-The original ten revisions are frozen in `trial/targets.json`. FP16 has a separately published whole-library result. Each other row tracks its first independently tested API family. See [status](results/status.json), [per-attempt receipts](results/receipts) and [candidate source](results/candidates).
+The original ten revisions are frozen in `trial/targets.json`. FP16 has a separately published whole-library result. The ledger records separately which rows passed native whole-library substitution and which passed whole-domain equivalence. See [status](results/status.json), [per-attempt receipts](results/receipts) and [candidate source](results/candidates).
 
 The Linux x86-64 inventories match exported functions to GCC declarations from the selected headers. They also record additional function and data exports for review. Public macros, extended build modes and ABI layout obligations need separate checks. A family's sampled differential pass does not establish equivalence over arbitrary inputs or a complete library.
 
@@ -50,12 +50,16 @@ Pass `drwav-full` to request the full pinned 94-function host ABI. The worker re
 
 ## LZ4 block codec
 
-Pass `lz4-block` to generate the 50 exports from lib/lz4.c. The gate compares output from standalone compression, decompression and streaming calls against the pinned upstream shared library. Frame, file and high-compression APIs require additional work before a whole-library acceptance.
+Pass `lz4-block` to generate the 50 exports from lib/lz4.c. The gate compares output from standalone compression, decompression and streaming calls against the pinned upstream shared library. The host replacement also includes the high-compression, frame/file and bundled xxHash modules.
 
 The [dr_wav candidate](results/libraries/alaw) passed the native gate including the pinned whisper.cpp preprocessing client and the upstream decoder and seeking suite on 15 inputs. Six integer readers have a separate binary proof. The [LZ4 block module](results/modules/lz4-block) passed 15,963,340 bytes of differential output. Use `lz4-hc` for the separate 34-function high-compression module.
 
-The block candidate's first byte corpus missed a difference in incomplete decoding. In a mixed build with only the block module substituted, upstream seed 1 passed 229 of 230 tests. Re-generation now also requires the upstream block tests. The [high-compression module](results/modules/lz4-hc) passed the 12-level output comparison and all 230 upstream tests when substituted alone. The remaining LZ4 jobs are `lz4-frame` (46 frame and file exports) and `lz4-hash` (19 bundled xxHash 0.6.5 exports). The four component contracts together cover all 149 exports. `lz4/assemble.py` accepts rustc, the four Rust sources in block/HC/frame/hash order, and an output path. The assembled binary still requires whole-library qualification.
+The block candidate's first byte corpus missed a difference in incomplete decoding. In a mixed build with only the block module substituted, upstream seed 1 passed 229 of 230 tests. Re-generation now also requires the upstream block tests. The [high-compression module](results/modules/lz4-hc) passed the 12-level output comparison and all 230 upstream tests when substituted alone. The remaining LZ4 jobs are `lz4-frame` (46 frame and file exports) and `lz4-hash` (19 bundled xxHash 0.6.5 exports). The four component contracts together cover all 149 exports. `lz4/assemble.py` accepts rustc, the four Rust sources in block/HC/frame/hash order, and an output path. The [assembled replacement](results/libraries/lz4) passed full native qualification. Its two buffer-size functions agreed on all 32-bit inputs.
 
 ## stb_image
 
 Use `stb-full` to request the pinned 47-function host interface. The initial gate compares image information and raw 8-bit, 16-bit and float outputs at four requested channel counts. It includes BMP, TGA, JPEG, HDR, PNG and PNM inputs. Wider format coverage, upstream tests and external client substitution are additional acceptance steps.
+
+The stb_image upstream harness checks 106 PNG and PNM fixtures and the callback position. A pinned llama.cpp client compares RGB dimensions and pixels using file and memory inputs. Its bundled stb_image and the pinned C reference differ for the HDR fixture.
+
+Use `zlib-inflate` to request 21 public inflate functions. The gate compares output and public incremental stream state for 27 raw, zlib and gzip streams.

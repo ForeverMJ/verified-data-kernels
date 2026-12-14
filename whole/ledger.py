@@ -56,7 +56,13 @@ def collect(jobs,dest):
         if qualification.exists():
             proof=load(qualification)
             assert proof["pin"]==target["pin"] and proof["nativeReplacementAccepted"]
-            assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
+            if "generatedModules" in proof:
+                assert key=="lz4" and set(proof["generatedModules"])=={"block","hc","frame","hash"}
+                for name,digest in proof["generatedModules"].items():
+                    module=dest/"modules"/("lz4-"+name)
+                    assert hashlib.sha256((module/"lib.rs").read_bytes()).hexdigest()==digest==load(module/"boulder.json")["sourceSha256"]
+            else:
+                assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
             row["nativeReplacementAccepted"]=True
             row["wholeLibraryEvidence"]=str(qualification.relative_to(dest))
         if attempts:write(dest/"receipts"/(key+".json"),attempts)

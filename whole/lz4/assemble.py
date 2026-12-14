@@ -20,7 +20,8 @@ def assemble(rustc, sources, output):
             archive = work / f"lib{name}.a"
             subprocess.run([rustc, "--crate-name", f"boulder_lz4_{name}", "--edition=2021",
                             "-O", "--crate-type=staticlib", "-C", "panic=abort",
-                            "-C", "relocation-model=pic", source, "-o", archive], check=True)
+                            "-C", "relocation-model=pic", "--remap-path-prefix",
+                            f"{source.resolve().parent}=/boulder/{name}", source.resolve(), "-o", archive], check=True)
             archives.append(archive)
         exports = work / "exports"
         exports.write_text("{ global: " + "; ".join(sorted(symbols)) + "; local: *; };\n")

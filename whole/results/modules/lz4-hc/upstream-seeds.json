@@ -1,0 +1,9 @@
+{
+  "unitTests": {
+    "reference/1": 230,
+    "reference/1027": 230,
+    "candidate/1": 230,
+    "candidate/1027": 230
+  },
+  "candidateSha256": "0eab23d953e71da8954d36c3f9b7f5557b316a0db8310b324b1f6c23aa49faf4"
+}

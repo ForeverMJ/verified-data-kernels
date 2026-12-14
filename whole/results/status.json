@@ -10,9 +10,10 @@
       "LZ4_compressBound",
       "LZ4_decompress_safe"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 1,
+    "wholeLibraryEvidence": "libraries/lz4/evidence/qualification.json"
   },
   {
     "key": "xxhash",

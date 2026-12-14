@@ -4,16 +4,15 @@ use std::ffi::{c_char, c_int, c_void};
 use std::mem::{align_of, size_of, MaybeUninit};
 use std::ptr;
 
+type Src = *const c_char;
+type Dst = *mut c_char;
+
 const HASH_BYTES: usize = 1 << 14;
 const HASH_WORDS: usize = HASH_BYTES / 4;
 const WINDOW: usize = 65536;
 const DISTANCE: u32 = 65535;
 const MAX_INPUT: u32 = 0x7e00_0000;
 const U16_LIMIT: c_int = 65547;
-const MIN_LENGTH: usize = 13;
-
-type Src = *const c_char;
-type Dst = *mut c_char;
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -51,7 +50,7 @@ pub union LZ4_streamDecode_u {
 
 pub type LZ4_streamDecode_t = LZ4_streamDecode_u;
 
-// Use the platform C allocator for objects whose ownership crosses the C ABI.
+// The legacy LZ4_create allocation can also be released by C free().
 extern "C" {
     fn malloc(size: usize) -> *mut c_void;
     fn calloc(count: usize, size: usize) -> *mut c_void;
@@ -74,12 +73,6 @@ enum History {
     Context,
 }
 
-impl History {
-    fn external(self) -> bool {
-        matches!(self, Self::External | Self::Context)
-    }
-}
-
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Issue {
     None,
@@ -100,17 +93,13 @@ pub extern "C" fn LZ4_versionNumber() -> c_int {
 }
 
 #[no_mangle]
-pub extern "C" fn LZ4_versionString() -> *const c_char {
-    b"1.12.0\0".as_ptr().cast()
+pub extern "C" fn LZ4_versionString() -> Src {
+    c"1.12.0".as_ptr()
 }
 
 #[no_mangle]
 pub extern "C" fn LZ4_compressBound(n: c_int) -> c_int {
-    if n as u32 > MAX_INPUT {
-        0
-    } else {
-        n + n / 255 + 16
-    }
+    if n as u32 > MAX_INPUT { 0 } else { n + n / 255 + 16 }
 }
 
 #[no_mangle]
@@ -125,7 +114,7 @@ pub unsafe extern "C" fn LZ4_initStream(
 ) -> *mut LZ4_stream_t {
     if buffer.is_null()
         || size < size_of::<LZ4_stream_t>()
-        || (buffer as usize & (align_of::<LZ4_stream_t>() - 1)) != 0
+        || buffer as usize & (align_of::<LZ4_stream_t>() - 1) != 0
     {
         return ptr::null_mut();
     }
@@ -156,9 +145,9 @@ fn prepare(ctx: &mut LZ4_stream_t_internal, n: c_int, table: Table) {
     if ctx.tableType != 0
         && (ctx.tableType != table as u32
             || (table == Table::U16 && ctx.currentOffset.wrapping_add(n as u32) >= 0xffff)
-            || (table == Table::U32 && ctx.currentOffset > (1 << 30))
+            || (table == Table::U32 && ctx.currentOffset > 1 << 30)
             || table == Table::Ptr
-            || n >= (HASH_BYTES / 16) as c_int)
+            || n >= 1024)
     {
         ctx.hashTable.fill(0);
         ctx.currentOffset = 0;
@@ -202,12 +191,7 @@ unsafe fn hash(p: *const u8, table: Table) -> usize {
     }
 }
 
-unsafe fn load_dict(
-    stream: *mut LZ4_stream_t,
-    dictionary: Src,
-    n: c_int,
-    slow: bool,
-) -> c_int {
+unsafe fn load_dict(stream: *mut LZ4_stream_t, dictionary: Src, n: c_int, slow: bool) -> c_int {
     LZ4_resetStream(stream);
     let ctx = &mut *stream.cast::<LZ4_stream_t_internal>();
     ctx.currentOffset = WINDOW as u32;
@@ -235,21 +219,13 @@ unsafe fn load_dict(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_loadDict(
-    stream: *mut LZ4_stream_t,
-    dictionary: Src,
-    size: c_int,
-) -> c_int {
-    load_dict(stream, dictionary, size, false)
+pub unsafe extern "C" fn LZ4_loadDict(stream: *mut LZ4_stream_t, dictionary: Src, n: c_int) -> c_int {
+    load_dict(stream, dictionary, n, false)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_loadDictSlow(
-    stream: *mut LZ4_stream_t,
-    dictionary: Src,
-    size: c_int,
-) -> c_int {
-    load_dict(stream, dictionary, size, true)
+pub unsafe extern "C" fn LZ4_loadDictSlow(stream: *mut LZ4_stream_t, dictionary: Src, n: c_int) -> c_int {
+    load_dict(stream, dictionary, n, true)
 }
 
 #[no_mangle]
@@ -275,19 +251,11 @@ pub unsafe extern "C" fn LZ4_attach_dictionary(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_saveDict(
-    stream: *mut LZ4_stream_t,
-    buffer: Dst,
-    size: c_int,
-) -> c_int {
+pub unsafe extern "C" fn LZ4_saveDict(stream: *mut LZ4_stream_t, buffer: Dst, size: c_int) -> c_int {
     let ctx = &mut *stream.cast::<LZ4_stream_t_internal>();
     let n = (size.max(0) as usize).min(WINDOW).min(ctx.dictSize as usize);
     if n != 0 {
-        ptr::copy(
-            ctx.dictionary.add(ctx.dictSize as usize - n),
-            buffer.cast(),
-            n,
-        );
+        ptr::copy(ctx.dictionary.add(ctx.dictSize as usize - n), buffer.cast(), n);
     }
     ctx.dictionary = buffer.cast();
     ctx.dictSize = n as u32;
@@ -329,8 +297,7 @@ impl HashTable {
                 if p == 0 {
                     u32::MAX
                 } else {
-                    p.wrapping_sub(self.source as usize as u32)
-                        .wrapping_add(self.start)
+                    p.wrapping_sub(self.source as usize as u32).wrapping_add(self.start)
                 }
             }
         }
@@ -427,7 +394,7 @@ impl MatchSpace {
     #[inline]
     unsafe fn immediate(&self, table: &HashTable, ip: usize) -> Option<(Match, u32)> {
         let p = self.source.add(ip);
-        let current = self.start + ip as u32;
+        let current = self.start.wrapping_add(ip as u32);
         let h = hash(p, table.kind);
         let hp = hash(p.sub(1), table.kind);
         let prev = table.get(hp);
@@ -441,21 +408,12 @@ impl MatchSpace {
         let extended = if table.kind == Table::Ptr && prev == u32::MAX {
             None
         } else {
-            self.locate(next, current, 8)
-                .filter(|m| read8(m.p) == read8(p))
+            self.locate(next, current, 8).filter(|m| read8(m.p) == read8(p))
         };
-        let index = if extended.is_some() {
-            next
-        } else {
-            self.resolve(table.get(h), h)
-        };
+        let index = if extended.is_some() { next } else { self.resolve(table.get(h), h) };
         table.put(h, current);
         let m = extended.or_else(|| self.locate(index, current, 4))?;
-        if read4(m.p) == read4(p) {
-            Some((m, current - index))
-        } else {
-            None
-        }
+        if read4(m.p) == read4(p) { Some((m, current - index)) } else { None }
     }
 }
 
@@ -481,20 +439,29 @@ unsafe fn common_bytes(a: *const u8, b: *const u8, len: usize) -> usize {
 }
 
 #[inline]
+unsafe fn wild_copy<const N: usize>(dst: *mut u8, src: *const u8, len: usize) {
+    let mut i = 0;
+    loop {
+        ptr::copy(src.add(i), dst.add(i), N);
+        i += N;
+        if i >= len {
+            break;
+        }
+    }
+}
+
+#[inline]
 unsafe fn put_byte(dst: *mut u8, pos: &mut usize, b: u8) {
     *dst.add(*pos) = b;
     *pos += 1;
 }
 
 #[inline]
-unsafe fn put_length(dst: *mut u8, pos: &mut usize, mut len: usize) {
+unsafe fn put_length(dst: *mut u8, pos: &mut usize, len: usize) {
     let whole = len / 255;
-    if whole != 0 {
-        ptr::write_bytes(dst.add(*pos), 255, whole);
-        *pos += whole;
-        len %= 255;
-    }
-    put_byte(dst, pos, len as u8);
+    ptr::write_bytes(dst.add(*pos), 255, whole);
+    *pos += whole;
+    put_byte(dst, pos, (len % 255) as u8);
 }
 
 unsafe fn compress_block(
@@ -510,10 +477,7 @@ unsafe fn compress_block(
     issue: Issue,
     acceleration: c_int,
 ) -> c_int {
-    if input as u32 > MAX_INPUT
-        || (output != Output::Unlimited && capacity <= 0)
-        || dst.is_null()
-    {
+    if input as u32 > MAX_INPUT || (output != Output::Unlimited && capacity <= 0) || dst.is_null() {
         return 0;
     }
     let dst = dst.cast::<u8>();
@@ -538,11 +502,7 @@ unsafe fn compress_block(
     let dictionary_ctx = ctx.dictCtx;
     let (dictionary, size, delta) = if history == History::Context {
         let dict = &*dictionary_ctx;
-        (
-            dict.dictionary,
-            dict.dictSize,
-            start.wrapping_sub(dict.currentOffset),
-        )
+        (dict.dictionary, dict.dictSize, start.wrapping_sub(dict.currentOffset))
     } else {
         (ctx.dictionary, ctx.dictSize, 0)
     };
@@ -567,13 +527,8 @@ unsafe fn compress_block(
 
     let mut op = 0usize;
     let mut anchor = 0usize;
-    if n >= MIN_LENGTH {
-        let table = HashTable {
-            words: ctx.hashTable.as_mut_ptr(),
-            kind,
-            source: src,
-            start,
-        };
+    if n >= 13 {
+        let table = HashTable { words: ctx.hashTable.as_mut_ptr(), kind, source: src, start };
         let mf = n - 11;
         let match_limit = n - 5;
         let mut sequence_limit = if history == History::External
@@ -586,16 +541,20 @@ unsafe fn compress_block(
         };
         table.put(hash(src, kind), start);
         let mut probe = 1usize;
+        let mut forward_hash = hash(src.add(probe), kind);
         let mut filled_ip = 0usize;
         let mut immediate = None;
         'sequences: loop {
+            let token = op;
             let (mut ip, m, offset) = if let Some((m, offset)) = immediate.take() {
+                put_byte(dst, &mut op, 0);
                 (anchor, m, offset)
             } else {
                 let mut step = 1usize;
                 let mut search = (acceleration as usize) << 6;
                 let (mut ip, mut m, offset) = loop {
                     let ip = probe;
+                    let h = forward_hash;
                     probe += step;
                     step = search >> 6;
                     search += 1;
@@ -604,9 +563,9 @@ unsafe fn compress_block(
                     }
 
                     let p = src.add(ip);
-                    let h = hash(p, kind);
-                    let current = start + ip as u32;
+                    let current = start.wrapping_add(ip as u32);
                     let index = space.resolve(table.get(h), h);
+                    forward_hash = hash(src.add(probe), kind);
                     table.put(h, current);
                     if let Some(m) = space.locate(index, current, 4) {
                         if read4(m.p) == read4(p) {
@@ -620,35 +579,34 @@ unsafe fn compress_block(
                     m.p = m.p.sub(1);
                     m.back -= 1;
                 }
+
+                let literals = ip - anchor;
+                op += 1;
+                if output == Output::Limited && cap - op < literals + 8 + literals / 255 {
+                    return 0;
+                }
+                if output == Output::Fill && cap - op < literals + (literals + 240) / 255 + 11 {
+                    op = token;
+                    break;
+                }
+                *dst.add(token) = (literals.min(15) as u8) << 4;
+                if literals >= 15 {
+                    put_length(dst, &mut op, literals - 15);
+                }
+                wild_copy::<8>(dst.add(op), src.add(anchor), literals);
+                op += literals;
                 (ip, m, offset)
             };
 
-            let token = op;
-            let literals = ip - anchor;
-            op += 1;
-            if output == Output::Limited && cap - op < literals + 8 + literals / 255 {
-                return 0;
-            }
-            if output == Output::Fill
-                && cap - op < literals + (literals + 240) / 255 + 11
-            {
+            if output == Output::Fill && cap - op < 11 {
                 op = token;
                 break;
             }
-            *dst.add(token) = (literals.min(15) as u8) << 4;
-            if literals >= 15 {
-                put_length(dst, &mut op, literals - 15);
-            }
-            if literals != 0 {
-                ptr::copy_nonoverlapping(src.add(anchor), dst.add(op), literals);
-                op += literals;
-            }
-
             ptr::write_unaligned(dst.add(op).cast::<u16>(), (offset as u16).to_le());
             op += 2;
 
             let mut code = if m.external {
-                let until = match_limit.min(ip + space.size as usize - m.back);
+                let until = match_limit.min(ip + (space.size as usize - m.back));
                 let count = common_bytes(src.add(ip + 4), m.p.add(4), until - ip - 4);
                 if ip + 4 + count == until {
                     count + common_bytes(src.add(until), src, match_limit - until)
@@ -673,9 +631,18 @@ unsafe fn compress_block(
                     }
                 }
             }
+
             *dst.add(token) |= code.min(15) as u8;
             if code >= 15 {
-                put_length(dst, &mut op, code - 15);
+                let mut extra = code - 15;
+                ptr::write_bytes(dst.add(op), 255, 4);
+                while extra >= 4 * 255 {
+                    op += 4;
+                    extra -= 4 * 255;
+                    ptr::write_bytes(dst.add(op), 255, 4);
+                }
+                op += extra / 255;
+                put_byte(dst, &mut op, (extra % 255) as u8);
             }
 
             anchor = ip;
@@ -683,15 +650,19 @@ unsafe fn compress_block(
                 if ip >= mf {
                     break;
                 }
-                // The external-history pass can now resume using only this block.
+                // Preserve the table and original index base across the prefix resume.
                 space.history = History::Prefix;
                 space.size = 0;
                 space.issue = Issue::None;
+                filled_ip = 0;
                 sequence_limit = mf;
                 output = Output::Limited;
             }
             immediate = space.immediate(&table, ip);
-            probe = ip + 1;
+            if immediate.is_none() {
+                probe = ip + 1;
+                forward_hash = hash(src.add(probe), kind);
+            }
         }
     }
 
@@ -716,11 +687,6 @@ unsafe fn compress_block(
     (op + last) as c_int
 }
 
-#[inline]
-fn clamp_accel(a: c_int) -> c_int {
-    a.clamp(1, 65537)
-}
-
 fn choose_table(src: Src, n: c_int) -> Table {
     if n < U16_LIMIT {
         Table::U16
@@ -732,8 +698,7 @@ fn choose_table(src: Src, n: c_int) -> Table {
 }
 
 fn output_may_wrap(dst: Dst, n: c_int) -> bool {
-    size_of::<usize>() == 4
-        && 0usize.wrapping_sub(dst as usize) < LZ4_compressBound(n) as usize
+    size_of::<usize>() == 4 && 0usize.wrapping_sub(dst as usize) < LZ4_compressBound(n) as usize
 }
 
 unsafe fn fast_reset(
@@ -746,29 +711,16 @@ unsafe fn fast_reset(
 ) -> c_int {
     let kind = choose_table(src, n);
     prepare(ctx, n, kind);
-    let issue = if kind == Table::U16 && ctx.currentOffset != 0 {
-        Issue::Small
-    } else {
-        Issue::None
-    };
-    let output = if cap >= LZ4_compressBound(n) {
-        Output::Unlimited
-    } else {
-        Output::Limited
-    };
+    let issue = if kind == Table::U16 && ctx.currentOffset != 0 { Issue::Small } else { Issue::None };
+    let output = if cap >= LZ4_compressBound(n) { Output::Unlimited } else { Output::Limited };
     compress_block(
         ctx, src, dst, n, ptr::null_mut(), cap, output, kind, History::None, issue,
-        clamp_accel(acceleration),
+        acceleration.clamp(1, 65537),
     )
 }
 
 unsafe fn compress_exact(
-    state: *mut c_void,
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    acceleration: c_int,
+    state: *mut c_void, src: Src, dst: Dst, n: c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
     let s = LZ4_initStream(state, size_of::<LZ4_stream_t>());
     if s.is_null() {
@@ -778,20 +730,15 @@ unsafe fn compress_exact(
     prepare(ctx, n, Table::U32);
     compress_block(
         ctx, src, dst, n, ptr::null_mut(), cap, Output::Limited, Table::U32,
-        History::None, Issue::None, clamp_accel(acceleration),
+        History::None, Issue::None, acceleration.clamp(1, 65537),
     )
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_fast_extState_fastReset(
-    state: *mut c_void,
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    acceleration: c_int,
+    state: *mut c_void, src: Src, dst: Dst, n: c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
-    if state.is_null() {
+    if state.is_null() || state as usize & (align_of::<LZ4_stream_t>() - 1) != 0 {
         return 0;
     }
     if output_may_wrap(dst, n) {
@@ -803,15 +750,9 @@ pub unsafe extern "C" fn LZ4_compress_fast_extState_fastReset(
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_fast_extState(
-    state: *mut c_void,
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    acceleration: c_int,
+    state: *mut c_void, src: Src, dst: Dst, n: c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
-    let s = LZ4_initStream(state, size_of::<LZ4_stream_t>());
-    if s.is_null() {
+    if LZ4_initStream(state, size_of::<LZ4_stream_t>()).is_null() {
         return 0;
     }
     LZ4_compress_fast_extState_fastReset(state, src, dst, n, cap, acceleration)
@@ -819,11 +760,7 @@ pub unsafe extern "C" fn LZ4_compress_fast_extState(
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_fast(
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    acceleration: c_int,
+    src: Src, dst: Dst, n: c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
     let mut state = MaybeUninit::<LZ4_stream_t>::uninit();
     LZ4_compress_fast_extState(state.as_mut_ptr().cast(), src, dst, n, cap, acceleration)
@@ -843,11 +780,7 @@ unsafe fn dest_size(
     }
     if output_may_wrap(dst, *n) {
         let room = 0usize.wrapping_sub(dst as usize);
-        *n = if room > 16 {
-            ((room - 16) / 256 * 255) as c_int
-        } else {
-            0
-        };
+        *n = if room > 16 { ((room - 16) / 256 * 255) as c_int } else { 0 };
     }
     let s = LZ4_initStream(state, size_of::<LZ4_stream_t>());
     if s.is_null() {
@@ -855,83 +788,66 @@ unsafe fn dest_size(
     }
     let input = *n;
     let ctx = &mut *s.cast::<LZ4_stream_t_internal>();
-    let r = if cap >= LZ4_compressBound(input) {
+    let result = if cap >= LZ4_compressBound(input) {
         fast_reset(ctx, src, dst, input, cap, acceleration)
     } else {
         compress_block(
             ctx, src, dst, input, n, cap, Output::Fill, choose_table(src, input),
-            History::None, Issue::None, clamp_accel(acceleration),
+            History::None, Issue::None, acceleration.clamp(1, 65537),
         )
     };
     if reset_after {
         LZ4_resetStream(s);
     }
-    r
+    result
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_destSize_extState(
-    state: *mut c_void,
-    src: Src,
-    dst: Dst,
-    n: *mut c_int,
-    cap: c_int,
-    acceleration: c_int,
+    state: *mut c_void, src: Src, dst: Dst, n: *mut c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
     dest_size(state, src, dst, n, cap, acceleration, true)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_compress_destSize(
-    src: Src,
-    dst: Dst,
-    n: *mut c_int,
-    cap: c_int,
-) -> c_int {
+pub unsafe extern "C" fn LZ4_compress_destSize(src: Src, dst: Dst, n: *mut c_int, cap: c_int) -> c_int {
     let mut state = MaybeUninit::<LZ4_stream_t>::uninit();
     dest_size(state.as_mut_ptr().cast(), src, dst, n, cap, 1, false)
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_fast_continue(
-    stream: *mut LZ4_stream_t,
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    acceleration: c_int,
+    stream: *mut LZ4_stream_t, src: Src, dst: Dst, n: c_int, cap: c_int, acceleration: c_int,
 ) -> c_int {
     if output_may_wrap(dst, n) {
-        let r = compress_exact(stream.cast(), src, dst, n, cap, acceleration);
+        let result = compress_exact(stream.cast(), src, dst, n, cap, acceleration);
         LZ4_loadDict(stream, src, n);
-        return r;
+        return result;
     }
     let ctx = &mut *stream.cast::<LZ4_stream_t_internal>();
-    let src_bytes = src.cast::<u8>();
-    let mut dict_end = if ctx.dictSize == 0 {
+    let source = src.cast::<u8>();
+    let mut end = if ctx.dictSize == 0 {
         ptr::null()
     } else {
         ctx.dictionary.wrapping_add(ctx.dictSize as usize)
     };
-
-    if ctx.dictSize == 0 && ctx.dictCtx.is_null() && n >= (HASH_BYTES / 16) as c_int {
+    if ctx.dictSize == 0 && ctx.dictCtx.is_null() && n >= 1024 {
         prepare(ctx, n, Table::U32);
     }
     renorm(ctx, n);
-    let acceleration = clamp_accel(acceleration);
-    if ctx.dictSize < 4 && dict_end != src_bytes && n > 0 && ctx.dictCtx.is_null() {
+    let acceleration = acceleration.clamp(1, 65537);
+    if ctx.dictSize < 4 && end != source && n > 0 && ctx.dictCtx.is_null() {
         ctx.dictSize = 0;
-        ctx.dictionary = src_bytes;
-        dict_end = src_bytes;
+        ctx.dictionary = source;
+        end = source;
     }
-    let src_end = src_bytes.wrapping_offset(n as isize) as usize;
-    if src_end > ctx.dictionary as usize && (src_bytes as usize) < dict_end as usize {
-        let len = (dict_end as usize).saturating_sub(src_end).min(WINDOW);
+    let source_end = source.wrapping_offset(n as isize) as usize;
+    if source_end > ctx.dictionary as usize && (source as usize) < end as usize {
+        let len = (end as usize).saturating_sub(source_end).min(WINDOW);
         ctx.dictSize = if len < 4 { 0 } else { len as u32 };
-        ctx.dictionary = dict_end.wrapping_sub(ctx.dictSize as usize);
+        ctx.dictionary = end.wrapping_sub(ctx.dictSize as usize);
     }
-
-    if dict_end == src_bytes {
+    if end == source {
         let issue = if small_dict(ctx) {
             Issue::Small
         } else if n >= (HASH_BYTES * 2) as c_int {
@@ -952,9 +868,8 @@ pub unsafe extern "C" fn LZ4_compress_fast_continue(
     }
 
     let (history, issue) = if !ctx.dictCtx.is_null() {
-        if n >= ((HASH_BYTES / 8).min(4096)) as c_int {
-            let d = ctx.dictCtx;
-            ptr::copy(d, ctx as *mut LZ4_stream_t_internal, 1);
+        if n >= 2048 {
+            ptr::copy(ctx.dictCtx, ctx as *mut LZ4_stream_t_internal, 1);
             (History::External, Issue::None)
         } else {
             (History::Context, Issue::None)
@@ -964,32 +879,29 @@ pub unsafe extern "C" fn LZ4_compress_fast_continue(
     } else {
         (History::External, Issue::None)
     };
-    let r = compress_block(
+    let result = compress_block(
         ctx, src, dst, n, ptr::null_mut(), cap, Output::Limited, Table::U32,
         history, issue, acceleration,
     );
-    ctx.dictionary = src_bytes;
+    ctx.dictionary = source;
     ctx.dictSize = n as u32;
-    r
+    result
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_compress_forceExtDict(
-    stream: *mut LZ4_stream_t,
-    src: Src,
-    dst: Dst,
-    n: c_int,
+    stream: *mut LZ4_stream_t, src: Src, dst: Dst, n: c_int,
 ) -> c_int {
     let ctx = &mut *stream.cast::<LZ4_stream_t_internal>();
     renorm(ctx, n);
     let issue = if small_dict(ctx) { Issue::Small } else { Issue::None };
-    let r = compress_block(
+    let result = compress_block(
         ctx, src, dst, n, ptr::null_mut(), 0, Output::Unlimited, Table::U32,
         History::External, issue, 1,
     );
     ctx.dictionary = src.cast();
     ctx.dictSize = n as u32;
-    r
+    result
 }
 
 #[derive(Clone, Copy)]
@@ -1015,20 +927,14 @@ impl DecodeHistory {
     }
 
     fn external(prefix: usize, dict: *const u8, size: usize) -> Self {
-        Self {
-            prefix,
-            external: dict,
-            ext_size: size,
-            external_mode: true,
-            full_prefix: false,
-        }
+        Self { prefix, external: dict, ext_size: size, external_mode: true, full_prefix: false }
     }
 }
 
 fn dictionary_history(dst: Dst, dict: Src, size: usize, full_ok: bool) -> DecodeHistory {
     if size == 0 {
         DecodeHistory::EMPTY
-    } else if dict.cast::<u8>().wrapping_add(size) == dst.cast_const().cast() {
+    } else if dict.wrapping_add(size) == dst.cast_const() {
         if full_ok && size >= WINDOW - 1 {
             DecodeHistory::prefix(WINDOW, true)
         } else {
@@ -1056,11 +962,24 @@ unsafe fn read_length(src: *const u8, ip: &mut usize, limit: usize) -> Option<us
         let b = *src.add(*ip) as usize;
         *ip += 1;
         length = length.checked_add(b)?;
+        if size_of::<usize>() < 8 && length > usize::MAX / 2 {
+            return None;
+        }
         if b != 255 {
             return Some(length);
         }
-        if size_of::<usize>() < 8 && length > usize::MAX / 2 {
-            return None;
+    }
+}
+
+#[inline]
+unsafe fn read_length_unbounded(src: *const u8, ip: &mut usize) -> usize {
+    let mut length = 0usize;
+    loop {
+        let b = *src.add(*ip) as usize;
+        *ip += 1;
+        length = length.wrapping_add(b);
+        if b != 255 {
+            return length;
         }
     }
 }
@@ -1073,53 +992,98 @@ unsafe fn read_offset(src: *const u8, ip: &mut usize) -> usize {
 }
 
 #[inline]
-unsafe fn copy_match(
-    dst: *mut u8,
-    pos: usize,
-    offset: usize,
-    mut len: usize,
-    hist: DecodeHistory,
-    zero_offset: bool,
-) {
+unsafe fn copy_match_exact(mut dst: *mut u8, mut src: *const u8, mut len: usize) {
     if len == 0 {
         return;
     }
-    let mut out = dst.add(pos);
-    if offset == 0 {
-        if zero_offset {
-            ptr::write_bytes(out, 0, len);
-        }
+    if src == dst.cast_const() {
+        ptr::write_bytes(dst, 0, len);
         return;
     }
-    let prefix_bytes = pos.saturating_add(hist.prefix);
-    let mut from = if offset > prefix_bytes {
-        let outside = offset - prefix_bytes;
-        let take = outside.min(len);
-        ptr::copy(hist.external.add(hist.ext_size - outside), out, take);
-        if take == len {
+    loop {
+        let available = dst as usize - src as usize;
+        if len <= available {
+            ptr::copy_nonoverlapping(src, dst, len);
             return;
         }
-        out = out.add(take);
-        len -= take;
-        dst.wrapping_sub(hist.prefix).cast_const()
-    } else {
-        out.wrapping_sub(offset).cast_const()
-    };
-    let mut available = offset;
-    while len > available {
-        ptr::copy_nonoverlapping(from, out, available);
-        out = out.add(available);
+        ptr::copy_nonoverlapping(src, dst, available);
+        dst = dst.add(available);
         len -= available;
         if available >= 2048 {
-            from = from.add(available);
-        } else {
-            available *= 2;
+            src = src.add(available);
         }
     }
-    ptr::copy_nonoverlapping(from, out, len);
 }
 
-// The second return value is set only on rollback, as in the incomplete ABI.
+#[inline]
+unsafe fn copy_external(
+    out: *mut u8, low_prefix: *const u8, dict_end: *const u8, outside: usize, len: usize,
+) {
+    let take = len.min(outside);
+    if take != 0 {
+        ptr::copy(dict_end.wrapping_sub(outside), out, take);
+    }
+    if len > take {
+        copy_match_exact(out.add(take), low_prefix, len - take);
+    }
+}
+
+#[inline]
+unsafe fn copy_offset_base(dst: *mut u8, mut src: *const u8, len: usize, offset: usize) {
+    const INC32: [usize; 8] = [0, 1, 2, 1, 0, 4, 4, 4];
+    const DEC64: [isize; 8] = [0, 0, 0, -1, -4, 1, 2, 3];
+    if offset < 8 {
+        ptr::write_bytes(dst, 0, 4);
+        for i in 0..4 {
+            ptr::copy(src.wrapping_add(i), dst.add(i), 1);
+        }
+        src = src.wrapping_add(INC32[offset]);
+        ptr::copy(src, dst.add(4), 4);
+        src = src.wrapping_offset(-DEC64[offset]);
+    } else {
+        ptr::copy(src, dst, 8);
+        src = src.wrapping_add(8);
+    }
+    ptr::copy(src, dst.add(8), 8);
+    if len > 16 {
+        wild_copy::<8>(dst.add(16), src.wrapping_add(8), len - 16);
+    }
+}
+
+#[inline]
+unsafe fn copy_fast_match(dst: *mut u8, src: *const u8, len: usize, offset: usize) {
+    match offset {
+        1 | 2 | 4 => {
+            let mut pattern = [0u8; 8];
+            for i in 0..8 {
+                pattern[i] = *src.wrapping_add(i % offset);
+            }
+            let mut i = 0;
+            while i < len {
+                ptr::copy_nonoverlapping(pattern.as_ptr(), dst.add(i), 8);
+                i += 8;
+            }
+        }
+        0..=15 => copy_offset_base(dst, src, len, offset),
+        16..=63 => {
+            let mut i = 0;
+            while i < len {
+                ptr::copy(src.wrapping_add(i), dst.add(i), 16);
+                ptr::copy(src.wrapping_add(i + 16), dst.add(i + 16), 16);
+                i += 32;
+            }
+        }
+        _ => wild_copy::<64>(dst, src, len),
+    }
+}
+
+#[inline]
+unsafe fn copy_short_match(dst: *mut u8, src: *const u8) {
+    ptr::copy(src, dst, 8);
+    ptr::copy(src.wrapping_add(8), dst.add(8), 8);
+    ptr::copy(src.wrapping_add(16), dst.add(16), 2);
+}
+
 unsafe fn decode_safe(
     src: Src,
     dst: Dst,
@@ -1135,7 +1099,7 @@ unsafe fn decode_safe(
     let dst = dst.cast::<u8>();
     if capacity == 0 {
         return (
-            if mode == Decode::Partial || (input == 1 && (*src >> 4) == 0) {
+            if mode == Decode::Partial || (input == 1 && *src >> 4 == 0) {
                 0
             } else if input > 1 {
                 -2
@@ -1145,36 +1109,35 @@ unsafe fn decode_safe(
             0,
         );
     }
-    if input <= 0 {
+    if input <= 0 || dst.is_null() {
         return (-1, 0);
     }
+
     let n = input as usize;
     let cap = capacity as usize;
+    let low_prefix = dst.wrapping_sub(hist.prefix).cast_const();
+    let dict_end = if hist.external.is_null() {
+        hist.external
+    } else {
+        hist.external.wrapping_add(hist.ext_size)
+    };
+    let partial = mode == Decode::Partial;
+    let incomplete = mode == Decode::Incomplete;
+    let mut fast = cap >= 64
+        && (!hist.external_mode
+            || (dict_end as usize).wrapping_sub(low_prefix as usize)
+                .wrapping_sub(DISTANCE as usize) >= 64);
     let mut ip = 0usize;
     let mut op = 0usize;
-    let mut fast = cap >= 64;
-    if fast && hist.external_mode {
-        let end = if hist.external.is_null() {
-            0
-        } else {
-            hist.external.wrapping_add(hist.ext_size) as usize
-        };
-        let low = dst.wrapping_sub(hist.prefix) as usize;
-        fast = end.wrapping_sub(low).wrapping_sub(DISTANCE as usize) >= 64;
-    }
-    let partial = mode == Decode::Partial;
+
     loop {
+        // An incomplete block commits whole sequences only. Speculative
+        // writes do not advance the returned input or output cursor.
         let seq_ip = ip;
         let seq_op = op;
-        let failure = |code| {
-            if mode == Decode::Incomplete {
-                (seq_op as c_int, seq_ip)
-            } else {
-                (code, 0)
-            }
-        };
-        if ip >= n {
-            return failure(-1);
+        let fail = |code| if incomplete { (seq_op as c_int, seq_ip) } else { (code, 0) };
+        if ip == n {
+            return fail(-1);
         }
         let token = *src.add(ip);
         ip += 1;
@@ -1182,30 +1145,44 @@ unsafe fn decode_safe(
         if fast && n - ip < 17 {
             fast = false;
         }
-
         let fast_sequence = fast;
         let short = !fast_sequence && ll != 15 && n - ip > 16 && cap - op >= 32;
         if ll == 15 {
-            let extra = match read_length(src, &mut ip, n.saturating_sub(15)) {
-                Some(v) => v,
-                None => return failure(-1),
+            let Some(extra) = read_length(src, &mut ip, n.saturating_sub(15)) else {
+                return fail(-1);
             };
             ll += extra;
-            if fast_sequence && (ll + 64 > cap - op || ll + 64 > n - ip) {
-                ip = seq_ip;
-                fast = false;
-                continue;
+            if (dst.wrapping_add(op) as usize).checked_add(ll).is_none()
+                || (src.wrapping_add(ip) as usize).checked_add(ll).is_none()
+            {
+                return fail(-1);
             }
         }
-
-        if !fast_sequence && !short && (ll + 12 > cap - op || ll + 8 > n - ip) {
-            if mode == Decode::Incomplete {
-                return failure(-1);
+        if fast_sequence {
+            if ll >= 15 {
+                if ll + 64 > cap - op || ll + 64 > n - ip {
+                    ip = seq_ip;
+                    fast = false;
+                    continue;
+                }
+                wild_copy::<64>(dst.add(op), src.add(ip), ll);
+            } else {
+                ptr::copy(src.add(ip), dst.add(op), 16);
+            }
+            ip += ll;
+            op += ll;
+        } else if short {
+            ptr::copy(src.add(ip), dst.add(op), 16);
+            ip += ll;
+            op += ll;
+        } else if ll + 12 > cap - op || ll + 8 > n - ip {
+            if incomplete {
+                return fail(-1);
             }
             if partial {
                 ll = ll.min(n - ip).min(cap - op);
             } else if ll != n - ip || ll > cap - op {
-                return failure(if ll <= n - ip && ll + 12 > cap - op { -2 } else { -1 });
+                return fail(if ll <= n - ip && ll + 12 > cap - op { -2 } else { -1 });
             }
             if ll != 0 {
                 ptr::copy(src.add(ip), dst.add(op), ll);
@@ -1216,53 +1193,91 @@ unsafe fn decode_safe(
                 return (op as c_int, 0);
             }
         } else {
-            if ll != 0 {
-                ptr::copy(src.add(ip), dst.add(op), ll);
-            }
+            wild_copy::<8>(dst.add(op), src.add(ip), ll);
             ip += ll;
             op += ll;
         }
+
         let offset = read_offset(src, &mut ip);
         let mut ml = (token & 15) as usize;
-        if ml == 15 {
-            let extra = match read_length(src, &mut ip, n.saturating_sub(6)) {
-                Some(v) => v,
-                None => return failure(-1),
+        let short_match = ml != 15;
+        if !short_match {
+            let Some(extra) = read_length(src, &mut ip, n.saturating_sub(6)) else {
+                return fail(-1);
             };
             ml += extra;
+            if (dst.wrapping_add(op) as usize).checked_add(ml + 4).is_none() {
+                return fail(-1);
+            }
         }
         ml += 4;
+        let out = dst.add(op);
+        let from = out.wrapping_sub(offset).cast_const();
+        let outside = offset.saturating_sub(op.saturating_add(hist.prefix));
 
-        let prefix_available = op.saturating_add(hist.prefix);
         if fast_sequence && ml + 64 >= cap - op {
+            // This sequence has already consumed its token and both lengths.
+            // Finish at the bounded match-copy label, then stay in the safe loop.
             fast = false;
         }
-        if offset > prefix_available
-            && (offset - prefix_available > hist.ext_size || hist.external.is_null())
-        {
-            return failure(-3);
+        if (fast || short) && short_match && offset >= 8 && (hist.full_prefix || outside == 0) {
+            copy_short_match(out, from);
+            op += ml;
+            continue;
         }
-        if !fast && ml + 5 > cap - op {
+        if outside != 0
+            && (!hist.external_mode || outside > hist.ext_size || hist.external.is_null())
+        {
+            return fail(-3);
+        }
+
+        if fast {
+            if outside != 0 {
+                if ml + 16 <= outside {
+                    wild_copy::<16>(out, dict_end.wrapping_sub(outside), ml);
+                } else {
+                    copy_external(out, low_prefix, dict_end, outside, ml);
+                }
+            } else {
+                copy_fast_match(out, from, ml, offset);
+            }
+            op += ml;
+            continue;
+        }
+
+        if ml + 5 > cap - op {
             if !partial {
-                return failure(-2);
+                return fail(-2);
             }
             ml = ml.min(cap - op);
         }
-        copy_match(dst, op, offset, ml, hist, true);
-        op += ml;
-        if op == cap && offset <= prefix_available {
-            return (op as c_int, 0);
+        if outside != 0 {
+            copy_external(out, low_prefix, dict_end, outside, ml);
+            op += ml;
+            continue;
+        }
+        if ml + 12 > cap - op {
+            copy_match_exact(out, from, ml);
+            op += ml;
+            if op == cap {
+                return (op as c_int, 0);
+            }
+        } else {
+            copy_offset_base(out, from, ml, offset);
+            op += ml;
         }
     }
 }
 
 unsafe fn decode_fast(src: Src, dst: Dst, size: c_int, hist: DecodeHistory) -> c_int {
-    if size < 0 || src.is_null() {
+    if size < 0 || src.is_null() || (size != 0 && dst.is_null()) {
         return -1;
     }
     let cap = size as usize;
     let src = src.cast::<u8>();
     let dst = dst.cast::<u8>();
+    let low_prefix = dst.wrapping_sub(hist.prefix).cast_const();
+    let dict_end = hist.external.wrapping_add(hist.ext_size);
     let mut ip = 0usize;
     let mut op = 0usize;
     loop {
@@ -1270,10 +1285,7 @@ unsafe fn decode_fast(src: Src, dst: Dst, size: c_int, hist: DecodeHistory) -> c
         ip += 1;
         let mut ll = (token >> 4) as usize;
         if ll == 15 {
-            match read_length(src, &mut ip, usize::MAX) {
-                Some(v) => ll += v,
-                None => return -1,
-            }
+            ll = ll.wrapping_add(read_length_unbounded(src, &mut ip));
         }
         if ll > cap - op {
             return -1;
@@ -1286,25 +1298,26 @@ unsafe fn decode_fast(src: Src, dst: Dst, size: c_int, hist: DecodeHistory) -> c
         if cap - op < 12 {
             return if op == cap { ip as c_int } else { -1 };
         }
+
         let offset = read_offset(src, &mut ip);
         let mut ml = (token & 15) as usize;
         if ml == 15 {
-            match read_length(src, &mut ip, usize::MAX) {
-                Some(v) => ml += v,
-                None => return -1,
-            }
+            ml = ml.wrapping_add(read_length_unbounded(src, &mut ip));
         }
-        ml += 4;
+        ml = ml.wrapping_add(4);
         if ml > cap - op {
             return -1;
         }
-        let available = op.saturating_add(hist.prefix);
-        if offset > available
-            && (offset - available > hist.ext_size || hist.external.is_null())
-        {
+        let outside = offset.saturating_sub(op.saturating_add(hist.prefix));
+        if outside > hist.ext_size || (outside != 0 && hist.external.is_null()) {
             return -1;
         }
-        copy_match(dst, op, offset, ml, hist, false);
+        let out = dst.add(op);
+        if outside != 0 {
+            copy_external(out, low_prefix, dict_end, outside, ml);
+        } else if offset != 0 {
+            copy_match_exact(out, out.wrapping_sub(offset), ml);
+        }
         op += ml;
         if cap - op < 5 {
             return -1;
@@ -1313,9 +1326,7 @@ unsafe fn decode_fast(src: Src, dst: Dst, size: c_int, hist: DecodeHistory) -> c
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_decompress_safe(
-    src: Src, dst: Dst, n: c_int, cap: c_int,
-) -> c_int {
+pub unsafe extern "C" fn LZ4_decompress_safe(src: Src, dst: Dst, n: c_int, cap: c_int) -> c_int {
     decode_safe(src, dst, n, cap, DecodeHistory::EMPTY, Decode::Full).0
 }
 
@@ -1342,12 +1353,10 @@ pub unsafe extern "C" fn LZ4_decompress_safe_forceExtDict(
 
 #[no_mangle]
 pub unsafe extern "C" fn LZ4_decompress_safe_partial_forceExtDict(
-    src: Src, dst: Dst, n: c_int, target: c_int, cap: c_int,
-    dict: *const c_void, size: usize,
+    src: Src, dst: Dst, n: c_int, target: c_int, cap: c_int, dict: *const c_void, size: usize,
 ) -> c_int {
     decode_safe(
-        src, dst, n, target.min(cap), DecodeHistory::external(0, dict.cast(), size),
-        Decode::Partial,
+        src, dst, n, target.min(cap), DecodeHistory::external(0, dict.cast(), size), Decode::Partial,
     ).0
 }
 
@@ -1385,14 +1394,13 @@ pub unsafe extern "C" fn LZ4_decompress_incomplete(
         *n = 0;
         return 0;
     }
-    let (r, consumed) = decode_safe(
-        src, dst, *n, cap, dictionary_history(dst, dict, size as usize, false),
-        Decode::Incomplete,
+    let (result, consumed) = decode_safe(
+        src, dst, *n, cap, dictionary_history(dst, dict, size as usize, false), Decode::Incomplete,
     );
-    if r >= 0 {
+    if result >= 0 {
         *n = consumed as c_int;
     }
-    r
+    result
 }
 
 #[no_mangle]
@@ -1401,9 +1409,7 @@ pub unsafe extern "C" fn LZ4_decompress_fast(src: Src, dst: Dst, size: c_int) ->
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn LZ4_decompress_fast_withPrefix64k(
-    src: Src, dst: Dst, size: c_int,
-) -> c_int {
+pub unsafe extern "C" fn LZ4_decompress_fast_withPrefix64k(src: Src, dst: Dst, size: c_int) -> c_int {
     decode_fast(src, dst, size, DecodeHistory::prefix(WINDOW, true))
 }
 
@@ -1435,38 +1441,27 @@ pub unsafe extern "C" fn LZ4_setStreamDecode(
     if size < 0 {
         return 0;
     }
-    let ctx = &mut *stream.cast::<LZ4_streamDecode_t_internal>();
-    ctx.prefixSize = size as usize;
-    ctx.prefixEnd = dict.cast::<u8>().wrapping_add(size as usize);
-    ctx.externalDict = ptr::null();
-    ctx.extDictSize = 0;
+    let ctx = stream.cast::<LZ4_streamDecode_t_internal>();
+    (*ctx).prefixSize = size as usize;
+    (*ctx).prefixEnd = dict.cast::<u8>().wrapping_add(size as usize);
+    (*ctx).externalDict = ptr::null();
+    (*ctx).extDictSize = 0;
     1
 }
 
 #[no_mangle]
 pub extern "C" fn LZ4_decoderRingBufferSize(size: c_int) -> c_int {
-    if size as u32 > MAX_INPUT {
-        0
-    } else {
-        WINDOW as c_int + 64 + size.max(16)
-    }
+    if size as u32 > MAX_INPUT { 0 } else { WINDOW as c_int + 64 + size.max(16) }
 }
 
 unsafe fn decode_continue(
-    stream: *mut LZ4_streamDecode_t,
-    src: Src,
-    dst: Dst,
-    n: c_int,
-    cap: c_int,
-    fast: bool,
+    stream: *mut LZ4_streamDecode_t, src: Src, dst: Dst, n: c_int, cap: c_int, fast: bool,
 ) -> c_int {
     let ctx = &mut *stream.cast::<LZ4_streamDecode_t_internal>();
     let contiguous = ctx.prefixSize != 0 && ctx.prefixEnd == dst.cast_const().cast();
     let switched = ctx.prefixSize != 0 && !contiguous;
     let hist = if switched {
-        DecodeHistory::external(
-            0, ctx.prefixEnd.wrapping_sub(ctx.prefixSize), ctx.prefixSize,
-        )
+        DecodeHistory::external(0, ctx.prefixEnd.wrapping_sub(ctx.prefixSize), ctx.prefixSize)
     } else if !contiguous {
         DecodeHistory::EMPTY
     } else if !fast && ctx.prefixSize >= WINDOW - 1 {
@@ -1476,25 +1471,26 @@ unsafe fn decode_continue(
     } else {
         DecodeHistory::external(ctx.prefixSize, ctx.externalDict, ctx.extDictSize)
     };
-    let r = if fast {
+    let result = if fast {
         decode_fast(src, dst, cap, hist)
     } else {
         decode_safe(src, dst, n, cap, hist, Decode::Full).0
     };
-    if r > 0 {
-        let decoded = if fast { cap as usize } else { r as usize };
+    if result > 0 {
+        let decoded = if fast { cap as usize } else { result as usize };
         if contiguous {
             ctx.prefixSize += decoded;
+            ctx.prefixEnd = ctx.prefixEnd.wrapping_add(decoded);
         } else {
             if switched {
                 ctx.externalDict = hist.external;
                 ctx.extDictSize = hist.ext_size;
             }
             ctx.prefixSize = decoded;
+            ctx.prefixEnd = dst.cast::<u8>().wrapping_add(decoded);
         }
-        ctx.prefixEnd = dst.cast::<u8>().wrapping_add(decoded);
     }
-    r
+    result
 }
 
 #[no_mangle]
@@ -1512,34 +1508,34 @@ pub unsafe extern "C" fn LZ4_decompress_fast_continue(
 }
 
 macro_rules! export_forward {
-    ($name:ident($($arg:ident : $ty:ty),*) -> $ret:ty = $body:expr) => {
+    ($name:ident($($arg:ident : $ty:ty),*) = $body:expr) => {
         #[no_mangle]
-        pub unsafe extern "C" fn $name($($arg: $ty),*) -> $ret {
+        pub unsafe extern "C" fn $name($($arg: $ty),*) -> c_int {
             $body
         }
     };
 }
 
 export_forward!(LZ4_compress_default(src: Src, dst: Dst, n: c_int, cap: c_int)
-    -> c_int = LZ4_compress_fast(src, dst, n, cap, 1));
+    = LZ4_compress_fast(src, dst, n, cap, 1));
 export_forward!(LZ4_compress_limitedOutput(src: Src, dst: Dst, n: c_int, cap: c_int)
-    -> c_int = LZ4_compress_default(src, dst, n, cap));
+    = LZ4_compress_default(src, dst, n, cap));
 export_forward!(LZ4_compress(src: Src, dst: Dst, n: c_int)
-    -> c_int = LZ4_compress_default(src, dst, n, LZ4_compressBound(n)));
+    = LZ4_compress_default(src, dst, n, LZ4_compressBound(n)));
 export_forward!(LZ4_compress_limitedOutput_withState(
     state: *mut c_void, src: Src, dst: Dst, n: c_int, cap: c_int)
-    -> c_int = LZ4_compress_fast_extState(state, src, dst, n, cap, 1));
+    = LZ4_compress_fast_extState(state, src, dst, n, cap, 1));
 export_forward!(LZ4_compress_withState(state: *mut c_void, src: Src, dst: Dst, n: c_int)
-    -> c_int = LZ4_compress_fast_extState(state, src, dst, n, LZ4_compressBound(n), 1));
+    = LZ4_compress_fast_extState(state, src, dst, n, LZ4_compressBound(n), 1));
 export_forward!(LZ4_compress_limitedOutput_continue(
     stream: *mut LZ4_stream_t, src: Src, dst: Dst, n: c_int, cap: c_int)
-    -> c_int = LZ4_compress_fast_continue(stream, src, dst, n, cap, 1));
+    = LZ4_compress_fast_continue(stream, src, dst, n, cap, 1));
 export_forward!(LZ4_compress_continue(stream: *mut LZ4_stream_t, src: Src, dst: Dst, n: c_int)
-    -> c_int = LZ4_compress_fast_continue(stream, src, dst, n, LZ4_compressBound(n), 1));
+    = LZ4_compress_fast_continue(stream, src, dst, n, LZ4_compressBound(n), 1));
 export_forward!(LZ4_uncompress(src: Src, dst: Dst, size: c_int)
-    -> c_int = LZ4_decompress_fast(src, dst, size));
+    = LZ4_decompress_fast(src, dst, size));
 export_forward!(LZ4_uncompress_unknownOutputSize(src: Src, dst: Dst, n: c_int, cap: c_int)
-    -> c_int = LZ4_decompress_safe(src, dst, n, cap));
+    = LZ4_decompress_safe(src, dst, n, cap));
 
 #[no_mangle]
 pub extern "C" fn LZ4_sizeofStreamState() -> c_int {

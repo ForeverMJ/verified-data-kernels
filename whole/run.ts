@@ -72,9 +72,15 @@ if(stb){
   manifest.stb={api:Object.keys(surface.declared_host_functions),source:[],
     note:"Port the complete pinned stb_image.h ABI and supported decoding formats, including JPEG (progressive and baseline), PNG, BMP, TGA, GIF, PSD, HDR, PIC if enabled and PNM. Match the exact pinned info2 structure, decoding math, conversion to 8/16/float, color and option handling, file positions, callbacks, memory ownership and bundled inflate functions. Use Rust for all codecs, no bindings to other image libraries, no format placeholders. Complete standalone source."}
 }
+if(campaignName==="zlib-inflate"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:fs.readFileSync(join(here,"zlib/inflate-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Port the full inflate.c, infback.c, inftrees.c and inffast.c algorithm and all public inflate* APIs to Rust. Match the pinned implementation's incremental consumption, totals, data_type, checksums, gzip headers, bit state, window/dictionaries, custom allocators and callback ABI. The separate checksum and allocation modules expose adler32, crc32, zcalloc, zcfree through C ABI. Do not call an external inflater or zlib. Provide the complete code as one lib.rs."}
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
+  "zlib-inflate":{gate:"zlib/check.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},
   "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
   "xxhash-full":{gate:"xxhash/check.sh",test:"xxhash/check.py",source:"xxhash/source.py",accept:v=>v.linkedFunctions===49 && v.officialSanity===1 && v.cliComparisons===4},
@@ -92,7 +98,7 @@ const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stri
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
 fs.mkdirSync(output)
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
-const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb)?900000:600000}))
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate")?900000:600000}))
 record(join(output,"goal.yaml"),{L2:specs})
 const assignments=dispatch(await loadTasks(output),3)
 async function migrate({task,workerId,branch}:any){

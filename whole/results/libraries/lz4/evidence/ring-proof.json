@@ -1,0 +1,14 @@
+{
+  "abi": "System V AMD64",
+  "functions": {
+    "LZ4_decoderRingBufferSize": {
+      "inputs": "every 32-bit int",
+      "cPaths": 1,
+      "rustPaths": 1,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  },
+  "originalSha256": "0f6c6085391865c149c7413df734dbc2ac7134e0096212c7923a55250dab90cf",
+  "candidateSha256": "615e6644cc2f0725f38dbc1fb56a205530d85988413af212e8b8852f55213238"
+}
