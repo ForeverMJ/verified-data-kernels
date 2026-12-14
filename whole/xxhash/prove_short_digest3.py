@@ -17,22 +17,25 @@ from bitvectors import normalize
 SECRET=0x60008003
 
 
-def check(providers,images,bits,n,seeded):
+def check(providers,images,bits,n,seeded,inline_secret=False):
     fields=claripy.BVS("initial_state",576*8,explicit_name=True).chop(8)
     secret=claripy.BVS("external_secret",136*8,explicit_name=True)
     for offset,width,value in ((512,4,n),(516,4,int(seeded)),(528,8,n),(568,8,SECRET)):
         fields[offset:offset+width]=[claripy.BVV(b,8) for b in value.to_bytes(width,"little")]
+    if inline_secret:
+        assert seeded
+        fields[568:576]=[claripy.BVV(0,8)]*8
     # A valid caller-owned Rust slice is at most PTRDIFF_MAX bytes.
     raw=claripy.BVS("secret_size",63,explicit_name=True).zero_extend(1)
     size=claripy.If(raw.ULT(136),claripy.BVV(136,64),raw)
-    limit=size-64
+    limit=claripy.BVV(128,64) if inline_secret else size-64
     fields[536:544]=claripy.LShR(limit,3).reversed.chop(8)
     fields[544:552]=limit.reversed.chop(8)
     if not seeded:
         fields[552:560]=[claripy.BVV(0,8)]*8
     state=claripy.Concat(*fields)
-    products=compare_digest(providers,images,bits,state,[(SECRET,secret)])
-    return dict(length=n,mode="seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
+    products=compare_digest(providers,images,bits,state,[] if inline_secret else [(SECRET,secret)])
+    return dict(length=n,mode="inline seeded" if inline_secret else "seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
 
 
 def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=()):

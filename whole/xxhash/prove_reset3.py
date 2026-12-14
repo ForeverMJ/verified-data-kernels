@@ -69,6 +69,12 @@ def verify(images):
                                 mismatch=claripy.Or(*(out.get_bytes(4+off,n).reversed!=value
                                                       for off,n,value in expected_fields))
                                 assert not sat(claripy.And(cond,claripy.Not(error),mismatch))
+                            if suffix=="_withSeed":
+                                inline_fields=((512,4,0),(516,4,1),(520,8,0),(528,8,0),
+                                               (536,8,16),(544,8,128),(552,8,seed),(568,8,0))
+                                mismatch=claripy.Or(*(out.get_bytes(4+off,n).reversed!=value
+                                                      for off,n,value in inline_fields))
+                                assert not sat(claripy.And(cond,seed!=0,mismatch))
                             # An unsuccessful reset preserves the original state.
                             assert not sat(claripy.And(cond,error,out[STATE_SIZE*8-1:0]!=initial))
                             default_on_success=(claripy.BoolV(True) if suffix=="" else seed==0
@@ -111,7 +117,7 @@ def verify(images):
         cases.append(dict(offset=offset,paths=counts))
     return dict(functions=results,generateSecretFromSeed=dict(bytes=192,seedBits=64,alignments=cases), stateBytes=STATE_SIZE, stateAddress=hex(STATE),
                 domain="Null state or a valid 64-byte aligned state at the recorded address with arbitrary initial bytes or corresponding provider-local default-secret pointers. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
-                observation="Return code and every final state byte. Successful caller-secret resets establish empty counts, stripe position zero, mode, seed, external address and block geometry. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
+                observation="Return code and every final state byte. Successful caller-secret resets establish empty counts, stripe position zero, mode, seed, external address and block geometry. Nonzero seeded resets establish empty counts, inline key geometry, mode and seed. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
                 defaultSecretSha256=hashlib.sha256(providers[0][2]).hexdigest())
 
 

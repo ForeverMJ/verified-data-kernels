@@ -1,0 +1,1276 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "cases": [
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 0,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 1,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 2,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 3,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 4,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 5,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 6,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 7,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 8,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 9,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 10,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 11,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 12,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 13,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 14,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 15,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": null,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 1,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 0,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 1,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 2,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 3,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 4,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 5,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 6,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 7,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 8,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 9,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 10,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 11,
+      "scramble": false,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 12,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 13,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 14,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 15,
+      "scramble": true,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": null,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 1,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": null,
+      "initialBuffer": "empty"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 0,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 1,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 2,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 3,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 4,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 5,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 6,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 7,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 8,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 9,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 10,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 11,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 12,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 13,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 14,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": false,
+      "stripePosition": 15,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": null,
+      "secretLengthMod8": null,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 1,
+      "secretLengthMod8": null,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 64,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 0,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 1,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 2,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 3,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 4,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 5,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 6,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 7,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 8,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 9,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 10,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 11,
+      "scramble": false,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 12,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 13,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 14,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": false,
+      "stripePosition": 15,
+      "scramble": true,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": null,
+      "secretLengthMod8": null,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 1,
+      "secretLengthMod8": null,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 2,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 3,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 0,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 1,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 2,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 3,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 4,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 5,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 6,
+      "initialBuffer": "1..256"
+    },
+    {
+      "bits": 128,
+      "external": true,
+      "scrambleOnStripe": 4,
+      "secretLengthMod8": 7,
+      "initialBuffer": "1..256"
+    }
+  ],
+  "stripeLoops": [
+    {
+      "loop": "block",
+      "head": "0x2998",
+      "exit": "0x29f0",
+      "returningPaths": 2,
+      "preserved": [
+        "rbx",
+        "rsp",
+        "rsi",
+        "rdi",
+        "r8",
+        "r9",
+        "r11",
+        "r12",
+        "r13",
+        "xmm1"
+      ],
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    },
+    {
+      "loop": "remainder",
+      "head": "0x2c50",
+      "exit": "0x2ca8",
+      "returningPaths": 2,
+      "preserved": [
+        "rax",
+        "rbx",
+        "rsp",
+        "r8",
+        "r11",
+        "r15"
+      ],
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    },
+    {
+      "loop": "rust",
+      "head": "0x15450",
+      "exit": "0x15539",
+      "returningPaths": 2,
+      "preserved": [
+        "rdx",
+        "rsi",
+        "rbp",
+        "rsp",
+        "r8",
+        "r10",
+        "r12",
+        "r15",
+        "xmm4"
+      ],
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    }
+  ],
+  "batchController": [
+    {
+      "provider": "c",
+      "entry": "0x291e",
+      "paths": 2,
+      "positiveProgress": true,
+      "exits": [
+        "0x2998",
+        "0x2c50"
+      ]
+    },
+    {
+      "provider": "c",
+      "entry": "0x29f0",
+      "paths": 3,
+      "positiveProgress": true,
+      "exits": [
+        "0x2998",
+        "0x2c50",
+        "0x2cb9"
+      ]
+    },
+    {
+      "provider": "rust",
+      "entry": "0x1540d",
+      "paths": 1,
+      "positiveProgress": true,
+      "exits": [
+        "0x15450"
+      ]
+    },
+    {
+      "provider": "rust",
+      "entry": "0x15539",
+      "paths": 3,
+      "positiveProgress": true,
+      "exits": [
+        "0x15450",
+        "0x15565"
+      ]
+    },
+    {
+      "provider": "c",
+      "entry": "0x2ca8",
+      "paths": 1,
+      "positiveProgress": true,
+      "exits": [
+        "0x2cb9"
+      ]
+    }
+  ],
+  "rustFrame": {
+    "entry": "0x152e0",
+    "controller": "0x1540d",
+    "commit": "0x15565",
+    "restored": [
+      "rbx",
+      "rbp",
+      "r12",
+      "r13",
+      "r14",
+      "r15"
+    ],
+    "finalPositionStored": true
+  },
+  "inlineCopyLengths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256
+  ],
+  "domain": "All valid nonoverlapping input ranges through PTRDIFF_MAX that leave over 256 bytes for direct processing. State at 0x60002000. Arbitrary inline 192-byte key or caller secret at 0x60008003 of any valid length. Matching initial states with valid geometry.",
+  "observation": "Compared direct-batch input and key addresses, number of stripes, all incoming accumulator lanes and initial position. After applying the stripe and batch relations, checked preceding-stripe retention, tail copy, complete 576-byte state and return. Uses the C inline byte-copy lemmas and standard disjoint memcpy semantics."
+}

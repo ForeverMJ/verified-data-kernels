@@ -8,6 +8,7 @@ from pathlib import Path
 import angr
 import claripy
 import inline_copy3
+from direct_input3 import DirectInput
 from prove_crossing3 import BufferCopy, STATE, SOURCE, DIGEST, paths, sat, load, normalize
 
 BUF=STATE+256
@@ -26,11 +27,20 @@ def equal(s,*conditions):
     assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
 
 
-def transition(images,bits,position,external,distance=None,residue=None):
+def transition(images,bits,position,external,distance=None,residue=None,direct=False,empty=False):
     used=claripy.BVS("used_minus_one",8,explicit_name=True).zero_extend(56)+1
     tail=claripy.BVS("tail_minus_one",8,explicit_name=True).zero_extend(56)+1
     space=256-used
-    length=space+tail
+    if empty:
+        assert direct
+        used=space=claripy.BVV(0,64)
+    if direct:
+        raw=claripy.BVS("remaining_length",63,explicit_name=True).zero_extend(1)
+        remaining=claripy.If(claripy.And(raw.UGT(256),raw.ULE(((1<<63)-1)-space)),raw,claripy.BVV(257,64))
+        tail=remaining-((remaining-1)&~63)
+        length=space+remaining
+    else:
+        length=space+tail
     raw_input=claripy.BVS("input_address",64,explicit_name=True)
     source_ptr=claripy.If(claripy.Or(raw_input==0,raw_input.UGT(~length)),claripy.BVV(SOURCE,64),raw_input)
     secret_size=136 if external else 192
@@ -58,8 +68,20 @@ def transition(images,bits,position,external,distance=None,residue=None):
         fields[offset:offset+v.size()//8]=v.reversed.chop(8)
     state=claripy.Concat(*fields)
     full,final=(claripy.BVS(name,2048,explicit_name=True) for name in ("filled","final"))
-    copies=[(BUF+used,source_ptr,space,state.get_bytes(256,256),full),
-            (BUF,source_ptr+space,tail,full,final)]
+    old=state.get_bytes(256,256)
+    copies=[] if empty else [(BUF+used,source_ptr,space,old,full)]
+    before_tail=old if empty else full
+    tail_src=source_ptr+space
+    next_pos=pos if empty else pos+4-block if crossing else pos+4
+    direct_inputs=[]
+    if direct:
+        segment=DirectInput(tail_src,remaining,size,key if external else STATE+64,next_pos)
+        tail_src=segment.cursor
+        next_pos=segment.result_pos
+        before_tail=claripy.Concat(before_tail.get_bytes(0,192),segment.buffer_tail)
+        windows.append((tail_src-64,segment.buffer_tail,source_ptr,length))
+        direct_inputs=[segment.result,segment.result_pos]
+    copies.append((BUF,tail_src,tail,before_tail,final))
     regions=[(key,claripy.BVS("key",secret_size*8,explicit_name=True))] if external else []
     def apply_copy(s,dst,src,size):
         index=s.globals.get("copy_index",0)
@@ -100,6 +122,8 @@ def transition(images,bits,position,external,distance=None,residue=None):
             for first,(start,end) in ((True,inline_copy3.PREFIX),(False,inline_copy3.SUFFIX)):
                 project.hook(base+start,lambda s,first=first:inline(s,first),length=end-start)
                 allowed.append(base+start)
+        if direct:
+            allowed.append(segment.install(project,side==1))
         incoming=[]
         def capture(s):
             if incoming:
@@ -115,14 +139,14 @@ def transition(images,bits,position,external,distance=None,residue=None):
                     pair=getattr(s.regs,f"xmm{i}")
                     incoming.extend((pair[63:0],pair[127:64]))
                     setattr(s.regs,f"xmm{i}",claripy.Concat(lanes[2*i+1],lanes[2*i]))
-        stops={base+off:capture for off in ((0x2dfa,) if side==0 else (0x15330,))} if crossing else {}
+        stops={base+off:capture for off in ((0x2dfa,) if side==0 else (0x15330,))} if crossing and not empty else {}
         out=paths(image,f"XXH3_{bits}bits_update",[STATE,source_ptr,length],signature="int f(void *,void *,unsigned long)",
                   buffer=(STATE,state),write=True,include_write_return=True,width=32,project=project,permitted_hook=hook,
-                  permitted_hooks=allowed,inputs=[state,source_ptr,length,full,final,*lanes,*(v for _,v in regions),*(w[1] for w in windows)],
+                  permitted_hooks=allowed,inputs=[*direct_inputs,state,source_ptr,length,full,final,*lanes,*(v for _,v in regions),*(w[1] for w in windows)],
                   max_steps=600,stack_canary=True,extra_read_buffers=regions,checkpoints=stops,symbolic_read_windows=windows,
                   resolve_unique_addresses=bool(windows))
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
-        assert len(incoming)==(8 if crossing else 0)
+        assert len(incoming)==(8 if crossing and not empty else 0)
         before_scramble.append(incoming)
         result=out[0][1]
         assert not sat(claripy.Or(result.get_bytes(0,4)!=0,result.get_bytes(260,256)!=final,
@@ -130,9 +154,11 @@ def transition(images,bits,position,external,distance=None,residue=None):
                                   result.get_bytes(68,192)!=state.get_bytes(64,192),
                                   result.get_bytes(520,4)!=state.get_bytes(516,4),
                                   result.get_bytes(540,40)!=state.get_bytes(536,40),
-                                  result.get_bytes(524,8).reversed!=(pos+4-block if crossing else pos+4),
+                                  result.get_bytes(524,8).reversed!=next_pos,
                                   result.get_bytes(532,8).reversed!=state.get_bytes(528,8).reversed+length))
         results.append(result)
+    if direct:
+        segment.compare_incoming()
     for a,b in zip(*before_scramble):
         assert not sat(normalize(claripy.simplify(a))!=normalize(claripy.simplify(b)))
     for off in range(0,580,8):
