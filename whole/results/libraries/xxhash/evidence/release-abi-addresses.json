@@ -52,6 +52,14 @@
       1,
       1
     ],
+    "XXH32_update(state,NULL,length)": [
+      1,
+      1
+    ],
+    "XXH64_update(state,NULL,length)": [
+      1,
+      1
+    ],
     "XXH3_64bits_update(state,NULL,length)": [
       1,
       1
@@ -62,5 +70,5 @@
     ]
   },
   "domain": "Arbitrary valid nonwrapping caller addresses, all canonical bytes, all seeds and initial state bytes. State alignment 4, 8 and 64 for XXH32, XXH64 and XXH3. Disjoint source, destination and private stack, standard libc memmove.",
-  "result": "Exact version number, native hash and canonical bytes, classic reset return and complete state, all destination bytes of each copy, and success without state access for null-input XXH3 updates for every size_t value."
+  "result": "Exact version number, native hash and canonical bytes, classic reset return and complete state, all destination bytes of each copy, and success without state access for all four null-input update entries for every size_t value."
 }

@@ -19,10 +19,10 @@ BUFFER = STATE + 256
 
 class Append(Copy):
     def run(self,dst,src,size):
-        used,length,input_ptr,before,after = self.state.globals["append_contract"]
+        used,length,state_ptr,input_ptr,before,after = self.state.globals["append_contract"]
         solver = self.state.solver
         assert not solver.satisfiable(extra_constraints=[claripy.Or(
-            dst != BUFFER+used.zero_extend(32),size != length,
+            dst != state_ptr+256+used.zero_extend(32),size != length,
             claripy.And(length != 0,src != input_ptr))])
         assert not solver.satisfiable(extra_constraints=[self.state.memory.load(BUFFER,256) != before])
         assert self.state.globals.get("copies",0)==0
@@ -46,9 +46,10 @@ def check(binary,name,null):
     used=claripy.BVS("buffered_count",32)
     length=claripy.BVS("length",64)
     ptr=claripy.BVS("input_ptr",64)
-    domain=claripy.And(used.ULE(256), length.ULE(256-used.zero_extend(32)),
+    state_ptr=claripy.BVS("caller_state_address",64)
+    domain=claripy.And(state_ptr!=0,(state_ptr&63)==0,state_ptr.ULE((1<<64)-1-576),used.ULE(256), length.ULE(256-used.zero_extend(32)),
                        ptr==0 if null else ptr!=0)
-    state=project.factory.call_state(address,STATE,ptr,length,prototype="int f(void *,void *,unsigned long)",ret_addr=RETURN)
+    state=project.factory.call_state(address,state_ptr,ptr,length,prototype="int f(void *,void *,unsigned long)",ret_addr=RETURN)
     state.add_constraints(domain)
     stack=state.solver.eval_one(state.regs.rsp)
     canary=state.solver.eval_one(state.regs.fs)+0x28
@@ -60,13 +61,19 @@ def check(binary,name,null):
     total=state.memory.load(STATE+528,8,endness="Iend_LE")
     before=state.memory.load(BUFFER,256)
     after=claripy.BVS("post_memcpy_buffer",256*8)
-    state.globals["append_contract"]=(used,length,ptr,before,after)
+    state.globals["append_contract"]=(used,length,state_ptr,ptr,before,after)
     readable={(canary,8),(module.imports["memcpy"].rebased_addr,8)}
     readable.update((slot,8) for slot in alias_slots)
     def access(s,kind):
-        addr=s.solver.eval_one(getattr(s.inspect,"mem_"+kind+"_address"))
+        expr=getattr(s.inspect,"mem_"+kind+"_address")
         size=getattr(s.inspect,"mem_"+kind+"_length")
         size=size if isinstance(size,int) else s.solver.eval_one(size)
+        if s.solver.symbolic(expr):
+            offset=s.solver.eval_one(expr-state_ptr)
+            assert offset+size<=576
+            setattr(s.inspect,"mem_"+kind+"_address",STATE+offset)
+            return
+        addr=s.solver.eval_one(expr)
         if stack-512<=addr and addr+size<=stack+8: return
         if kind=="read" and (addr,size) in readable: return
         assert STATE<=addr and addr+size<=STATE+576, (name,null,hex(addr),hex(s.addr),size,kind)
@@ -96,8 +103,8 @@ if __name__=="__main__":
         for side,binary in (("original",a.original),("candidate",a.candidate)):
             results[name][side]=dict(nonnullPaths=check(binary,name,False),nullPaths=check(binary,name,True))
     a.report.write_text(json.dumps(dict(abi="Linux AMD64 System V",checks=results,
-        stateAddress=hex(STATE),originalSha256=hashlib.sha256(a.original.read_bytes()).hexdigest(),
+        stateAlignment=64,originalSha256=hashlib.sha256(a.original.read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
-        domain="All initial state bytes with bufferedSize 0..256; 0 <= length <= 256-bufferedSize; null input or any valid disjoint nonnull input.",
+        domain="All valid nonwrapping aligned caller state addresses and all initial state bytes with bufferedSize 0..256; 0 <= length <= 256-bufferedSize; null input or any valid disjoint nonnull input.",
         result="Nonnull input: exactly one standard memcpy appends the input bytes, then bufferedSize and totalLen increase by length. Null input: no copy, unchanged state. Both return zero.",
         boundary="Updates exceeding the available buffer and the digest calls require separate proofs."),indent=2)+"\n")

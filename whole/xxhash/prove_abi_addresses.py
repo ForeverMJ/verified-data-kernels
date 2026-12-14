@@ -77,8 +77,7 @@ def check(images):
     results["XXH_versionNumber"]=[require(paths(img,"XXH_versionNumber",[],signature="unsigned int f(void)"),805) for img in images]
     state = claripy.BVS("caller_state", 64)
     length = claripy.BVS("length", 64)
-    for bits in (64, 128):
-        name = f"XXH3_{bits}bits_update"
+    for name in ("XXH32_update", "XXH64_update", "XXH3_64bits_update", "XXH3_128bits_update"):
         cases = []
         for image in images:
             project, _ = load(image, Copy)
@@ -103,4 +102,4 @@ if __name__=="__main__":
                "initial state bytes. State alignment 4, 8 and 64 for XXH32, XXH64 and XXH3. "
                "Disjoint source, destination and private stack, standard libc memmove.",
         result="Exact version number, native hash and canonical bytes, classic reset return and "
-               "complete state, all destination bytes of each copy, and success without state access for null-input XXH3 updates for every size_t value."),indent=2)+"\n")
+               "complete state, all destination bytes of each copy, and success without state access for all four null-input update entries for every size_t value."),indent=2)+"\n")
