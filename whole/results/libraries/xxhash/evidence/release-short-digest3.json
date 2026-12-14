@@ -1,0 +1,416 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "cases": [
+    {
+      "length": 0,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 0,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 1,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 1,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 2,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 2,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 3,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 3,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 4,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 4,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 5,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 5,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 6,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 6,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 7,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 7,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 8,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 8,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 9,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 9,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 10,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 10,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 11,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 11,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 12,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 12,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 13,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 13,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 14,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 14,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 15,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 15,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 16,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 16,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 0,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 0,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 1,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 1,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 2,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 2,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 3,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 3,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 4
+    },
+    {
+      "length": 4,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 4,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 5,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 5,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 6,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 6,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 7,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 7,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 8,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 8,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 3
+    },
+    {
+      "length": 9,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 9,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 10,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 10,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 11,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 11,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 12,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 12,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 13,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 13,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 14,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 14,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 15,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 15,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 16,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 16,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 6
+    }
+  ],
+  "domain": "Fixed aligned state address, unaligned 136-byte caller secret. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
+  "observation": "Complete 64-bit return or both words of the 128-bit return."
+}
