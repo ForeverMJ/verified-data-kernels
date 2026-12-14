@@ -1,14 +1,16 @@
 // The model returns text only. The trusted parent builds and verifies that text.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { tmpdir } from "node:os"
 
-const [boulder, work, promptFile] = Bun.argv.slice(2)
+const [boulder, work, promptFile, timeoutArg] = Bun.argv.slice(2)
 if (!boulder || !work || !promptFile) throw new Error("expected BOULDER_REPO WORK PROMPT_FILE")
 const { runTree } = await import(join(resolve(boulder), "src/orchestrator/agentLifecycle.ts"))
 const bin = process.env.OPENCODE_BIN
 if (!bin) throw new Error("supply an absolute path to the native OpenCode executable")
 const model = process.env.MIGRATION_MODEL ?? "opencode-go/beam-free"
+const timeoutMs = Number(timeoutArg ?? 90000)
+if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) throw Error("invalid worker timeout")
 const root = mkdtempSync(join(tmpdir(), "formal-opencode-"))
 const data = join(root, "data/opencode")
 mkdirSync(data, { recursive: true })
@@ -24,10 +26,11 @@ const env = {
 mkdirSync(work, { recursive: true })
 const result = await runTree({
   command: bin, args: ["run", "--pure", "--format", "json", "--dir", resolve(work),
-    "-m", model, readFileSync(promptFile, "utf8")], cwd: resolve(work), env, timeoutMs: 90000,
+    "-m", model, readFileSync(promptFile, "utf8")], cwd: resolve(work), env, timeoutMs,
 })
 writeFileSync(join(work, "events.ndjson"), result.stdout)
 writeFileSync(join(work, "stderr.log"), result.stderr)
 console.log(JSON.stringify({model, pure: true, exit: result.exitCode, timeout: result.timedOut,
   strays: result.straysAfter, durationMs: result.durationMs, config}))
+rmSync(root, { recursive: true, force: true })
 process.exitCode = result.exitCode || Number(result.timedOut)

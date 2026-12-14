@@ -1,0 +1,126 @@
+[
+  {
+    "key": "lz4",
+    "upstream": "lz4/lz4",
+    "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+    "declaredHostFunctions": 90,
+    "extraExports": 59,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [
+      "LZ4_compressBound",
+      "LZ4_decompress_safe"
+    ],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "xxhash",
+    "upstream": "Cyan4973/xxHash",
+    "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+    "declaredHostFunctions": 42,
+    "extraExports": 7,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "deflate",
+    "upstream": "madler/zlib",
+    "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
+    "declaredHostFunctions": 95,
+    "extraExports": 0,
+    "dataExports": 2,
+    "acceptedFamilyFunctions": [],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "utf8proc",
+    "upstream": "JuliaStrings/utf8proc",
+    "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+    "declaredHostFunctions": 31,
+    "extraExports": 0,
+    "dataExports": 1,
+    "acceptedFamilyFunctions": [
+      "utf8proc_codepoint_valid",
+      "utf8proc_encode_char",
+      "utf8proc_iterate"
+    ],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "alaw",
+    "upstream": "mackron/dr_libs",
+    "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
+    "declaredHostFunctions": 94,
+    "extraExports": 0,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [
+      "drwav_alaw_to_f32",
+      "drwav_alaw_to_s16",
+      "drwav_alaw_to_s32",
+      "drwav_mulaw_to_f32",
+      "drwav_mulaw_to_s16",
+      "drwav_mulaw_to_s32"
+    ],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "flac",
+    "upstream": "xiph/flac",
+    "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+    "declaredHostFunctions": 203,
+    "extraExports": 6,
+    "dataExports": 97,
+    "acceptedFamilyFunctions": [
+      "FLAC__format_blocksize_is_subset",
+      "FLAC__format_sample_rate_is_subset",
+      "FLAC__format_sample_rate_is_valid"
+    ],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "stb",
+    "upstream": "nothings/stb",
+    "pin": "21866938dc8288aec83f31bb02e655a0d3847cd7",
+    "declaredHostFunctions": 47,
+    "extraExports": 0,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [],
+    "wholeLibraryAccepted": false,
+    "attempts": 1
+  },
+  {
+    "key": "png",
+    "upstream": "pnggroup/libpng",
+    "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
+    "declaredHostFunctions": 270,
+    "extraExports": 1,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [],
+    "wholeLibraryAccepted": false,
+    "attempts": 0
+  },
+  {
+    "key": "fp16",
+    "pin": "782eea126dc5c755827be751a099eb01826175cf",
+    "wholeLibraryAccepted": true,
+    "evidence": "https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
+    "candidate": "c44e1c6e788bcc4895e6cc840c36691da7113703"
+  },
+  {
+    "key": "zstd",
+    "upstream": "facebook/zstd",
+    "pin": "2a704a1c0f13a427081651d3e0e1380adbab3999",
+    "declaredHostFunctions": 78,
+    "extraExports": 108,
+    "dataExports": 0,
+    "acceptedFamilyFunctions": [],
+    "wholeLibraryAccepted": false,
+    "attempts": 0
+  }
+]

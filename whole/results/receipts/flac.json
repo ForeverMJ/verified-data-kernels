@@ -1,0 +1,37 @@
+[
+  {
+    "workerId": 2,
+    "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+    "round": 1,
+    "info": {
+      "model": "openai/gpt-6.2-sol",
+      "pure": true,
+      "exit": 0,
+      "timeout": false,
+      "strays": 0,
+      "durationMs": 8795,
+      "config": {
+        "model": "openai/gpt-6.2-sol",
+        "plugin": [],
+        "mcp": {},
+        "instructions": [],
+        "share": "disabled",
+        "permission": {
+          "*": "deny"
+        },
+        "enabled_providers": [
+          "openai"
+        ]
+      }
+    },
+    "promptSha256": "5223504f33995d02ea9dc9709ca6af2df236bb131276317367818cf4fa05df57",
+    "responseSha256": "c116f9341ede399cabe4f8ef7aa4435f92bbf180db4d76db295c2d0d1bc5473b",
+    "sourceSha256": "e336c55cd7de2556b9e42e4cb9540bc1112a973aaa8b1a82e9787a85d0d23b70",
+    "gate": "merged",
+    "counts": {
+      "FLAC__format_sample_rate_is_valid": 57902,
+      "FLAC__format_sample_rate_is_subset": 57902,
+      "FLAC__format_blocksize_is_subset": 24
+    }
+  }
+]

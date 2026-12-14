@@ -1,0 +1,64 @@
+"""Publish reproducible, hash-checked family receipts separately from whole-library status."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+HERE=Path(__file__).resolve().parent
+
+def load(path):
+    return json.loads(path.read_text())
+
+def write(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value,indent=2)+"\n")
+    tmp.replace(path)
+
+def collect(jobs,dest):
+    rows=[]
+    for target in load(HERE.parent/"trial/targets.json"):
+        key=target["key"]
+        if key=="fp16":
+            rows.append(dict(key=key,pin=target["pin"],wholeLibraryAccepted=True,
+                             evidence="https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
+                             candidate="c44e1c6e788bcc4895e6cc840c36691da7113703"))
+            continue
+        inv=load(HERE/"inventory"/(key+".json"))
+        assert inv["pin"]==target["pin"]
+        accepted=[]
+        receipt_file=dest/"receipts"/(key+".json")
+        attempts=load(receipt_file) if receipt_file.exists() else []
+        for rec in attempts:
+            if rec["gate"]=="merged":
+                code=(dest/"candidates"/key/"lib.rs").read_bytes()
+                assert hashlib.sha256(code).hexdigest()==rec["sourceSha256"]
+                accepted=sorted(rec["counts"])
+        for turn in sorted((jobs/key).glob("round-*")):
+            if not (turn/"receipt.json").exists():continue
+            rec=load(turn/"receipt.json")
+            if rec not in attempts:attempts.append(rec)
+            if rec["gate"]!="merged":continue
+            repo=jobs/key/"product"
+            src=subprocess.check_output(["git","-C",repo,"show","main:lib.rs"])
+            assert hashlib.sha256(src).hexdigest()==rec["sourceSha256"]
+            accepted=sorted(rec["counts"])
+            assert accepted==sorted(load(HERE/"wave.json")[key]["api"])
+            path=dest/"candidates"/key
+            path.mkdir(parents=True,exist_ok=True);(path/"lib.rs").write_bytes(src)
+            shutil.copyfile(HERE.parent/"licenses"/(key+".txt"),path/"LICENSE.upstream")
+        row=dict(key=key,upstream=inv["repo"],pin=inv["pin"],declaredHostFunctions=len(inv["declared_host_functions"]),
+                 extraExports=len(inv["extra_exported_functions"]),dataExports=len(inv["data_exports"]),
+                 acceptedFamilyFunctions=accepted,wholeLibraryAccepted=False,attempts=len(attempts))
+        if attempts:write(dest/"receipts"/(key+".json"),attempts)
+        rows.append(row)
+    write(dest/"status.json",rows)
+    return rows
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser();cli.add_argument("jobs",type=Path);cli.add_argument("destination",type=Path);a=cli.parse_args()
+    rows=collect(a.jobs,a.destination)
+    print("complete libraries",sum(r["wholeLibraryAccepted"] for r in rows),"of",len(rows))
+    print("other accepted family symbols",sum(len(r.get("acceptedFamilyFunctions",[])) for r in rows))

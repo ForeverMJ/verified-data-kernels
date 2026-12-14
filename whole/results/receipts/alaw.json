@@ -1,0 +1,40 @@
+[
+  {
+    "workerId": 1,
+    "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+    "round": 1,
+    "info": {
+      "model": "openai/gpt-6.2-sol",
+      "pure": true,
+      "exit": 0,
+      "timeout": false,
+      "strays": 0,
+      "durationMs": 111017,
+      "config": {
+        "model": "openai/gpt-6.2-sol",
+        "plugin": [],
+        "mcp": {},
+        "instructions": [],
+        "share": "disabled",
+        "permission": {
+          "*": "deny"
+        },
+        "enabled_providers": [
+          "openai"
+        ]
+      }
+    },
+    "promptSha256": "a566dd82612cd39696210e77cdaf1288ef36fa24477cfde3a5bc3118fc4b0c42",
+    "responseSha256": "6c07e4e135cb1826a9c197419adbd13cb8890da7065b133375b84d885ed5139e",
+    "sourceSha256": "bf57bd5e54533cec1bf878d30aeb85e6093e31af2eb7300a9df1bfffdf9efd17",
+    "gate": "merged",
+    "counts": {
+      "drwav_alaw_to_s16": 3,
+      "drwav_mulaw_to_s16": 3,
+      "drwav_alaw_to_f32": 3,
+      "drwav_mulaw_to_f32": 3,
+      "drwav_alaw_to_s32": 3,
+      "drwav_mulaw_to_s32": 3
+    }
+  }
+]

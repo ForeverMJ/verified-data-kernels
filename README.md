@@ -2,6 +2,8 @@
 
 Safe Rust primitives for image, speech, text, compressed-data and tensor pipelines. The crate has zero external runtime dependencies. It ships ten operations from ten pinned C upstreams. A separate verifier compares each shipping Rust function with the upstream oracle for **every input in its declared finite domain**.
 
+The [whole-library Boulder campaign](whole/README.md) tracks the same ten upstreams, with independent whole-library and API-family verdicts.
+
 ## Use
 
 ```sh

@@ -1,0 +1,46 @@
+{
+  "repo": "JuliaStrings/utf8proc",
+  "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+  "profile": "Linux x86-64 host shared library",
+  "sha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "headers": [
+    "utf8proc.h"
+  ],
+  "declared_host_functions": {
+    "utf8proc_NFC": "utf8proc_uint8_t *utf8proc_NFC (const utf8proc_uint8_t *);",
+    "utf8proc_NFD": "utf8proc_uint8_t *utf8proc_NFD (const utf8proc_uint8_t *);",
+    "utf8proc_NFKC": "utf8proc_uint8_t *utf8proc_NFKC (const utf8proc_uint8_t *);",
+    "utf8proc_NFKC_Casefold": "utf8proc_uint8_t *utf8proc_NFKC_Casefold (const utf8proc_uint8_t *);",
+    "utf8proc_NFKD": "utf8proc_uint8_t *utf8proc_NFKD (const utf8proc_uint8_t *);",
+    "utf8proc_category": "utf8proc_category_t utf8proc_category (utf8proc_int32_t);",
+    "utf8proc_category_string": "const char *utf8proc_category_string (utf8proc_int32_t);",
+    "utf8proc_charwidth": "int utf8proc_charwidth (utf8proc_int32_t);",
+    "utf8proc_charwidth_ambiguous": "utf8proc_bool utf8proc_charwidth_ambiguous (utf8proc_int32_t);",
+    "utf8proc_codepoint_valid": "utf8proc_bool utf8proc_codepoint_valid (utf8proc_int32_t);",
+    "utf8proc_decompose": "utf8proc_ssize_t utf8proc_decompose (const utf8proc_uint8_t *, utf8proc_ssize_t, utf8proc_int32_t *, utf8proc_ssize_t, unsigned int);",
+    "utf8proc_decompose_char": "utf8proc_ssize_t utf8proc_decompose_char (utf8proc_int32_t, utf8proc_int32_t *, utf8proc_ssize_t, unsigned int, utf8proc_int32_t *);",
+    "utf8proc_decompose_custom": "utf8proc_ssize_t utf8proc_decompose_custom (const utf8proc_uint8_t *, utf8proc_ssize_t, utf8proc_int32_t *, utf8proc_ssize_t, unsigned int, utf8proc_custom_func, void *);",
+    "utf8proc_encode_char": "utf8proc_ssize_t utf8proc_encode_char (utf8proc_int32_t, utf8proc_uint8_t *);",
+    "utf8proc_errmsg": "const char *utf8proc_errmsg (utf8proc_ssize_t);",
+    "utf8proc_free": "void utf8proc_free (utf8proc_uint8_t *);",
+    "utf8proc_get_property": "const utf8proc_property_t *utf8proc_get_property (utf8proc_int32_t);",
+    "utf8proc_grapheme_break": "utf8proc_bool utf8proc_grapheme_break (utf8proc_int32_t, utf8proc_int32_t);",
+    "utf8proc_grapheme_break_stateful": "utf8proc_bool utf8proc_grapheme_break_stateful (utf8proc_int32_t, utf8proc_int32_t, utf8proc_int32_t *);",
+    "utf8proc_islower": "int utf8proc_islower (utf8proc_int32_t);",
+    "utf8proc_isupper": "int utf8proc_isupper (utf8proc_int32_t);",
+    "utf8proc_iterate": "utf8proc_ssize_t utf8proc_iterate (const utf8proc_uint8_t *, utf8proc_ssize_t, utf8proc_int32_t *);",
+    "utf8proc_map": "utf8proc_ssize_t utf8proc_map (const utf8proc_uint8_t *, utf8proc_ssize_t, utf8proc_uint8_t **, unsigned int);",
+    "utf8proc_map_custom": "utf8proc_ssize_t utf8proc_map_custom (const utf8proc_uint8_t *, utf8proc_ssize_t, utf8proc_uint8_t **, unsigned int, utf8proc_custom_func, void *);",
+    "utf8proc_normalize_utf32": "utf8proc_ssize_t utf8proc_normalize_utf32 (utf8proc_int32_t *, utf8proc_ssize_t, unsigned int);",
+    "utf8proc_reencode": "utf8proc_ssize_t utf8proc_reencode (utf8proc_int32_t *, utf8proc_ssize_t, unsigned int);",
+    "utf8proc_tolower": "utf8proc_int32_t utf8proc_tolower (utf8proc_int32_t);",
+    "utf8proc_totitle": "utf8proc_int32_t utf8proc_totitle (utf8proc_int32_t);",
+    "utf8proc_toupper": "utf8proc_int32_t utf8proc_toupper (utf8proc_int32_t);",
+    "utf8proc_unicode_version": "const char *utf8proc_unicode_version (void);",
+    "utf8proc_version": "const char *utf8proc_version (void);"
+  },
+  "extra_exported_functions": [],
+  "data_exports": [
+    "utf8proc_utf8class"
+  ]
+}

@@ -1,0 +1,75 @@
+// Each library has an independent Boulder round journal and private product repository.
+import * as fs from "node:fs"
+import {join,resolve} from "node:path"
+import {execFileSync,spawnSync} from "node:child_process"
+import {createHash} from "node:crypto"
+
+const [enginePath,baselinePath,outputPath,campaignName,...selected]=Bun.argv.slice(2)
+if (!outputPath || !process.env.OPENCODE_BIN || !process.env.RUST_TOOLCHAIN) throw Error("expected BOULDER BASELINES NEW_OUTPUT and toolchain environment")
+const engine=resolve(enginePath), baselines=resolve(baselinePath), output=resolve(outputPath)
+const here=import.meta.dir
+const {dispatch,loadTasks}=await import(join(engine,"src/orchestrator/scheduler.ts"))
+const {runRounds}=await import(join(engine,"src/orchestrator/roundLoop.ts"))
+const {mergeGate}=await import(join(engine,"src/orchestrator/git.ts"))
+const full=campaignName==="utf8proc-full"
+const manifest=JSON.parse(fs.readFileSync(join(here,"wave.json"),"utf8"))
+if(full){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/utf8proc.json"),"utf8"))
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.utf8proc={api:Object.keys(surface.declared_host_functions),source:[["utf8proc.h",1,814],["utf8proc.c",1,855]],
+    note:"Implement every function and the exported utf8proc_utf8class byte array. Generated immutable tables available via include!(\"tables.rs\"); include it at crate root. The table file defines upstream-named arrays utf8proc_sequences, utf8proc_stage1table, utf8proc_stage2table (u16), utf8proc_combinations_second and utf8proc_combinations_combined (i32), and utf8proc_properties [RawProperty;8555]. RawProperty is repr(C,align(4)) tuple of [u8;24], identical in memory to the C property struct on Linux x86-64 little endian. Decode property fields directly from it (first 4 i16, next 5 u16, comb packed at byte 18, flags bytes 20/21). Use libc malloc/realloc/free for C caller ownership, callback function pointer ABI, nullable pointers, option enums and data object. No external crate, never embed or call C algorithms. Include all helpers and all code in one response. Use std (not no_std)."}
+}
+const checker=join(here,full?"utf8proc/check.sh":"check.sh")
+const hash=(value:string|Buffer)=>createHash("sha256").update(value).digest("hex")
+const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stringify(data,null,2)+"\n");fs.renameSync(file+".tmp",file)}
+const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
+fs.mkdirSync(output)
+for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:"compare.py",milestone:full?"complete-abi-upstream-checkpoint":"first-api-family",timeoutMs:600000}))
+record(join(output,"goal.yaml"),{L2:specs})
+const assignments=dispatch(await loadTasks(output),3)
+async function migrate({task,workerId,branch}:any){
+  const key=task.id, spec=manifest[key], base=join(baselines,key), dir=join(output,key), repo=join(dir,"product")
+  fs.mkdirSync(repo,{recursive:true})
+  const baseline=JSON.parse(fs.readFileSync(join(base,"baseline.json"),"utf8"))
+  if (!spec.api.every((s:string)=>baseline.exported_functions.includes(s))) throw Error("API missing from baseline "+key)
+  git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
+  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,full?"utf8proc/gate.py":"compare.py"))),oracle:baseline.sha256})
+  git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
+  let previous="",feedback="",accepted=false
+  const excerpts=spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const report=await runRounds({
+    loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
+    markAbandoned:async()=>{},goalReached:async()=>accepted,budgetExhausted:async()=>false,
+    runRound:async(n:number)=>{
+      const attempt=join(dir,"round-"+n);fs.mkdirSync(attempt)
+      const prompt="Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. Return only completed source. Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
+      const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
+      const child=Bun.spawn([process.execPath,join(here,"../tools/worker.ts"),engine,join(attempt,"empty"),promptFile,String(task.timeoutMs)],{env:{...process.env,MIGRATION_MODEL:"openai/gpt-6.2-sol"},stdout:"pipe",stderr:"pipe"})
+      const [stdout,stderr,status]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
+      const info=stdout.trim()?JSON.parse(stdout):{exit:status}
+      const events=fs.existsSync(join(attempt,"empty/events.ndjson"))?fs.readFileSync(join(attempt,"empty/events.ndjson"),"utf8").trim().split("\n").filter(Boolean).map(l=>JSON.parse(l)):[]
+      const body=events.filter(e=>e.type==="text").map(e=>e.part.text).join("\n").trim()
+      let gate="no-candidate", counts={},sha=""
+      if (status===0 && !info.timeout && info.strays===0 && body && events.some(e=>e.type==="step_finish")){
+        previous=(body.match(/^```(?:rust|rs)?\s*\n([\s\S]*?)\n```$/)?.[1]??body)+"\n"
+        sha=hash(previous)
+        git(repo,"switch","-qc",branch+"-"+n);fs.writeFileSync(join(repo,"lib.rs"),previous);git(repo,"add","lib.rs");git(repo,"commit","-qm","OpenCode generated API family")
+        gate=mergeGate(repo,branch+"-"+n,()=>{
+          const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so")],{encoding:"utf8",timeout:120000})
+          fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
+          if(run.status!==0){feedback=(run.stderr||String(run.error||run.signal)).slice(-3500);return false}
+          counts=JSON.parse(run.stdout.trim())
+          return full ? counts.linkedFunctions===spec.api.length && counts.linkedData===1 && counts.upstreamExecutables===7 : spec.api.every((s:string)=>Number(counts[s])>0)
+        })
+        accepted=gate==="merged"
+      }else feedback=stderr.slice(-500)||"Worker did not return a completed text response."
+      record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,gate,counts})
+      console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
+      return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
+    }
+  },3)
+  record(join(dir,"result.json"),{key,pin:baseline.pin,wholeLibraryAccepted:false,familyAccepted:accepted,api:spec.api,report})
+}
+const queue=[...assignments]
+await Promise.all(Array.from({length:3},async()=>{while(queue.length){const assignment=queue.shift();try{await migrate(assignment)}catch(error){console.error(assignment.task.id,String(error));process.exitCode=1}}}))

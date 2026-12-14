@@ -1,0 +1,26 @@
+# Whole-library migration campaign
+
+The original ten revisions are frozen in `trial/targets.json`. FP16 has a separately published whole-library result. Each other row tracks its first independently tested API family. See [status](results/status.json), [per-attempt receipts](results/receipts) and [candidate source](results/candidates).
+
+The Linux x86-64 inventories match exported functions to GCC declarations from the selected headers. They also record additional function and data exports for review. Public macros, extended build modes and ABI layout obligations need separate checks. A family's sampled differential pass does not establish equivalence over arbitrary inputs or a complete library.
+
+## Reproduce
+
+Use a durable working directory outside the source repository, with Rust 1.90, CMake 3.31, GCC, GNU binutils, Bun, bubblewrap, and Python 3. Supply a pinned Git cache containing each original repository under its upstream name. The baseline builder uses Git archives at the recorded commit. Supply a checkout of ForeverMJ/boulder-swarm at 518397f17cb5ec217bee6542298226d52d8700e0 with its Bun dependencies installed. OpenCode requires an authenticated OpenAI subscription.
+
+```sh
+python3 whole/baseline.py "$GIT_CACHE" "$RUN_ROOT/baselines"
+python3 whole/inventory.py "$RUN_ROOT/baselines" "$RUN_ROOT/inventory"
+export RUST_TOOLCHAIN=/absolute/path/to/rust-toolchain
+export OPENCODE_BIN=/absolute/path/to/native/opencode
+bun whole/run.ts "$BOULDER" "$RUN_ROOT/baselines" "$RUN_ROOT/jobs"
+python3 whole/ledger.py "$RUN_ROOT/jobs" whole/results
+```
+
+To limit a recovery run, append `families` followed by the desired target keys. Use a fresh jobs directory. The ledger preserves earlier receipts. Workers generate source as text with tools denied. Boulder dispatches each family, supervises up to three ten-minute rounds and gates the Git merge on an independent comparison with the pinned C shared object. Generated code executes inside a disposable, network-isolated mount namespace. The first LZ4 differential corpus uses valid compressed blocks. Keep input and platform scope with the result.
+
+## utf8proc full-library track
+
+Run `bun whole/run.ts "$BOULDER" "$RUN_ROOT/baselines" "$RUN_ROOT/unicode-jobs" utf8proc-full` to request all 31 functions and the data symbol. The seed supplies only immutable Unicode tables extracted using the pinned host ABI. The intermediate gate checks symbols and runs seven unchanged upstream executables.
+
+The additional `utf8proc/qualify.sh` gate adds the three upstream programs that consume the official Unicode 18 test data, a differential sweep over every code point index for specified scalar APIs, and an unchanged netCDF-C dataset writer. It expects the runtime layout in that script. Build netCDF-C at 3a6b1debf1557f07b606ce3653e44f0d711203be as a classic static build with HDF5, DAP, NCZarr, remote functionality, plugins, utilities and tests disabled. The downstream harness removes netCDF's bundled utf8proc object and redirects its two private symbol references to the selected provider. It compares the entire resulting classic dataset to the original build. Variable-length strings and arbitrary callback sequences still require a separate equivalence argument.
