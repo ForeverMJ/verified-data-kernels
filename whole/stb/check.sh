@@ -11,9 +11,6 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     nm -D --defined-only --format=posix libstb.so > symbols
     python3 -c "import json; missing=set(json.load(open(\"/contract.json\"))[\"exported_functions\"])-{s.split()[0] for s in open(\"symbols\") if s.split()[1]==\"T\"}; assert not missing,sorted(missing)"
     gcc -O2 -I/original /checker/fixtures.c -lm -o fixtures && ./fixtures
-    for provider in /reference.so /tmp/libstb.so; do
-        gcc -O2 -I/original /checker/decode.c "$provider" -lm -o test
-        ./test rgb.* /original/tests/pngsuite/primary/basi0g08.png /original/tests/pngsuite/16bit/basi0g16.png /original/tests/pbm/basi0g16.pgm > "$(basename "$provider").out"
-    done
-    cmp reference.so.out libstb.so.out
-    printf "{\"linkedFunctions\":47,\"decodedBytes\":%s}\n" "$(wc -c <reference.so.out)"'
+    gcc -O2 -I/original /checker/decode.c /reference.so -lm -o test-c
+    gcc -O2 -I/original /checker/decode.c /tmp/libstb.so -lm -o test-rust
+    python3 /checker/compare_decode.py /tmp/test-c /tmp/test-rust rgb.* /original/tests/pngsuite/primary/basi0g08.png /original/tests/pngsuite/16bit/basi0g16.png /original/tests/pbm/basi0g16.pgm'

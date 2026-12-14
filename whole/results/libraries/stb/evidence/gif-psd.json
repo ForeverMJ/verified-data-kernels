@@ -1,0 +1,41 @@
+{
+  "imageDigest": "2e77f5002eaad51c131c9ff854ddb510f5d5f8c664c0d4e6cd61ad86557a08bb",
+  "decodedBytes": 406,
+  "animations": [
+    [
+      [
+        40,
+        70
+      ],
+      "ff0000ff0000ffff"
+    ],
+    [
+      [
+        40,
+        70
+      ],
+      "4c1c"
+    ],
+    [
+      [
+        40,
+        70
+      ],
+      "4cff1cff"
+    ],
+    [
+      [
+        40,
+        70
+      ],
+      "ff00000000ff"
+    ],
+    [
+      [
+        40,
+        70
+      ],
+      "ff0000ff0000ffff"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "modules": [
+    "format.c",
+    "metadata_object.c",
+    "metadata_iterators.c",
+    "bitreader.c",
+    "bitwriter.c"
+  ],
+  "metadataSourceSha256": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
+  "metaflacAfterEdits": {
+    "0": {
+      "fileSha256": "8fe66d8c0bedb73a130090699cef4d17c9d243a42ecc24315f58e237bec35964",
+      "tagsSha256": "9ce2be11d7931ac73a2e0b394c52dfe7ac9938b41b3cbff54a9812ce87e535a8"
+    },
+    "5": {
+      "fileSha256": "4b025564f34abc3d117bd10c7484ca9fb8d63215e933072f32d52c1c4a4b4a13",
+      "tagsSha256": "9ce2be11d7931ac73a2e0b394c52dfe7ac9938b41b3cbff54a9812ce87e535a8"
+    },
+    "8": {
+      "fileSha256": "3dd528d5a5d8df58c5aacf4b28307d75a1c097ee70011a70565e9d12536ad324",
+      "tagsSha256": "9ce2be11d7931ac73a2e0b394c52dfe7ac9938b41b3cbff54a9812ce87e535a8"
+    }
+  },
+  "iteratorsSourceSha256": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
+  "bitioSourceSha256": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3",
+  "retainedCObjects": 24,
+  "sourceSha256": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
+  "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "publicSymbols": 306,
+  "cli": "pinned upstream flac",
+  "pcmBytes": 131072,
+  "encodedSha256ByLevel": {
+    "0": "216091d16473a28a73a782db03e69cb59a54b04e6f83b3895c8017e1869a1e59",
+    "5": "4308c0dbfba2e7cb39293cf522aeda712fad9bd11a0f4cbeed25018e7083aacb",
+    "8": "e9caf838490864640638819221cfbd2f6626e0ebc6d25caad50da3e8108342bd"
+  }
+}

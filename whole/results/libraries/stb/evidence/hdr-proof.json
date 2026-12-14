@@ -1,0 +1,114 @@
+{
+  "abi": "Linux x86-64 System V",
+  "function": "stbi_is_hdr_from_memory",
+  "address": 1627394048,
+  "stackCanary": "arbitrary shared 64-bit value",
+  "referenceSha256": "7f05c679a5fc15f8690bc74690cf8e5ac59ed33e72fcabb5fedd5e741e944eb2",
+  "candidateSha256": "1cb7d06c28bb7da65caea1b235806abcdd3dde81054648f5391d4197959c9171",
+  "lengths": {
+    "0": {
+      "inputBits": 0,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "1": {
+      "inputBits": 8,
+      "cPaths": 2,
+      "rustPaths": 2,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "2": {
+      "inputBits": 16,
+      "cPaths": 3,
+      "rustPaths": 3,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "3": {
+      "inputBits": 24,
+      "cPaths": 4,
+      "rustPaths": 4,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "4": {
+      "inputBits": 32,
+      "cPaths": 6,
+      "rustPaths": 6,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "5": {
+      "inputBits": 40,
+      "cPaths": 8,
+      "rustPaths": 8,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "6": {
+      "inputBits": 48,
+      "cPaths": 10,
+      "rustPaths": 10,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "7": {
+      "inputBits": 56,
+      "cPaths": 12,
+      "rustPaths": 11,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "8": {
+      "inputBits": 64,
+      "cPaths": 13,
+      "rustPaths": 12,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "9": {
+      "inputBits": 72,
+      "cPaths": 14,
+      "rustPaths": 13,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "10": {
+      "inputBits": 80,
+      "cPaths": 15,
+      "rustPaths": 14,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "11": {
+      "inputBits": 88,
+      "cPaths": 16,
+      "rustPaths": 15,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "12": {
+      "inputBits": 96,
+      "cPaths": 16,
+      "rustPaths": 15,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}

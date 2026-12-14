@@ -1,0 +1,20 @@
+{
+  "revision": "74d4f5b041ad837153b0e90fc864b8290e01d8d5",
+  "pixelAndDimensionDigests": {
+    "rgb.bmp:file": "52f9e3f1cc19c7d37e9c5733669002a9676535ea44b735feab383fe77c6cb2a7",
+    "rgb.bmp:bytes": "52f9e3f1cc19c7d37e9c5733669002a9676535ea44b735feab383fe77c6cb2a7",
+    "rgb.hdr:file": "0fa69a36125380b892c7d3fade33e8c994caaa5abda9b979b4b3f5c8a6e73183",
+    "rgb.hdr:bytes": "0fa69a36125380b892c7d3fade33e8c994caaa5abda9b979b4b3f5c8a6e73183",
+    "rgb.jpg:file": "c0f279972be0b565e6d674201190fae9a0e16d349a360d42920fb396bd95f3b4",
+    "rgb.jpg:bytes": "c0f279972be0b565e6d674201190fae9a0e16d349a360d42920fb396bd95f3b4",
+    "rgb.tga:file": "52f9e3f1cc19c7d37e9c5733669002a9676535ea44b735feab383fe77c6cb2a7",
+    "rgb.tga:bytes": "52f9e3f1cc19c7d37e9c5733669002a9676535ea44b735feab383fe77c6cb2a7",
+    "basi0g08.png:file": "3c8ce128e2091f33992656074437cd6f1dfe84c0aa77f74a0392801b56aa4ccc",
+    "basi0g08.png:bytes": "3c8ce128e2091f33992656074437cd6f1dfe84c0aa77f74a0392801b56aa4ccc"
+  },
+  "pinnedDiffersFromBundled": [
+    "rgb.hdr:file",
+    "rgb.hdr:bytes"
+  ],
+  "candidateSha256": "1cb7d06c28bb7da65caea1b235806abcdd3dde81054648f5391d4197959c9171"
+}

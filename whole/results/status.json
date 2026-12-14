@@ -113,9 +113,10 @@
       "stbi_zlib_decode_buffer",
       "stbi_zlib_decode_noheader_buffer"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
-    "attempts": 2
+    "attempts": 2,
+    "wholeLibraryEvidence": "libraries/stb/evidence/qualification.json"
   },
   {
     "key": "png",

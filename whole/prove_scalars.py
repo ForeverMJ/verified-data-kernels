@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100):
     p=angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -25,6 +25,9 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
     signature=signature or "int f("+", ".join(["unsigned int"]*len(args))+")"
     state=p.factory.call_state(symbol.rebased_addr,*args,prototype=signature,ret_addr=RETURN)
     stack=state.solver.eval_one(state.regs.rsp)
+    canary = state.solver.eval_one(state.regs.fs) + 0x28 if stack_canary else None
+    if canary is not None:
+        state.memory.store(canary,claripy.BVS("tls_stack_canary",64,explicit_name=True))
     if buffer is not None:
         address,initial=buffer
         state.memory.store(address,initial)
@@ -40,6 +43,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         if output_word is not None and output_word<=address and address+size<=output_word+4: return
         if buffer and buffer[0]<=address and address+size<=buffer[0]+buffer[1].size()//8:
             if kind=="read" or write: return
+        if canary is not None and kind=="read" and address==canary and size==8: return
         if kind=="read" and module.contains_addr(address): return
         raise ValueError(f"unexpected {kind} at {address:x}")
     for kind in ["read","write"]:
@@ -47,14 +51,15 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
     manager=p.factory.simgr(state,save_unconstrained=True)
     returns=[]
     allowed=set().union(*(a.variables for a in (inputs if inputs is not None else args)))
-    for _ in range(100):
+    if stack_canary: allowed.add("tls_stack_canary")
+    for _ in range(max_steps):
         manager.move(from_stash="active",to_stash="returned",filter_func=lambda s:s.addr==RETURN)
         for s in manager.stashes.pop("returned",[]):
             condition=claripy.And(*s.solver.constraints)
             result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
             if output_word is not None:
                 result=claripy.Concat(result,s.memory.load(output_word,4))
-            if (condition.variables|result.variables)-allowed: raise ValueError("unmodeled input")
+            if (condition.variables|result.variables)-allowed: raise ValueError(("unmodeled input",(condition.variables|result.variables)-allowed))
             returns.append((condition,result))
         assert not manager.errored and not manager.unconstrained and not manager.deadended
         if not manager.active: break
