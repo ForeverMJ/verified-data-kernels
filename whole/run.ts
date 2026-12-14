@@ -114,6 +114,13 @@ if(campaignName==="png-get"){
   manifest.png={api:fs.readFileSync(join(here,"png/get-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port every function in the configured pngget.c. The host offset/size table for private structures comes from the pinned C compiler. Use these byte offsets, correct signedness, null handling, ownership and out parameters. Only import the upstream companion helpers png_XYZ_from_xy, png_check_IHDR, png_fixed, png_muldiv, png_warning and libc as needed. Never delegate a getter to the C original. Linux x86-64."}
 }
+if(campaignName==="flac-metadata"){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
+  const names=fs.readFileSync(join(here,"flac/metadata-symbols.txt"),"utf8").trim().split("\n")
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:names.filter(n=>n in surface.declared_host_functions),source:[],
+    note:"Port all 51 metadata_object.c functions including the internal FLAC__metadata_object_delete_data and FLAC__metadata_object_cuesheet_track_delete_data. Import other linked FLAC modules and exported data via extern C. Match the pinned host ABI and caller-visible allocation/ownership, copy/resize/clone/delete, seek table, picture, cuesheet, Vorbis comment and decoder callback behavior. Use C-compatible allocations. Output a single complete lib.rs."}
+}
 if(campaignName==="flac-format"){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
   for(const key of Object.keys(manifest)) delete manifest[key]
@@ -139,6 +146,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
   "zstd-common":{gate:"zstd/check_common.sh",test:"zstd/common.py",accept:v=>v.publicFunctions===7 && v.comparedReturns===1051},
   "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
+  "flac-metadata":{gate:"flac/check_metadata.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===51 && v.upstreamChecks===177},
   "flac-format":{gate:"flac/check.sh",test:"flac/format.py",source:"flac/source.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
   "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
   "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
