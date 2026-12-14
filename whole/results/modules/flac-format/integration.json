@@ -1,0 +1,14 @@
+{
+  "module": "format.c",
+  "retainedCObjects": 28,
+  "sourceSha256": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
+  "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "publicSymbols": 306,
+  "cli": "pinned upstream flac",
+  "pcmBytes": 131072,
+  "encodedSha256ByLevel": {
+    "0": "216091d16473a28a73a782db03e69cb59a54b04e6f83b3895c8017e1869a1e59",
+    "5": "4308c0dbfba2e7cb39293cf522aeda712fad9bd11a0f4cbeed25018e7083aacb",
+    "8": "e9caf838490864640638819221cfbd2f6626e0ebc6d25caad50da3e8108342bd"
+  }
+}

@@ -103,6 +103,17 @@ if(campaignName==="zlib-crc-host"){
   manifest.deflate.source.push(["crc32.c",1629,1853],["crc32.c",1939,2006],["crc32.c",2932,2955])
   manifest.deflate.note+=" For this x86_64 profile implement real carry-less multiply folding via std::arch intrinsics on supported CPUs and the scalar fallback. Export the companion internal crc32_hw_built symbol consistent with the compiled accelerated path for zlibCompileFlags. Actually use the hardware path on eligible input. The pinned binary reports hardware support compiled."
 }
+if(campaignName==="zstd-common"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.zstd={api:["ZSTD_versionNumber","ZSTD_versionString","ZSTD_isDeterministicBuild","ZSTD_isError","ZSTD_getErrorCode","ZSTD_getErrorName","ZSTD_getErrorString"],
+    source:[["lib/common/zstd_common.c",1,90],["lib/common/error_private.c",1,130],["lib/common/error_private.h",42,94],["lib/zstd_errors.h",55,135],["lib/zstd.h",230,250],["lib/common/portability_macros.h",235,256]],
+    note:"Port both common modules in full. Export ERR_getErrorString for linkage of companion modules. This Linux build keeps full error strings and enables no output-changing options. Return stable NUL-terminated strings and match all size_t and enum bit patterns."}
+}
+if(campaignName==="png-get"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.png={api:fs.readFileSync(join(here,"png/get-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Port every function in the configured pngget.c. The host offset/size table for private structures comes from the pinned C compiler. Use these byte offsets, correct signedness, null handling, ownership and out parameters. Only import the upstream companion helpers png_XYZ_from_xy, png_check_IHDR, png_fixed, png_muldiv, png_warning and libc as needed. Never delegate a getter to the C original. Linux x86-64."}
+}
 if(campaignName==="flac-format"){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
   for(const key of Object.keys(manifest)) delete manifest[key]
@@ -126,6 +137,8 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-wrappers":{gate:"zlib/check_wrappers.sh",test:"zlib/wrappers.c",accept:v=>v.wrapperSymbols===13 && v.comparedBytes===31180},
   "zlib-gzip":{gate:"zlib/check_gzip.sh",test:"zlib/gzip.c",source:"zlib/source.py",accept:v=>v.gzipSymbols===32 && v.comparedBytes===26118},
   "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
+  "zstd-common":{gate:"zstd/check_common.sh",test:"zstd/common.py",accept:v=>v.publicFunctions===7 && v.comparedReturns===1051},
+  "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
   "flac-format":{gate:"flac/check.sh",test:"flac/format.py",source:"flac/source.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
   "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
   "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},

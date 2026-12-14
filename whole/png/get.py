@@ -1,0 +1,46 @@
+"""Relink pngget into the pinned C remainder and compare upstream pngtest round trips."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+src, reference, module = (Path(arg).resolve() for arg in sys.argv[1:])
+root = Path.cwd()
+names = set(Path(__file__).with_name("get-symbols.txt").read_text().split())
+syms = subprocess.check_output(["nm", "-g", "--defined-only", module], stderr=subprocess.DEVNULL, text=True)
+actual = {parts[-1] for line in syms.splitlines() if len(parts := line.split()) == 3 and parts[1] == "T"}
+assert names <= actual, sorted(names - actual)
+shutil.copyfile(src / "pnglibconf.h.prebuilt", "pnglibconf.h")
+gcc = ["gcc", "-O2", "-fPIC", "-I" + str(root), "-I" + str(src)]
+objects = []
+for unit in sorted(src.glob("png*.c")):
+    if unit.stem not in ("pngtest", "pngget"):
+        obj = root / (unit.stem + ".o")
+        subprocess.run([*gcc, "-c", unit, "-o", obj], check=True)
+        objects.append(obj)
+soname = "libpng18.so.18"
+port = root / soname
+subprocess.run([*gcc, "-shared", "-Wl,-z,defs", "-Wl,-soname," + soname, *objects,
+                module, "-lz", "-lm", "-ldl", "-lpthread", "-o", port], check=True)
+exe = root / "pngtest"
+subprocess.run([*gcc, src / "pngtest.c", reference, "-lm", "-lz", "-o", exe], check=True)
+expected = {}
+for label, lib in (("reference", reference), ("candidate", port)):
+    work = root / label
+    work.mkdir()
+    (work / soname).symlink_to(lib)
+    env = dict(os.environ, LD_LIBRARY_PATH=str(work))
+    deps = subprocess.check_output(["ldd", exe], env=env, text=True)
+    assert any(row[0] == soname and Path(row[2]).resolve() == lib for row in
+               (line.split() for line in deps.splitlines()) if len(row) > 2)
+    for name in ("pngtest.png", "pngbar.png", "pngnow.png"):
+        out = work / ("out-" + name)
+        output = subprocess.check_output([exe, src / name, out], cwd=work, env=env)
+        assert b"libpng passes test" in output
+        if label == "reference":
+            expected[name] = out.read_bytes()
+        else:
+            assert expected[name] == out.read_bytes(), name
+print(json.dumps(dict(getterSymbols=len(names), upstreamImages=len(expected))))
