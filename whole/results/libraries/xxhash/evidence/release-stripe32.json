@@ -9,7 +9,52 @@
       8,
       12
     ],
-    "successorCount": 2
+    "successorCount": 2,
+    "entry": {
+      "shortPaths": 2,
+      "loopPaths": 1,
+      "partition": "0..15 bypass the loop; every longer valid input establishes the stripe invariant"
+    },
+    "merge": {
+      "paths": 1,
+      "observation": "same length-adjusted accumulator, tail address and count after arbitrary complete stripes"
+    },
+    "shortReturnPaths": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "longSuffixReturnPaths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
   },
   "rust": {
     "sha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
@@ -21,10 +66,55 @@
       8,
       12
     ],
-    "successorCount": 2
+    "successorCount": 2,
+    "entry": {
+      "shortPaths": 1,
+      "loopPaths": 1,
+      "partition": "0..15 bypass the loop; every longer valid input establishes the stripe invariant"
+    },
+    "merge": {
+      "paths": 2,
+      "observation": "same length-adjusted accumulator, tail address and count after arbitrary complete stripes"
+    },
+    "shortReturnPaths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "longSuffixReturnPaths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
   },
   "abi": "Linux AMD64 System V",
-  "domain": "Arbitrary four accumulator words, arbitrary stripe bytes, nonzero cursor, at least one remaining 16-byte stripe, 0..15 tail bytes, no address wrap.",
-  "theorem": "Both loop bodies implement the same four lane updates, advance the cursor by 16, and repeat exactly when more than one stripe remains. The remaining stripe count decreases by one.",
-  "boundary": "Starts at the loop headers with related registers. Initialization, tail processing and final hash are separate obligations."
+  "domain": "Any 32-bit seed and valid readable byte string with nonwrapping 64-bit end pointer, disjoint from the function's private stack. A null input is permitted for length zero.",
+  "theorem": "The pinned C and Cargo release ELF functions return the same XXH32 value. For lengths >=16 entry establishes matching lanes, the induction step consumes one arbitrary stripe and decreases remaining stripes, exit merges the lanes, and every residual length returns the specified final hash.",
+  "boundary": "One-shot XXH32 return value on this ABI. Streaming interfaces, other hash functions, other builds and other targets require separate proofs."
 }
