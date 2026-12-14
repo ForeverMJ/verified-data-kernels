@@ -10,6 +10,15 @@ here=Path(__file__).resolve().parent
 groups={k:v["units"] for k,v in json.loads((here/"remaining.json").read_text()).items()}
 groups.update(common=["common/error_private.c","common/zstd_common.c"],ddict=["decompress/zstd_ddict.c"])
 
+encoder_slices=json.loads((here/"encoder-slices.json").read_text())
+
+def module_names(split):
+    names=["common","ddict",*(k for k in groups if k not in ("common","ddict"))]
+    if split:
+        names.remove("encode")
+        names.extend(sorted(encoder_slices))
+    return names
+
 def assemble(rustc,work,selected,objects,exports,output):
     sources={}
     archives=[]
@@ -33,6 +42,6 @@ def assemble(rustc,work,selected,objects,exports,output):
 if __name__=="__main__":
     inventory=json.loads((here.parent/"inventory/zstd.json").read_text())
     exports={*inventory["declared_host_functions"],*inventory["extra_exported_functions"],*inventory["data_exports"]}
-    selected=["common","ddict",*(k for k in groups if k not in ("common","ddict"))]
+    selected=module_names("--split-encoder" in sys.argv[3:] or not (here.parent/"results/modules/zstd-encode/lib.rs").exists())
     with tempfile.TemporaryDirectory() as tmp:
         assemble(sys.argv[1],Path(tmp),selected,[],exports,sys.argv[2])

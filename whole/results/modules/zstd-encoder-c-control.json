@@ -1,0 +1,10 @@
+{
+  "groupSymbols": 122,
+  "encodedBytes": 546231,
+  "streams": 6,
+  "dictionaryRoundTrips": 15,
+  "comparedAgainst": "pinned unsplit zstd_compress.c.o",
+  "upstreamFunctions": 122,
+  "configuredDefinitions": 250,
+  "slices": 18
+}

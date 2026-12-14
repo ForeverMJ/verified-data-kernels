@@ -8,10 +8,25 @@ import sys
 
 src=Path(sys.argv[1]).resolve()
 base=src/"lib"
+slice_root=src.parent/"encoder-slices"
+slice_groups=json.loads(Path(__file__).with_name("encoder-slices.json").read_text())
+if sys.argv[2] in slice_groups:
+    tag=sys.argv[2]
+    assert json.loads((slice_root/"groups.json").read_text())==slice_groups
+    print("Only implement the named encoder slice. All unowned function bodies are supplied by other archives. Preserve C ABI for private functions exposed across slices.")
+    undefined=subprocess.check_output(["nm","-u",slice_root/tag/"control.o"],text=True)
+    print("Companion imports:"," ".join(line.split()[-1] for line in undefined.splitlines() if line.split()))
+    print((slice_root/tag/"excerpt").read_text())
+    if (slice_root/"layout.txt").exists():
+        print((slice_root/"layout.txt").read_text())
+    sys.exit(0)
 group=json.loads(Path(__file__).with_name("remaining.json").read_text())[sys.argv[2]]
 config=(src.parent/"build/lib/CMakeFiles/libzstd_shared.dir/flags.make").read_text()
 seen=set()
 for name in group["units"]:
+    obj=next((src.parent/"build/lib/CMakeFiles/libzstd_shared.dir").rglob(Path(name).name+".o"))
+    undefined=subprocess.check_output(["nm","-u",obj],text=True)
+    print("/* Exact external references for this unit; the companion archives and system libraries provide these:", " ".join(line.split()[-1] for line in undefined.splitlines() if line.split()), "*/")
     lang="ASM" if name.endswith(".S") else "C"
     flags=[]
     for key in ("DEFINES","FLAGS"):

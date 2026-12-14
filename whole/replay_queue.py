@@ -36,6 +36,8 @@ def required(name):
 def read(path):
     return json.loads(path.read_text())
 
+if key=="zstd" and not (modules/"zstd-encode/lib.rs").exists():
+    groups.update(read(here/"zstd/encoder-slices.json"))
 for group in groups:
     dest = modules / (key + "-" + group)
     if dest.exists():
@@ -46,6 +48,8 @@ for group in groups:
 
 fixed = ["get", "set"] if key == "png" else ["common", "ddict"]
 selected = fixed + [group for group in groups if (modules / (key + "-" + group)).is_dir()]
+if key=="zstd" and "encode" in selected:
+    selected=[name for name in selected if name not in read(here/"zstd/encoder-slices.json")]
 sources = {name:hashlib.sha256((modules / (key+"-"+name) / "lib.rs").read_bytes()).hexdigest()
            for name in selected}
 source_stamp = hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()

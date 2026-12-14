@@ -32,6 +32,10 @@ def collect(name,run,baselines,repair=False):
     groupfile=here/key/"remaining.json"
     if groupfile.exists() and (group:=json.loads(groupfile.read_text()).get(name.split("-",1)[1])):
         assert set(contract["api"]+contract["internal"])==set(group["symbols"])
+    if key=="zstd":
+        slices=json.loads((here/key/"encoder-slices.json").read_text())
+        if (part:=slices.get(name.split("-",1)[1])):
+            assert set(contract["api"]+contract["internal"])==set(part["symbols"])
     licenses={"png":"LICENSE.md","zstd":"LICENSE","flac":"COPYING.Xiph"}
     dest=here/"results/modules"/name
     if dest.exists():

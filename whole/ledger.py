@@ -58,6 +58,8 @@ def collect(jobs,dest):
             assert proof["pin"]==target["pin"] and proof["nativeReplacementAccepted"]
             if "generatedModules" in proof:
                 prefix,modules={"zstd":("zstd",{"common","ddict",*load(HERE/"zstd/remaining.json")}),"png":("png",{"get","set","core","io","reader","readutil","transforms","readtrans","writer","writeutil"}),"flac":("flac",{"format","metadata","iterators","bitio","framing","decoder","encoder","simd","support","lpc"}),"lz4":("lz4",{"block","hc","frame","hash"}),"deflate":("zlib",{"adler-host","crc-host","wrappers","encode","gzip","inflate"})}[key]
+                if key=="zstd" and "encode" not in proof["generatedModules"]:
+                    modules=(modules-{"encode"})|set(load(HERE/"zstd/encoder-slices.json"))
                 assert set(proof["generatedModules"])==modules
                 for name,digest in proof["generatedModules"].items():
                     module=dest/"modules"/(prefix+"-"+name)

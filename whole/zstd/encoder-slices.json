@@ -1,0 +1,534 @@
+{
+  "encode01": {
+    "originalPublicAndInternal": [
+      "ZSTD_CCtxParams_init",
+      "ZSTD_CCtxParams_init_advanced",
+      "ZSTD_CCtxParams_reset",
+      "ZSTD_cParam_getBounds",
+      "ZSTD_compressBound",
+      "ZSTD_createCCtx",
+      "ZSTD_createCCtxParams",
+      "ZSTD_createCCtx_advanced",
+      "ZSTD_freeCCtx",
+      "ZSTD_freeCCtxParams",
+      "ZSTD_getSeqStore",
+      "ZSTD_initStaticCCtx",
+      "ZSTD_sizeof_CCtx",
+      "ZSTD_sizeof_CStream"
+    ],
+    "symbols": {
+      "ZSTD_CCtxParams_init": "T",
+      "ZSTD_CCtxParams_init_advanced": "T",
+      "ZSTD_CCtxParams_init_internal": "T",
+      "ZSTD_CCtxParams_reset": "T",
+      "ZSTD_CCtxParams_setZstdParams": "T",
+      "ZSTD_CDictIndicesAreTagged": "T",
+      "ZSTD_allocateChainTable": "T",
+      "ZSTD_cParam_getBounds": "T",
+      "ZSTD_clearAllDicts": "T",
+      "ZSTD_compressBound": "T",
+      "ZSTD_createCCtx": "T",
+      "ZSTD_createCCtxParams": "T",
+      "ZSTD_createCCtxParams_advanced": "T",
+      "ZSTD_createCCtx_advanced": "T",
+      "ZSTD_freeCCtx": "T",
+      "ZSTD_freeCCtxContent": "T",
+      "ZSTD_freeCCtxParams": "T",
+      "ZSTD_getSeqStore": "T",
+      "ZSTD_initCCtx": "T",
+      "ZSTD_initStaticCCtx": "T",
+      "ZSTD_makeCCtxParamsFromCParams": "T",
+      "ZSTD_resolveBlockSplitterMode": "T",
+      "ZSTD_resolveEnableLdm": "T",
+      "ZSTD_resolveExternalRepcodeSearch": "T",
+      "ZSTD_resolveExternalSequenceValidation": "T",
+      "ZSTD_resolveMaxBlockSize": "T",
+      "ZSTD_resolveRowMatchFinderMode": "T",
+      "ZSTD_rowMatchFinderSupported": "T",
+      "ZSTD_rowMatchFinderUsed": "T",
+      "ZSTD_sizeof_CCtx": "T",
+      "ZSTD_sizeof_CStream": "T",
+      "ZSTD_sizeof_localDict": "T",
+      "ZSTD_sizeof_mtctx": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode02": {
+    "originalPublicAndInternal": [
+      "ZSTD_CCtxParams_setParameter",
+      "ZSTD_CCtx_setParameter"
+    ],
+    "symbols": {
+      "ZSTD_CCtxParams_setParameter": "T",
+      "ZSTD_CCtx_setParameter": "T",
+      "ZSTD_cParam_clampBounds": "T",
+      "ZSTD_isUpdateAuthorized": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode03": {
+    "originalPublicAndInternal": [
+      "ZSTD_CCtxParams_getParameter",
+      "ZSTD_CCtx_getParameter",
+      "ZSTD_CCtx_loadDictionary",
+      "ZSTD_CCtx_loadDictionary_advanced",
+      "ZSTD_CCtx_loadDictionary_byReference",
+      "ZSTD_CCtx_refCDict",
+      "ZSTD_CCtx_refPrefix",
+      "ZSTD_CCtx_refPrefix_advanced",
+      "ZSTD_CCtx_refThreadPool",
+      "ZSTD_CCtx_reset",
+      "ZSTD_CCtx_setCParams",
+      "ZSTD_CCtx_setFParams",
+      "ZSTD_CCtx_setParametersUsingCCtxParams",
+      "ZSTD_CCtx_setParams",
+      "ZSTD_CCtx_setPledgedSrcSize"
+    ],
+    "symbols": {
+      "ZSTD_CCtxParams_getParameter": "T",
+      "ZSTD_CCtx_getParameter": "T",
+      "ZSTD_CCtx_loadDictionary": "T",
+      "ZSTD_CCtx_loadDictionary_advanced": "T",
+      "ZSTD_CCtx_loadDictionary_byReference": "T",
+      "ZSTD_CCtx_refCDict": "T",
+      "ZSTD_CCtx_refPrefix": "T",
+      "ZSTD_CCtx_refPrefix_advanced": "T",
+      "ZSTD_CCtx_refThreadPool": "T",
+      "ZSTD_CCtx_reset": "T",
+      "ZSTD_CCtx_setCParams": "T",
+      "ZSTD_CCtx_setFParams": "T",
+      "ZSTD_CCtx_setParametersUsingCCtxParams": "T",
+      "ZSTD_CCtx_setParams": "T",
+      "ZSTD_CCtx_setPledgedSrcSize": "T",
+      "ZSTD_initLocalDict": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode04": {
+    "originalPublicAndInternal": [
+      "ZSTD_adjustCParams",
+      "ZSTD_checkCParams",
+      "ZSTD_cycleLog",
+      "ZSTD_estimateCCtxSize_usingCCtxParams",
+      "ZSTD_estimateCCtxSize_usingCParams",
+      "ZSTD_getCParamsFromCCtxParams"
+    ],
+    "symbols": {
+      "ZSTD_adjustCParams": "T",
+      "ZSTD_adjustCParams_internal": "T",
+      "ZSTD_checkCParams": "T",
+      "ZSTD_clampCParams": "T",
+      "ZSTD_cycleLog": "T",
+      "ZSTD_dictAndWindowLog": "T",
+      "ZSTD_estimateCCtxSize_internal": "T",
+      "ZSTD_estimateCCtxSize_usingCCtxParams": "T",
+      "ZSTD_estimateCCtxSize_usingCCtxParams_internal": "T",
+      "ZSTD_estimateCCtxSize_usingCParams": "T",
+      "ZSTD_getCParamsFromCCtxParams": "T",
+      "ZSTD_maxNbSeq": "T",
+      "ZSTD_overrideCParams": "T",
+      "ZSTD_sizeof_matchState": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode05": {
+    "originalPublicAndInternal": [
+      "ZSTD_estimateCCtxSize",
+      "ZSTD_estimateCStreamSize",
+      "ZSTD_estimateCStreamSize_usingCCtxParams",
+      "ZSTD_estimateCStreamSize_usingCParams",
+      "ZSTD_getFrameProgression",
+      "ZSTD_reset_compressedBlockState",
+      "ZSTD_toFlushNow"
+    ],
+    "symbols": {
+      "ZSTD_advanceHashSalt": "T",
+      "ZSTD_assertEqualCParams": "T",
+      "ZSTD_bitmix": "T",
+      "ZSTD_dictTooBig": "T",
+      "ZSTD_estimateCCtxSize": "T",
+      "ZSTD_estimateCStreamSize": "T",
+      "ZSTD_estimateCStreamSize_internal": "T",
+      "ZSTD_estimateCStreamSize_usingCCtxParams": "T",
+      "ZSTD_estimateCStreamSize_usingCParams": "T",
+      "ZSTD_getFrameProgression": "T",
+      "ZSTD_indexTooCloseToMax": "T",
+      "ZSTD_invalidateMatchState": "T",
+      "ZSTD_resetCCtx_internal": "T",
+      "ZSTD_reset_compressedBlockState": "T",
+      "ZSTD_reset_matchState": "T",
+      "ZSTD_toFlushNow": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode06": {
+    "originalPublicAndInternal": [
+      "ZSTD_invalidateRepCodes",
+      "ZSTD_seqToCodes"
+    ],
+    "symbols": {
+      "ZSTD_blockSplitterEnabled": "T",
+      "ZSTD_buildSequencesStatistics": "T",
+      "ZSTD_checkDictionaryRepCodes": "T",
+      "ZSTD_copyCDictTableIntoCCtx": "T",
+      "ZSTD_invalidateRepCodes": "T",
+      "ZSTD_reduceIndex": "T",
+      "ZSTD_reduceTable": "T",
+      "ZSTD_reduceTable_btlazy2": "T",
+      "ZSTD_reduceTable_internal": "T",
+      "ZSTD_resetCCtx_byAttachingCDict": "T",
+      "ZSTD_resetCCtx_byCopyingCDict": "T",
+      "ZSTD_resetCCtx_usingCDict": "T",
+      "ZSTD_seqToCodes": "T",
+      "ZSTD_shouldAttachDict": "T",
+      "ZSTD_useTargetCBlockSize": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode07": {
+    "originalPublicAndInternal": [
+      "ZSTD_resetSeqStore",
+      "ZSTD_selectBlockCompressor"
+    ],
+    "symbols": {
+      "ZSTD_buildSeqStore": "T",
+      "ZSTD_entropyCompressSeqStore": "T",
+      "ZSTD_entropyCompressSeqStore_internal": "T",
+      "ZSTD_entropyCompressSeqStore_wExtLitBuffer": "T",
+      "ZSTD_fastSequenceLengthSum": "T",
+      "ZSTD_postProcessSequenceProducerResult": "T",
+      "ZSTD_resetSeqStore": "T",
+      "ZSTD_selectBlockCompressor": "T",
+      "ZSTD_storeLastLiterals": "T",
+      "ZSTD_validateSeqStore": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode08": {
+    "originalPublicAndInternal": [
+      "ZSTD_buildBlockEntropyStats",
+      "ZSTD_generateSequences",
+      "ZSTD_mergeBlockDelimiters",
+      "ZSTD_sequenceBound"
+    ],
+    "symbols": {
+      "ZSTD_blockState_confirmRepcodesAndEntropyTables": "T",
+      "ZSTD_buildBlockEntropyStats": "T",
+      "ZSTD_buildBlockEntropyStats_literals": "T",
+      "ZSTD_buildBlockEntropyStats_sequences": "T",
+      "ZSTD_buildDummySequencesStatistics": "T",
+      "ZSTD_copyBlockSequences": "T",
+      "ZSTD_estimateBlockSize_literal": "T",
+      "ZSTD_generateSequences": "T",
+      "ZSTD_isRLE": "T",
+      "ZSTD_maybeRLE": "T",
+      "ZSTD_mergeBlockDelimiters": "T",
+      "ZSTD_sequenceBound": "T",
+      "writeBlockHeader": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode09": {
+    "originalPublicAndInternal": [
+      "ZSTD_deriveSeqStoreChunk"
+    ],
+    "symbols": {
+      "ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize": "T",
+      "ZSTD_compressBlock_splitBlock_internal": "T",
+      "ZSTD_compressSeqStore_singleBlock": "T",
+      "ZSTD_countSeqStoreLiteralsBytes": "T",
+      "ZSTD_countSeqStoreMatchBytes": "T",
+      "ZSTD_deriveBlockSplits": "T",
+      "ZSTD_deriveBlockSplitsHelper": "T",
+      "ZSTD_deriveSeqStoreChunk": "T",
+      "ZSTD_estimateBlockSize": "T",
+      "ZSTD_estimateBlockSize_sequences": "T",
+      "ZSTD_estimateBlockSize_symbolType": "T",
+      "ZSTD_resolveRepcodeToRawOffset": "T",
+      "ZSTD_seqStore_resolveOffCodes": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode10": {
+    "originalPublicAndInternal": [],
+    "symbols": {
+      "ZSTD_compressBlock_internal": "T",
+      "ZSTD_compressBlock_splitBlock": "T",
+      "ZSTD_compressBlock_targetCBlockSize": "T",
+      "ZSTD_compressBlock_targetCBlockSize_body": "T",
+      "ZSTD_compress_frameChunk": "T",
+      "ZSTD_optimalBlockSize": "T",
+      "ZSTD_overflowCorrectIfNeeded": "T",
+      "ZSTD_writeFrameHeader": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode11": {
+    "originalPublicAndInternal": [
+      "ZSTD_compressBlock",
+      "ZSTD_compressBlock_deprecated",
+      "ZSTD_compressContinue",
+      "ZSTD_compressContinue_public",
+      "ZSTD_getBlockSize",
+      "ZSTD_loadCEntropy",
+      "ZSTD_referenceExternalSequences",
+      "ZSTD_writeLastEmptyBlock",
+      "ZSTD_writeSkippableFrame"
+    ],
+    "symbols": {
+      "ZSTD_compressBlock": "T",
+      "ZSTD_compressBlock_deprecated": "T",
+      "ZSTD_compressContinue": "T",
+      "ZSTD_compressContinue_internal": "T",
+      "ZSTD_compressContinue_public": "T",
+      "ZSTD_dictNCountRepeat": "T",
+      "ZSTD_getBlockSize": "T",
+      "ZSTD_getBlockSize_deprecated": "T",
+      "ZSTD_loadCEntropy": "T",
+      "ZSTD_loadDictionaryContent": "T",
+      "ZSTD_referenceExternalSequences": "T",
+      "ZSTD_writeLastEmptyBlock": "T",
+      "ZSTD_writeSkippableFrame": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode12": {
+    "originalPublicAndInternal": [
+      "ZSTD_CCtx_trace",
+      "ZSTD_compressBegin",
+      "ZSTD_compressBegin_advanced",
+      "ZSTD_compressBegin_advanced_internal",
+      "ZSTD_compressBegin_usingDict",
+      "ZSTD_compressEnd",
+      "ZSTD_compressEnd_public",
+      "ZSTD_compress_advanced",
+      "ZSTD_compress_advanced_internal"
+    ],
+    "symbols": {
+      "ZSTD_CCtx_trace": "T",
+      "ZSTD_compressBegin": "T",
+      "ZSTD_compressBegin_advanced": "T",
+      "ZSTD_compressBegin_advanced_internal": "T",
+      "ZSTD_compressBegin_internal": "T",
+      "ZSTD_compressBegin_usingDict": "T",
+      "ZSTD_compressBegin_usingDict_deprecated": "T",
+      "ZSTD_compressEnd": "T",
+      "ZSTD_compressEnd_public": "T",
+      "ZSTD_compress_advanced": "T",
+      "ZSTD_compress_advanced_internal": "T",
+      "ZSTD_compress_insertDictionary": "T",
+      "ZSTD_loadZstdDictionary": "T",
+      "ZSTD_writeEpilogue": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode13": {
+    "originalPublicAndInternal": [
+      "ZSTD_compress",
+      "ZSTD_compressCCtx",
+      "ZSTD_compress_usingDict",
+      "ZSTD_createCDict",
+      "ZSTD_createCDict_advanced",
+      "ZSTD_createCDict_advanced2",
+      "ZSTD_createCDict_byReference",
+      "ZSTD_estimateCDictSize",
+      "ZSTD_estimateCDictSize_advanced",
+      "ZSTD_freeCDict",
+      "ZSTD_getCParamsFromCDict",
+      "ZSTD_getDictID_fromCDict",
+      "ZSTD_initStaticCDict",
+      "ZSTD_sizeof_CDict"
+    ],
+    "symbols": {
+      "ZSTD_compress": "T",
+      "ZSTD_compressBegin_usingCDict_internal": "T",
+      "ZSTD_compressCCtx": "T",
+      "ZSTD_compress_usingDict": "T",
+      "ZSTD_createCDict": "T",
+      "ZSTD_createCDict_advanced": "T",
+      "ZSTD_createCDict_advanced2": "T",
+      "ZSTD_createCDict_advanced2_internal": "T",
+      "ZSTD_createCDict_advanced_internal": "T",
+      "ZSTD_createCDict_byReference": "T",
+      "ZSTD_estimateCDictSize": "T",
+      "ZSTD_estimateCDictSize_advanced": "T",
+      "ZSTD_estimateCDictSize_internal": "T",
+      "ZSTD_freeCDict": "T",
+      "ZSTD_getCParamsFromCDict": "T",
+      "ZSTD_getDictID_fromCDict": "T",
+      "ZSTD_initCDict_internal": "T",
+      "ZSTD_initStaticCDict": "T",
+      "ZSTD_sizeof_CDict": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode14": {
+    "originalPublicAndInternal": [
+      "ZSTD_CStreamInSize",
+      "ZSTD_CStreamOutSize",
+      "ZSTD_compressBegin_usingCDict",
+      "ZSTD_compressBegin_usingCDict_advanced",
+      "ZSTD_compressBegin_usingCDict_deprecated",
+      "ZSTD_compress_usingCDict",
+      "ZSTD_compress_usingCDict_advanced",
+      "ZSTD_createCStream",
+      "ZSTD_createCStream_advanced",
+      "ZSTD_freeCStream",
+      "ZSTD_initCStream",
+      "ZSTD_initCStream_advanced",
+      "ZSTD_initCStream_internal",
+      "ZSTD_initCStream_srcSize",
+      "ZSTD_initCStream_usingCDict",
+      "ZSTD_initCStream_usingCDict_advanced",
+      "ZSTD_initCStream_usingDict",
+      "ZSTD_initStaticCStream",
+      "ZSTD_resetCStream"
+    ],
+    "symbols": {
+      "ZSTD_CStreamInSize": "T",
+      "ZSTD_CStreamOutSize": "T",
+      "ZSTD_compressBegin_usingCDict": "T",
+      "ZSTD_compressBegin_usingCDict_advanced": "T",
+      "ZSTD_compressBegin_usingCDict_deprecated": "T",
+      "ZSTD_compressStream_generic": "T",
+      "ZSTD_compress_usingCDict": "T",
+      "ZSTD_compress_usingCDict_advanced": "T",
+      "ZSTD_compress_usingCDict_internal": "T",
+      "ZSTD_createCStream": "T",
+      "ZSTD_createCStream_advanced": "T",
+      "ZSTD_freeCStream": "T",
+      "ZSTD_getCParamMode": "T",
+      "ZSTD_initCStream": "T",
+      "ZSTD_initCStream_advanced": "T",
+      "ZSTD_initCStream_internal": "T",
+      "ZSTD_initCStream_srcSize": "T",
+      "ZSTD_initCStream_usingCDict": "T",
+      "ZSTD_initCStream_usingCDict_advanced": "T",
+      "ZSTD_initCStream_usingDict": "T",
+      "ZSTD_initStaticCStream": "T",
+      "ZSTD_nextInputSizeHint": "T",
+      "ZSTD_resetCStream": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode15": {
+    "originalPublicAndInternal": [
+      "ZSTD_compress2",
+      "ZSTD_compressStream",
+      "ZSTD_compressStream2",
+      "ZSTD_compressStream2_simpleArgs"
+    ],
+    "symbols": {
+      "ZSTD_CCtx_init_compressStream2": "T",
+      "ZSTD_checkBufferStability": "T",
+      "ZSTD_compress2": "T",
+      "ZSTD_compressStream": "T",
+      "ZSTD_compressStream2": "T",
+      "ZSTD_compressStream2_simpleArgs": "T",
+      "ZSTD_nextInputSizeHint_MTorST": "T",
+      "ZSTD_setBufferExpectations": "T",
+      "ZSTD_validateSequence": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode16": {
+    "originalPublicAndInternal": [],
+    "symbols": {
+      "ZSTD_compressSequences_internal": "T",
+      "ZSTD_finalizeOffBase": "T",
+      "ZSTD_selectSequenceCopier": "T",
+      "ZSTD_transferSequences_noDelim": "T",
+      "ZSTD_transferSequences_wBlockDelim": "T",
+      "blockSize_explicitDelimiter": "T",
+      "determine_blockSize": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode17": {
+    "originalPublicAndInternal": [
+      "ZSTD_compressSequences",
+      "ZSTD_compressSequencesAndLiterals",
+      "ZSTD_convertBlockSequences",
+      "ZSTD_get1BlockSummary",
+      "convertSequences_noRepcodes"
+    ],
+    "symbols": {
+      "ZSTD_compressSequences": "T",
+      "ZSTD_compressSequencesAndLiterals": "T",
+      "ZSTD_compressSequencesAndLiterals_internal": "T",
+      "ZSTD_convertBlockSequences": "T",
+      "ZSTD_get1BlockSummary": "T",
+      "convertSequences_noRepcodes": "T",
+      "matchLengthHalfIsZero": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  },
+  "encode18": {
+    "originalPublicAndInternal": [
+      "ZSTD_CCtxParams_registerSequenceProducer",
+      "ZSTD_defaultCLevel",
+      "ZSTD_endStream",
+      "ZSTD_flushStream",
+      "ZSTD_getCParams",
+      "ZSTD_getParams",
+      "ZSTD_maxCLevel",
+      "ZSTD_minCLevel",
+      "ZSTD_registerSequenceProducer"
+    ],
+    "symbols": {
+      "ZSTD_CCtxParams_registerSequenceProducer": "T",
+      "ZSTD_dedicatedDictSearch_getCParams": "T",
+      "ZSTD_dedicatedDictSearch_isSupported": "T",
+      "ZSTD_dedicatedDictSearch_revertCParams": "T",
+      "ZSTD_defaultCLevel": "T",
+      "ZSTD_endStream": "T",
+      "ZSTD_flushStream": "T",
+      "ZSTD_getCParamRowSize": "T",
+      "ZSTD_getCParams": "T",
+      "ZSTD_getCParams_internal": "T",
+      "ZSTD_getParams": "T",
+      "ZSTD_getParams_internal": "T",
+      "ZSTD_maxCLevel": "T",
+      "ZSTD_minCLevel": "T",
+      "ZSTD_registerSequenceProducer": "T",
+      "inBuffer_forEndFlush": "T"
+    },
+    "units": [
+      "compress/zstd_compress.c"
+    ]
+  }
+}

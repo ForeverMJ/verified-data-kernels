@@ -133,6 +133,7 @@ const pngGroups:typeof groups=JSON.parse(fs.readFileSync(join(here,"png/remainin
 const pngGroupName=campaignName?.startsWith("png-")?campaignName.slice(4):""
 const pngGroup=Object.hasOwn(pngGroups,pngGroupName)?pngGroups[pngGroupName]:undefined
 const zstdGroups:typeof groups=JSON.parse(fs.readFileSync(join(here,"zstd/remaining.json"),"utf8"))
+Object.assign(zstdGroups,JSON.parse(fs.readFileSync(join(here,"zstd/encoder-slices.json"),"utf8")))
 const zstdGroupName=campaignName?.startsWith("zstd-")?campaignName.slice(5):""
 const zstdGroup=Object.hasOwn(zstdGroups,zstdGroupName)?zstdGroups[zstdGroupName]:undefined
 const groupArgs=flacGroup?[groupName]:pngGroup?[pngGroupName]:zstdGroup?[zstdGroupName]:[]
@@ -147,7 +148,7 @@ if(pngGroup || zstdGroup){
   const requirements=pngGroup
     ? "Preserve the full pinned libpng behavior, including zlib, allocator callbacks, longjmp error paths, ownership, layout, transforms and APNG. Use supplied host offsets."
     : "Preserve the full pinned Zstandard algorithms, actual bitstream encodings, native CPU/assembly paths, state layouts, deterministic output, allocation and threading. Match the exact Linux x86-64 configuration. Use Rust intrinsics or global_asm for native routines as applicable."
-  manifest[key]={api,internal,source:[],note:"Port all configured compilation units "+selectedGroup.units.join(", ")+". "+requirements+" Only import symbols owned by companion units or normal operating system/runtime dependencies. Never call another PNG or Zstandard provider. Required symbols (nm kinds): "+JSON.stringify(selectedGroup.symbols)}
+  manifest[key]={api,internal,source:[],note:"Your lib.rs is a Rust static archive for ONE group. The verifier supplies and links every companion object automatically. Declare companion functions and data as extern C using their exact upstream names. All accepted Rust archives are combined at final link. Implement every symbol OWNED by this group, including internal symbols. The source can depend on the listed companion symbols. Port all configured compilation units "+selectedGroup.units.join(", ")+". "+requirements+" Only import symbols owned by companion units or normal operating system/runtime dependencies. Never call another PNG or Zstandard provider. Required symbols (nm kinds): "+JSON.stringify(selectedGroup.symbols)}
 }
 if(flacGroup){
   const internal=Object.keys(flacGroup.symbols)
@@ -290,7 +291,7 @@ async function migrate({task,workerId,branch}:any){
       const focused=locations.length>0 && locations.length<=8
       const prompt=focused
         ? "Repair the compiler errors in this Rust 2021 candidate. "+instructions+" The complete seed is stored by Boulder. Only the exact surrounding lines are shown here. Do not change unrelated code.\n"+locations.map(line=>lines.slice(Math.max(0,line-30),line+22).join("\n")).join("\n…\n")+"\nCompiler diagnostics:\n"+feedback
-        : "Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. "+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
+        : "Migrate this public API family of "+baseline.repo+(groupArgs.length?" to one Rust 2021 staticlib module using stable Rust 1.90. ":" to a standalone Rust 2021 lib.rs using stable Rust 1.90. ")+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std. No third-party crates or linking to an installed original library. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
       const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
       const child=Bun.spawn([process.execPath,join(here,"../tools/worker.ts"),engine,join(attempt,"empty"),promptFile,String(task.timeoutMs)],{env:{...process.env,MIGRATION_MODEL:"openai/gpt-6.2-sol"},stdout:"pipe",stderr:"pipe"})
       const [stdout,stderr,status]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])

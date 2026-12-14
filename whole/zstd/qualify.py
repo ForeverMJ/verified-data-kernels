@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from build import groups
+from build import module_names
 
 here=Path(__file__).resolve().parent
 cli=argparse.ArgumentParser()
@@ -26,7 +26,9 @@ integration=read(args.replay/"integration.json")
 passed=read(args.replay/"passed.json")
 assert integration["retainedCObjects"]==0 and len(integration["replacedCObjects"])==31
 assert passed["allConfiguredObjectsReplaced"] and integration["publicFunctions"]==186
-assert set(integration["rustSources"])==set(groups) and integration["rustSources"]==passed["rustSources"]
+split="encode" not in integration["rustSources"]
+assert not integration.get("retainedEncoderSlices")
+assert set(integration["rustSources"])==set(module_names(split)) and integration["rustSources"]==passed["rustSources"]
 assert integration["originalSha256"]==integration["upstreamCLI"]["referenceSha256"]==digest(ref)
 assert integration["dictionaryRoundTrips"]==15 and integration["streamedFrames"]==6
 assert integration["libarchive"]["archiveEntries"]==4 and len(integration["libarchive"]["tarZstdDigests"])==3
@@ -36,7 +38,7 @@ assert all(integration["upstreamCLI"]["results"][side]["exit"]==0 for side in ("
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
     lib=root/"libzstd.so.1"
-    subprocess.run([sys.executable,here/"build.py",args.rustc,lib],check=True)
+    subprocess.run([sys.executable,here/"build.py",args.rustc,lib,*(["--split-encoder"] if split else [])],check=True)
     assert integration["binarySha256"]==passed["binarySha256"]==integration["upstreamCLI"]["candidateSha256"]==digest(lib)
     proofs={}
     for name,script,flags in (("common",here/"prove_common.py",[]),("ddict",here/"prove_ddict.py",[]),

@@ -10,7 +10,7 @@ import tempfile
 base,rustc,report=(Path(arg).resolve() for arg in sys.argv[1:4])
 here=Path(__file__).resolve().parent
 ref=base/"original.so"
-from build import assemble, groups
+from build import assemble, encoder_slices, groups
 selected=sys.argv[4:] or ["common","ddict"]
 assert selected and len(set(selected))==len(selected)
 def digest(path):
@@ -23,12 +23,22 @@ with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
     objects=sorted((base/"build/lib/CMakeFiles/libzstd_shared.dir").rglob("*.o"))
     assert sorted(obj.name for obj in objects)==sorted(Path(u).name+".o" for group in groups.values() for u in group)
-    omitted={Path(unit).name+".o" for name in selected for unit in groups[name]}
+    slices=[name for name in selected if name in encoder_slices]
+    assert not (slices and "encode" in selected)
+    omitted={Path(unit).name+".o" for name in selected if name not in slices for unit in groups[name]}
+    missing=[]
+    controls=[]
+    if slices:
+        slice_root=base/"encoder-slices"
+        assert json.loads((slice_root/"groups.json").read_text())==encoder_slices
+        omitted.add("zstd_compress.c.o")
+        missing=sorted(set(encoder_slices)-set(slices))
+        controls=[slice_root/name/"control.o" for name in missing]
     kept=[obj for obj in objects if obj.name not in omitted]
     soname="libzstd.so.1"
     hybrid=root/soname
     exports=surface(ref)
-    modules=assemble(rustc,root,selected,kept,exports,hybrid)
+    modules=assemble(rustc,root,selected,[*kept,*controls],exports,hybrid)
     assert surface(hybrid)==exports
     clients=["ddict","stream","training"]
     for client in clients:
@@ -65,10 +75,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 if label=="original": expected[client]=data
                 else: assert expected[client]==data,client
     assert len(expected["ddict"].splitlines())==16 and len(expected["stream"])==546231
-    record=dict(replacedCObjects=sorted(omitted),retainedCObjects=len(kept),rustSources=modules,
+    record=dict(replacedCObjects=sorted(omitted-({"zstd_compress.c.o"} if missing else set())),retainedCObjects=len(kept)+int(bool(missing)),rustSources=modules,
                 publicFunctions=sum(k=="T" for k in exports.values()),originalSha256=digest(ref),binarySha256=digest(hybrid),
                 dictionaryRoundTrips=15,streamedFrames=6,frameBytes=len(expected["stream"]),
                 clientOutputSha256=hashlib.sha256(expected["ddict"]).hexdigest())
+    if slices:
+        record["retainedEncoderSlices"]=missing
     record["dictionaryTraining"]=dict(methods=6,returnedBytesAndParametersSha256=hashlib.sha256(expected["training"]).hexdigest())
     if archive_lib:
         record["libarchive"]=dict(binarySha256=digest(archive_lib),archiveEntries=4,
