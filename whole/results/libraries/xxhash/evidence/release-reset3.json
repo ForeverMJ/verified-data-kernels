@@ -232,8 +232,8 @@
     ]
   },
   "stateBytes": 576,
-  "stateAddress": "0x60002000",
-  "domain": "Null state or a valid 64-byte aligned state at the recorded address with arbitrary initial bytes or corresponding provider-local default-secret pointers. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
+  "stateAlignment": 64,
+  "domain": "Null state or a valid 64-byte aligned state at any nonwrapping address with arbitrary initial bytes or corresponding provider-local default-secret pointers. All 192 output bytes of generateSecret_fromSeed at arbitrary valid nonwrapping addresses. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
   "observation": "Return code and every final state byte. Successful caller-secret resets establish empty counts, stripe position zero, mode, seed, external address and block geometry. Nonzero seeded resets establish empty counts, inline key geometry, mode and seed. Default and zero-seeded resets establish empty counts, key geometry and the provider-local secret pointer. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
   "defaultSecretSha256": "2cf2f88bf9b71283059b6df53e5bcde20adbfd9e8d6ce2c1ab106262bb283bed",
   "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",

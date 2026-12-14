@@ -41,6 +41,9 @@ def verify(images):
     state = claripy.BVS("initial_state",STATE_SIZE*8,explicit_name=True)
     seed, address, size = [claripy.BVS(name,64,explicit_name=True)
                            for name in ("seed","caller_secret_address","caller_secret_size")]
+    raw = claripy.BVS("state_address", 64, explicit_name=True)
+    valid = claripy.And(raw != 0, (raw & 63) == 0, raw.ULE((1 << 64)-1-STATE_SIZE))
+    state_address = claripy.If(valid, raw, claripy.BVV(STATE,64))
     results = {}
     for bits in (64,128):
         for suffix, types, extra in (
@@ -49,23 +52,26 @@ def verify(images):
             ("_withSecretandSeed",["void *","unsigned long","unsigned long"],[address,size,seed])):
             name=f"XXH3_{bits}bits_reset"+suffix
             report={}
-            for ptr,old_default,case in ((0,False,"nullState"),(STATE,False,"sameInitialBytes"),
-                                         (STATE,True,"providerLocalInitialSecret")):
+            for present,old_default,case in ((False,False,"nullState"),(True,False,"sameInitialBytes"),
+                                             (True,True,"providerLocalInitialSecret")):
+                ptr = state_address if present else 0
                 runs=[]
                 for image,(project,default,_) in zip(images,providers):
                     initial=(claripy.Concat(state[STATE_SIZE*8-1:64],claripy.BVV(default,64).reversed)
                              if old_default else state)
                     outcomes=paths(image,name,[ptr,*extra],signature="int f("+", ".join(["void *",*types])+")",
-                                   width=32,inputs=[state,*extra],project=project,
-                                   buffer=(ptr,initial) if ptr else None,write=bool(ptr),include_write_return=bool(ptr))
+                                   width=32,inputs=[state,raw,*extra],project=project,
+                                   buffer=(STATE,initial) if present else None,write=present,include_write_return=present,
+                                   read_buffer=(STATE,initial) if present else None,
+                                   read_base=ptr if present else None,write_base=ptr if present else None)
                     compared=[]
                     for cond,out in outcomes:
-                        error=claripy.BoolV(ptr==0)
+                        error=claripy.BoolV(not present)
                         if suffix.startswith("_withSecret"):
                             error=claripy.Or(error,address==0,size.ULT(136))
                         ret=out[out.size()-1:out.size()-32]
                         assert not sat(claripy.And(cond,ret!=claripy.If(error,claripy.BVV(1,32),claripy.BVV(0,32))))
-                        if ptr:
+                        if present:
                             if suffix.startswith("_withSecret"):
                                 combined=suffix=="_withSecretandSeed"
                                 expected_fields=((512,4,0),(516,4,int(combined)),(520,8,0),(528,8,0),
@@ -115,20 +121,24 @@ def verify(images):
     expected=claripy.Concat(*expected)
     initial=claripy.BVS("initial_output",192*8,explicit_name=True)
     cases=[]
+    output_raw=claripy.BVS("output_address",64,explicit_name=True)
     for offset in range(16):
+        valid=claripy.And(output_raw!=0, (output_raw&15)==offset,
+                          output_raw.ULE((1<<64)-1-192))
+        output=claripy.If(valid,output_raw,claripy.BVV(STATE+offset,64))
         counts=[]
         for i,(image,(project,_,_)) in enumerate(zip(images,providers)):
-            outcomes=paths(image,"XXH3_generateSecret_fromSeed",[STATE+offset,seed],
+            outcomes=paths(image,"XXH3_generateSecret_fromSeed",[output,seed],
                            signature="void f(void *, unsigned long)",width=64,
-                           buffer=(STATE+offset,initial),write=True,inputs=[seed,initial],
+                           buffer=(STATE+offset,initial),write=True,write_base=output,inputs=[seed,initial,output_raw],
                            project=project,stack_canary=i==0)
             for cond,out in outcomes:
                 assert not sat(claripy.And(cond,out!=expected))
                 assert sat(claripy.And(cond,out!=(expected^1)))
             counts.append(len(outcomes))
         cases.append(dict(offset=offset,paths=counts))
-    return dict(functions=results,generateSecretFromSeed=dict(bytes=192,seedBits=64,alignments=cases), stateBytes=STATE_SIZE, stateAddress=hex(STATE),
-                domain="Null state or a valid 64-byte aligned state at the recorded address with arbitrary initial bytes or corresponding provider-local default-secret pointers. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
+    return dict(functions=results,generateSecretFromSeed=dict(bytes=192,seedBits=64,alignments=cases), stateBytes=STATE_SIZE, stateAlignment=64,
+                domain="Null state or a valid 64-byte aligned state at any nonwrapping address with arbitrary initial bytes or corresponding provider-local default-secret pointers. All 192 output bytes of generateSecret_fromSeed at arbitrary valid nonwrapping addresses. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
                 observation="Return code and every final state byte. Successful caller-secret resets establish empty counts, stripe position zero, mode, seed, external address and block geometry. Nonzero seeded resets establish empty counts, inline key geometry, mode and seed. Default and zero-seeded resets establish empty counts, key geometry and the provider-local secret pointer. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
                 defaultSecretSha256=hashlib.sha256(providers[0][2]).hexdigest())
 
