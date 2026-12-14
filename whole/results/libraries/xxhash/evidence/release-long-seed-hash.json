@@ -35,5 +35,5 @@
     "release-direct-update3.json"
   ],
   "domain": "XXH128 and locally bound XXH3_128bits_withSeed with seed zero, any valid disjoint nonwrapping input of 241..PTRDIFF_MAX bytes, all input byte values.",
-  "result": "Equal complete 128-bit return. Both use the same initial lanes, consume all complete 16-stripe blocks with scrambling, process the remaining complete stripes, apply the same final overlapping stripe and merge the lanes using the same default key."
+  "result": "Equal complete 128-bit return. Both use the same initial lanes, consume all complete 16-stripe blocks with scrambling, process the remaining complete stripes, apply the same final overlapping stripe and merge the lanes using the same 192-byte key."
 }
