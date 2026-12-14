@@ -19,6 +19,15 @@ if sys.argv[2] in slice_groups:
     print((slice_root/tag/"excerpt").read_text())
     if (slice_root/"layout.txt").exists():
         print((slice_root/"layout.txt").read_text())
+    if tag=="encode14":
+        sibling=Path(__file__).resolve().parents[1]/"results/modules/zstd-encode15"
+        if (sibling/"boulder.json").is_file():
+            import hashlib
+            source=(sibling/"lib.rs").read_bytes()
+            assert hashlib.sha256(source).hexdigest()==json.loads((sibling/"boulder.json").read_text())["sourceSha256"]
+            declarations=source.decode().split('extern "C" {',1)[0]
+            print("Rust types from the accepted adjacent streaming module. Adapt declarations as needed; the pinned C excerpt defines the behavior.")
+            print(declarations)
     sys.exit(0)
 group=json.loads(Path(__file__).with_name("remaining.json").read_text())[sys.argv[2]]
 config=(src.parent/"build/lib/CMakeFiles/libzstd_shared.dir/flags.make").read_text()

@@ -45,7 +45,10 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
             if kind=="read" or write: return
         if canary is not None and kind=="read" and address==canary and size==8: return
         if kind=="read" and module.contains_addr(address): return
-        raise ValueError(f"unexpected {kind} at {address:x}")
+        # VEX can issue memory events on the infeasible fall-through after
+        # the final REP STOS iteration, before the manager prunes that state.
+        if s.solver.satisfiable():
+            raise ValueError(f"unexpected {kind} at {address:x}")
     for kind in ["read","write"]:
         state.inspect.b("mem_"+kind,when=angr.BP_BEFORE,action=lambda s,k=kind:memory(s,k))
     manager=p.factory.simgr(state,save_unconstrained=True)

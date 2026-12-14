@@ -73,6 +73,17 @@ if not options.zstd:
         results[name]=dict(allValueBits=128,bufferAddresses=[hex(0x60002000+i) for i in range(16)],
                            paths=cases,difference="unsat",bitFlipControl="sat")
 if not options.zstd and not options.canonical_only:
+    # Exact pinned sizes of the caller-owned host structs; check the entire
+    # footprint, including unused bytes, for arbitrary prior contents.
+    for bits,size in [(32,48),(64,88)]:
+        name=f"XXH{bits}_reset"
+        seed=claripy.BVS("reset_seed",bits,explicit_name=True)
+        state=claripy.BVS("initial_state",size*8,explicit_name=True)
+        address=0x60002000
+        pcs=check(name,[address,seed],signature="int f(void *, "+("unsigned int" if bits==32 else "unsigned long")+")",
+                  buffer=(address,state),width=32,write=True,include_write_return=True,inputs=[seed,state])
+        results[name]=dict(seedBits=bits,stateBytes=size,initialState="arbitrary",stateAddress=hex(address),
+                           compared="return code and every final state byte",paths=pcs,difference="unsat",bitFlipControl="sat")
     args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
     results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),
         allValueBits=256,difference="unsat",bitFlipControl="sat")

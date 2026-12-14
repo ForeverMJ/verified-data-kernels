@@ -337,6 +337,32 @@
       "difference": "unsat",
       "bitFlipControl": "sat"
     },
+    "XXH32_reset": {
+      "seedBits": 32,
+      "stateBytes": 48,
+      "initialState": "arbitrary",
+      "stateAddress": "0x60002000",
+      "compared": "return code and every final state byte",
+      "paths": [
+        1,
+        1
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64_reset": {
+      "seedBits": 64,
+      "stateBytes": 88,
+      "initialState": "arbitrary",
+      "stateAddress": "0x60002000",
+      "compared": "return code and every final state byte",
+      "paths": [
+        1,
+        1
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
     "XXH128_isEqual": {
       "paths": [
         1,

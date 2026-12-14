@@ -243,7 +243,7 @@ const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stri
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
 fs.mkdirSync(output)
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
-const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate"||campaignName==="zlib-encode")?900000:600000}))
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate"||campaignName==="zlib-encode"||campaignName==="zstd-encode14")?900000:600000}))
 record(join(output,"goal.yaml"),{L2:specs})
 const assignments=dispatch(await loadTasks(output),3)
 async function migrate({task,workerId,branch}:any){
