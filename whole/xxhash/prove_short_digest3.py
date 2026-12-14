@@ -1,5 +1,6 @@
 """Check short XXH3 digests in both ELFs for every byte value at each length."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -19,9 +20,14 @@ SECRET=0x60008003
 def check(providers,images,bits,n,seeded):
     fields=claripy.BVS("initial_state",576*8,explicit_name=True).chop(8)
     secret=claripy.BVS("external_secret",136*8,explicit_name=True)
-    for offset,width,value in ((512,4,n),(516,4,int(seeded)),(528,8,n),(536,8,9),
-                               (544,8,72),(568,8,SECRET)):
+    for offset,width,value in ((512,4,n),(516,4,int(seeded)),(528,8,n),(568,8,SECRET)):
         fields[offset:offset+width]=[claripy.BVV(b,8) for b in value.to_bytes(width,"little")]
+    # A valid caller-owned Rust slice is at most PTRDIFF_MAX bytes.
+    raw=claripy.BVS("secret_size",63,explicit_name=True).zero_extend(1)
+    size=claripy.If(raw.ULT(136),claripy.BVV(136,64),raw)
+    limit=size-64
+    fields[536:544]=claripy.LShR(limit,3).reversed.chop(8)
+    fields[544:552]=limit.reversed.chop(8)
     if not seeded:
         fields[552:560]=[claripy.BVV(0,8)]*8
     state=claripy.Concat(*fields)
@@ -46,12 +52,17 @@ def check(providers,images,bits,n,seeded):
             if pc in sites:
                 end,dst,src,width=sites[pc]
                 a,b=getattr(s.regs,dst),getattr(s.regs,src)
+                if a.concrete and b.concrete:
+                    return
+                a,b=(normalize(claripy.simplify(x)) for x in (a,b))
                 index=len(trace)
                 if traces:
                     # Independent multiplies may be scheduled in either order.
-                    for i,(w,c,d) in enumerate(traces[0]):
-                        if i in matched or w!=width:
-                            continue
+                    candidates=[(i,c,d) for i,(w,c,d) in enumerate(traces[0])
+                                if i not in matched and w==width]
+                    candidates.sort(key=lambda t: not ((a is t[1] and b is t[2]) or
+                                                       (a is t[2] and b is t[1])))
+                    for i,c,d in candidates:
                         different=claripy.And(claripy.Or(a!=c,b!=d),claripy.Or(a!=d,b!=c))
                         if not sat(different):
                             index=i
@@ -64,10 +75,11 @@ def check(providers,images,bits,n,seeded):
         for pc in sites.keys() | {end for end,_,_,_ in sites.values()}:
             checkpoints[pc]=lambda s,pc=pc:checkpoint(s,pc)
         replacements=[claripy.BVS(f"product_{i}_{w}",w,explicit_name=True)
-                      for i in range(12) for w in (64,128)]
+                      for i in range(32) for w in (64,128)]
         out=paths(image,f"XXH3_{bits}bits_digest",[STATE],signature="unsigned long f(void *)",
                   read_buffer=(STATE,state),extra_read_buffers=[(SECRET,secret)],inputs=[state,secret,*replacements],
-                  width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints)
+                  width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
+                  resolve_unique_addresses=True)
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
         returns.append(out[0][1])
         traces.append(trace)
@@ -91,7 +103,7 @@ def projects(images):
         # Disassemble only named hash-related function bodies to avoid decoding
         # embedded data as instructions. An unused checkpoint has no effect.
         symbols={(s.rebased_addr,s.size) for s in module.symbols if s.is_function and s.size
-                 and ("XXH3" in s.name or "short64" in s.name or "short128" in s.name)}
+                 and ("XXH3" in s.name or "short64" in s.name or "short128" in s.name or "mix16" in s.name or "mix32" in s.name)}
         for start,size in sorted(symbols):
             for ins in project.arch.capstone.disasm(project.loader.memory.load(start,size),start):
                 if ins.mnemonic=="mul" and len(ins.operands)==1:
@@ -107,15 +119,32 @@ def projects(images):
     return result
 
 
+def verify_lengths(task):
+    images,lengths=task
+    projs=projects(images)
+    return [check(projs,images,bits,n,seeded) for n in lengths
+            for bits in (64,128) for seeded in (False,True)]
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
+    cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--max-length",type=int,default=240)
     args=cli.parse_args()
+    if args.jobs<1 or not 0<=args.max_length<=240:
+        cli.error("jobs must be positive and max-length must be between 0 and 240")
     images=(args.original,args.candidate)
-    projs=projects(images)
-    cases=[check(projs,images,bits,n,seeded) for bits in (64,128) for n in range(17) for seeded in (False,True)]
+    workers=min(args.jobs,args.max_length+1)
+    tasks=[(images,range(i,args.max_length+1,workers)) for i in range(workers)]
+    if workers==1:
+        cases=verify_lengths(tasks[0])
+    else:
+        with ProcessPoolExecutor(workers) as pool:
+            cases=sorted((case for batch in pool.map(verify_lengths,tasks) for case in batch),
+                         key=lambda case:(case["length"],case["returnBits"],case["mode"]))
     args.report.write_text(json.dumps(dict(originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),cases=cases,
-        domain="Fixed aligned state address, unaligned 136-byte caller secret. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
+        domain="Fixed aligned state address, unaligned valid disjoint caller secret of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
         observation="Complete 64-bit return or both words of the 128-bit return."),indent=2)+"\n")

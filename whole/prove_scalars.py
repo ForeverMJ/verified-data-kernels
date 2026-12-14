@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=()):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -46,8 +46,15 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
             assert offset + size <= read_buffer[1].size()//8
             s.inspect.mem_read_address = read_buffer[0] + offset
             return
-        assert not s.solver.symbolic(addr), "symbolic pointer outside scalar contract"
-        address=s.solver.eval_one(addr)
+        if s.solver.symbolic(addr):
+            assert resolve_unique_addresses, "symbolic pointer outside scalar contract"
+            if not s.solver.satisfiable():
+                return
+            # eval_one rejects multiple possible targets under the current path.
+            address=s.solver.eval_one(addr)
+            setattr(s.inspect,"mem_"+kind+"_address",address)
+        else:
+            address=s.solver.eval_one(addr)
         if stack-65536 <= address and address+size <= stack+32: return
         if output_word is not None and output_word<=address and address+size<=output_word+4: return
         if buffer and buffer[0]<=address and address+size<=buffer[0]+buffer[1].size()//8:

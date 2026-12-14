@@ -15,198 +15,6 @@
       "pairedProducts": 2
     },
     {
-      "length": 1,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 1,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 2,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 2,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 3,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 3,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 4,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 4,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 5,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 5,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 6,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 6,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 7,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 7,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 8,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 8,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 9,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 9,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 10,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 10,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 11,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 11,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 12,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 12,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 13,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 13,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 14,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 14,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 15,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 15,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 16,
-      "mode": "external secret",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
-      "length": 16,
-      "mode": "seeded",
-      "returnBits": 64,
-      "pairedProducts": 2
-    },
-    {
       "length": 0,
       "mode": "external secret",
       "returnBits": 128,
@@ -221,6 +29,18 @@
     {
       "length": 1,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 1,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 1,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 4
     },
@@ -233,6 +53,18 @@
     {
       "length": 2,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 2,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 2,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 4
     },
@@ -245,6 +77,18 @@
     {
       "length": 3,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 3,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 3,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 4
     },
@@ -257,6 +101,18 @@
     {
       "length": 4,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 4,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 4,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 3
     },
@@ -269,6 +125,18 @@
     {
       "length": 5,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 5,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 5,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 3
     },
@@ -281,6 +149,18 @@
     {
       "length": 6,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 6,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 6,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 3
     },
@@ -293,6 +173,18 @@
     {
       "length": 7,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 7,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 7,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 3
     },
@@ -305,6 +197,18 @@
     {
       "length": 8,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 8,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 8,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 3
     },
@@ -317,6 +221,18 @@
     {
       "length": 9,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 9,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 9,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -329,6 +245,18 @@
     {
       "length": 10,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 10,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 10,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -341,6 +269,18 @@
     {
       "length": 11,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 11,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 11,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -353,6 +293,18 @@
     {
       "length": 12,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 12,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 12,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -365,6 +317,18 @@
     {
       "length": 13,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 13,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 13,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -377,6 +341,18 @@
     {
       "length": 14,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 14,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 14,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -389,6 +365,18 @@
     {
       "length": 15,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 15,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 15,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -401,6 +389,18 @@
     {
       "length": 16,
       "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 16,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 2
+    },
+    {
+      "length": 16,
+      "mode": "external secret",
       "returnBits": 128,
       "pairedProducts": 6
     },
@@ -409,8 +409,5384 @@
       "mode": "seeded",
       "returnBits": 128,
       "pairedProducts": 6
+    },
+    {
+      "length": 17,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 17,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 17,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 17,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 18,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 18,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 18,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 18,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 19,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 19,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 19,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 19,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 20,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 20,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 20,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 20,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 21,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 21,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 21,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 21,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 22,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 22,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 22,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 22,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 23,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 23,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 23,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 23,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 24,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 24,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 24,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 24,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 25,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 25,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 25,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 25,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 26,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 26,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 26,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 26,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 27,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 27,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 27,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 27,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 28,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 28,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 28,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 28,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 29,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 29,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 29,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 29,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 30,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 30,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 30,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 30,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 31,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 31,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 31,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 31,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 32,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 32,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 3
+    },
+    {
+      "length": 32,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 6
+    },
+    {
+      "length": 32,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 7
+    },
+    {
+      "length": 33,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 33,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 33,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 33,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 34,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 34,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 34,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 34,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 35,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 35,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 35,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 35,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 36,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 36,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 36,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 36,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 37,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 37,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 37,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 37,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 38,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 38,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 38,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 38,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 39,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 39,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 39,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 39,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 40,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 40,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 40,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 40,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 41,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 41,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 41,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 41,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 42,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 42,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 42,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 42,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 43,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 43,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 43,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 43,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 44,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 44,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 44,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 44,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 45,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 45,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 45,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 45,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 46,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 46,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 46,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 46,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 47,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 47,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 47,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 47,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 48,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 48,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 48,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 48,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 49,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 49,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 49,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 49,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 50,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 50,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 50,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 50,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 51,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 51,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 51,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 51,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 52,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 52,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 52,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 52,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 53,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 53,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 53,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 53,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 54,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 54,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 54,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 54,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 55,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 55,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 55,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 55,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 56,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 56,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 56,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 56,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 57,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 57,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 57,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 57,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 58,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 58,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 58,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 58,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 59,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 59,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 59,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 59,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 60,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 60,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 60,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 60,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 61,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 61,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 61,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 61,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 62,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 62,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 62,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 62,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 63,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 63,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 63,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 63,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 64,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 64,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 5
+    },
+    {
+      "length": 64,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 8
+    },
+    {
+      "length": 64,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 9
+    },
+    {
+      "length": 65,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 65,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 65,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 65,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 66,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 66,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 66,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 66,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 67,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 67,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 67,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 67,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 68,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 68,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 68,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 68,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 69,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 69,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 69,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 69,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 70,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 70,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 70,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 70,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 71,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 71,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 71,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 71,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 72,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 72,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 72,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 72,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 73,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 73,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 73,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 73,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 74,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 74,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 74,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 74,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 75,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 75,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 75,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 75,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 76,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 76,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 76,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 76,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 77,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 77,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 77,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 77,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 78,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 78,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 78,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 78,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 79,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 79,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 79,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 79,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 80,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 80,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 80,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 80,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 81,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 81,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 81,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 81,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 82,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 82,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 82,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 82,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 83,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 83,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 83,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 83,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 84,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 84,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 84,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 84,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 85,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 85,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 85,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 85,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 86,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 86,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 86,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 86,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 87,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 87,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 87,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 87,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 88,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 88,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 88,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 88,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 89,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 89,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 89,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 89,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 90,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 90,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 90,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 90,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 91,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 91,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 91,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 91,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 92,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 92,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 92,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 92,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 93,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 93,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 93,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 93,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 94,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 94,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 94,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 94,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 95,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 95,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 95,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 95,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 96,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 96,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 7
+    },
+    {
+      "length": 96,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 10
+    },
+    {
+      "length": 96,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 11
+    },
+    {
+      "length": 97,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 97,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 97,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 97,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 98,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 98,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 98,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 98,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 99,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 99,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 99,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 99,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 100,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 100,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 100,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 100,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 101,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 101,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 101,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 101,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 102,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 102,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 102,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 102,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 103,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 103,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 103,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 103,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 104,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 104,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 104,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 104,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 105,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 105,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 105,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 105,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 106,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 106,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 106,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 106,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 107,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 107,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 107,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 107,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 108,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 108,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 108,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 108,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 109,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 109,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 109,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 109,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 110,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 110,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 110,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 110,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 111,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 111,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 111,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 111,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 112,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 112,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 112,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 112,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 113,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 113,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 113,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 113,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 114,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 114,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 114,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 114,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 115,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 115,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 115,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 115,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 116,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 116,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 116,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 116,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 117,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 117,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 117,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 117,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 118,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 118,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 118,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 118,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 119,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 119,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 119,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 119,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 120,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 120,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 120,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 120,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 121,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 121,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 121,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 121,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 122,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 122,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 122,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 122,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 123,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 123,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 123,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 123,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 124,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 124,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 124,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 124,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 125,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 125,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 125,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 125,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 126,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 126,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 126,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 126,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 127,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 127,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 127,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 127,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 128,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 128,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 9
+    },
+    {
+      "length": 128,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 12
+    },
+    {
+      "length": 128,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 13
+    },
+    {
+      "length": 129,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 129,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 129,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 129,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 130,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 130,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 130,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 130,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 131,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 131,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 131,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 131,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 132,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 132,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 132,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 132,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 133,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 133,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 133,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 133,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 134,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 134,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 134,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 134,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 135,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 135,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 135,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 135,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 136,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 136,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 136,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 136,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 137,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 137,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 137,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 137,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 138,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 138,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 138,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 138,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 139,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 139,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 139,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 139,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 140,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 140,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 140,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 140,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 141,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 141,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 141,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 141,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 142,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 142,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 142,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 142,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 143,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 143,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 11
+    },
+    {
+      "length": 143,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 143,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 144,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 144,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 144,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 144,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 145,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 145,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 145,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 145,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 146,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 146,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 146,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 146,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 147,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 147,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 147,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 147,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 148,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 148,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 148,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 148,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 149,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 149,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 149,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 149,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 150,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 150,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 150,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 150,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 151,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 151,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 151,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 151,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 152,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 152,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 152,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 152,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 153,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 153,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 153,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 153,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 154,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 154,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 154,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 154,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 155,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 155,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 155,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 155,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 156,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 156,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 156,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 156,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 157,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 157,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 157,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 157,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 158,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 158,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 158,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 158,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 159,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 159,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 12
+    },
+    {
+      "length": 159,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 16
+    },
+    {
+      "length": 159,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 17
+    },
+    {
+      "length": 160,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 160,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 160,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 160,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 161,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 161,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 161,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 161,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 162,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 162,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 162,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 162,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 163,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 163,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 163,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 163,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 164,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 164,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 164,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 164,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 165,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 165,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 165,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 165,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 166,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 166,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 166,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 166,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 167,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 167,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 167,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 167,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 168,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 168,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 168,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 168,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 169,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 169,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 169,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 169,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 170,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 170,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 170,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 170,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 171,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 171,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 171,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 171,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 172,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 172,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 172,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 172,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 173,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 173,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 173,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 173,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 174,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 174,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 174,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 174,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 175,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 175,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 13
+    },
+    {
+      "length": 175,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 175,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 176,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 176,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 176,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 176,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 177,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 177,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 177,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 177,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 178,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 178,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 178,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 178,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 179,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 179,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 179,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 179,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 180,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 180,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 180,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 180,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 181,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 181,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 181,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 181,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 182,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 182,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 182,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 182,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 183,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 183,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 183,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 183,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 184,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 184,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 184,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 184,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 185,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 185,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 185,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 185,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 186,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 186,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 186,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 186,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 187,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 187,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 187,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 187,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 188,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 188,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 188,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 188,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 189,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 189,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 189,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 189,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 190,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 190,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 190,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 190,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 191,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 191,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 14
+    },
+    {
+      "length": 191,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 18
+    },
+    {
+      "length": 191,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 19
+    },
+    {
+      "length": 192,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 192,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 192,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 192,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 193,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 193,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 193,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 193,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 194,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 194,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 194,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 194,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 195,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 195,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 195,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 195,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 196,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 196,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 196,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 196,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 197,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 197,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 197,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 197,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 198,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 198,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 198,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 198,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 199,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 199,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 199,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 199,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 200,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 200,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 200,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 200,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 201,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 201,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 201,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 201,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 202,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 202,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 202,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 202,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 203,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 203,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 203,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 203,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 204,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 204,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 204,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 204,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 205,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 205,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 205,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 205,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 206,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 206,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 206,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 206,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 207,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 207,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 15
+    },
+    {
+      "length": 207,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 207,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 208,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 208,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 208,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 208,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 209,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 209,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 209,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 209,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 210,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 210,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 210,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 210,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 211,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 211,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 211,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 211,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 212,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 212,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 212,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 212,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 213,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 213,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 213,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 213,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 214,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 214,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 214,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 214,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 215,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 215,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 215,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 215,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 216,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 216,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 216,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 216,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 217,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 217,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 217,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 217,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 218,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 218,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 218,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 218,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 219,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 219,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 219,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 219,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 220,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 220,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 220,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 220,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 221,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 221,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 221,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 221,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 222,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 222,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 222,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 222,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 223,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 223,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 16
+    },
+    {
+      "length": 223,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 20
+    },
+    {
+      "length": 223,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 21
+    },
+    {
+      "length": 224,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 224,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 224,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 224,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 225,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 225,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 225,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 225,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 226,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 226,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 226,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 226,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 227,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 227,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 227,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 227,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 228,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 228,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 228,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 228,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 229,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 229,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 229,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 229,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 230,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 230,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 230,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 230,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 231,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 231,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 231,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 231,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 232,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 232,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 232,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 232,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 233,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 233,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 233,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 233,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 234,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 234,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 234,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 234,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 235,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 235,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 235,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 235,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 236,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 236,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 236,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 236,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 237,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 237,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 237,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 237,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 238,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 238,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 238,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 238,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 239,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 239,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 17
+    },
+    {
+      "length": 239,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 239,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
+    },
+    {
+      "length": 240,
+      "mode": "external secret",
+      "returnBits": 64,
+      "pairedProducts": 18
+    },
+    {
+      "length": 240,
+      "mode": "seeded",
+      "returnBits": 64,
+      "pairedProducts": 18
+    },
+    {
+      "length": 240,
+      "mode": "external secret",
+      "returnBits": 128,
+      "pairedProducts": 22
+    },
+    {
+      "length": 240,
+      "mode": "seeded",
+      "returnBits": 128,
+      "pairedProducts": 23
     }
   ],
-  "domain": "Fixed aligned state address, unaligned 136-byte caller secret. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
+  "domain": "Fixed aligned state address, unaligned valid disjoint caller secret of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
   "observation": "Complete 64-bit return or both words of the 128-bit return."
 }
