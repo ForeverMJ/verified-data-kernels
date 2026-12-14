@@ -9,6 +9,7 @@ import angr
 import claripy
 import inline_copy3
 from direct_input3 import DirectInput
+from prove_reset3 import default_secret
 from prove_crossing3 import BufferCopy, STATE, SOURCE, DIGEST, paths, sat, load, normalize
 
 BUF=STATE+256
@@ -27,7 +28,7 @@ def equal(s,*conditions):
     assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
 
 
-def transition(images,bits,position,external,distance=None,residue=None,direct=False,empty=False):
+def transition(images,bits,position,external,distance=None,residue=None,direct=False,empty=False,local_default=False):
     used=claripy.BVS("used_minus_one",8,explicit_name=True).zero_extend(56)+1
     tail=claripy.BVS("tail_minus_one",8,explicit_name=True).zero_extend(56)+1
     space=256-used
@@ -112,10 +113,16 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
         s.regs.cc_dep1=claripy.BVS("inline_flags",64)
 
     results=[]
+    key_bytes=[]
     before_scramble=[]
     lanes=[claripy.BVS(f"pre_mix_{i}",64,explicit_name=True) for i in range(8)]
     for side,image in enumerate(images):
         project,hook=load(image,BoundCopy)
+        if local_default:
+            assert not external and distance is None
+            address, contents = default_secret(project, bool(side))
+            key_bytes.append(contents)
+            state = claripy.Concat(*fields[:568], claripy.BVV(address,64).reversed)
         base=project.loader.main_object.mapped_base
         allowed=[]
         if side==0:
@@ -123,7 +130,7 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
                 project.hook(base+start,lambda s,first=first:inline(s,first),length=end-start)
                 allowed.append(base+start)
         if direct:
-            allowed.append(segment.install(project,side==1))
+            allowed.append(segment.install(project,side==1,address if local_default else None))
         incoming=[]
         def capture(s):
             if incoming:
@@ -156,7 +163,12 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
                                   result.get_bytes(540,40)!=state.get_bytes(536,40),
                                   result.get_bytes(524,8).reversed!=next_pos,
                                   result.get_bytes(532,8).reversed!=state.get_bytes(528,8).reversed+length))
+        if local_default:
+            # The final field was checked against this ELF's exact initial pointer above.
+            result = claripy.Concat(result.get_bytes(0,572), claripy.BVV(0,64))
         results.append(result)
+    if local_default:
+        assert key_bytes[0] == key_bytes[1]
     if direct:
         segment.compare_incoming()
     for a,b in zip(*before_scramble):

@@ -1,0 +1,686 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "cases": [
+    {
+      "bits": 64,
+      "stripePosition": 0,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 0,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 0,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 1,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 1,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 1,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 2,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 2,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 2,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 3,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 3,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 3,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 4,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 4,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 4,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 5,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 5,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 5,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 6,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 6,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 6,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 7,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 7,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 7,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 8,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 8,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 8,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 9,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 9,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 9,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 10,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 10,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 10,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 11,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 11,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 11,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 12,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 12,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 12,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 13,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 13,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 13,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 14,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 14,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 14,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 15,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 64,
+      "stripePosition": 15,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 64,
+      "stripePosition": 15,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 0,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 0,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 0,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 1,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 1,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 1,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 2,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 2,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 2,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 3,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 3,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 3,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 4,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 4,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 4,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 5,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 5,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 5,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 6,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 6,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 6,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 7,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 7,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 7,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 8,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 8,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 8,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 9,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 9,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 9,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 10,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 10,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 10,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 11,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 11,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 11,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 12,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 12,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 12,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 13,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 13,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 13,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 14,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 14,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 14,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 15,
+      "direct": false,
+      "empty": false,
+      "initialFillScramble": true
+    },
+    {
+      "bits": 128,
+      "stripePosition": 15,
+      "direct": true,
+      "empty": true,
+      "initialFillScramble": false
+    },
+    {
+      "bits": 128,
+      "stripePosition": 15,
+      "direct": true,
+      "empty": false,
+      "initialFillScramble": true
+    }
+  ],
+  "domain": "Two pinned AMD64 ELFs with byte-identical readonly default secrets at their own addresses. State at 0x60002000. Every valid update that overflows the buffer, up to PTRDIFF_MAX.",
+  "prerequisites": [
+    "release-direct-update3.json",
+    "release-buffer3.json"
+  ],
+  "observation": "Both public updates preserve each ELF's exact secret pointer, agree on every other state byte and return success. Each applied batch checks the local key address."
+}

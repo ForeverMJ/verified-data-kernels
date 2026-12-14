@@ -20,7 +20,8 @@ class DirectInput:
         self.result_pos=claripy.If(raw.ULT(self.block),raw,claripy.BVV(0,64))
         self.incoming=[]
 
-    def install(self,project,rust):
+    def install(self,project,rust,local_key=None):
+        key = self.key if local_key is None else local_key
         base=project.loader.main_object.mapped_base
         start,end=(0x1643b,0x16440) if rust else (0x291e,0x2cb9)
         if rust:
@@ -35,10 +36,10 @@ class DirectInput:
             conditions=[word(slot)==self.position,self.position.ULT(self.block),(acc&15)==0]
             if rust:
                 conditions.extend([r.rdi==acc,r.rsi==slot,r.rdx==self.block,r.rcx==self.source,
-                                   r.r8==self.stripe_bytes,r.r9==self.key,word(stack)==self.size])
+                                   r.r8==self.stripe_bytes,r.r9==key,word(stack)==self.size])
             else:
                 conditions.extend([r.rbx==STATE,r.r8==STATE+256,r.r11==self.source,r.r15==self.end,
-                                   r.rbp==self.key,word(STATE+536)==self.block,word(STATE+544)==self.size-64])
+                                   r.rbp==key,word(STATE+536)==self.block,word(STATE+544)==self.size-64])
             assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
             self.incoming.append(s.memory.load(acc,64))
             s.memory.store(acc,self.result,size=64)

@@ -1,0 +1,2042 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "domain": "Linux AMD64, state at 0x60002000 with each pinned ELF\u2019s immutable 192-byte default key. Every total length 241..UINT64_MAX, buffer occupancy 0..256 and legal stripe position. Arbitrary state bytes outside the specified fields.",
+  "observation": "Read-only state and equal full digest return. Standard disjoint memcpy contract; each fortified copy must fit its destination capacity.",
+  "cases": [
+    {
+      "bufferedMin": 0,
+      "bufferedMax": 0,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 0,
+      "bufferedMax": 0,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 1,
+      "bufferedMax": 1,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 1,
+      "bufferedMax": 1,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 2,
+      "bufferedMax": 2,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 2,
+      "bufferedMax": 2,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 3,
+      "bufferedMax": 3,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 3,
+      "bufferedMax": 3,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 4,
+      "bufferedMax": 4,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 4,
+      "bufferedMax": 4,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 5,
+      "bufferedMax": 5,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 5,
+      "bufferedMax": 5,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 6,
+      "bufferedMax": 6,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 6,
+      "bufferedMax": 6,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 7,
+      "bufferedMax": 7,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 7,
+      "bufferedMax": 7,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 8,
+      "bufferedMax": 8,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 8,
+      "bufferedMax": 8,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 9,
+      "bufferedMax": 9,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 9,
+      "bufferedMax": 9,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 10,
+      "bufferedMax": 10,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 10,
+      "bufferedMax": 10,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 11,
+      "bufferedMax": 11,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 11,
+      "bufferedMax": 11,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 12,
+      "bufferedMax": 12,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 12,
+      "bufferedMax": 12,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 13,
+      "bufferedMax": 13,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 13,
+      "bufferedMax": 13,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 14,
+      "bufferedMax": 14,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 14,
+      "bufferedMax": 14,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 15,
+      "bufferedMax": 15,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 15,
+      "bufferedMax": 15,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 16,
+      "bufferedMax": 16,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 16,
+      "bufferedMax": 16,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 17,
+      "bufferedMax": 17,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 17,
+      "bufferedMax": 17,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 18,
+      "bufferedMax": 18,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 18,
+      "bufferedMax": 18,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 19,
+      "bufferedMax": 19,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 19,
+      "bufferedMax": 19,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 20,
+      "bufferedMax": 20,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 20,
+      "bufferedMax": 20,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 21,
+      "bufferedMax": 21,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 21,
+      "bufferedMax": 21,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 22,
+      "bufferedMax": 22,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 22,
+      "bufferedMax": 22,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 23,
+      "bufferedMax": 23,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 23,
+      "bufferedMax": 23,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 24,
+      "bufferedMax": 24,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 24,
+      "bufferedMax": 24,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 25,
+      "bufferedMax": 25,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 25,
+      "bufferedMax": 25,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 26,
+      "bufferedMax": 26,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 26,
+      "bufferedMax": 26,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 27,
+      "bufferedMax": 27,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 27,
+      "bufferedMax": 27,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 28,
+      "bufferedMax": 28,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 28,
+      "bufferedMax": 28,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 29,
+      "bufferedMax": 29,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 29,
+      "bufferedMax": 29,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 30,
+      "bufferedMax": 30,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 30,
+      "bufferedMax": 30,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 31,
+      "bufferedMax": 31,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 31,
+      "bufferedMax": 31,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 32,
+      "bufferedMax": 32,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 32,
+      "bufferedMax": 32,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 33,
+      "bufferedMax": 33,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 33,
+      "bufferedMax": 33,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 34,
+      "bufferedMax": 34,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 34,
+      "bufferedMax": 34,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 35,
+      "bufferedMax": 35,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 35,
+      "bufferedMax": 35,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 36,
+      "bufferedMax": 36,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 36,
+      "bufferedMax": 36,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 37,
+      "bufferedMax": 37,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 37,
+      "bufferedMax": 37,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 38,
+      "bufferedMax": 38,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 38,
+      "bufferedMax": 38,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 39,
+      "bufferedMax": 39,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 39,
+      "bufferedMax": 39,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 40,
+      "bufferedMax": 40,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 40,
+      "bufferedMax": 40,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 41,
+      "bufferedMax": 41,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 41,
+      "bufferedMax": 41,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 42,
+      "bufferedMax": 42,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 42,
+      "bufferedMax": 42,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 43,
+      "bufferedMax": 43,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 43,
+      "bufferedMax": 43,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 44,
+      "bufferedMax": 44,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 44,
+      "bufferedMax": 44,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 45,
+      "bufferedMax": 45,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 45,
+      "bufferedMax": 45,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 46,
+      "bufferedMax": 46,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 46,
+      "bufferedMax": 46,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 47,
+      "bufferedMax": 47,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 47,
+      "bufferedMax": 47,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 48,
+      "bufferedMax": 48,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 48,
+      "bufferedMax": 48,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 49,
+      "bufferedMax": 49,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 49,
+      "bufferedMax": 49,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 50,
+      "bufferedMax": 50,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 50,
+      "bufferedMax": 50,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 51,
+      "bufferedMax": 51,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 51,
+      "bufferedMax": 51,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 52,
+      "bufferedMax": 52,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 52,
+      "bufferedMax": 52,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 53,
+      "bufferedMax": 53,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 53,
+      "bufferedMax": 53,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 54,
+      "bufferedMax": 54,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 54,
+      "bufferedMax": 54,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 55,
+      "bufferedMax": 55,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 55,
+      "bufferedMax": 55,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 56,
+      "bufferedMax": 56,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 56,
+      "bufferedMax": 56,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 57,
+      "bufferedMax": 57,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 57,
+      "bufferedMax": 57,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 58,
+      "bufferedMax": 58,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 58,
+      "bufferedMax": 58,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 59,
+      "bufferedMax": 59,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 59,
+      "bufferedMax": 59,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 60,
+      "bufferedMax": 60,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 60,
+      "bufferedMax": 60,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 61,
+      "bufferedMax": 61,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 61,
+      "bufferedMax": 61,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 62,
+      "bufferedMax": 62,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 62,
+      "bufferedMax": 62,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 63,
+      "bufferedMax": 63,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 63,
+      "bufferedMax": 63,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 64,
+      "bufferedMax": 64,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 64,
+      "bufferedMax": 64,
+      "stripePosition": "all",
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 13,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 14,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 13,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 14,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 65,
+      "bufferedMax": 128,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 13,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 14,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 13,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 14,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 129,
+      "bufferedMax": 192,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 13,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 14,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 64,
+      "pairedProducts": 6,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 0,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 1,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 2,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 3,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 4,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 5,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 6,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 7,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 8,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 9,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 10,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 11,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 12,
+      "scrambled": false,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 13,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 14,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    },
+    {
+      "bufferedMin": 193,
+      "bufferedMax": 256,
+      "stripePosition": 15,
+      "scrambled": true,
+      "returnBits": 128,
+      "pairedProducts": 12,
+      "secretStorage": "ELF default"
+    }
+  ]
+}

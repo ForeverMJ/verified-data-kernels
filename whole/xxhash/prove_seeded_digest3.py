@@ -10,9 +10,9 @@ from prove_update_loop import DIGEST
 
 
 def partition(task):
-    images, lengths = task
+    images, lengths, default = task
     providers = projects(images)
-    return [check(providers, images, bits, length, seeded=True, inline_secret=True)
+    return [check(providers, images, bits, length, seeded=not default, inline_secret=not default, local_default=default)
             for length in lengths for bits in (64, 128)]
 
 
@@ -21,6 +21,7 @@ if __name__ == "__main__":
     for name in ("original", "candidate", "report"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--default-secret", action="store_true")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("jobs must be positive")
@@ -30,9 +31,11 @@ if __name__ == "__main__":
     workers = min(args.jobs, 241)
     with ProcessPoolExecutor(workers) as pool:
         cases = [case for batch in pool.map(partition,
-                 [(images, range(i, 241, workers)) for i in range(workers)]) for case in batch]
+                 [(images, range(i, 241, workers), args.default_secret) for i in range(workers)]) for case in batch]
     cases.sort(key=lambda case: (case["length"], case["returnBits"]))
     args.report.write_text(json.dumps(dict(sha256=DIGEST, cases=cases,
-        domain="Seeded state at 0x60002000 with null extSecret and 192-byte inline key. "
-               "Every length 0..240, arbitrary seed, message bytes and inline key bytes.",
+        domain=("Default state with each ELF’s own 192-byte key and a zero seed. Every length 0..240, "
+                "all message bytes at the recorded state address 0x60002000." if args.default_secret else
+                "Seeded state at 0x60002000 with null extSecret and 192-byte inline key. "
+               "Every length 0..240, arbitrary seed, message bytes and inline key bytes."),
         observation="Complete 64-bit and 128-bit returns, with local ELF binding."), indent=2) + "\n")

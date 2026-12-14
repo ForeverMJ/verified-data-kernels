@@ -81,25 +81,26 @@ def setup(images):
     return providers,hooks,total
 
 
-def compare_long(providers,images,bits,state,regions,hooks,windows,crossing):
+def compare_long(providers,images,bits,state,regions,hooks,windows,crossing,local_default=False):
     scramble=Scramble(providers,images,bits) if crossing else None
     inputs=[window[1] for window in windows]
     if scramble:
         inputs.extend(lane for stage in scramble.lanes for lane in stage)
     products=compare_digest(providers,images,bits,state,regions,hooks,
                             extra_stops=scramble.stops if scramble else None,
-                            extra_inputs=inputs,read_windows=windows)
+                            extra_inputs=inputs,read_windows=windows,local_default=local_default)
     if scramble:
         scramble.verify()
     return products
 
 
 def verify_partition(task):
-    images,counts=task
+    images,counts,*mode=task
+    default=bool(mode and mode[0])
     providers,hooks,total=setup(images)
     results=[]
     for count in counts:
-        for external in (False,True):
+        for external in ((False,) if default else (False,True)):
             size=136 if external else 192
             per_block=(size-64)//8
             # Above 64 bytes the two release binaries consume k full stripes
@@ -128,11 +129,15 @@ def verify_partition(task):
                 for bits in (64,128):
                     crossing=position is not None and position+(count-1)//64>=per_block
                     windows=[(*window,STATE,576)] if window else []
-                    products=compare_long(providers,images,bits,state,regions,hooks,windows,crossing)
+                    products=compare_long(providers,images,bits,state,regions,hooks,windows,crossing,local_default=default)
                     results.append(dict(bufferedMin=count,bufferedMax=count+63 if window else count,
                                         stripePosition="all" if position is None else position,
                                         scrambled=crossing,returnBits=bits,
                                         externalSecret=external,pairedProducts=products))
+    if default:
+        for case in results:
+            del case["externalSecret"]
+            case["secretStorage"] = "ELF default"
     return results
 
 
@@ -141,19 +146,20 @@ if __name__=="__main__":
     for key in ("original","candidate","report"):
         cli.add_argument(key,type=Path)
     cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--default-secret",action="store_true")
     args=cli.parse_args()
     if args.jobs<1:
         cli.error("jobs must be positive")
     images=(args.original,args.candidate)
     counts=[*range(65),65,129,193]
     workers=min(args.jobs,len(counts))
-    tasks=[(images,counts[i::workers]) for i in range(workers)]
+    tasks=[(images,counts[i::workers],args.default_secret) for i in range(workers)]
     with ProcessPoolExecutor(workers) as pool:
         cases=sorted((case for batch in pool.map(verify_partition,tasks) for case in batch),
-                     key=lambda c:(c["bufferedMin"],c["externalSecret"],c["returnBits"]))
+                     key=lambda c:(c["bufferedMin"],c.get("externalSecret",False),c["returnBits"]))
     args.report.write_text(json.dumps(dict(
         originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),
-        domain="Linux AMD64, aligned state at 0x60002000, totalLen anywhere in 241..UINT64_MAX. Each buffer occupancy 0..256, stripe positions listed per case, all buffer and accumulator bytes. Arbitrary 192-byte inline secret or 136-byte external secret at 0x60008003.",
+        domain=("Linux AMD64, state at 0x60002000 with each pinned ELF’s immutable 192-byte default key. Every total length 241..UINT64_MAX, buffer occupancy 0..256 and legal stripe position. Arbitrary state bytes outside the specified fields." if args.default_secret else "Linux AMD64, aligned state at 0x60002000, totalLen anywhere in 241..UINT64_MAX. Each buffer occupancy 0..256, stripe positions listed per case, all buffer and accumulator bytes. Arbitrary 192-byte inline secret or 136-byte external secret at 0x60008003."),
         observation="Read-only state and equal full digest return. Standard disjoint memcpy contract; each fortified copy must fit its destination capacity.",
         cases=cases),indent=2)+"\n")
