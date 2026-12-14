@@ -61,8 +61,7 @@ class Scramble:
                 assert not sat(normalize(claripy.simplify(a))!=normalize(claripy.simplify(b)))
 
 
-def verify_partition(task):
-    images,counts=task
+def setup(images):
     for image,side in zip(images,("c","rust")):
         assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
     providers=projects(images,("merge3","long64","long128"))
@@ -79,6 +78,25 @@ def verify_partition(task):
                 hooks[image].add(addr)
     total=claripy.BVS("total",64,explicit_name=True)
     total=claripy.If(total.UGT(240),total,claripy.BVV(241,64))
+    return providers,hooks,total
+
+
+def compare_long(providers,images,bits,state,regions,hooks,windows,crossing):
+    scramble=Scramble(providers,images,bits) if crossing else None
+    inputs=[window[1] for window in windows]
+    if scramble:
+        inputs.extend(lane for stage in scramble.lanes for lane in stage)
+    products=compare_digest(providers,images,bits,state,regions,hooks,
+                            extra_stops=scramble.stops if scramble else None,
+                            extra_inputs=inputs,read_windows=windows)
+    if scramble:
+        scramble.verify()
+    return products
+
+
+def verify_partition(task):
+    images,counts=task
+    providers,hooks,total=setup(images)
     results=[]
     for count in counts:
         for external in (False,True):
@@ -108,18 +126,12 @@ def verify_partition(task):
                 state=claripy.Concat(*fields)
                 regions=[(SECRET,claripy.BVS("caller_secret",size*8,explicit_name=True))] if external else []
                 for bits in (64,128):
-                    scramble=Scramble(providers,images,bits) if position is not None and position+(count-1)//64>=per_block else None
-                    inputs=[window[1]] if window else []
-                    if scramble:
-                        inputs.extend(lane for stage in scramble.lanes for lane in stage)
-                    products=compare_digest(providers,images,bits,state,regions,hooks,
-                                            extra_stops=scramble.stops if scramble else None,
-                                            extra_inputs=inputs,read_window=window)
-                    if scramble:
-                        scramble.verify()
+                    crossing=position is not None and position+(count-1)//64>=per_block
+                    windows=[(*window,STATE,576)] if window else []
+                    products=compare_long(providers,images,bits,state,regions,hooks,windows,crossing)
                     results.append(dict(bufferedMin=count,bufferedMax=count+63 if window else count,
                                         stripePosition="all" if position is None else position,
-                                        scrambled=bool(scramble),returnBits=bits,
+                                        scrambled=crossing,returnBits=bits,
                                         externalSecret=external,pairedProducts=products))
     return results
 

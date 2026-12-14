@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_window=None):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=()):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -40,20 +40,30 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         addr=getattr(s.inspect,"mem_"+kind+"_address")
         length=getattr(s.inspect,"mem_"+kind+"_length")
         size=length if isinstance(length,int) else s.solver.eval_one(length)
-        if symbolic_read_window is not None and kind=="read" and s.solver.symbolic(addr):
-            window,contents=symbolic_read_window
-            offsets=s.solver.eval_upto(addr-window,2)
-            if len(offsets)==1 and offsets[0]+size<=contents.size()//8:
-                # Model a read-only subrange of the caller state. Independent
-                # contents overapproximate any overlap with concrete reads.
-                start,data=read_buffer
-                assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
-                    addr.ULT(start),addr.UGT(start+data.size()//8-size))])
-                value=contents.get_bytes(offsets[0],size)
-                endness=s.inspect.mem_read_endness
-                assert endness in ("Iend_LE","Iend_BE")
-                s.inspect.mem_read_expr=value.reversed if endness=="Iend_LE" else value
-                return
+        if symbolic_read_windows and kind=="read" and s.solver.symbolic(addr):
+            # Select each byte in the same order for scalar and vector loads.
+            # Known overlaps between symbolic windows must share their bytes.
+            pieces=[None]*size
+            mask=(1<<addr.size())-1
+            for window,contents,start,length in symbolic_read_windows:
+                offsets=s.solver.eval_upto(addr-window,2)
+                if len(offsets)!=1:
+                    continue
+                supplied=False
+                for i in range(size):
+                    offset=(offsets[0]+i)&mask
+                    if pieces[i] is None and offset<contents.size()//8:
+                        pieces[i]=contents.get_byte(offset)
+                        supplied=True
+                if supplied:
+                    assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
+                        addr.ULT(start),addr.UGT(start+length-size))])
+                if all(piece is not None for piece in pieces):
+                    value=claripy.Concat(*pieces) if size>1 else pieces[0]
+                    endness=s.inspect.mem_read_endness
+                    assert endness in ("Iend_LE","Iend_BE")
+                    s.inspect.mem_read_expr=value.reversed if endness=="Iend_LE" else value
+                    return
         if read_base is not None and s.solver.symbolic(addr):
             assert kind == "read" and read_buffer is not None
             offset = s.solver.eval_one(addr - read_base)

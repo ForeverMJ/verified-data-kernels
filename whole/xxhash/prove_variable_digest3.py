@@ -1,0 +1,81 @@
+"""Prove long XXH3 digests with an arbitrary valid external secret size."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+
+import claripy
+
+from prove_long_digest3 import SECRET, STATE, compare_long, setup
+
+
+def verify_partition(task):
+    images,layouts=task
+    providers,hooks,total=setup(images)
+    results=[]
+    for count,distance,residue in layouts:
+        # size = 64 + 8*per_block + remainder is a bijection between
+        # legal (block count, remainder) pairs and sizes 136..PTRDIFF_MAX.
+        raw=claripy.BVS("block_count",60,explicit_name=True).zero_extend(4)
+        largest=((1<<63)-1-64)//8
+        per_block=claripy.If(claripy.Or(raw.ULT(9),raw.UGT(largest)),claripy.BVV(9,64),raw)
+        remainder=(claripy.BVS("secret_size_mod8",3,explicit_name=True).zero_extend(61)
+                   if residue is None else claripy.BVV(residue,64))
+        size=(per_block<<3)+64+remainder
+        k=max(0,(count-1)//64)
+        # Distance zero groups all positions with at least k+1 stripes
+        # remaining. Positive distances cross the block on that stripe.
+        pos=per_block-distance
+        if distance==0:
+            rawpos=claripy.BVS("stripe_pos",64,explicit_name=True)
+            pos=claripy.If(rawpos.ULT(per_block-k),rawpos,claripy.BVV(0,64))
+        used=claripy.BVV(count,32)
+        if count>64:
+            used=used+claripy.BVS("offset",6,explicit_name=True).zero_extend(26)
+        fields=claripy.BVS("initial_state",576*8,explicit_name=True).chop(8)
+        for offset,word in ((512,used),(520,pos),(528,total),(536,per_block),
+                            (544,size-64),(568,claripy.BVV(SECRET,64))):
+            fields[offset:offset+word.size()//8]=word.reversed.chop(8)
+        state=claripy.Concat(*fields)
+        regions=[(SECRET,claripy.BVS("key_head",136*8,explicit_name=True))]
+        windows=[(SECRET+size-80,claripy.BVS("key_tail",80*8,explicit_name=True),SECRET,size),
+                 (SECRET+pos*8,claripy.BVS("active_key",80*8,explicit_name=True),SECRET,size)]
+        if count>64:
+            windows.append((STATE+256+used.zero_extend(32)-64,claripy.BVS("last",512,explicit_name=True),STATE,576))
+        for bits in (64,128):
+            products=compare_long(providers,images,bits,state,regions,hooks,windows,distance!=0)
+            results.append(dict(bufferedMin=count,bufferedMax=count+63 if count>64 else count,
+                                secretLengthMod8=residue,scrambleOnStripe=distance or None,returnBits=bits,pairedProducts=products))
+    return results
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    for key in ("original","candidate","report"):
+        parser.add_argument(key,type=Path)
+    parser.add_argument("--jobs",type=int,default=1)
+    args=parser.parse_args()
+    if args.jobs<1:
+        parser.error("jobs must be positive")
+    images=(args.original,args.candidate)
+    layouts=[]
+    for count in (193,129,65):
+        k=(count-1)//64
+        for distance in range(k+1):
+            # When the last of several stripes triggers mixing, the active
+            # and end-of-secret read windows can coincide. Split their eight
+            # relative byte alignments to reduce solver memory consumption.
+            residues=range(8) if k>=2 and distance==k else (None,)
+            layouts.extend((count,distance,residue) for residue in residues)
+    layouts.extend((count,0,None) for count in range(65))
+    workers=min(len(layouts),args.jobs)
+    with ProcessPoolExecutor(workers) as pool:
+        cases=sorted((case for batch in pool.map(verify_partition,[(images,layouts[i::workers])
+                        for i in range(workers)]) for case in batch),
+                     key=lambda c:(c["bufferedMin"],c["scrambleOnStripe"] or 0,c["secretLengthMod8"] or 0,c["returnBits"]))
+    args.report.write_text(json.dumps(dict(originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
+        candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),
+        domain="Any valid disjoint external secret of 136..PTRDIFF_MAX bytes at 0x60008003. State at 0x60002000. All total lengths 241..UINT64_MAX, buffered counts 0..256, legal stripe positions, accumulator, buffer and secret contents.",
+        observation="Both complete return widths and read-only caller state. Standard disjoint memcpy semantics; fortified destination capacity checked. Each symbolic window load requires a unique relative offset and proved allocation bounds.",
+        cases=cases),indent=2)+"\n")

@@ -35,7 +35,7 @@ def check(providers,images,bits,n,seeded):
     return dict(length=n,mode="seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
 
 
-def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_window=None):
+def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=()):
     returns=[]
     traces=[]
     for image,(project,sites) in zip(images,providers):
@@ -87,7 +87,7 @@ def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_
         out=paths(image,f"XXH3_{bits}bits_digest",[STATE],signature="unsigned long f(void *)",
                   read_buffer=(STATE,state),extra_read_buffers=regions,inputs=[state,*(v for _,v in regions),*replacements,*extra_inputs],
                   width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
-                  resolve_unique_addresses=True,symbolic_read_window=read_window,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
+                  resolve_unique_addresses=True,symbolic_read_windows=read_windows,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
         returns.append(out[0][1])
         traces.append(trace)
