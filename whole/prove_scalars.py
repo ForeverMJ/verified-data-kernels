@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False):
     p=angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -61,6 +61,9 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                 result = s.memory.load(output_word, 4)
             else:
                 result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
+                if include_write_return:
+                    assert write and width > 0
+                    result=claripy.Concat(s.regs.rax[width-1:0],result)
                 if output_word is not None:
                     result=claripy.Concat(result,s.memory.load(output_word,4))
             if (condition.variables|result.variables)-allowed: raise ValueError(("unmodeled input",(condition.variables|result.variables)-allowed))

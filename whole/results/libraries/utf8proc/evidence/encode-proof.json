@@ -1,0 +1,23 @@
+{
+  "abi": "Linux AMD64 System V",
+  "originalSha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "candidateSha256": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f",
+  "inputs": "Every signed 32-bit argument and every initial four-byte destination at a fixed valid address.",
+  "observations": "Boolean return for validation; signed length and all four final bytes for encoding.",
+  "functions": {
+    "utf8proc_codepoint_valid": {
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentResult": "unsat",
+      "invertedBitControls": "sat"
+    },
+    "utf8proc_encode_char": {
+      "cPaths": 6,
+      "rustPaths": 5,
+      "uncoveredInputs": "unsat",
+      "differentResult": "unsat",
+      "invertedBitControls": "sat"
+    }
+  }
+}
