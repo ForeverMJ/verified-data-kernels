@@ -64,6 +64,10 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                     assert endness in ("Iend_LE","Iend_BE")
                     s.inspect.mem_read_expr=value.reversed if endness=="Iend_LE" else value
                     return
+        if (write_base is not None or read_base is not None) and s.solver.symbolic(addr) and not s.solver.satisfiable():
+            # Give the infeasible REP fall-through a concrete scratch address.
+            setattr(s.inspect,"mem_"+kind+"_address",stack-64)
+            return
         if write_base is not None and kind=="write" and s.solver.symbolic(addr):
             assert buffer and write
             offset=s.solver.eval_one(addr-write_base)
@@ -124,7 +128,9 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                     result=claripy.Concat(result,s.memory.load(output_word,4))
             if (condition.variables|result.variables)-allowed: raise ValueError(("unmodeled input",(condition.variables|result.variables)-allowed))
             returns.append((condition,result))
-        assert not manager.errored and not manager.unconstrained and not manager.deadended
+        if manager.errored:
+            raise manager.errored[0].error
+        assert not manager.unconstrained and not manager.deadended
         if not manager.active: break
         for s in manager.active:
             assert (module.contains_addr(s.addr) and not p.is_hooked(s.addr)) or s.addr == permitted_hook or s.addr in permitted_hooks, "external or modeled call"

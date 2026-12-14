@@ -42,21 +42,22 @@ def prove(binary, name, size):
     return len(outcomes)
 
 
-original, candidate, report = map(Path, sys.argv[1:])
-results = {}
-for family, size in (("32", 48), ("64", 88), ("3", 576)):
-    name = f"XXH{family}_copyState"
-    evidence = dict(stateBytes=size, originalPaths=prove(original, name, size))
-    if family == "3":
-        check_tail_call(candidate, name, size)
-        evidence["candidate"] = "Tail call to imported memmove with unchanged pointers and exact state size; assumes libc memmove semantics."
-    else:
-        evidence["candidatePaths"] = prove(candidate, name, size)
-    results[name] = evidence
+if __name__ == "__main__":
+    original, candidate, report = map(Path, sys.argv[1:])
+    results = {}
+    for family, size in (("32", 48), ("64", 88), ("3", 576)):
+        name = f"XXH{family}_copyState"
+        evidence = dict(stateBytes=size, originalPaths=prove(original, name, size))
+        if family == "3":
+            check_tail_call(candidate, name, size)
+            evidence["candidate"] = "Tail call to imported memmove with unchanged pointers and exact state size; assumes libc memmove semantics."
+        else:
+            evidence["candidatePaths"] = prove(candidate, name, size)
+        results[name] = evidence
 
-report.write_text(json.dumps(dict(
-    abi="Linux AMD64 System V", originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
-    candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
-    inputs="All initial bytes at two fixed, aligned, disjoint source and destination addresses (0x60004000 and 0x60002000).",
-    theorem="Every final destination byte equals the corresponding source byte; the source is read-only.",
-    functions=results), indent=2) + "\n")
+    report.write_text(json.dumps(dict(
+        abi="Linux AMD64 System V", originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+        candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
+        inputs="All initial bytes at two fixed, aligned, disjoint source and destination addresses (0x60004000 and 0x60002000).",
+        theorem="Every final destination byte equals the corresponding source byte; the source is read-only.",
+        functions=results), indent=2) + "\n")

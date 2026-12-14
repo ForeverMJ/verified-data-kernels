@@ -1,0 +1,66 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "functions": {
+    "XXH32_hashFromCanonical": [
+      1,
+      1
+    ],
+    "XXH32_canonicalFromHash": [
+      1,
+      1
+    ],
+    "XXH64_hashFromCanonical": [
+      1,
+      1
+    ],
+    "XXH64_canonicalFromHash": [
+      1,
+      1
+    ],
+    "XXH128_hashFromCanonical": [
+      1,
+      1
+    ],
+    "XXH128_canonicalFromHash": [
+      1,
+      1
+    ],
+    "XXH32_copyState": [
+      1,
+      1
+    ],
+    "XXH32_reset": [
+      1,
+      1
+    ],
+    "XXH64_copyState": [
+      1,
+      1
+    ],
+    "XXH64_reset": [
+      1,
+      1
+    ],
+    "XXH3_copyState": [
+      1,
+      "verified memmove tail call"
+    ],
+    "XXH_versionNumber": [
+      1,
+      1
+    ],
+    "XXH3_64bits_update(state,NULL,length)": [
+      1,
+      1
+    ],
+    "XXH3_128bits_update(state,NULL,length)": [
+      1,
+      1
+    ]
+  },
+  "domain": "Arbitrary valid nonwrapping caller addresses, all canonical bytes, all seeds and initial state bytes. State alignment 4, 8 and 64 for XXH32, XXH64 and XXH3. Disjoint source, destination and private stack, standard libc memmove.",
+  "result": "Exact version number, native hash and canonical bytes, classic reset return and complete state, all destination bytes of each copy, and success without state access for null-input XXH3 updates for every size_t value."
+}
