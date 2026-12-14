@@ -26,9 +26,14 @@ defined={r[2]:r[1] for line in dump.splitlines() if len(r:=line.split())==3}
 mismatches={name:{"expected":kind,"found":defined.get(name)} for name,kind in group["symbols"].items()
             if defined.get(name)!=kind}
 assert not mismatches, f"Export the exact C ABI names owned by this group: {mismatches}"
+clients=["stream","ddict"]
+if tag in ("dicttrain","dictsort"):
+    clients.append("training")
+if tag in ("encode","encode16","encode17"):
+    clients.append("sequences")
 expected={}
 for side,units in (("original",originals),("candidate",[*controls,*archives])):
-    for client in (("stream","ddict","training") if sys.argv[2] in ("dicttrain","dictsort") else ("stream","ddict")):
+    for client in clients:
         exe=Path.cwd()/(side+"-"+client)
         subprocess.run(["cc","-O2","-I"+str(base/"original/lib"),here/(client+".c"),*others,*units,
                         "-ldl","-lm","-lpthread","-o",exe],check=True)

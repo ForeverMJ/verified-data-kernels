@@ -288,7 +288,7 @@ async function migrate({task,workerId,branch}:any){
       const lines=previous.split("\n")
       const diagnostics=repairDir && /^error(?:\[|:)/m.test(feedback) ? [...feedback.matchAll(/--> [^\n]+?\.rs:(\d+):\d+/g)] : []
       const locations=[...new Set(diagnostics.map(m=>Number(m[1])))].filter(line=>line>=1 && line<=lines.length)
-      const focused=locations.length>0 && locations.length<=8
+      const focused=locations.length>0 && locations.length<=8 && !feedback.includes("error[E0080]")
       const prompt=focused
         ? "Repair the compiler errors in this Rust 2021 candidate. "+instructions+" The complete seed is stored by Boulder. Only the exact surrounding lines are shown here. Do not change unrelated code.\n"+locations.map(line=>lines.slice(Math.max(0,line-30),line+22).join("\n")).join("\n…\n")+"\nCompiler diagnostics:\n"+feedback
         : "Migrate this public API family of "+baseline.repo+(groupArgs.length?" to one Rust 2021 staticlib module using stable Rust 1.90. ":" to a standalone Rust 2021 lib.rs using stable Rust 1.90. ")+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std. No third-party crates or linking to an installed original library. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")

@@ -54,30 +54,34 @@
     "encode02": "e9cc185893d9a4ca62109f8e76601be03de3ee97849fdecfecc36bc06b4a22fa",
     "encode03": "38b1e1fcb5404380f5d4f9cc94c368035391a6b9bde6b506ef614f0d4f8ea20c",
     "encode04": "e7c3155d0e60b75eb4d8ad313e5a9ae70604f6a2446985814592ecf54324e8dd",
+    "encode05": "76500aea06d29b5d5eeef189e359d85754dec074b3826026baa828db3f38c5bb",
     "encode06": "048f3108dd1d74bb684ea249a1adc920fcc5049eba175ac6f5a3ad89877917fa",
     "encode07": "1e25b685f2144af4a431cd9dc5e9df77b7055df6ff8d78a43d07778a6abf41bf",
-    "encode08": "882a67f51cc9dc7a6089ed7198a3493361ed3da3abb5c8ae0b3e075a52fc7a79"
+    "encode08": "882a67f51cc9dc7a6089ed7198a3493361ed3da3abb5c8ae0b3e075a52fc7a79",
+    "encode09": "bd247e16e561020a8ec670ec56cec9df285dbdf5bdceb96b0682470cb8cec00c",
+    "encode10": "1acf8499d4801d3d532ad49811fd8039ba361e933c7d3f1d71e2206d5f63183c",
+    "encode11": "31b56e4797e94e6c61810d537f6320dcedaad8411fc1af7dd75330f88e585ec3",
+    "encode12": "86a7e731d110a159f9599943fc4dd7a255893a1ac43c2d74df2b2d739f950302",
+    "encode16": "15e94301de1588bad00d7c0f2d055774e7113a2a328d2eac91d9f0d32f592ce2"
   },
   "publicFunctions": 186,
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-  "binarySha256": "bfcbd692dc8e0f599f5b0f3ab6bcc4d2fa824a6d872fd0bc1bf54ba01ca40fcb",
+  "binarySha256": "7739d6cb624113e5cd2f6030fd48ae5c4863683fdbbb58ac7e127278b3c9187b",
   "dictionaryRoundTrips": 15,
   "streamedFrames": 6,
   "frameBytes": 546231,
   "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
   "retainedEncoderSlices": [
-    "encode05",
-    "encode09",
-    "encode10",
-    "encode11",
-    "encode12",
     "encode13",
     "encode14",
     "encode15",
-    "encode16",
     "encode17",
     "encode18"
   ],
+  "externalSequences": {
+    "cases": 6,
+    "frameDigest": "dd1b04f156afa8221a862da67202687429fb62f9ced0dcd6fe05c4425c2d679f"
+  },
   "dictionaryTraining": {
     "methods": 6,
     "returnedBytesAndParametersSha256": "ba101309a6ec693a1443531493a73f1384149464e1a30f42dc73b0e631e32c3f"
@@ -94,7 +98,7 @@
   "upstreamCLI": {
     "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
     "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-    "candidateSha256": "bfcbd692dc8e0f599f5b0f3ab6bcc4d2fa824a6d872fd0bc1bf54ba01ca40fcb",
+    "candidateSha256": "7739d6cb624113e5cd2f6030fd48ae5c4863683fdbbb58ac7e127278b3c9187b",
     "tests": [
       "compression/basic.sh",
       "compression/compress-literals.sh",

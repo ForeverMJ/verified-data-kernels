@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as tmp:
     exports=surface(ref)
     modules=assemble(rustc,root,selected,[*kept,*controls],exports,hybrid)
     assert surface(hybrid)==exports
-    clients=["ddict","stream","training"]
+    clients=["ddict","stream","training","sequences"]
     for client in clients:
         subprocess.run(["cc","-O2","-I"+str(base/"original/lib"),here/(client+".c"),ref,"-o",root/client],check=True)
     archive_lib=os.environ.get("ZSTD_LIBARCHIVE")
@@ -81,6 +81,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 clientOutputSha256=hashlib.sha256(expected["ddict"]).hexdigest())
     if slices:
         record["retainedEncoderSlices"]=missing
+    record["externalSequences"]=dict(cases=6,frameDigest=hashlib.sha256(expected["sequences"]).hexdigest())
     record["dictionaryTraining"]=dict(methods=6,returnedBytesAndParametersSha256=hashlib.sha256(expected["training"]).hexdigest())
     if archive_lib:
         record["libarchive"]=dict(binarySha256=digest(archive_lib),archiveEntries=4,
