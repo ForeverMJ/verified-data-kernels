@@ -5,26 +5,1410 @@
   },
   "checks": {
     "c": {
-      "32": {
-        "headerPaths": 1,
-        "stripeBytes": 16
-      },
-      "64": {
-        "headerPaths": 1,
-        "stripeBytes": 32
-      }
+      "32": [
+        {
+          "initialCount": 0,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 31,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 30
+          }
+        },
+        {
+          "initialCount": 2,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 30,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 29
+          }
+        },
+        {
+          "initialCount": 3,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 29,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 28
+          }
+        },
+        {
+          "initialCount": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 28,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 27
+          }
+        },
+        {
+          "initialCount": 5,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 27,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 26
+          }
+        },
+        {
+          "initialCount": 6,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 26,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 25
+          }
+        },
+        {
+          "initialCount": 7,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 25,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 24
+          }
+        },
+        {
+          "initialCount": 8,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 24,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 23
+          }
+        },
+        {
+          "initialCount": 9,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 23,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 22
+          }
+        },
+        {
+          "initialCount": 10,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 22,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 21
+          }
+        },
+        {
+          "initialCount": 11,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 21,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 20
+          }
+        },
+        {
+          "initialCount": 12,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 20,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 19
+          }
+        },
+        {
+          "initialCount": 13,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 19,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 18
+          }
+        },
+        {
+          "initialCount": 14,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 18,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 17
+          }
+        },
+        {
+          "initialCount": 15,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        }
+      ],
+      "64": [
+        {
+          "initialCount": 0,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 33,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 63,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 62
+          }
+        },
+        {
+          "initialCount": 2,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 62,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 61
+          }
+        },
+        {
+          "initialCount": 3,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 61,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 60
+          }
+        },
+        {
+          "initialCount": 4,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 60,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 59
+          }
+        },
+        {
+          "initialCount": 5,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 59,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 58
+          }
+        },
+        {
+          "initialCount": 6,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 58,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 57
+          }
+        },
+        {
+          "initialCount": 7,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 57,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 56
+          }
+        },
+        {
+          "initialCount": 8,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 56,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 55
+          }
+        },
+        {
+          "initialCount": 9,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 55,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 54
+          }
+        },
+        {
+          "initialCount": 10,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 54,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 53
+          }
+        },
+        {
+          "initialCount": 11,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 53,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 52
+          }
+        },
+        {
+          "initialCount": 12,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 52,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 51
+          }
+        },
+        {
+          "initialCount": 13,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 51,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 50
+          }
+        },
+        {
+          "initialCount": 14,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 50,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 49
+          }
+        },
+        {
+          "initialCount": 15,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 49,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 48
+          }
+        },
+        {
+          "initialCount": 16,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 48,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 47
+          }
+        },
+        {
+          "initialCount": 17,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 47,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 46
+          }
+        },
+        {
+          "initialCount": 18,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 46,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 45
+          }
+        },
+        {
+          "initialCount": 19,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 45,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 44
+          }
+        },
+        {
+          "initialCount": 20,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 44,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 43
+          }
+        },
+        {
+          "initialCount": 21,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 43,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 42
+          }
+        },
+        {
+          "initialCount": 22,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 42,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 41
+          }
+        },
+        {
+          "initialCount": 23,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 41,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 40
+          }
+        },
+        {
+          "initialCount": 24,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 40,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 39
+          }
+        },
+        {
+          "initialCount": 25,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 39,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 38
+          }
+        },
+        {
+          "initialCount": 26,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 38,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 37
+          }
+        },
+        {
+          "initialCount": 27,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 37,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 36
+          }
+        },
+        {
+          "initialCount": 28,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 36,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 35
+          }
+        },
+        {
+          "initialCount": 29,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 35,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 34
+          }
+        },
+        {
+          "initialCount": 30,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 34,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 33
+          }
+        },
+        {
+          "initialCount": 31,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 33,
+            "maximumLength": 9223372036854775807
+          }
+        }
+      ]
     },
     "rust": {
-      "32": {
-        "headerPaths": 1,
-        "stripeBytes": 16
-      },
-      "64": {
-        "headerPaths": 1,
-        "stripeBytes": 32
-      }
+      "32": [
+        {
+          "initialCount": 0,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 31,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 30
+          }
+        },
+        {
+          "initialCount": 2,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 30,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 29
+          }
+        },
+        {
+          "initialCount": 3,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 29,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 28
+          }
+        },
+        {
+          "initialCount": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 28,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 27
+          }
+        },
+        {
+          "initialCount": 5,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 27,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 26
+          }
+        },
+        {
+          "initialCount": 6,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 26,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 25
+          }
+        },
+        {
+          "initialCount": 7,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 25,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 24
+          }
+        },
+        {
+          "initialCount": 8,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 24,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 23
+          }
+        },
+        {
+          "initialCount": 9,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 23,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 22
+          }
+        },
+        {
+          "initialCount": 10,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 22,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 21
+          }
+        },
+        {
+          "initialCount": 11,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 21,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 20
+          }
+        },
+        {
+          "initialCount": 12,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 20,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 19
+          }
+        },
+        {
+          "initialCount": 13,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 19,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 18
+          }
+        },
+        {
+          "initialCount": 14,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 18,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 17
+          }
+        },
+        {
+          "initialCount": 15,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        }
+      ],
+      "64": [
+        {
+          "initialCount": 0,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 33,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 63,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 62
+          }
+        },
+        {
+          "initialCount": 2,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 62,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 61
+          }
+        },
+        {
+          "initialCount": 3,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 61,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 60
+          }
+        },
+        {
+          "initialCount": 4,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 60,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 59
+          }
+        },
+        {
+          "initialCount": 5,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 59,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 58
+          }
+        },
+        {
+          "initialCount": 6,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 58,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 57
+          }
+        },
+        {
+          "initialCount": 7,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 57,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 56
+          }
+        },
+        {
+          "initialCount": 8,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 56,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 55
+          }
+        },
+        {
+          "initialCount": 9,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 55,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 54
+          }
+        },
+        {
+          "initialCount": 10,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 54,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 53
+          }
+        },
+        {
+          "initialCount": 11,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 53,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 52
+          }
+        },
+        {
+          "initialCount": 12,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 52,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 51
+          }
+        },
+        {
+          "initialCount": 13,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 51,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 50
+          }
+        },
+        {
+          "initialCount": 14,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 50,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 49
+          }
+        },
+        {
+          "initialCount": 15,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 49,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 48
+          }
+        },
+        {
+          "initialCount": 16,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 48,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 47
+          }
+        },
+        {
+          "initialCount": 17,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 47,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 46
+          }
+        },
+        {
+          "initialCount": 18,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 46,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 45
+          }
+        },
+        {
+          "initialCount": 19,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 45,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 44
+          }
+        },
+        {
+          "initialCount": 20,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 44,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 43
+          }
+        },
+        {
+          "initialCount": 21,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 43,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 42
+          }
+        },
+        {
+          "initialCount": 22,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 42,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 41
+          }
+        },
+        {
+          "initialCount": 23,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 41,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 40
+          }
+        },
+        {
+          "initialCount": 24,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 40,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 39
+          }
+        },
+        {
+          "initialCount": 25,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 39,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 38
+          }
+        },
+        {
+          "initialCount": 26,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 38,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 37
+          }
+        },
+        {
+          "initialCount": 27,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 37,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 36
+          }
+        },
+        {
+          "initialCount": 28,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 36,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 35
+          }
+        },
+        {
+          "initialCount": 29,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 35,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 34
+          }
+        },
+        {
+          "initialCount": 30,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 34,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 0,
+            "minimumLength": 33,
+            "maximumLength": 33
+          }
+        },
+        {
+          "initialCount": 31,
+          "loop": {
+            "stripeBytes": 32,
+            "loopHeaderPaths": 1,
+            "minimumLength": 33,
+            "maximumLength": 9223372036854775807
+          }
+        }
+      ]
     }
   },
-  "domain": "Initially empty buffered count and total length divisible by stripe size; input length a positive multiple of stripe size up to PTRDIFF_MAX, valid memory, state at 0x60002000 and input at 0x60004001. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
-  "result": "Both complete update calls return success and leave identical full states with empty buffers for any number of stripes."
+  "domain": "Any valid initial buffer count equal to total length modulo stripe size; arbitrary input length greater than one stripe through PTRDIFF_MAX, valid memory, state at 0x60002000 and input at 0x60004001. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
+  "result": "Both complete update calls return success and leave identical full states for any number of stripes and every possible tail length, including its buffer contents and count."
 }

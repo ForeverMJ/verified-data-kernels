@@ -24,21 +24,25 @@ class Copy(angr.SimProcedure):
             assert d+n <= s or s+n <= d
             value = self.state.memory.load(s,n)
             self.state.memory.store(d,value,size=n)
+        self.clobber_volatile_registers()
+        return dst
+
+    def clobber_volatile_registers(self):
         for reg in ("rcx","rdx","rdi","rsi","r8","r9","r10","r11"):
             setattr(self.state.regs, reg, claripy.BVS("memcpy_clobber_"+reg,64))
         for i in range(16):
             setattr(self.state.regs, f"ymm{i}", claripy.BVS("memcpy_clobber_ymm",256))
         self.state.regs.cc_op = 0
         self.state.regs.cc_dep1 = claripy.BVS("memcpy_condition_flags",64)
-        return dst
 
 
-def load(binary):
+
+def load(binary, copy_class=Copy):
     p = angr.Project(str(binary), auto_load_libs=False, use_sim_procedures=False)
     reloc = p.loader.main_object.imports["memcpy"]
     addr = reloc.resolvedby.rebased_addr
     assert p.loader.memory.unpack_word(reloc.rebased_addr) == addr
-    p.hook(addr, Copy(), replace=True)
+    p.hook(addr, copy_class(), replace=True)
     return p, addr
 
 
