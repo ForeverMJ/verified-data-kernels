@@ -16,6 +16,7 @@ const xxhash=campaignName==="xxhash-full"
 const legacy=campaignName==="xxhash-stream"
 const drwav=campaignName==="drwav-full"
 const block=campaignName==="lz4-block"
+const hc=campaignName==="lz4-hc"
 const full=unicode||xxhash||drwav
 const manifest=JSON.parse(fs.readFileSync(join(here,"wave.json"),"utf8"))
 if(unicode){
@@ -48,12 +49,18 @@ if(block){
   manifest.lz4={api:fs.readFileSync(join(here,"lz4/block-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Implement every function in the pinned lib/lz4.c block codec. For valid inputs the compressed bytes must match upstream C exactly, including accelerations, table types, dictionary histories, destination sizes and streaming. Match every public and exposed internal ABI and caller-owned state layouts. No FFI to LZ4 or other codecs. Prioritize faithfully porting the original compressor's match search and sequence encoding and bounded reads/writes."}
 }
+if(hc){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.lz4={api:fs.readFileSync(join(here,"lz4/hc-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Port all of lz4hc.c to Rust, match compressed bytes at every compression level including optimal parser and hash-chain paths. Match ABI for caller-owned state, dictionary and streaming. As upstream does, you may import LZ4_compressBound from the separately built block codec. Do not import any other LZ4 symbol or link upstream HC code. Implement core internal helpers locally."}
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
   "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
   "xxhash-full":{gate:"xxhash/check.sh",test:"xxhash/check.py",source:"xxhash/source.py",accept:v=>v.linkedFunctions===49 && v.officialSanity===1 && v.cliComparisons===4},
   "xxhash-stream":{gate:"xxhash/check_legacy.sh",test:"xxhash/legacy.c",accept:v=>v.legacyOutputBytes===51748},
+  "lz4-hc":{gate:"lz4/check_hc.sh",test:"lz4/hc.c",source:"lz4/hc_source.py",accept:v=>v.hcSymbols===34 && v.comparedBytes===91713},
   "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.comparedBytes===15963340},
 }
 const profile=profiles[campaignName ?? "families"]

@@ -51,3 +51,5 @@ Pass `drwav-full` to request the full pinned 94-function host ABI. The worker re
 ## LZ4 block codec
 
 Pass `lz4-block` to generate the 50 exports from lib/lz4.c. The gate compares output from standalone compression, decompression and streaming calls against the pinned upstream shared library. Frame, file and high-compression APIs require additional work before a whole-library acceptance.
+
+The [dr_wav candidate](results/libraries/alaw) passed the native gate including the pinned whisper.cpp preprocessing client and the upstream decoder and seeking suite on 15 inputs. Six integer readers have a separate binary proof. The [LZ4 block module](results/modules/lz4-block) passed 15,963,340 bytes of differential output. Use `lz4-hc` for the separate 34-function high-compression module.

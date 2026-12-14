@@ -1,0 +1,77 @@
+{
+  "abi": "Linux x86-64 System V",
+  "functions": {
+    "drwav_bytes_to_s16": {
+      "inputBits": 16,
+      "addresses": [
+        "0x60001000",
+        "0x60001001"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "drwav_bytes_to_u16": {
+      "inputBits": 16,
+      "addresses": [
+        "0x60001000",
+        "0x60001001"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "drwav_bytes_to_s32": {
+      "inputBits": 32,
+      "addresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "drwav_bytes_to_u32": {
+      "inputBits": 32,
+      "addresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "drwav_bytes_to_s64": {
+      "inputBits": 64,
+      "addresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003",
+        "0x60001004",
+        "0x60001005",
+        "0x60001006",
+        "0x60001007"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "drwav_bytes_to_u64": {
+      "inputBits": 64,
+      "addresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003",
+        "0x60001004",
+        "0x60001005",
+        "0x60001006",
+        "0x60001007"
+      ],
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  },
+  "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+  "candidateSha256": "ea12c1a860fb73bda908de793d80e2d46abc6e3aa5ccc3f7b60469e58083ed3f"
+}
