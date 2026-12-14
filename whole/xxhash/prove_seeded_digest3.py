@@ -38,4 +38,4 @@ if __name__ == "__main__":
                 "all message bytes at the recorded state address 0x60002000." if args.default_secret else
                 "Seeded state at 0x60002000 with null extSecret and 192-byte inline key. "
                "Every length 0..240, arbitrary seed, message bytes and inline key bytes."),
-        observation="Complete 64-bit and 128-bit returns, with local ELF binding."), indent=2) + "\n")
+        observation="Complete 64-bit and 128-bit returns for arbitrary bufferedSize independently of totalLen, with local ELF binding."), indent=2) + "\n")

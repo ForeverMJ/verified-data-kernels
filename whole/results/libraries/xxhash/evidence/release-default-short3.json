@@ -2898,5 +2898,5 @@
     }
   ],
   "domain": "Default state with each ELF\u2019s own 192-byte key and a zero seed. Every length 0..240, all message bytes at the recorded state address 0x60002000.",
-  "observation": "Complete 64-bit and 128-bit returns, with local ELF binding."
+  "observation": "Complete 64-bit and 128-bit returns for arbitrary bufferedSize independently of totalLen, with local ELF binding."
 }

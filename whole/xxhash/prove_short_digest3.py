@@ -20,7 +20,8 @@ SECRET=0x60008003
 def check(providers,images,bits,n,seeded,inline_secret=False,local_default=False):
     fields=claripy.BVS("initial_state",576*8,explicit_name=True).chop(8)
     secret=claripy.BVS("external_secret",136*8,explicit_name=True)
-    for offset,width,value in ((512,4,n),(516,4,int(seeded)),(528,8,n),(568,8,SECRET)):
+    # The total length can wrap after many updates. Leave bufferedSize symbolic.
+    for offset,width,value in ((516,4,int(seeded)),(528,8,n),(568,8,SECRET)):
         fields[offset:offset+width]=[claripy.BVV(b,8) for b in value.to_bytes(width,"little")]
     if inline_secret:
         assert seeded
@@ -172,5 +173,5 @@ if __name__=="__main__":
                          key=lambda case:(case["length"],case["returnBits"],case["mode"]))
     args.report.write_text(json.dumps(dict(originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),cases=cases,
-        domain="Fixed aligned state address, unaligned valid disjoint caller secret of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
+        domain="Fixed aligned state address, unaligned valid disjoint caller secret of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All bufferedSize values independently of totalLen, all message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
         observation="Complete 64-bit return or both words of the 128-bit return."),indent=2)+"\n")
