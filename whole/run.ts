@@ -107,7 +107,7 @@ if(campaignName==="flac-format"){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.flac={api:Object.keys(surface.declared_host_functions).filter(n=>n.startsWith("FLAC__format_")),
-    source:[["src/libFLAC/format.c",1,680],["include/FLAC/format.h",1,1150],["src/libFLAC/include/private/format.h",1,200]],
+    source:[],
     note:"Migrate this entire format.c including 80 exported format constants/string arrays, all 10 public functions, and linked internal Rice and allocation helpers. Preserve struct layout, stable storage, data export types and sizes including relocatable C string pointer arrays (mutable pointer data for version/vendor; Rust Sync wrapper allowed). All constants and diagnostics must match. PACKAGE_VERSION is 1.5.0, no GIT defines. Use C allocation when exposing C-owned buffers. Export five internal functions in the intermediate cdylib including Rice contents init/clear/ensure_size and partition order helpers. No C implementation linkage."}
 }
 if(campaignName==="zlib-adler-host"){
@@ -126,7 +126,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-wrappers":{gate:"zlib/check_wrappers.sh",test:"zlib/wrappers.c",accept:v=>v.wrapperSymbols===13 && v.comparedBytes===31180},
   "zlib-gzip":{gate:"zlib/check_gzip.sh",test:"zlib/gzip.c",source:"zlib/source.py",accept:v=>v.gzipSymbols===32 && v.comparedBytes===26118},
   "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
-  "flac-format":{gate:"flac/check.sh",test:"flac/format.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
+  "flac-format":{gate:"flac/check.sh",test:"flac/format.py",source:"flac/source.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
   "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
   "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
   "zlib-inflate-link":{gate:"zlib/check_link_inflate.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},

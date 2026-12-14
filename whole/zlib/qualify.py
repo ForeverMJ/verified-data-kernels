@@ -26,6 +26,8 @@ def qualify(base,png,candidate):
         subprocess.run([sys.executable,HERE/"streams.py",fixtures],check=True)
         cases=[("encode",HERE/"encode.c",[]),("stream",HERE/"stream.c",sorted(fixtures.glob("*.def"))),
                ("wrappers",HERE/"wrappers.c",[]),("gzip",HERE/"gzip.c",[]),
+               ("allocation",HERE/"allocation.c",[]),
+               ("callbacks",HERE/"callbacks.c",sorted(fixtures.glob("-15_*.def"))),
                ("upstream-example",base/"original/test/example.c",[])]
         envs={}
         for label,provider in (("reference",reference),("candidate",candidate)):
@@ -47,9 +49,13 @@ def qualify(base,png,candidate):
             if outcomes[0]!=outcomes[1]:
                 raise ValueError((name,outcomes))
             results[name]=dict(bytes=outcomes[0][0],sha256=outcomes[0][1])
+        python_results=[json.loads(subprocess.check_output(
+            [sys.executable,HERE/"python_client.py",root/label/"libz.so.1"],env=env))
+            for label,env in envs.items()]
+        assert python_results[0]==python_results[1]
         crc=json.loads(subprocess.check_output([sys.executable,HERE/"crc.py",reference,candidate]))
         return dict(pin=json.loads((base/"baseline.json").read_text())["pin"],originalSha256=digest(reference),
-                    candidateSha256=digest(candidate),exports={"functions":95,"data":2},tests=results,crc=crc,
+                    candidateSha256=digest(candidate),exports={"functions":95,"data":2},tests=results,crc=crc,cpython=python_results[0],
                     downstream=compare(png,base,candidate))
 
 

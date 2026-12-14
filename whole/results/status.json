@@ -44,9 +44,10 @@
       "adler32_combine64",
       "adler32_z"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
-    "attempts": 3
+    "attempts": 3,
+    "wholeLibraryEvidence": "libraries/deflate/evidence/qualification.json"
   },
   {
     "key": "utf8proc",

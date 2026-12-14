@@ -1,0 +1,15 @@
+{
+  "function": "crc32_combine_op",
+  "inputs": "every pair of unsigned long arguments (128 bits) for each listed op",
+  "abi": "System V AMD64",
+  "operators": [
+    "0x0",
+    "0x80000000",
+    "0x40000000",
+    "0xc0000000"
+  ],
+  "differentReturn": "unsat",
+  "invertedBitControl": "sat",
+  "originalSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+  "candidateSha256": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+}

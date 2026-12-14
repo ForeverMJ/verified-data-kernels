@@ -1,0 +1,178 @@
+{
+  "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
+  "originalSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+  "candidateSha256": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2",
+  "exports": {
+    "functions": 95,
+    "data": 2
+  },
+  "tests": {
+    "encode": {
+      "bytes": 6056283,
+      "sha256": "820bd61694502661c32318d46d31052ce3fcaf102323242fa864d7189352291d"
+    },
+    "stream": {
+      "bytes": 1912575,
+      "sha256": "a29cede286e099646a43a0ba8bfd62560b1f26542d3a612c905bbbd324493dd9"
+    },
+    "wrappers": {
+      "bytes": 31180,
+      "sha256": "b7e2e5c4158731d235b3c6f7f204d20c5c9efdc030a0a9829460b8dec4e97a88"
+    },
+    "gzip": {
+      "bytes": 26118,
+      "sha256": "2c0675f4896bd82816ad67dae2f0ce205ee426b2e24b4ce7e7202ce1dfa6e315"
+    },
+    "allocation": {
+      "bytes": 917,
+      "sha256": "2820dab7884403c2ea6b92c380225b6ef45369e4fdb745d74ac3eeee085d12db"
+    },
+    "callbacks": {
+      "bytes": 1873431,
+      "sha256": "255035de00d2793579592d92f22e62aa9e1b3c5bd3b98e0785a2577d99a144c7"
+    },
+    "upstream-example": {
+      "bytes": 424,
+      "sha256": "78856cd4aea39ef76968f92e3bf26634b989b374dd9f492c84ebad7117f3c339"
+    }
+  },
+  "crc": {
+    "crcFunctions": 8,
+    "tableEntries": 256,
+    "calls": 1900
+  },
+  "cpython": {
+    "cases": {
+      "-15/0/0": [
+        "594dfd5b7f73ba58cc01eb03b258e0afe4a2150509abc8a31d92c128fa2fa10f",
+        "756e75736564756e75736564"
+      ],
+      "-15/0/1": [
+        "3e1ac4815d3a78d05a11f56900a175e46925ba7c55db281553af657479a78720",
+        "756e75736564756e75736564"
+      ],
+      "-15/1/0": [
+        "f1b2748d8ec4a412f2f129e9674f4b460a35ec0cc3fa28ae8f5b13c3885f153d",
+        "756e75736564756e75736564"
+      ],
+      "-15/1/1": [
+        "ad26f15700e40782b218eab646ddfd3f5779cdc7d17e20c8074bd21037ec5675",
+        "756e75736564756e75736564"
+      ],
+      "-15/6/0": [
+        "cc82bad7849534cf273e73034bda937842edfb7770db21598e5c35efdf6be257",
+        "756e75736564756e75736564"
+      ],
+      "-15/6/1": [
+        "918e792c1605c490e668729c9641ef5d48c9f6254da01fd115e2ef20f88723e4",
+        "756e75736564756e75736564"
+      ],
+      "-15/9/0": [
+        "44b651f27e845773d6d5723f036c1604288135b570c41fc697869ba1b6e42cab",
+        "756e75736564756e75736564"
+      ],
+      "-15/9/1": [
+        "515835ce2d03b24f856ff54fa848846edec9b53448ed0def048dc856541ecdad",
+        "756e75736564756e75736564"
+      ],
+      "15/0/0": [
+        "8112697007d9b9c557cc9cf51080ee398e08b5870e071f5eff9cf5e471e6d5ab",
+        "756e75736564756e75736564"
+      ],
+      "15/0/1": [
+        "3fee8ec9765f9c67d7d8fe6f27f8d76fdc212008ca7b1f187048e63a50585dd0",
+        "756e75736564756e75736564"
+      ],
+      "15/1/0": [
+        "02a56d3073d761467ed6483535f10d252ea11596720b8978c93b5c00ed3bc11b",
+        "756e75736564756e75736564"
+      ],
+      "15/1/1": [
+        "0db06b22d613914be7f44e050758c951a87c35ef922167ab6486b2632adc55a5",
+        "756e75736564756e75736564"
+      ],
+      "15/6/0": [
+        "24b8c0894d7202a4c2d9db2c80fafcf19834e18c46f6a9a9616bc9cec50b643b",
+        "756e75736564756e75736564"
+      ],
+      "15/6/1": [
+        "df34ca229c230e858147f7d76e7dd91ca9ed301e8dcf44ab25a3d9832612b490",
+        "756e75736564756e75736564"
+      ],
+      "15/9/0": [
+        "77c1c920bcbc0099b51f3c145c8007955e1791ea5e31742eae98c1914ddd0447",
+        "756e75736564756e75736564"
+      ],
+      "15/9/1": [
+        "c0bcb1e8375e19599b1d59a1dd8420ad8b434e907a3bde855e7ed40adde09d8d",
+        "756e75736564756e75736564"
+      ],
+      "31/0/0": [
+        "81d5a38656cc97caf43510b77a91ed4f2d1f43e4f330ea793ff49413e790eb0c",
+        "756e75736564756e75736564"
+      ],
+      "31/0/1": [
+        "46e229943c13b532bb9589438ce767161bff32db6ac90f3dce2582b7362cdda8",
+        "756e75736564756e75736564"
+      ],
+      "31/1/0": [
+        "4272895b16983ef03141a09356650aaa32bc76626241c78b5bda95599b650edf",
+        "756e75736564756e75736564"
+      ],
+      "31/1/1": [
+        "02b0774482cde8d897b63596d1461527eb80f4f601d60716547c1362f0fade4d",
+        "756e75736564756e75736564"
+      ],
+      "31/6/0": [
+        "da05caaea4ee50b1357904985ceb0da521fc52bb4cccc5fc7a5b2e8ffa54704e",
+        "756e75736564756e75736564"
+      ],
+      "31/6/1": [
+        "0ba9326a2e4d47770556234a002a9ba21b0bc54efa904d427c1c4c19661e960a",
+        "756e75736564756e75736564"
+      ],
+      "31/9/0": [
+        "0a5c0affc25f08aee1b5381f005f206d84309125183c144ec9b7a21331f3733f",
+        "756e75736564756e75736564"
+      ],
+      "31/9/1": [
+        "1ac446e393e6ec07948a2d4587e157fbc245895c8e417a4f1852506280da86a2",
+        "756e75736564756e75736564"
+      ],
+      "dictionary": "b7f375aac9471ae5c5a597e8a731c9effbb9c5d80219700ce1b78c54bc4fac80"
+    },
+    "version": "1.4.0.1-motley"
+  },
+  "downstream": {
+    "client": "libpng pngtest",
+    "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
+    "linkedLibpngSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+    "referenceSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidateSha256": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2",
+    "images": {
+      "pngtest.png": {
+        "outputBytes": 8831,
+        "sha256": "b7a468324556bf6924058acb0fb477320355da0d864728e614be83ffa6966148"
+      },
+      "pngbar.png": {
+        "outputBytes": 2403,
+        "sha256": "24a581204718845fc8c924a6b796f3daeb7ccd5e6689a349446dcdcbce7f9ea5"
+      },
+      "pngnow.png": {
+        "outputBytes": 2069,
+        "sha256": "bc8af12c6b70e9a11b881a1d8f509e31dea99bf97884748d193ce5900a27b2d2"
+      }
+    }
+  },
+  "generatedModules": {
+    "adler-host": "23c7c1676eff7eaf1dcc7ccc3631a84f1dc75390243aa88fa836efb7e1effe84",
+    "crc-host": "cd9a4fd1f4fbc91c849ea449c2316769ad2191626e5bf0423043664d4cb3ff0c",
+    "encode": "3e10b7aa5256d789d079f5be4c894a26ce8bfadc55cc68c2377dd45284030eb4",
+    "gzip": "eda53404289e54350c5014725dcf59cd0b2eb50bd955695179741eddfd6637d4",
+    "wrappers": "6fd208e11028cfa54c021828ac5407c09b51066fedefef8e611ba12e056115fa",
+    "inflate": "c6a968c3f193d570c419c1947235b6123421731ccfd1f301dbef9e66cc9b2bea"
+  },
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "scope": "Pinned Linux x86-64 default shared library. General streams and arbitrary callback behavior are outside the universal proof."
+}

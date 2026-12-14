@@ -57,10 +57,14 @@ def collect(jobs,dest):
             proof=load(qualification)
             assert proof["pin"]==target["pin"] and proof["nativeReplacementAccepted"]
             if "generatedModules" in proof:
-                assert key=="lz4" and set(proof["generatedModules"])=={"block","hc","frame","hash"}
+                prefix,modules={"lz4":("lz4",{"block","hc","frame","hash"}),"deflate":("zlib",{"adler-host","crc-host","wrappers","encode","gzip","inflate"})}[key]
+                assert set(proof["generatedModules"])==modules
                 for name,digest in proof["generatedModules"].items():
-                    module=dest/"modules"/("lz4-"+name)
-                    assert hashlib.sha256((module/"lib.rs").read_bytes()).hexdigest()==digest==load(module/"boulder.json")["sourceSha256"]
+                    module=dest/"modules"/(prefix+"-"+name)
+                    receipt=module/("initial-boulder.json" if key=="deflate" and name=="wrappers" else "boulder.json")
+                    assert hashlib.sha256((module/"lib.rs").read_bytes()).hexdigest()==digest==load(receipt)["sourceSha256"]
+                    if receipt.name=="initial-boulder.json":
+                        assert load(module/"recheck.json")["sourceSha256"]==digest
             else:
                 assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
             row["nativeReplacementAccepted"]=True

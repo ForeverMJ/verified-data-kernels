@@ -1,0 +1,63 @@
+{
+  "abi": "System V AMD64",
+  "seedDomain": "all 64 bits",
+  "byteDomain": "all eight bits when length=1",
+  "originalSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+  "candidateSha256": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2",
+  "cases": [
+    {
+      "api": "adler32",
+      "length": 0,
+      "bufferAddress": "0x0",
+      "cPaths": 1,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    },
+    {
+      "api": "adler32",
+      "length": 0,
+      "bufferAddress": "0x60003000",
+      "cPaths": 1,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    },
+    {
+      "api": "adler32",
+      "length": 1,
+      "bufferAddress": "0x60003000",
+      "cPaths": 3,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    },
+    {
+      "api": "adler32_z",
+      "length": 0,
+      "bufferAddress": "0x0",
+      "cPaths": 1,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    },
+    {
+      "api": "adler32_z",
+      "length": 0,
+      "bufferAddress": "0x60003000",
+      "cPaths": 1,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    },
+    {
+      "api": "adler32_z",
+      "length": 1,
+      "bufferAddress": "0x60003000",
+      "cPaths": 3,
+      "rustPaths": 1,
+      "difference": "unsat",
+      "invertedResultBit": "sat"
+    }
+  ]
+}

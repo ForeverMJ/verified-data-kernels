@@ -179,111 +179,16 @@ impl inflate_state {
     }
 }
 
-mod checksums {
-    use super::{c_uint, c_ulong};
-
-    const fn crc_table() -> [u32; 256] {
-        let mut table = [0; 256];
-        let mut n = 0;
-        while n < 256 {
-            let mut c = n as u32;
-            let mut k = 0;
-            while k < 8 {
-                c = (c >> 1) ^ (0xedb8_8320 & 0u32.wrapping_sub(c & 1));
-                k += 1;
-            }
-            table[n] = c;
-            n += 1;
-        }
-        table
-    }
-
-    static CRC_TABLE: [u32; 256] = crc_table();
-
-    #[no_mangle]
-    pub unsafe extern "C" fn crc32(crc: c_ulong, buf: *const u8, len: c_uint) -> c_ulong {
-        if buf.is_null() {
-            return 0;
-        }
-        if len == 0 {
-            return crc;
-        }
-        let mut c = !(crc as u32);
-        for i in 0..len as usize {
-            c = (c >> 8) ^ CRC_TABLE[((c as u8) ^ *buf.add(i)) as usize];
-        }
-        (!c) as c_ulong
-    }
-
-    #[no_mangle]
-    pub unsafe extern "C" fn adler32(adler: c_ulong, buf: *const u8, len: c_uint) -> c_ulong {
-        if buf.is_null() {
-            return 1;
-        }
-        const BASE: u32 = 65521;
-        let mut a = adler as u32 & 0xffff;
-        let mut b = (adler as u32) >> 16;
-        let mut i = 0;
-        while i < len as usize {
-            let n = (len as usize - i).min(5552);
-            for j in 0..n {
-                a += *buf.add(i + j) as u32;
-                b += a;
-            }
-            a %= BASE;
-            b %= BASE;
-            i += n;
-        }
-        if len == 0 {
-            a %= BASE;
-            b %= BASE;
-        }
-        ((b << 16) | a) as c_ulong
-    }
+extern "C" {
+    fn adler32(adler: c_ulong, buf: *const u8, len: c_uint) -> c_ulong;
+    fn crc32(crc: c_ulong, buf: *const u8, len: c_uint) -> c_ulong;
+    fn zcalloc(opaque: *mut c_void, items: c_uint, size: c_uint) -> *mut c_void;
+    fn zcfree(opaque: *mut c_void, address: *mut c_void);
 }
 
-mod allocation {
-    use super::{c_uint, c_void, null_mut};
-    use std::alloc::{alloc_zeroed, dealloc, Layout};
-
-    // The prefix stores the allocation size without requiring a C allocator.
-    const ALIGN: usize = std::mem::align_of::<u128>();
-
-    #[no_mangle]
-    pub unsafe extern "C" fn zcalloc(
-        _: *mut c_void,
-        items: c_uint,
-        size: c_uint,
-    ) -> *mut c_void {
-        let Some(bytes) = (items as usize)
-            .checked_mul(size as usize)
-            .and_then(|n| n.max(1).checked_add(ALIGN))
-        else {
-            return null_mut();
-        };
-        let Ok(layout) = Layout::from_size_align(bytes, ALIGN) else {
-            return null_mut();
-        };
-        let base = alloc_zeroed(layout);
-        if base.is_null() {
-            return null_mut();
-        }
-        base.cast::<usize>().write(bytes);
-        base.add(ALIGN).cast()
-    }
-
-    #[no_mangle]
-    pub unsafe extern "C" fn zcfree(_: *mut c_void, address: *mut c_void) {
-        if !address.is_null() {
-            let base = address.cast::<u8>().sub(ALIGN);
-            let bytes = base.cast::<usize>().read();
-            dealloc(base, Layout::from_size_align_unchecked(bytes, ALIGN));
-        }
-    }
-}
-
-pub use allocation::{zcalloc, zcfree};
-pub use checksums::{adler32, crc32};
+#[used]
+#[no_mangle]
+pub static inflate_copyright: [u8; 49] = *b" inflate 1.4.0.1 Copyright 1995-2026 Mark Adler \0";
 
 const CODES: u8 = 0;
 const LENS: u8 = 1;
