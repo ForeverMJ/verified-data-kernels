@@ -1,0 +1,220 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "cases": [
+    {
+      "family": "XXH32",
+      "provider": "c",
+      "baseMod64": 0,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "c",
+      "baseMod64": 16,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "c",
+      "baseMod64": 32,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "c",
+      "baseMod64": 48,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "c",
+      "baseMod64": 0,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "c",
+      "baseMod64": 16,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "c",
+      "baseMod64": 32,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "c",
+      "baseMod64": 48,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH3",
+      "provider": "c",
+      "baseMod64": 0,
+      "allocator": "malloc",
+      "allocationBytes": 640,
+      "stateBytes": 576,
+      "offsetFromAllocation": 64,
+      "creationPaths": 2
+    },
+    {
+      "family": "XXH3",
+      "provider": "c",
+      "baseMod64": 16,
+      "allocator": "malloc",
+      "allocationBytes": 640,
+      "stateBytes": 576,
+      "offsetFromAllocation": 48,
+      "creationPaths": 2
+    },
+    {
+      "family": "XXH3",
+      "provider": "c",
+      "baseMod64": 32,
+      "allocator": "malloc",
+      "allocationBytes": 640,
+      "stateBytes": 576,
+      "offsetFromAllocation": 32,
+      "creationPaths": 2
+    },
+    {
+      "family": "XXH3",
+      "provider": "c",
+      "baseMod64": 48,
+      "allocator": "malloc",
+      "allocationBytes": 640,
+      "stateBytes": 576,
+      "offsetFromAllocation": 16,
+      "creationPaths": 2
+    },
+    {
+      "family": "XXH32",
+      "provider": "rust",
+      "baseMod64": 0,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "rust",
+      "baseMod64": 16,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "rust",
+      "baseMod64": 32,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH32",
+      "provider": "rust",
+      "baseMod64": 48,
+      "allocator": "malloc",
+      "allocationBytes": 48,
+      "stateBytes": 48,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "rust",
+      "baseMod64": 0,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "rust",
+      "baseMod64": 16,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "rust",
+      "baseMod64": 32,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH64",
+      "provider": "rust",
+      "baseMod64": 48,
+      "allocator": "malloc",
+      "allocationBytes": 88,
+      "stateBytes": 88,
+      "offsetFromAllocation": 0,
+      "creationPaths": 1
+    },
+    {
+      "family": "XXH3",
+      "provider": "rust",
+      "baseMod64": 0,
+      "allocator": "posix_memalign",
+      "allocationBytes": 576,
+      "stateBytes": 576,
+      "offsetFromAllocation": 0,
+      "creationPaths": 2
+    }
+  ],
+  "domain": "Valid disjoint LP64 allocations with arbitrary prior bytes and ordinary Linux malloc alignment of at least 16. Allocation success or failure is an external outcome. An owned handle is released by its allocating provider.",
+  "result": "Failure returns null; success provides the appropriately sized and aligned state. Checked all initialized bytes, exact underlying deallocation address, zero error code, and null-handle release. XXH3 uses different allocator calls in the two providers."
+}

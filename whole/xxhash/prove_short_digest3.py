@@ -36,6 +36,14 @@ def check(providers,images,bits,n,seeded):
 
 
 def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=()):
+    call=(f"XXH3_{bits}bits_digest",[STATE],"unsigned long f(void *)")
+    return compare_products(providers,images,bits,call,(STATE,state),regions,[state,*extra_inputs],
+                            allowed_hooks,extra_stops,read_windows)
+
+
+def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_hooks=None,extra_stops=None,read_windows=()):
+    """Match traced multiply operands, then compare the complete return."""
+    name,args,signature=call
     returns=[]
     traces=[]
     for image,(project,sites) in zip(images,providers):
@@ -84,8 +92,8 @@ def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_
             checkpoints.update(extra_stops[image])
         replacements=[claripy.BVS(f"product_{i}_{w}",w,explicit_name=True)
                       for i in range(32) for w in (64,128)]
-        out=paths(image,f"XXH3_{bits}bits_digest",[STATE],signature="unsigned long f(void *)",
-                  read_buffer=(STATE,state),extra_read_buffers=regions,inputs=[state,*(v for _,v in regions),*replacements,*extra_inputs],
+        out=paths(image,name,args,signature=signature,
+                  read_buffer=buffer,extra_read_buffers=regions,inputs=[*inputs,*(v for _,v in regions),*replacements],
                   width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
                   resolve_unique_addresses=True,symbolic_read_windows=read_windows,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
