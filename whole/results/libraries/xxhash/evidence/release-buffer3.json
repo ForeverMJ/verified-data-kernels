@@ -1,0 +1,31 @@
+{
+  "abi": "Linux AMD64 System V",
+  "checks": {
+    "XXH3_64bits_update": {
+      "original": {
+        "nonnullPaths": 1,
+        "nullPaths": 1
+      },
+      "candidate": {
+        "nonnullPaths": 1,
+        "nullPaths": 1
+      }
+    },
+    "XXH3_128bits_update": {
+      "original": {
+        "nonnullPaths": 1,
+        "nullPaths": 1
+      },
+      "candidate": {
+        "nonnullPaths": 1,
+        "nullPaths": 1
+      }
+    }
+  },
+  "stateAddress": "0x60002000",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "domain": "All initial state bytes with bufferedSize 0..256; 0 <= length <= 256-bufferedSize; null input or any valid disjoint nonnull input.",
+  "result": "Nonnull input: exactly one standard memcpy appends the input bytes, then bufferedSize and totalLen increase by length. Null input: no copy, unchanged state. Both return zero.",
+  "boundary": "Updates exceeding the available buffer and the digest calls require separate proofs."
+}
