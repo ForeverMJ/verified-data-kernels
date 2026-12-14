@@ -52,6 +52,13 @@ def collect(jobs,dest):
         row=dict(key=key,upstream=inv["repo"],pin=inv["pin"],declaredHostFunctions=len(inv["declared_host_functions"]),
                  extraExports=len(inv["extra_exported_functions"]),dataExports=len(inv["data_exports"]),
                  acceptedFamilyFunctions=accepted,wholeLibraryAccepted=False,attempts=len(attempts))
+        qualification=dest/"libraries"/key/"evidence/qualification.json"
+        if qualification.exists():
+            proof=load(qualification)
+            assert proof["pin"]==target["pin"] and proof["nativeReplacementAccepted"]
+            assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
+            row["nativeReplacementAccepted"]=True
+            row["wholeLibraryEvidence"]=str(qualification.relative_to(dest))
         if attempts:write(dest/"receipts"/(key+".json"),attempts)
         rows.append(row)
     write(dest/"status.json",rows)

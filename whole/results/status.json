@@ -20,9 +20,12 @@
     "declaredHostFunctions": 42,
     "extraExports": 7,
     "dataExports": 0,
-    "acceptedFamilyFunctions": [],
+    "acceptedFamilyFunctions": [
+      "XXH32",
+      "XXH64"
+    ],
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 2
   },
   {
     "key": "deflate",
@@ -48,7 +51,9 @@
       "utf8proc_iterate"
     ],
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 1,
+    "nativeReplacementAccepted": true,
+    "wholeLibraryEvidence": "libraries/utf8proc/evidence/qualification.json"
   },
   {
     "key": "alaw",
@@ -104,9 +109,16 @@
     "declaredHostFunctions": 270,
     "extraExports": 1,
     "dataExports": 0,
-    "acceptedFamilyFunctions": [],
+    "acceptedFamilyFunctions": [
+      "png_get_int_32",
+      "png_get_uint_16",
+      "png_get_uint_32",
+      "png_save_int_32",
+      "png_save_uint_16",
+      "png_save_uint_32"
+    ],
     "wholeLibraryAccepted": false,
-    "attempts": 0
+    "attempts": 1
   },
   {
     "key": "fp16",

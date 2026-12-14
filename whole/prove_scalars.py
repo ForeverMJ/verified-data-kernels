@@ -16,32 +16,44 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None):
     p=angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
     symbol=module.get_symbol(name)
     assert symbol and symbol.is_function
-    signature="int f("+", ".join(["unsigned int"]*len(args))+")"
+    signature=signature or "int f("+", ".join(["unsigned int"]*len(args))+")"
     state=p.factory.call_state(symbol.rebased_addr,*args,prototype=signature,ret_addr=RETURN)
     stack=state.solver.eval_one(state.regs.rsp)
+    if buffer is not None:
+        address,initial=buffer
+        state.memory.store(address,initial)
+    if output_word is not None:
+        state.memory.store(output_word,claripy.BVV(0x12345678,32))
     def memory(s,kind):
         addr=getattr(s.inspect,"mem_"+kind+"_address")
         assert not s.solver.symbolic(addr), "symbolic pointer outside scalar contract"
         address=s.solver.eval_one(addr)
-        if stack-65536 <= address <= stack+32: return
+        length=getattr(s.inspect,"mem_"+kind+"_length")
+        size=length if isinstance(length,int) else s.solver.eval_one(length)
+        if stack-65536 <= address and address+size <= stack+32: return
+        if output_word is not None and output_word<=address and address+size<=output_word+4: return
+        if buffer and buffer[0]<=address and address+size<=buffer[0]+buffer[1].size()//8:
+            if kind=="read" or write: return
         if kind=="read" and module.contains_addr(address): return
         raise ValueError(f"unexpected {kind} at {address:x}")
     for kind in ["read","write"]:
         state.inspect.b("mem_"+kind,when=angr.BP_BEFORE,action=lambda s,k=kind:memory(s,k))
     manager=p.factory.simgr(state,save_unconstrained=True)
     returns=[]
-    allowed=set().union(*(a.variables for a in args))
+    allowed=set().union(*(a.variables for a in (inputs if inputs is not None else args)))
     for _ in range(100):
         manager.move(from_stash="active",to_stash="returned",filter_func=lambda s:s.addr==RETURN)
         for s in manager.stashes.pop("returned",[]):
             condition=claripy.And(*s.solver.constraints)
-            result=s.regs.eax
+            result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
+            if output_word is not None:
+                result=claripy.Concat(result,s.memory.load(output_word,4))
             if (condition.variables|result.variables)-allowed: raise ValueError("unmodeled input")
             returns.append((condition,result))
         assert not manager.errored and not manager.unconstrained and not manager.deadended

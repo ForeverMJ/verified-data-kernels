@@ -1,0 +1,13 @@
+{
+  "function": "utf8proc_iterate",
+  "abi": "Linux x86-64 System V",
+  "sourceSha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "candidateSha256": "25c04ef2d19df6bda438fa0cb6ce0522241f3e2da97b8ddb4b11945cb3a66b87",
+  "inputs": "all 32 prefix bits, all 64 length bits, disjoint valid source and destination at fixed concrete addresses",
+  "compared": "signed return length and complete output codepoint",
+  "cPaths": 22,
+  "rustPaths": 19,
+  "uncoveredInputs": "unsat",
+  "differentResult": "unsat",
+  "invertedBitControl": "sat"
+}

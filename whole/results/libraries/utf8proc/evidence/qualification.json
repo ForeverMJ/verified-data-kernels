@@ -1,0 +1,32 @@
+{
+  "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+  "nativeReplacementAccepted": true,
+  "generatedSourceSha256": "58061461cfbc52d6d1e57c6f03c4ddddd120b6122580abeecdfd0d6de8892a37",
+  "unicodeTableSourceSha256": "10ae9fccb798fd3a6cc739cb42fd3db5b8a1df911d693c207a1ea9370a4401df",
+  "nativeGate": {
+    "linkedFunctions": 31,
+    "linkedData": 1,
+    "upstreamExecutables": 7
+  },
+  "unicodeVersion": "18.0.0",
+  "conformancePrograms": [
+    "normtest",
+    "graphemetest",
+    "iscase"
+  ],
+  "normalizationVectors": 20171,
+  "graphemeVectors": 853,
+  "scalarComparison": {
+    "codePointIndices": 1114112,
+    "additionalBoundaries": 4,
+    "checker": "whole/utf8proc/scalars.c"
+  },
+  "downstream": {
+    "repo": "Unidata/netcdf-c",
+    "revision": "3a6b1debf1557f07b606ce3653e44f0d711203be",
+    "test": "ncdump/tst_utf8.c",
+    "equalDatasetBytes": 164,
+    "sha256": "13b9e3947e701c537bd87aaa7a2a243a6f574d0a850f4e137db583243c100d30"
+  },
+  "claim": "Complete native host substitution in the tested profile. Universal equivalence for arbitrary sequences and callbacks is open."
+}

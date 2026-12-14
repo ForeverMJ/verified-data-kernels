@@ -1,0 +1,85 @@
+{
+  "originalSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+  "candidateSha256": "2fbd2130392112363fb2a62e0ca3ab623bbcb0da0e34ab6b7f0a5a68da3f595d",
+  "abi": "System V x86-64, default pinned libpng configuration",
+  "functions": {
+    "png_get_uint_16": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 16,
+      "symbolicValueBits": 0,
+      "compared": "returned integer bits",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_uint_32": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 32,
+      "symbolicValueBits": 0,
+      "compared": "returned integer bits",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_int_32": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 32,
+      "symbolicValueBits": 0,
+      "compared": "returned integer bits",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_save_uint_16": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 16,
+      "symbolicValueBits": 32,
+      "compared": "final buffer bytes",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_save_uint_32": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 32,
+      "symbolicValueBits": 32,
+      "compared": "final buffer bytes",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_save_int_32": {
+      "bufferAddresses": [
+        "0x60001000",
+        "0x60001001",
+        "0x60001002",
+        "0x60001003"
+      ],
+      "symbolicBufferBits": 32,
+      "symbolicValueBits": 32,
+      "compared": "final buffer bytes",
+      "differentResult": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}
