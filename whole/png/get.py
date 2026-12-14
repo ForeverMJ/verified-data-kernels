@@ -22,8 +22,17 @@ for unit in sorted(src.glob("png*.c")):
         objects.append(obj)
 soname = "libpng18.so.18"
 port = root / soname
-subprocess.run([*gcc, "-shared", "-Wl,-z,defs", "-Wl,-soname," + soname, *objects,
+def versioned_exports(library):
+    symbols = subprocess.check_output(["nm", "-D", "--defined-only", "--format=posix", library], text=True)
+    return {row[0] for line in symbols.splitlines() if (row := line.split())[1] == "T"}
+
+public = versioned_exports(reference)
+assert public and all(name.endswith("@@PNG18_0") for name in public)
+script = root / "exports.map"
+script.write_text("PNG18_0 {global:\n" + ";\n".join(sorted(n.split("@")[0] for n in public)) + ";\nlocal: *;};")
+subprocess.run([*gcc, "-shared", "-Wl,-z,defs", "-Wl,-soname," + soname, "-Wl,--version-script=" + str(script), *objects,
                 module, "-lz", "-lm", "-ldl", "-lpthread", "-o", port], check=True)
+assert versioned_exports(port) == public
 exe = root / "pngtest"
 subprocess.run([*gcc, src / "pngtest.c", reference, "-lm", "-lz", "-o", exe], check=True)
 expected = {}
@@ -43,4 +52,4 @@ for label, lib in (("reference", reference), ("candidate", port)):
             expected[name] = out.read_bytes()
         else:
             assert expected[name] == out.read_bytes(), name
-print(json.dumps(dict(getterSymbols=len(names), upstreamImages=len(expected))))
+print(json.dumps(dict(getterSymbols=len(names), upstreamImages=len(expected), versionedFunctions=len(public))))

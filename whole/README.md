@@ -89,3 +89,5 @@ python3 whole/flac/qualify_format.py "$RUN_ROOT/baselines/flac" whole/results/mo
 ```
 
 The libpng getter gate links the submitted module into the remaining pinned C code and compares three upstream pngtest round trips. The zstd common gate checks the seven public version and error APIs and the internal error-string function against the pinned C library.
+
+The [libpng getter receipt](results/modules/png-get/boulder.json) records the 82-symbol Rust candidate. Its [versioned integration replay](results/modules/png-get/integration.json) also compares all 271 exported function names and versions in the combined library. The [zstd common receipt](results/modules/zstd-common/boulder.json) records 1051 differential return values. A [binary proof](results/modules/zstd-common/proof.json) checks every 64-bit input to both numeric error queries on the recorded x86-64 shared objects. Reproduce that proof with `whole/zstd/prove_common.py ORIGINAL_SO CANDIDATE_SO REPORT` after building the standalone candidate cdylib with Rust 1.90 and optimization enabled.

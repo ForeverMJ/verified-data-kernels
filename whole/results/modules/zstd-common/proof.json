@@ -1,0 +1,25 @@
+{
+  "abi": "Linux System V AMD64",
+  "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "86d55823522a9c97b705ae9796a33415abafd0c2326aa45e31b8f20594fad154",
+  "functions": {
+    "ZSTD_isError": {
+      "inputBits": 64,
+      "returnBits": 32,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "ZSTD_getErrorCode": {
+      "inputBits": 64,
+      "returnBits": 32,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}
