@@ -1,0 +1,22 @@
+{
+  "replacedCObjects": [
+    "cover.c.o",
+    "fastcover.c.o",
+    "zdict.c.o"
+  ],
+  "retainedCObjects": 28,
+  "rustSources": {
+    "dicttrain": "20bfe6d10f3e0d540abccc0446e87c64ad4608c9f8903b2e6d58b966b61bf57c"
+  },
+  "publicFunctions": 186,
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "binarySha256": "b2049c699dfaacbaab83e09476174c48a2788a7123f5b77e8f744c4aa0aec13c",
+  "dictionaryRoundTrips": 15,
+  "streamedFrames": 6,
+  "frameBytes": 546231,
+  "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
+  "dictionaryTraining": {
+    "methods": 6,
+    "returnedBytesAndParametersSha256": "ba101309a6ec693a1443531493a73f1384149464e1a30f42dc73b0e631e32c3f"
+  }
+}

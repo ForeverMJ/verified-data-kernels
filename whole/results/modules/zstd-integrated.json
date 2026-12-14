@@ -1,9 +1,11 @@
 {
   "replacedCObjects": [
+    "cover.c.o",
     "debug.c.o",
     "divsufsort.c.o",
     "entropy_common.c.o",
     "error_private.c.o",
+    "fastcover.c.o",
     "fse_compress.c.o",
     "fse_decompress.c.o",
     "hist.c.o",
@@ -12,6 +14,7 @@
     "pool.c.o",
     "threading.c.o",
     "xxhash.c.o",
+    "zdict.c.o",
     "zstd_common.c.o",
     "zstd_compress_literals.c.o",
     "zstd_compress_sequences.c.o",
@@ -20,9 +23,11 @@
     "zstd_decompress.c.o",
     "zstd_decompress_block.c.o",
     "zstd_double_fast.c.o",
-    "zstd_fast.c.o"
+    "zstd_fast.c.o",
+    "zstd_ldm.c.o",
+    "zstd_preSplit.c.o"
   ],
-  "retainedCObjects": 10,
+  "retainedCObjects": 5,
   "rustSources": {
     "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
     "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
@@ -31,18 +36,24 @@
     "thread": "1a285c5598ec371c274d8d12e6130f74ba069419a6cba4bb84c42e448392de9c",
     "hash": "60d434aa2b19acbe9f0849fdef972bbf716765a8fee5e4902aac2909871e6efd",
     "fast": "a9a254f954f384ebfd61b617b8a2a708cb9ba49674bbd55fd05bd0288781360e",
+    "ldm": "1a5701ffe603878d39d5fc61a7b8e2f43378073c9960ce89e344c12606f03acc",
     "blocks": "90df9ffdcd9e7b926a7669ba7dedf3a771fa5f71146526fe3a3026485277a45f",
     "decode": "10edceacf67131abfa2831374306b58b5d55cf24362aac94c07f203883be7eff",
     "decodeblock": "a38cab137e0676f14e57fef32f6c70fdfa7156b90a36b2c83df1e6c2909b4206",
-    "dictsort": "efdea56f5f370696638ae25ff96a7a81779c8757c50857cf25d8c3ebb08db1a5"
+    "dictsort": "efdea56f5f370696638ae25ff96a7a81779c8757c50857cf25d8c3ebb08db1a5",
+    "dicttrain": "20bfe6d10f3e0d540abccc0446e87c64ad4608c9f8903b2e6d58b966b61bf57c"
   },
   "publicFunctions": 186,
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-  "binarySha256": "4e60f6a226525e86e4bd4eb44085354f905296d9a74fd709bcb6796b1a0403c1",
+  "binarySha256": "2a8ae058c46050203ebd97c7007e430c2e631c5b0b01ffbb35e12380948db6bb",
   "dictionaryRoundTrips": 15,
   "streamedFrames": 6,
   "frameBytes": 546231,
   "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
+  "dictionaryTraining": {
+    "methods": 6,
+    "returnedBytesAndParametersSha256": "ba101309a6ec693a1443531493a73f1384149464e1a30f42dc73b0e631e32c3f"
+  },
   "libarchive": {
     "binarySha256": "2d8605282b26359a0994017373bff09fc7c9a6ed9ab7e1a4fd980b8ffcf1cd40",
     "archiveEntries": 4,
@@ -55,7 +66,7 @@
   "upstreamCLI": {
     "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
     "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-    "candidateSha256": "4e60f6a226525e86e4bd4eb44085354f905296d9a74fd709bcb6796b1a0403c1",
+    "candidateSha256": "2a8ae058c46050203ebd97c7007e430c2e631c5b0b01ffbb35e12380948db6bb",
     "tests": [
       "compression/basic.sh",
       "compression/compress-literals.sh",

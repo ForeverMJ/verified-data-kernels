@@ -134,9 +134,10 @@
       "png_save_uint_16",
       "png_save_uint_32"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 1,
+    "wholeLibraryEvidence": "libraries/png/evidence/qualification.json"
   },
   {
     "key": "fp16",

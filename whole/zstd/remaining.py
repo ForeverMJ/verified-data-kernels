@@ -19,7 +19,7 @@ for name,kind in group["symbols"].items():
     assert defined.get(name)==kind,(name,kind,defined.get(name))
 expected={}
 for side,units in (("original",originals),("candidate",archives)):
-    for client in ("stream","ddict"):
+    for client in (("stream","ddict","training") if sys.argv[2] in ("dicttrain","dictsort") else ("stream","ddict")):
         exe=Path.cwd()/(side+"-"+client)
         subprocess.run(["cc","-O2","-I"+str(base/"original/lib"),here/(client+".c"),*others,*units,
                         "-ldl","-lm","-lpthread","-o",exe],check=True)

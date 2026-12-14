@@ -30,6 +30,7 @@ assert set(integration["rustSources"])==set(groups) and integration["rustSources
 assert integration["originalSha256"]==integration["upstreamCLI"]["referenceSha256"]==digest(ref)
 assert integration["dictionaryRoundTrips"]==15 and integration["streamedFrames"]==6
 assert integration["libarchive"]["archiveEntries"]==4 and len(integration["libarchive"]["tarZstdDigests"])==3
+assert integration["dictionaryTraining"]["methods"]==6
 assert len(integration["upstreamCLI"]["tests"])==11
 assert all(integration["upstreamCLI"]["results"][side]["exit"]==0 for side in ("reference","candidate"))
 with tempfile.TemporaryDirectory() as tmp:

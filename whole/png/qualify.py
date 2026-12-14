@@ -38,9 +38,10 @@ with tempfile.TemporaryDirectory() as tmp:
     for evidence in (integration,downstream,suite):
         assert evidence["referenceSha256"]==digest(ref)
     proofs={}
-    for group,count in (("get",28),("set",5)):
+    for group,count,checker in (("get",28,here/"prove_get.py"),("set",5,here/"prove_set.py"),
+                                ("bytes",6,here.parent/"prove_png.py")):
         dest=root/(group+".json")
-        subprocess.run([sys.executable,here/("prove_"+group+".py"),ref,lib,dest],check=True)
+        subprocess.run([sys.executable,checker,ref,lib,dest],check=True)
         proof=read(dest)
         assert proof["candidateSha256"]==digest(lib) and len(proof["functions"])==count
         proofs[group]=proof

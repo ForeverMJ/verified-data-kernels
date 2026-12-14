@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
     exports=surface(ref)
     modules=assemble(rustc,root,selected,kept,exports,hybrid)
     assert surface(hybrid)==exports
-    clients=["ddict","stream"]
+    clients=["ddict","stream","training"]
     for client in clients:
         subprocess.run(["cc","-O2","-I"+str(base/"original/lib"),here/(client+".c"),ref,"-o",root/client],check=True)
     archive_lib=os.environ.get("ZSTD_LIBARCHIVE")
@@ -63,12 +63,13 @@ with tempfile.TemporaryDirectory() as tmp:
             else:
                 data=subprocess.check_output([exe],env=env)
                 if label=="original": expected[client]=data
-                else: assert expected[client]==data
+                else: assert expected[client]==data,client
     assert len(expected["ddict"].splitlines())==16 and len(expected["stream"])==546231
     record=dict(replacedCObjects=sorted(omitted),retainedCObjects=len(kept),rustSources=modules,
                 publicFunctions=sum(k=="T" for k in exports.values()),originalSha256=digest(ref),binarySha256=digest(hybrid),
                 dictionaryRoundTrips=15,streamedFrames=6,frameBytes=len(expected["stream"]),
                 clientOutputSha256=hashlib.sha256(expected["ddict"]).hexdigest())
+    record["dictionaryTraining"]=dict(methods=6,returnedBytesAndParametersSha256=hashlib.sha256(expected["training"]).hexdigest())
     if archive_lib:
         record["libarchive"]=dict(binarySha256=digest(archive_lib),archiveEntries=4,
                                   tarZstdDigests={k:expected[k] for k in ("1","5","16")})

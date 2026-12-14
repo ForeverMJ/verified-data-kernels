@@ -1,5 +1,5 @@
 {
-  "groupSymbols": 391,
+  "groupSymbols": 415,
   "publicFunctions": 271,
   "upstreamCases": 8,
   "colorChecks": 2,
@@ -11,12 +11,11 @@
     "reader": "dabbac74bc5803f662221b6f5c4ffa1dd28b10eca8327944c5664fc3a61d25a0",
     "readutil": "6ea31008d8f017c085d46aa6231d152861834807b0ee0131f9543efcad8dd933",
     "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36",
+    "readtrans": "4cf9dbbc9b73ce8ef0668d004ac01d178646343765ce58cb03811647be86110d",
     "writer": "18e0afc1c10fa0ee38dbcfe0b49b9e28731769b442275aee03f6dce7f4c7ca9c",
     "writeutil": "7a519522726d81bdeef74d8af90f5f97aab63410e8c555d8903d2ab220ba3569"
   },
-  "retainedCObjects": [
-    "pngrtran.c.o"
-  ],
-  "binarySha256": "b3f9e6a7442afab51b051ec1117f1c494ffc7b8bc90ffbc685f2b70b53a8e12d",
+  "retainedCObjects": [],
+  "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
   "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25"
 }

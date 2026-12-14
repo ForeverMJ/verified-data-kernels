@@ -1,6 +1,6 @@
 {
   "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
-  "binarySha256": "b3f9e6a7442afab51b051ec1117f1c494ffc7b8bc90ffbc685f2b70b53a8e12d",
+  "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
   "passed": {
     "reference": [
       "pngtest",

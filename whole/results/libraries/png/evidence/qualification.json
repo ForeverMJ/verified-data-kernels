@@ -1,0 +1,480 @@
+{
+  "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
+  "generatedModules": {
+    "get": "53a3c768b0a4e7b68cc7622d7c86a09ea41a0f09eb0c41dca60549aaea90bc7e",
+    "set": "3e0a91f6486503fde8e8d233a54694c6dca8248ef3b666a05fde702eaf80f0bb",
+    "core": "d37e0125a7690f347fa6dac1e3a441eaf52fce8a6ddc0f36fdfc3fcebd3830b2",
+    "io": "0a53d7bdbc7270f7342ccbfca4dff799417cd4f2db867dccbe2e3fe7462aa6ea",
+    "reader": "dabbac74bc5803f662221b6f5c4ffa1dd28b10eca8327944c5664fc3a61d25a0",
+    "readutil": "6ea31008d8f017c085d46aa6231d152861834807b0ee0131f9543efcad8dd933",
+    "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36",
+    "readtrans": "4cf9dbbc9b73ce8ef0668d004ac01d178646343765ce58cb03811647be86110d",
+    "writer": "18e0afc1c10fa0ee38dbcfe0b49b9e28731769b442275aee03f6dce7f4c7ca9c",
+    "writeutil": "7a519522726d81bdeef74d8af90f5f97aab63410e8c555d8903d2ab220ba3569"
+  },
+  "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+  "originalSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "integration": {
+    "groupSymbols": 415,
+    "publicFunctions": 271,
+    "upstreamCases": 8,
+    "colorChecks": 2,
+    "rustSources": {
+      "get": "53a3c768b0a4e7b68cc7622d7c86a09ea41a0f09eb0c41dca60549aaea90bc7e",
+      "set": "3e0a91f6486503fde8e8d233a54694c6dca8248ef3b666a05fde702eaf80f0bb",
+      "core": "d37e0125a7690f347fa6dac1e3a441eaf52fce8a6ddc0f36fdfc3fcebd3830b2",
+      "io": "0a53d7bdbc7270f7342ccbfca4dff799417cd4f2db867dccbe2e3fe7462aa6ea",
+      "reader": "dabbac74bc5803f662221b6f5c4ffa1dd28b10eca8327944c5664fc3a61d25a0",
+      "readutil": "6ea31008d8f017c085d46aa6231d152861834807b0ee0131f9543efcad8dd933",
+      "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36",
+      "readtrans": "4cf9dbbc9b73ce8ef0668d004ac01d178646343765ce58cb03811647be86110d",
+      "writer": "18e0afc1c10fa0ee38dbcfe0b49b9e28731769b442275aee03f6dce7f4c7ca9c",
+      "writeutil": "7a519522726d81bdeef74d8af90f5f97aab63410e8c555d8903d2ab220ba3569"
+    },
+    "retainedCObjects": [],
+    "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+    "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25"
+  },
+  "upstream": {
+    "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+    "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+    "passed": {
+      "reference": [
+        "pngtest",
+        "pngtest-png-3",
+        "pnggetset",
+        "pngapngseq",
+        "pngvalid-gamma-16-to-8",
+        "pngvalid-gamma-alpha-mode",
+        "pngvalid-gamma-background",
+        "pngvalid-gamma-expand16-alpha-mode",
+        "pngvalid-gamma-expand16-background",
+        "pngvalid-gamma-expand16-transform",
+        "pngvalid-gamma-sbit",
+        "pngvalid-gamma-threshold",
+        "pngvalid-gamma-transform",
+        "pngvalid-progressive-interlace-standard",
+        "pngvalid-progressive-size",
+        "pngvalid-progressive-standard",
+        "pngvalid-standard",
+        "pngvalid-transform",
+        "pngstest-1.8-none",
+        "pngstest-1.8-alpha",
+        "pngstest-linear-none",
+        "pngstest-linear-alpha",
+        "pngstest-none-none",
+        "pngstest-none-alpha",
+        "pngstest-sRGB-none",
+        "pngstest-sRGB-alpha",
+        "pngstest-large-stride",
+        "pngstest-negative-stride",
+        "pngstest-negative-stride-extra",
+        "pngunknown-discard",
+        "pngunknown-IDAT",
+        "pngunknown-if-safe",
+        "pngunknown-sAPI",
+        "pngunknown-save",
+        "pngunknown-sTER",
+        "pngunknown-vpAg",
+        "pngimage-quick",
+        "pngimage-full"
+      ],
+      "candidate": [
+        "pngtest",
+        "pngtest-png-3",
+        "pnggetset",
+        "pngapngseq",
+        "pngvalid-gamma-16-to-8",
+        "pngvalid-gamma-alpha-mode",
+        "pngvalid-gamma-background",
+        "pngvalid-gamma-expand16-alpha-mode",
+        "pngvalid-gamma-expand16-background",
+        "pngvalid-gamma-expand16-transform",
+        "pngvalid-gamma-sbit",
+        "pngvalid-gamma-threshold",
+        "pngvalid-gamma-transform",
+        "pngvalid-progressive-interlace-standard",
+        "pngvalid-progressive-size",
+        "pngvalid-progressive-standard",
+        "pngvalid-standard",
+        "pngvalid-transform",
+        "pngstest-1.8-none",
+        "pngstest-1.8-alpha",
+        "pngstest-linear-none",
+        "pngstest-linear-alpha",
+        "pngstest-none-none",
+        "pngstest-none-alpha",
+        "pngstest-sRGB-none",
+        "pngstest-sRGB-alpha",
+        "pngstest-large-stride",
+        "pngstest-negative-stride",
+        "pngstest-negative-stride-extra",
+        "pngunknown-discard",
+        "pngunknown-IDAT",
+        "pngunknown-if-safe",
+        "pngunknown-sAPI",
+        "pngunknown-save",
+        "pngunknown-sTER",
+        "pngunknown-vpAg",
+        "pngimage-quick",
+        "pngimage-full"
+      ]
+    },
+    "failures": {}
+  },
+  "downstream": {
+    "freetypePin": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+    "freetypeSha256": "d4c659ec060dc8de1f3a70cc4737a9d3180b2804551fad7078de26f2b12d31f7",
+    "font": "NotoColorEmoji.ttf",
+    "fontSha256": "93cdc4ee9aa40e2afceecc63da0ca05ec7aab4bec991ece51a6b52389f48a477",
+    "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+    "binarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+    "glyphCount": 1453,
+    "comparedBytes": 101210168,
+    "glyphsSha256": "64f3691bfc0df3ba0183cd513685e72b6d7275272a0035d462a7f2f9902b0a14"
+  },
+  "proofs": {
+    "get": {
+      "abi": "Linux AMD64 System V, pinned libpng host configuration",
+      "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+      "candidateSha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+      "infoBytes": 384,
+      "symbolicInfoBits": 3072,
+      "infoAddresses": [
+        0,
+        1644167168
+      ],
+      "pngStructAddresses": [
+        0,
+        1627389952
+      ],
+      "addressCombinationsPerFunction": 4,
+      "observed": "returned bits, no caller memory writes or reads through png_struct",
+      "functions": {
+        "png_get_bit_depth": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_channels": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_color_type": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_compression_type": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_filter_type": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_interlace_type": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_blend_op": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_dispose_op": {
+          "returnBits": 8,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_delay_num": {
+          "returnBits": 16,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_delay_den": {
+          "returnBits": 16,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_image_height": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_image_width": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_height": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_width": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_x_offset": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_next_frame_y_offset": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_num_frames": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_num_plays": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_x_pixels_per_meter": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_y_pixels_per_meter": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_pixels_per_meter": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_x_offset_microns": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_y_offset_microns": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_x_offset_pixels": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_y_offset_pixels": {
+          "returnBits": 32,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_rowbytes": {
+          "returnBits": 64,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_rows": {
+          "returnBits": 64,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_signature": {
+          "returnBits": 64,
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    },
+    "set": {
+      "abi": "Linux AMD64 System V",
+      "objectAddress": 1644167168,
+      "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+      "candidateSha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+      "functions": {
+        "png_set_user_limits": {
+          "argumentBits": [
+            32,
+            32
+          ],
+          "objectBytes": 1248,
+          "pointerTuples": [
+            [
+              0
+            ],
+            [
+              1644167168
+            ]
+          ],
+          "differentFinalObject": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_set_chunk_cache_max": {
+          "argumentBits": [
+            32
+          ],
+          "objectBytes": 1248,
+          "pointerTuples": [
+            [
+              0
+            ],
+            [
+              1644167168
+            ]
+          ],
+          "differentFinalObject": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_set_chunk_malloc_max": {
+          "argumentBits": [
+            64
+          ],
+          "objectBytes": 1248,
+          "pointerTuples": [
+            [
+              0
+            ],
+            [
+              1644167168
+            ]
+          ],
+          "differentFinalObject": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_set_benign_errors": {
+          "argumentBits": [
+            32
+          ],
+          "objectBytes": 1248,
+          "pointerTuples": [
+            [
+              1644167168
+            ]
+          ],
+          "differentFinalObject": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_set_invalid": {
+          "argumentBits": [
+            32
+          ],
+          "objectBytes": 384,
+          "pointerTuples": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1644167168
+            ],
+            [
+              1627389952,
+              0
+            ],
+            [
+              1627389952,
+              1644167168
+            ]
+          ],
+          "differentFinalObject": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    },
+    "bytes": {
+      "originalSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+      "candidateSha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+      "abi": "System V x86-64, default pinned libpng configuration",
+      "functions": {
+        "png_get_uint_16": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 16,
+          "symbolicValueBits": 0,
+          "compared": "returned integer bits",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_uint_32": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 32,
+          "symbolicValueBits": 0,
+          "compared": "returned integer bits",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_get_int_32": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 32,
+          "symbolicValueBits": 0,
+          "compared": "returned integer bits",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_save_uint_16": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 16,
+          "symbolicValueBits": 32,
+          "compared": "final buffer bytes",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_save_uint_32": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 32,
+          "symbolicValueBits": 32,
+          "compared": "final buffer bytes",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "png_save_int_32": {
+          "bufferAddresses": [
+            "0x60001000",
+            "0x60001001",
+            "0x60001002",
+            "0x60001003"
+          ],
+          "symbolicBufferBits": 32,
+          "symbolicValueBits": 32,
+          "compared": "final buffer bytes",
+          "differentResult": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    }
+  }
+}
