@@ -35,3 +35,9 @@ Use Python with angr 9.2.175, bitstring 4.3.1, pycparser 2.22 and setuptools bel
 rustc -O --edition 2021 --crate-type=cdylib whole/results/candidates/flac/lib.rs -o /tmp/libflac-candidate.so
 python3 whole/prove_scalars.py "$RUN_ROOT/baselines/flac/original.so" /tmp/libflac-candidate.so /tmp/flac-proof.json
 ```
+
+The [utf8proc Rust replacement](results/libraries/utf8proc) has passed the complete native substitution gate on Linux x86-64. Its separate symbolic proof covers one UTF-8 decode step, including both the returned byte count and output code point. The universal behavior of variable-length transformations and arbitrary callbacks is still open. The [six PNG function proofs](results/proofs/png-bytes.json) cover every symbolic input value at four specified concrete buffer addresses.
+
+## xxHash full-library track
+
+Pass `xxhash-full` after the normal runner arguments to request all 49 exported symbols. The task supplies the scalar-preprocessed source from the pinned C revision and requires compatibility with caller-owned state. The gate removes the single definition that normally embeds C in the upstream sanity program, links the program externally and runs its 49,948 checks. It also compares the original and replacement versions of the xxhsum command in four modes. A passing suite is one checkpoint in the whole-library campaign.
