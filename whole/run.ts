@@ -77,9 +77,40 @@ if(campaignName==="zlib-inflate"){
   manifest.deflate={api:fs.readFileSync(join(here,"zlib/inflate-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port the full inflate.c, infback.c, inftrees.c and inffast.c algorithm and all public inflate* APIs to Rust. Match the pinned implementation's incremental consumption, totals, data_type, checksums, gzip headers, bit state, window/dictionaries, custom allocators and callback ABI. The separate checksum and allocation modules expose adler32, crc32, zcalloc, zcfree through C ABI. Do not call an external inflater or zlib. Provide the complete code as one lib.rs."}
 }
+if(campaignName==="zlib-crc" || campaignName==="zlib-crc-host"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:["crc32","crc32_z","get_crc_table","crc32_combine","crc32_combine64","crc32_combine_gen","crc32_combine_gen64","crc32_combine_op"],
+    source:[["crc32.c",455,510],["crc32.c",550,600],["crc32.c",2470,2505],["crc32.c",2840,2930]],
+    note:"Port the complete scalar CRC32 behavior, including constant table pointer, full unsigned long return bits and arbitrary combine operators in their documented domain. Dynamically selected CPU optimizations may use an equivalent Rust implementation. Do not use any external CRC implementation. Linux x86-64 unsigned long is 64 bits."}
+}
+if(campaignName==="zlib-encode"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:fs.readFileSync(join(here,"zlib/deflate-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Translate the entire deflate.c and trees.c encoder and its read-only deflate_copyright array. Match compression output, z_stream layout, every public state field, flush modes, compression strategies, dictionaries, custom allocators, caller ownership, return codes, and the pinned version 1.4.0.1-motley. Export all 17 functions and the data symbol. Rust must implement the encoder; only adler32/crc32/crc32_z, z_errmsg and zcalloc/zcfree may be supplied by companion zlib modules. Code may call libc."}
+}
+if(campaignName==="zlib-wrappers"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:fs.readFileSync(join(here,"zlib/wrapper-symbols.txt"),"utf8").trim().split("\n"),
+    source:[["compress.c",1,160],["uncompr.c",1,150],["zutil.c",1,350],["zutil.h",1,270],["zlib.h",30,240]],
+    note:"Implement pinned compress/uncompress and zutil modules completely. Export zcalloc/zcfree and the z_errmsg pointer array with their original ABI for the other independently ported modules. Use extern C imports for the raw deflate/inflate stream primitives from companion modules. Never import the public convenience APIs you are implementing. Correctly handle empty input, destination exhaustion, lengths, errors, version and Linux x86_64 compile flags for the pinned default shared build."}
+}
+if(campaignName==="zlib-gzip"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:fs.readFileSync(join(here,"zlib/gzip-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Port all four gzip file C modules with exact public gzFile prefix layout, streaming read/write and file seek semantics, transparent mode, buffering, formatting, error state and handle ownership. Use the separate public z_stream APIs via extern C and standard POSIX services. No external gzip library. Implement the x86-64 System V gzprintf variadic ABI and gzvprintf va_list accurately on stable Rust 1.90, including floating-point arguments; a naked function assembly ABI bridge to the Rust implementation is allowed. Export all 32 functions."}
+}
+if(campaignName==="zlib-crc-host"){
+  manifest.deflate.source.push(["crc32.c",1629,1853],["crc32.c",1939,2006],["crc32.c",2932,2955])
+  manifest.deflate.note+=" For this x86_64 profile implement real carry-less multiply folding via std::arch intrinsics on supported CPUs and the scalar fallback. Export the companion internal crc32_hw_built symbol consistent with the compiled accelerated path for zlibCompileFlags. Actually use the hardware path on eligible input. The pinned binary reports hardware support compiled."
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
+  "zlib-encode":{gate:"zlib/check_encode.sh",test:"zlib/encode.c",source:"zlib/source.py",accept:v=>v.deflateSymbols===17 && v.comparedBytes===6056283},
+  "zlib-wrappers":{gate:"zlib/check_wrappers.sh",test:"zlib/wrappers.c",accept:v=>v.wrapperSymbols===13 && v.comparedBytes===31180},
+  "zlib-gzip":{gate:"zlib/check_gzip.sh",test:"zlib/gzip.c",source:"zlib/source.py",accept:v=>v.gzipSymbols===32 && v.comparedBytes===26118},
+  "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
+  "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
   "zlib-inflate":{gate:"zlib/check.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},
   "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
@@ -98,7 +129,7 @@ const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stri
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
 fs.mkdirSync(output)
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
-const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate")?900000:600000}))
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate"||campaignName==="zlib-encode")?900000:600000}))
 record(join(output,"goal.yaml"),{L2:specs})
 const assignments=dispatch(await loadTasks(output),3)
 async function migrate({task,workerId,branch}:any){
@@ -109,13 +140,15 @@ async function migrate({task,workerId,branch}:any){
   git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
   record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
-  let previous="",feedback="",accepted=false
-  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original")],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  let previous="",feedback="",accepted=false,providerUnavailable=false
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const report=await runRounds({
     loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
     markAbandoned:async()=>{},goalReached:async()=>accepted,budgetExhausted:async()=>false,
     runRound:async(n:number)=>{
+      if(providerUnavailable)await Bun.sleep(Math.min(120000,30000*2**(n-2)))
       const attempt=join(dir,"round-"+n);fs.mkdirSync(attempt)
       const prompt="Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. Return only completed source. Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
       const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
@@ -124,6 +157,8 @@ async function migrate({task,workerId,branch}:any){
       const info=stdout.trim()?JSON.parse(stdout):{exit:status}
       const events=fs.existsSync(join(attempt,"empty/events.ndjson"))?fs.readFileSync(join(attempt,"empty/events.ndjson"),"utf8").trim().split("\n").filter(Boolean).map(l=>JSON.parse(l)):[]
       const body=events.filter(e=>e.type==="text").map(e=>e.part.text).join("\n").trim()
+      const providerError=events.find(e=>e.type==="error")?.error
+      providerUnavailable=Boolean(providerError && /server error|unavailable|rate limit|overloaded/i.test(providerError.data?.message??""))
       let gate="no-candidate", counts={},sha=""
       if (status===0 && !info.timeout && info.strays===0 && body && events.some(e=>e.type==="step_finish")){
         previous=(body.match(/^```(?:rust|rs)?\s*\n([\s\S]*?)\n```$/)?.[1]??body)+"\n"
@@ -138,7 +173,7 @@ async function migrate({task,workerId,branch}:any){
         })
         accepted=gate==="merged"
       }else feedback=stderr.slice(-500)||"Worker did not return a completed text response."
-      record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,gate,counts})
+      record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,gate,counts})
       console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
       return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
     }

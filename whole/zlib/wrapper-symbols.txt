@@ -1,0 +1,13 @@
+compress
+compress2
+compress2_z
+compressBound
+compressBound_z
+compress_z
+uncompress
+uncompress2
+uncompress2_z
+uncompress_z
+zError
+zlibCompileFlags
+zlibVersion

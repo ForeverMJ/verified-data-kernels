@@ -1,13 +1,14 @@
 """Compare valid caller-visible results against the independently built pinned DSO."""
 import ctypes as c
 import json
+import os
 import random
 import sys
 import zlib
 from pathlib import Path
 
 key, original, candidate = sys.argv[1:]
-pair = [c.CDLL(path) for path in (original,candidate)]
+pair = [c.CDLL(path, mode=os.RTLD_LOCAL | os.RTLD_DEEPBIND) for path in (original,candidate)]
 apis=json.loads((Path(__file__).parent/"wave.json").read_text())[key]["api"]
 rng=random.Random(20261214)
 counts={name:0 for name in apis}

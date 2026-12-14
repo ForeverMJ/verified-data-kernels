@@ -1,0 +1,95 @@
+{
+  "host": "Linux x86-64",
+  "loaderFlags": [
+    "RTLD_LOCAL",
+    "RTLD_DEEPBIND"
+  ],
+  "checkerSha256": "1e71420624fcd03ba79f57a5c5d53b7637a03be2555eaef0d8986990fbfc9aaa",
+  "libraries": {
+    "alaw": {
+      "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+      "rustSourceSha256": "bf57bd5e54533cec1bf878d30aeb85e6093e31af2eb7300a9df1bfffdf9efd17",
+      "counts": {
+        "drwav_alaw_to_s16": 3,
+        "drwav_mulaw_to_s16": 3,
+        "drwav_alaw_to_f32": 3,
+        "drwav_mulaw_to_f32": 3,
+        "drwav_alaw_to_s32": 3,
+        "drwav_mulaw_to_s32": 3
+      }
+    },
+    "deflate": {
+      "originalSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+      "rustSourceSha256": "fea8d0023c4333fdbc3eea1a6383c368403917fd5ae4dce89832f516298ad4f1",
+      "counts": {
+        "adler32_z": 450,
+        "adler32": 450,
+        "adler32_combine": 444,
+        "adler32_combine64": 444
+      }
+    },
+    "flac": {
+      "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+      "rustSourceSha256": "e336c55cd7de2556b9e42e4cb9540bc1112a973aaa8b1a82e9787a85d0d23b70",
+      "counts": {
+        "FLAC__format_sample_rate_is_valid": 57902,
+        "FLAC__format_sample_rate_is_subset": 57902,
+        "FLAC__format_blocksize_is_subset": 24
+      }
+    },
+    "lz4": {
+      "originalSha256": "0f6c6085391865c149c7413df734dbc2ac7134e0096212c7923a55250dab90cf",
+      "rustSourceSha256": "9334b2cf506aa4bb9ac4387c0c2b3e6a8a51085b15ca93545a4e9370fdf47030",
+      "counts": {
+        "LZ4_decompress_safe": 148,
+        "LZ4_compressBound": 148
+      }
+    },
+    "png": {
+      "originalSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+      "rustSourceSha256": "16af028bc5ee40d14c03e38785d6a91d7d26902c7ef99cd17aafe7a1e8fd88ab",
+      "counts": {
+        "png_get_uint_16": 5004,
+        "png_get_uint_32": 5004,
+        "png_get_int_32": 5004,
+        "png_save_uint_16": 5004,
+        "png_save_uint_32": 5004,
+        "png_save_int_32": 5004
+      }
+    },
+    "stb": {
+      "originalSha256": "7f05c679a5fc15f8690bc74690cf8e5ac59ed33e72fcabb5fedd5e741e944eb2",
+      "rustSourceSha256": "d98fccbd16fcbceeb5ed8f927442bbf74ef61caa231c50cc061dd783b6ffc66d",
+      "counts": {
+        "stbi_zlib_decode_buffer": 444,
+        "stbi_zlib_decode_noheader_buffer": 444
+      }
+    },
+    "utf8proc": {
+      "originalSha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+      "rustSourceSha256": "f406dc4e5478d68c8aab050fb76e87025b292f1e63117e08424a24682de4716e",
+      "counts": {
+        "utf8proc_iterate": 7536,
+        "utf8proc_codepoint_valid": 4698,
+        "utf8proc_encode_char": 4698
+      }
+    },
+    "xxhash": {
+      "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+      "rustSourceSha256": "8ad895d757a1a0cd6d4f9ddfc83e4e4f9f149a116d74fbbd27e3f380899574e3",
+      "counts": {
+        "XXH32": 444,
+        "XXH64": 444
+      }
+    },
+    "zstd": {
+      "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "rustSourceSha256": "f114ef351ccc984b34498854bbf454182a98c7dfbce7c9ae6383e42dbf07f607",
+      "counts": {
+        "ZSTD_getDictID_fromDict": 21760,
+        "ZSTD_getDictID_fromFrame": 21760,
+        "ZSTD_getFrameContentSize": 21760
+      }
+    }
+  }
+}

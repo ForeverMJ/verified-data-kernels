@@ -63,3 +63,7 @@ Use `stb-full` to request the pinned 47-function host interface. The initial gat
 The stb_image upstream harness checks 106 PNG and PNM fixtures and the callback position. A pinned llama.cpp client compares RGB dimensions and pixels using file and memory inputs. Its bundled stb_image and the pinned C reference differ for the HDR fixture.
 
 Use `zlib-inflate` to request 21 public inflate functions. The gate compares output and public incremental stream state for 27 raw, zlib and gzip streams.
+
+The zlib modules cover the pinned host's 95 functions in six groups: Adler (4), CRC (8), inflate (21), deflate (17), wrappers and utilities (13), and gzip files (32). The shared-object link check also compares symbol versions and data export sizes. The [scalar CRC candidate](results/modules/zlib-crc) passed 1,900 API comparisons and matched all 256 table entries. Its [binary proof](results/modules/zlib-crc/proof.json) covers both complete 64-bit CRC arguments for the four recorded combination operators. Integration with the pinned zutil configuration additionally needs the hardware CRC path and its build flag. The initial scalar candidate is a component checkpoint.
+
+The [local-binding recheck](results/receipts-local-binding.json) repeated all nine first-family suites with GNU deep binding to prevent a system library already loaded by Python from handling calls inside the pinned reference.
