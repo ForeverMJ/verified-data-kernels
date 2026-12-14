@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     offset=next((i for i,(a,b) in enumerate(zip(original,run.stdout)) if a!=b),min(len(original),len(run.stdout)))
                     differences[case]=dict(referenceBytes=len(original),candidateBytes=len(run.stdout),
                                            firstDifference=offset,candidateSha256=sha)
-report.write_text(json.dumps(dict(referenceSha256=hashlib.sha256(ref.read_bytes()).hexdigest(),
+report.write_text(json.dumps(dict(cliSha256=hashlib.sha256(cli.read_bytes()).hexdigest(),referenceSha256=hashlib.sha256(ref.read_bytes()).hexdigest(),
                   candidateSha256=hashlib.sha256(port.read_bytes()).hexdigest(),framesPerChannel=9221,
                   cases={case:hashlib.sha256(data).hexdigest() for case,data in expected.items()},
                   disagreements=differences),indent=2)+"\n")

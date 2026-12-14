@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 
-def collect(name,run,baselines):
+def collect(name,run,baselines,repair=False):
     if not re.fullmatch(r"(?:png|zstd|flac)-[a-z0-9-]+",name):
         raise ValueError(name)
     here=Path(__file__).resolve().parent
@@ -35,6 +35,23 @@ def collect(name,run,baselines):
     licenses={"png":"LICENSE.md","zstd":"LICENSE","flac":"COPYING.Xiph"}
     dest=here/"results/modules"/name
     if dest.exists():
+        current=json.loads((dest/"boulder.json").read_text())
+        if repair and current!=receipt:
+            seed=current["sourceSha256"]
+            assert hashlib.sha256((dest/"lib.rs").read_bytes()).hexdigest() in (seed,receipt["sourceSha256"])
+            for attempt in sorted(receipts,key=lambda r:r["round"]):
+                assert attempt["seedSha256"]==seed and attempt["responseFormat"]=="edits"
+                if attempt["sourceSha256"]:
+                    seed=attempt["sourceSha256"]
+            assert seed==receipt["sourceSha256"]
+            history=dest/("initial-boulder.json" if not (dest/"initial-boulder.json").exists()
+                          else "boulder-"+current["sourceSha256"]+".json")
+            history.write_text(json.dumps(current,indent=2)+"\n")
+            (dest/"repair-rounds.json").write_text(json.dumps(sorted(receipts,key=lambda r:r["round"]),indent=2)+"\n")
+            for filename,content in (("lib.rs",source),("boulder.json",(json.dumps(receipt,indent=2)+"\n").encode())):
+                temp=dest/(filename+".tmp")
+                temp.write_bytes(content)
+                temp.replace(dest/filename)
         assert (dest/"lib.rs").read_bytes()==source and json.loads((dest/"boulder.json").read_text())==receipt
         return
     with tempfile.TemporaryDirectory(dir=dest.parent) as parent:
@@ -50,5 +67,6 @@ if __name__=="__main__":
     cmd.add_argument("name")
     cmd.add_argument("run",type=Path)
     cmd.add_argument("baselines",type=Path)
+    cmd.add_argument("--repair",action="store_true")
     args=cmd.parse_args()
-    collect(args.name,args.run,args.baselines)
+    collect(args.name,args.run,args.baselines,args.repair)

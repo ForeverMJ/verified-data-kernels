@@ -1,0 +1,159 @@
+{
+  "abi": "Linux AMD64 System V, pinned libpng host configuration",
+  "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+  "candidateSha256": "161b0d09d5e30c7e2392b2294b842b089ed3511bc56236d73e46458c21325f22",
+  "infoBytes": 384,
+  "symbolicInfoBits": 3072,
+  "infoAddresses": [
+    0,
+    1644167168
+  ],
+  "pngStructAddresses": [
+    0,
+    1627389952
+  ],
+  "addressCombinationsPerFunction": 4,
+  "observed": "returned bits, no caller memory writes or reads through png_struct",
+  "functions": {
+    "png_get_bit_depth": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_channels": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_color_type": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_compression_type": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_filter_type": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_interlace_type": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_blend_op": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_dispose_op": {
+      "returnBits": 8,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_delay_num": {
+      "returnBits": 16,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_delay_den": {
+      "returnBits": 16,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_image_height": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_image_width": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_height": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_width": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_x_offset": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_next_frame_y_offset": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_num_frames": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_num_plays": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_x_pixels_per_meter": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_y_pixels_per_meter": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_pixels_per_meter": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_x_offset_microns": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_y_offset_microns": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_x_offset_pixels": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_y_offset_pixels": {
+      "returnBits": 32,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_rowbytes": {
+      "returnBits": 64,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_rows": {
+      "returnBits": 64,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_get_signature": {
+      "returnBits": 64,
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}

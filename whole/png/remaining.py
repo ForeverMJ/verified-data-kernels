@@ -55,6 +55,10 @@ subprocess.run([*gcc,"-shared","-Wl,-z,defs","-Wl,-soname,"+port.name,"-Wl,--ver
 assert exports(port)==extern
 cases={"pngtest":[[str(src/f),"out-"+f] for f in ("pngtest.png","pngbar.png","pngnow.png")],
        "pnggetset":[[]],"pngapngseq":[[]],"pngvalid":[["--standard"],["--standard","--progressive-read"],["--transform"]]}
+if os.environ.get("MIGRATION_PNG_COLORCHECK")=="1":
+    fixtures=src/"contrib/testpngs"
+    cases["pngstest"]=[["--log",str(fixtures/name)] for name in
+                       ("gray-16-1.8.png","rgb-16-1.8-tRNS.png")]
 for client in cases:
     file=src/"pngtest.c" if client=="pngtest" else src/"contrib/libtests"/(client+".c")
     subprocess.run([*gcc,file,ref,"-lz","-lm","-o",root/client],check=True)
@@ -75,7 +79,8 @@ for side,lib in (("original",ref),("candidate",port)):
             if side=="original": expected[key]=data
             else: assert expected[key]==data,key
 record=dict(groupSymbols=sum(len(groups[n]["symbols"]) for n in selected),
-            publicFunctions=sum(v=="T" for v in extern.values()),upstreamCases=len(expected))
+            publicFunctions=sum(v=="T" for v in extern.values()),upstreamCases=sum(client!="pngstest" for client,_ in expected),
+            colorChecks=sum(client=="pngstest" for client,_ in expected))
 if integrated:
     record.update(rustSources=sources,retainedCObjects=[o.name for o in all_objects if o not in replaced],
                   binarySha256=hashlib.sha256(port.read_bytes()).hexdigest(),

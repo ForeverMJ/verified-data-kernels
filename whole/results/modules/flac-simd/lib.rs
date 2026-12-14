@@ -210,14 +210,101 @@ unsafe fn lpc_scalar(
     }
 }
 
+// The pinned FMA build reduces full eight-sample blocks in four lanes,
+// folds an optional four-sample block into two lanes, and only then adds
+// the triangular prefix. The final one to three samples are fused into
+// that result. These reduction boundaries affect the encoded output.
+#[inline]
+fn autoc_fma_bounds<const WIDTH: usize>(n: usize) -> (usize, usize, usize) {
+    let body = n.saturating_sub(WIDTH);
+    let blocks = body / 8;
+    let paired = if WIDTH == 12 { blocks.saturating_sub(1) / 2 } else { 0 };
+    (WIDTH + paired * 16, WIDTH + blocks * 8, WIDTH + (body & !3))
+}
+
+#[inline(always)]
+unsafe fn autoc_fma_prefix<const WIDTH: usize>(data: *const f32, n: usize) -> [f64; WIDTH] {
+    let mut prefix = [0.0; WIDTH];
+    for i in 0..n.min(WIDTH) {
+        let x = f64::from(*data.add(i));
+        for k in 0..=i {
+            prefix[k] = x.mul_add(f64::from(*data.add(i - k)), prefix[k]);
+        }
+    }
+    prefix
+}
+
+#[inline(always)]
+unsafe fn autoc_fma_tail<const WIDTH: usize>(
+    data: *const f32,
+    start: usize,
+    n: usize,
+    sums: &mut [f64; WIDTH],
+) {
+    for i in start..n {
+        let x = f64::from(*data.add(i));
+        for k in 0..WIDTH {
+            sums[k] = x.mul_add(f64::from(*data.add(i - k)), sums[k]);
+        }
+    }
+}
+
+unsafe fn autoc_fma_reduced_scalar<const WIDTH: usize>(
+    data: *const f32,
+    n: usize,
+    out: *mut f64,
+) {
+    let mut sums = autoc_fma_prefix::<WIDTH>(data, n);
+    let (pair_end, eight_end, four_end) = autoc_fma_bounds::<WIDTH>(n);
+    let sample = |i| f64::from(*data.add(i));
+    for k in 0..WIDTH {
+        let mut lanes = [0.0; 4];
+        for i in (WIDTH..pair_end).step_by(16) {
+            for (lane, acc) in lanes.iter_mut().enumerate() {
+                let p = i + lane;
+                let a = if k == 8 {
+                    // The two eight-sample blocks share lag-8 factors.
+                    sample(p).mul_add(sample(p - 8) + sample(p + 8),
+                        sample(p + 4) * (sample(p - 4) + sample(p + 12)))
+                } else {
+                    let lo = sample(p).mul_add(sample(p - k), sample(p + 4) * sample(p + 4 - k));
+                    let hi = sample(p + 8).mul_add(sample(p + 8 - k), sample(p + 12) * sample(p + 12 - k));
+                    lo + hi
+                };
+                *acc += a;
+            }
+        }
+        for i in (pair_end..eight_end).step_by(8) {
+            for (lane, acc) in lanes.iter_mut().enumerate() {
+                let p = i + lane;
+                *acc += sample(p).mul_add(sample(p - k), sample(p + 4) * sample(p + 4 - k));
+            }
+        }
+        let mut even = lanes[0] + lanes[2];
+        let mut odd = lanes[1] + lanes[3];
+        if eight_end != four_end {
+            let p = eight_end;
+            even += sample(p).mul_add(sample(p - k), sample(p + 2) * sample(p + 2 - k));
+            odd += sample(p + 1).mul_add(sample(p + 1 - k), sample(p + 3) * sample(p + 3 - k));
+        }
+        sums[k] += even + odd;
+    }
+    autoc_fma_tail(data, four_end, n, &mut sums);
+    std::ptr::copy_nonoverlapping(sums.as_ptr(), out, WIDTH);
+}
+
 unsafe fn autoc_scalar<const WIDTH: usize, const FUSED: bool>(
     data: *const f32,
     n: usize,
     out: *mut f64,
 ) {
+    if FUSED && (WIDTH == 12 || WIDTH == 16) {
+        return autoc_fma_reduced_scalar::<WIDTH>(data, n, out);
+    }
     let mut sums = [0.0f64; WIDTH];
     let mut history = [0.0f64; WIDTH];
-    for i in 0..n {
+    for step in 0..n {
+        let i = if FUSED { step } else { n - 1 - step };
         history.copy_within(..WIDTH - 1, 1);
         let x = f64::from(*data.add(i));
         history[0] = x;
@@ -393,7 +480,7 @@ mod x86 {
         let zero = _mm_setzero_pd();
         let mut history = [zero; PAIRS];
         let mut sums = [zero; PAIRS];
-        for i in 0..n {
+        for i in (0..n).rev() {
             let x = _mm_set1_pd(f64::from(*data.add(i)));
             let mut prev = x;
             for k in 0..PAIRS {
@@ -409,12 +496,77 @@ mod x86 {
         }
     }
 
+    #[inline]
+    #[target_feature(enable = "avx")]
+    unsafe fn autoc_load4(p: *const f32) -> __m256d {
+        _mm256_cvtps_pd(_mm_loadu_ps(p))
+    }
+
+    #[inline]
+    #[target_feature(enable = "avx,fma")]
+    unsafe fn autoc_block8(lo: __m256d, hi: __m256d, y: *const f32) -> __m256d {
+        _mm256_fmadd_pd(lo, autoc_load4(y), _mm256_mul_pd(hi, autoc_load4(y.add(4))))
+    }
+
+    #[target_feature(enable = "avx,fma")]
+    unsafe fn autoc_fma_reduced<const WIDTH: usize>(data: *const f32, n: usize, out: *mut f64) {
+        let mut sums = autoc_fma_prefix::<WIDTH>(data, n);
+        let (pair_end, eight_end, four_end) = autoc_fma_bounds::<WIDTH>(n);
+        let mut accum = [_mm256_setzero_pd(); WIDTH];
+        for i in (WIDTH..pair_end).step_by(16) {
+            let x = data.add(i);
+            let a0 = autoc_load4(x);
+            let a1 = autoc_load4(x.add(4));
+            let b0 = autoc_load4(x.add(8));
+            let b1 = autoc_load4(x.add(12));
+            for (k, acc) in accum.iter_mut().enumerate() {
+                let both = if k == 8 {
+                    let y0 = _mm256_add_pd(autoc_load4(x.sub(8)), b0);
+                    let y1 = _mm256_add_pd(autoc_load4(x.sub(4)), b1);
+                    _mm256_fmadd_pd(a0, y0, _mm256_mul_pd(a1, y1))
+                } else {
+                    let a = autoc_block8(a0, a1, x.sub(k));
+                    let b = autoc_block8(b0, b1, x.add(8).sub(k));
+                    _mm256_add_pd(a, b)
+                };
+                *acc = _mm256_add_pd(*acc, both);
+            }
+        }
+        for i in (pair_end..eight_end).step_by(8) {
+            let x = data.add(i);
+            let lo = autoc_load4(x);
+            let hi = autoc_load4(x.add(4));
+            for (k, acc) in accum.iter_mut().enumerate() {
+                *acc = _mm256_add_pd(*acc, autoc_block8(lo, hi, x.sub(k)));
+            }
+        }
+        for (k, acc) in accum.into_iter().enumerate() {
+            let mut folded = _mm_add_pd(_mm256_castpd256_pd128(acc), _mm256_extractf128_pd::<1>(acc));
+            if eight_end != four_end {
+                let x = _mm_loadu_ps(data.add(eight_end));
+                let y = _mm_loadu_ps(data.add(eight_end - k));
+                let hi = _mm_mul_pd(_mm_cvtps_pd(_mm_movehl_ps(x, x)), _mm_cvtps_pd(_mm_movehl_ps(y, y)));
+                folded = _mm_add_pd(folded, _mm_fmadd_pd(_mm_cvtps_pd(x), _mm_cvtps_pd(y), hi));
+            }
+            sums[k] += _mm_cvtsd_f64(_mm_add_sd(folded, _mm_unpackhi_pd(folded, folded)));
+        }
+        autoc_fma_tail(data, four_end, n, &mut sums);
+        std::ptr::copy_nonoverlapping(sums.as_ptr(), out, WIDTH);
+        _mm256_zeroupper();
+    }
+
     #[target_feature(enable = "avx,fma")]
     pub(super) unsafe fn autoc_fma<const QUADS: usize>(
         data: *const f32,
         n: usize,
         out: *mut f64,
     ) {
+        if QUADS == 3 {
+            return autoc_fma_reduced::<12>(data, n, out);
+        }
+        if QUADS == 4 {
+            return autoc_fma_reduced::<16>(data, n, out);
+        }
         let zero = _mm256_setzero_pd();
         let mut history = [zero; QUADS];
         let mut sums = [zero; QUADS];

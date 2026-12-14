@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+from build import build_library
+
 cli=argparse.ArgumentParser()
 for key in ("base","rustc","sndrepo","sndfile","output"):
     cli.add_argument(key,type=Path)
@@ -37,28 +39,13 @@ def surface(path):
 
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
-    archives=[]
-    sources={}
     remaining=dict(objects)
     for group in requested:
-        module=here.parent/"results/modules"/("flac-"+group)
-        code=module/"lib.rs"
-        receipt=json.loads((module/"boulder.json").read_text())
-        assert receipt["gate"]=="merged" and receipt["sourceSha256"]==digest(code)
-        archive=root/(group+".a")
-        subprocess.run([rustc,"--edition=2021","-O","--crate-type=staticlib","--crate-name","flac_"+group,code,"-o",archive],check=True)
-        archives.append(archive)
-        sources[group]=digest(code)
         for name in units[group]:
             del remaining[name]
     exports=surface(ref)
-    version=root/"exports.map"
-    version.write_text("{global:\n"+";\n".join(sorted(exports))+";\nlocal: *;};")
     hybrid=root/"libFLAC.so.14"
-    linked=[*remaining.values(),"-Wl,--start-group",*archives,"-Wl,--end-group"]
-    deps=["-lm","-ldl","-lpthread"]
-    subprocess.run(["cc","-shared","-Wl,-z,defs","-Wl,-soname,libFLAC.so.14","-Wl,--version-script="+str(version),
-                    *["-Wl,-u,"+n for n in exports],*linked,*deps,"-o",hybrid],check=True)
+    linked,deps,sources=build_library(rustc,root,requested,remaining.values(),exports,hybrid)
     assert surface(hybrid)==exports
     client_sources=[*sorted((src/"src/test_libFLAC").glob("*.c")),src/"src/test_libs_common/file_utils_flac.c",
                     src/"src/test_libs_common/metadata_utils.c",src/"src/share/grabbag/file.c"]
