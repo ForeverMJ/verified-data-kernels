@@ -3,7 +3,7 @@
   "abi": "Linux x86-64 System V",
   "domain": "all unsigned 32-bit arguments",
   "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-  "candidateSha256": "3a979021e6a155685db2f93c6bb24410061da85ebce44b741fedf5fbd38593f8",
+  "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
   "functions": {
     "FLAC__format_sample_rate_is_valid": {
       "argumentBits": 32,

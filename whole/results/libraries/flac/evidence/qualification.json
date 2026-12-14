@@ -1,0 +1,282 @@
+{
+  "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+  "generatedModules": {
+    "format": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
+    "metadata": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
+    "iterators": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
+    "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3",
+    "framing": "e4735eb3a23918fea5b2e09168685ada4d95917b6c027b75ac15065c6d27fb8e",
+    "decoder": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
+    "encoder": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47",
+    "simd": "a7fdfe259d0a2545cf64db251b0a778e543994ac43ee589bfe9ba07b2dcc39d0",
+    "support": "221188ea599cf55e94b534f64937d8ff1b9179eecb378b5e503e7dd32d1fdb0c",
+    "lpc": "c518495e2c20a4acc59b78c849ab6095a100f3233b83f50e5fdcba04b03ba5e5"
+  },
+  "binarySha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+  "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "integration": {
+    "rustModuleSources": {
+      "format": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
+      "metadata": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
+      "iterators": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
+      "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3",
+      "framing": "e4735eb3a23918fea5b2e09168685ada4d95917b6c027b75ac15065c6d27fb8e",
+      "decoder": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
+      "encoder": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47",
+      "simd": "a7fdfe259d0a2545cf64db251b0a778e543994ac43ee589bfe9ba07b2dcc39d0",
+      "support": "221188ea599cf55e94b534f64937d8ff1b9179eecb378b5e503e7dd32d1fdb0c",
+      "lpc": "c518495e2c20a4acc59b78c849ab6095a100f3233b83f50e5fdcba04b03ba5e5"
+    },
+    "retainedCObjects": [],
+    "replacedCObjects": [
+      "bitmath",
+      "bitreader",
+      "bitwriter",
+      "cpu",
+      "crc",
+      "fixed",
+      "fixed_intrin_avx2",
+      "fixed_intrin_sse2",
+      "fixed_intrin_sse42",
+      "fixed_intrin_ssse3",
+      "float",
+      "format",
+      "lpc",
+      "lpc_intrin_avx2",
+      "lpc_intrin_fma",
+      "lpc_intrin_neon",
+      "lpc_intrin_sse2",
+      "lpc_intrin_sse41",
+      "md5",
+      "memory",
+      "metadata_iterators",
+      "metadata_object",
+      "stream_decoder",
+      "stream_encoder",
+      "stream_encoder_framing",
+      "stream_encoder_intrin_avx2",
+      "stream_encoder_intrin_sse2",
+      "stream_encoder_intrin_ssse3",
+      "window"
+    ],
+    "upstreamTest": "src/test_libFLAC/main.c",
+    "upstreamOutputBytes": 94468,
+    "upstreamOutputSha256": "e26f16dcf7ef7b6945cc3413d39f08a5a2feecd4c42cbc11d016c26bc853e4db",
+    "publicSymbols": 306,
+    "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+    "binarySha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+    "downstream": {
+      "downstream": "libsndfile",
+      "pin": "72f6af15e8f85157bd622ed45b979025828b7001",
+      "cases": {
+        "audio-8-1.flac": "998cd7848bd7e07b114bdd01ac9156b08f66fa3a6003e2bde9c10dd15b1abc9a",
+        "audio-8-2.flac": "86eb42b64ec012463e22fedabc2f67e9d5fab91a76142c27e4f70a66595054f1",
+        "audio-8-6.flac": "80003a606caf1309f1dd2bde69fc2932d076a981c15a72526364d6124dc9a276",
+        "audio-16-1.flac": "3eeea897394c6367b67cb32bf24619dfa8ee5dffb720c0fbc391c2596285c1d8",
+        "audio-16-2.flac": "2fbb4556f1b7318d3849e3bf252ec01d092cab216bdd9afa703ee0a5dde68930",
+        "audio-16-6.flac": "6b6341ef4dfa76045e33d0db37a10e6bc01ec5e0c348de6642c11d664c6449f8",
+        "audio-24-1.flac": "833e622e85448fab84216191bbc0fef1702b3ea0b0d7a95a33bcdec13a55a29b",
+        "audio-24-2.flac": "46b43faf6b8602f8543f881accf0a89b74428ed90f6670b4bea9ad7f1e671ef3",
+        "audio-24-6.flac": "c5f31eef481d528fe955512351aa97e1bbef6ad7b465641463073e5eb7f9e075"
+      },
+      "seeksPerFile": 4,
+      "framesPerFile": 5031,
+      "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+      "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+      "libsndfileSha256": "88b7e43a905f217db67a3975d5663b3c271ec1c6352adcf06171fc16ddc2bb32"
+    }
+  },
+  "streams": {
+    "cliSha256": "2e566b43598839e1cf8782688ae901eceddfde5e5f6d7735bb7bb1e4003e2e7f",
+    "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+    "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+    "framesPerChannel": 9221,
+    "cases": {
+      "preset0-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset0-16bit-2ch-2threads": "295dbae4be2832ec2e294b767f6ccdc803192f8c2f3a0c5bafd8ba220a8a67ba",
+      "preset0-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+      "preset0-32bit-2ch-1threads": "9c069ca43344069b1ab5be95828f2c2befe7789dc7ecb208292c9cec44a16a06",
+      "preset1-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset1-16bit-2ch-2threads": "64b1260ad2921a0a065942c1f7efa32ba4cdd02f36464b2101f7c940504459bf",
+      "preset1-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+      "preset1-32bit-2ch-1threads": "fd8e017eb6bffef015b9b63a7e4f05d8a6c386161805ac79d1872aa7cc152cc8",
+      "preset2-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset2-16bit-2ch-2threads": "dd35f5abd7bc59b22e02314ad30576dbff83a6b10d9515379943311a523b5b13",
+      "preset2-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+      "preset2-32bit-2ch-1threads": "4f763781b0ce48013d428f36a4a76764f9383491bdf5bcdbc42aac4b17366cc2",
+      "preset3-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset3-16bit-2ch-2threads": "c941dc0640ba96707c3d16b2c617cdef3b4a7393ad2a130a26b4da86188d3bee",
+      "preset3-24bit-6ch-3threads": "f0f1486c2cede2f5fe85f9dd0862211d80158d086acdd05c2564767898b30797",
+      "preset3-32bit-2ch-1threads": "be807f995a136e8f0348e12b99977e2336b590ac80cb7b07ef962c8170c2d2f3",
+      "preset4-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset4-16bit-2ch-2threads": "e0506770ec228cf9c3832d97863c525ea4a0dc195046e2a8f51dd686450c46ac",
+      "preset4-24bit-6ch-3threads": "f0f1486c2cede2f5fe85f9dd0862211d80158d086acdd05c2564767898b30797",
+      "preset4-32bit-2ch-1threads": "6291b9f862ad6d70d3aa26fe417aed7143fe00aca7c22b613d87a4cc07dc1212",
+      "preset5-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset5-16bit-2ch-2threads": "e981e88b4a8809205e3eea3f4c42db15ecd01ab9c847fb8a7921728f352cef2f",
+      "preset5-24bit-6ch-3threads": "59ac32a1641a039603bc9a6f81e04cbde2682029277e791eca92b7a61d58aa9c",
+      "preset5-32bit-2ch-1threads": "592d546f8220c0f7cb1f257db85d65f72cc2f721f80e44d0c89afc5d988bc087",
+      "preset6-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset6-16bit-2ch-2threads": "3f654a9ae30777bf8a374d98af1ae988d10004af1c69d5e46fab653eb029d95a",
+      "preset6-24bit-6ch-3threads": "f836065d23faee0fff3fede03468da4f773bba5aae84e448441abef26be0cbd7",
+      "preset6-32bit-2ch-1threads": "656323364e902dd0741877c17d498cc07026925a9f980cadff4f20746c5a3e34",
+      "preset7-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset7-16bit-2ch-2threads": "a8870fbec41f7980c4e64ce2542548986577aa767cc329fb7d0983ced0ee016b",
+      "preset7-24bit-6ch-3threads": "1576749b2d4bd598d037d7af0ab32ecb61dc9ad28403b0f72fd323373d9f97f1",
+      "preset7-32bit-2ch-1threads": "656323364e902dd0741877c17d498cc07026925a9f980cadff4f20746c5a3e34",
+      "preset8-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+      "preset8-16bit-2ch-2threads": "0038d21b09203a23f608b372849d77f9225176bf05b51b7a1156eca053a48637",
+      "preset8-24bit-6ch-3threads": "e3471e1e0f36eeeabbf88655dbd75e1d65b3951e0199969a9cf6e52631322346",
+      "preset8-32bit-2ch-1threads": "1ad452c8fc09376ab5c2daf8928aad68d4c3d1c156d64b26a004d58080c34f8a"
+    },
+    "disagreements": {}
+  },
+  "scalar": {
+    "angr": "9.2.175",
+    "abi": "Linux x86-64 System V",
+    "domain": "all unsigned 32-bit arguments",
+    "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+    "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+    "functions": {
+      "FLAC__format_sample_rate_is_valid": {
+        "argumentBits": 32,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "uncoveredInputs": "unsat",
+        "differentReturn": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "FLAC__format_sample_rate_is_subset": {
+        "argumentBits": 32,
+        "cPaths": 3,
+        "rustPaths": 3,
+        "uncoveredInputs": "unsat",
+        "differentReturn": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "FLAC__format_blocksize_is_subset": {
+        "argumentBits": 64,
+        "cPaths": 2,
+        "rustPaths": 3,
+        "uncoveredInputs": "unsat",
+        "differentReturn": "unsat",
+        "invertedBitControl": "sat"
+      }
+    }
+  },
+  "residual": {
+    "abi": "Linux AMD64 System V",
+    "sourceBuffer": 1627394048,
+    "outputBuffer": 1644171264,
+    "outputWords": 1,
+    "scalarRegisters": "length and order zero-extended to 64 bits",
+    "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+    "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+    "functions": {
+      "FLAC__fixed_compute_residual": {
+        "1": {
+          "symbolicBits": 64,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "2": {
+          "symbolicBits": 96,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "3": {
+          "symbolicBits": 128,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "4": {
+          "symbolicBits": 160,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        }
+      },
+      "FLAC__fixed_compute_residual_wide": {
+        "1": {
+          "symbolicBits": 64,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "2": {
+          "symbolicBits": 96,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "3": {
+          "symbolicBits": 128,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "4": {
+          "symbolicBits": 160,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        }
+      },
+      "FLAC__fixed_compute_residual_wide_33bit": {
+        "1": {
+          "symbolicBits": 128,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "2": {
+          "symbolicBits": 192,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "3": {
+          "symbolicBits": 256,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "4": {
+          "symbolicBits": 320,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentOutputWord": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    }
+  }
+}

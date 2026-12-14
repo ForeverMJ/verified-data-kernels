@@ -57,7 +57,7 @@ def collect(jobs,dest):
             proof=load(qualification)
             assert proof["pin"]==target["pin"] and proof["nativeReplacementAccepted"]
             if "generatedModules" in proof:
-                prefix,modules={"lz4":("lz4",{"block","hc","frame","hash"}),"deflate":("zlib",{"adler-host","crc-host","wrappers","encode","gzip","inflate"})}[key]
+                prefix,modules={"flac":("flac",{"format","metadata","iterators","bitio","framing","decoder","encoder","simd","support","lpc"}),"lz4":("lz4",{"block","hc","frame","hash"}),"deflate":("zlib",{"adler-host","crc-host","wrappers","encode","gzip","inflate"})}[key]
                 assert set(proof["generatedModules"])==modules
                 for name,digest in proof["generatedModules"].items():
                     module=dest/"modules"/(prefix+"-"+name)

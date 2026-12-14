@@ -1,0 +1,11 @@
+# Rust libFLAC for Linux x86-64
+
+The ten generated Rust modules implement the native library at xiph/flac commit `59fa3402cb19b6b7c85b916f138cfb03c7b27504` in the campaign's pinned configuration. The [build script](../../../flac/build.py) verifies the source hashes in their Boulder receipts. Run the following command from the repository root with Rust 1.90, GNU cc and binutils.
+
+```sh
+python3 whole/flac/build.py /path/to/rustc libFLAC.so.14
+```
+
+The shared object exports 209 functions and 97 data symbols. The matching C headers are under `include/FLAC`. Native clients may use the resulting shared library through the libFLAC.so.14 SONAME.
+
+The [qualification report](evidence/qualification.json) binds each check to the binary digest. It includes the upstream libFLAC test executable, nine libsndfile write/read/seek combinations and a byte-for-byte comparison of 36 compressed streams and their decoded PCM. The symbolic results cover three scalar format predicates over their complete 32-bit argument domains and three fixed-prediction routines for one output word at orders one through four. Equivalence over arbitrary streams, callback sequences, thread schedules and other builds remains open.

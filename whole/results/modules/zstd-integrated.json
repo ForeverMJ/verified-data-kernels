@@ -38,5 +38,81 @@
       "5": "52a16af8543a40d4e719539fe447160bf73b4348d7e12a7827e900c44d62a714",
       "16": "07e41965c4c5736f0391ab0a7b5c26ceeb7cdaba2532226298e565225d2dfe84"
     }
+  },
+  "upstreamCLI": {
+    "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
+    "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+    "candidateSha256": "2231315e3d90fd7ec922cfb2f7cc1c5806e668e57b66862e26355745bb4db37f",
+    "tests": [
+      "compression/basic.sh",
+      "compression/compress-literals.sh",
+      "compression/multiple-files.sh",
+      "compression/stream-size.sh",
+      "compression/row-match-finder.sh",
+      "compression/patch-from.sh",
+      "compression/multi-threaded.sh",
+      "dictionaries/golden.sh",
+      "determinism/basic.sh",
+      "determinism/reuse.sh",
+      "determinism/multithread.sh"
+    ],
+    "results": {
+      "reference": {
+        "exit": 0,
+        "log": [
+          "PASS: compression/basic.sh",
+          "----------------------------------------",
+          "PASS: compression/compress-literals.sh",
+          "----------------------------------------",
+          "PASS: compression/multi-threaded.sh",
+          "----------------------------------------",
+          "PASS: compression/multiple-files.sh",
+          "----------------------------------------",
+          "PASS: compression/patch-from.sh",
+          "----------------------------------------",
+          "PASS: compression/row-match-finder.sh",
+          "----------------------------------------",
+          "PASS: compression/stream-size.sh",
+          "----------------------------------------",
+          "PASS: dictionaries/golden.sh",
+          "----------------------------------------",
+          "PASS: determinism/basic.sh",
+          "----------------------------------------",
+          "PASS: determinism/multithread.sh",
+          "----------------------------------------",
+          "PASS: determinism/reuse.sh",
+          "----------------------------------------",
+          "PASSED all 11 tests!"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "log": [
+          "PASS: compression/basic.sh",
+          "----------------------------------------",
+          "PASS: compression/compress-literals.sh",
+          "----------------------------------------",
+          "PASS: compression/multi-threaded.sh",
+          "----------------------------------------",
+          "PASS: compression/multiple-files.sh",
+          "----------------------------------------",
+          "PASS: compression/patch-from.sh",
+          "----------------------------------------",
+          "PASS: compression/row-match-finder.sh",
+          "----------------------------------------",
+          "PASS: compression/stream-size.sh",
+          "----------------------------------------",
+          "PASS: dictionaries/golden.sh",
+          "----------------------------------------",
+          "PASS: determinism/basic.sh",
+          "----------------------------------------",
+          "PASS: determinism/multithread.sh",
+          "----------------------------------------",
+          "PASS: determinism/reuse.sh",
+          "----------------------------------------",
+          "PASSED all 11 tests!"
+        ]
+      }
+    }
   }
 }

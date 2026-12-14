@@ -1,7 +1,7 @@
 {
   "cliSha256": "2e566b43598839e1cf8782688ae901eceddfde5e5f6d7735bb7bb1e4003e2e7f",
   "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-  "candidateSha256": "7f26e1b67c616f5a9fa02cd8d60b6ba7376cefc866d54a52ee076726d7e2a82a",
+  "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
   "framesPerChannel": 9221,
   "cases": {
     "preset0-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
@@ -41,12 +41,5 @@
     "preset8-24bit-6ch-3threads": "e3471e1e0f36eeeabbf88655dbd75e1d65b3951e0199969a9cf6e52631322346",
     "preset8-32bit-2ch-1threads": "1ad452c8fc09376ab5c2daf8928aad68d4c3d1c156d64b26a004d58080c34f8a"
   },
-  "disagreements": {
-    "preset7-24bit-6ch-3threads": {
-      "referenceBytes": 56486,
-      "candidateBytes": 56987,
-      "firstDifference": 9862,
-      "candidateSha256": "5a7b5c3eb6f6a6dda9401ec3e27beb7af316caac84468dec23f87ec9ccf8c7fb"
-    }
-  }
+  "disagreements": {}
 }

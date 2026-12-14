@@ -8,7 +8,7 @@
     "exit": 0,
     "timeout": false,
     "strays": 0,
-    "durationMs": 488804,
+    "durationMs": 118447,
     "config": {
       "model": "openai/gpt-6.2-sol",
       "plugin": [],
@@ -24,14 +24,16 @@
     }
   },
   "providerUnavailable": false,
-  "promptSha256": "54380581aa159ffa3a80416136ba82bca1534017e18b532d187cf3aa4bb9e968",
-  "responseSha256": "e6ee32052184583325c561a216fab81b4513681adf45afcdb802eac936103c59",
-  "sourceSha256": "0789d2515e80e1e1410e9f093a7eab7159d9f079b3227f3af3880f942516bdfb",
-  "responseFormat": "source",
+  "promptSha256": "9c8da29a3c033da2b61b5750de1c9c455423d7c2844d51266f7f61d65cc112a2",
+  "responseSha256": "bd3c944b1ebd6c69f3623cddd0db520ec84332540b22e6ba6ec9b5f5f2c8a062",
+  "sourceSha256": "dabbac74bc5803f662221b6f5c4ffa1dd28b10eca8327944c5664fc3a61d25a0",
+  "seedSha256": "0789d2515e80e1e1410e9f093a7eab7159d9f079b3227f3af3880f942516bdfb",
+  "responseFormat": "edits",
   "gate": "merged",
   "counts": {
     "groupSymbols": 37,
     "publicFunctions": 271,
-    "upstreamCases": 8
+    "upstreamCases": 8,
+    "colorChecks": 2
   }
 }

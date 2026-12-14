@@ -88,4 +88,11 @@ with tempfile.TemporaryDirectory() as tmp:
     if archive_lib:
         record["libarchive"]=dict(binarySha256=digest(archive_lib),archiveEntries=4,
                                   tarZstdDigests={k:expected[k] for k in ("1","5","16")})
+    if os.environ.get("ZSTD_TEST_CLI"):
+        upstream=root/"upstream.json"
+        subprocess.run([sys.executable, here/"upstream.py", base/"original", os.environ["ZSTD_TEST_CLI"],
+                        os.environ["ZSTD_DATAGEN"],ref,hybrid,upstream],check=False)
+        record["upstreamCLI"]=json.loads(upstream.read_text())
     report.write_text(json.dumps(record,indent=2)+"\n")
+    if any(case["exit"] for case in record.get("upstreamCLI",{}).get("results",{}).values()):
+        raise SystemExit("Upstream CLI suite failed")

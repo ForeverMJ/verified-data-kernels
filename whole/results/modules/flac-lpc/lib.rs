@@ -120,26 +120,44 @@ pub unsafe extern "C" fn FLAC__lpc_compute_lp_coefficients(
     let mut err = *autoc;
 
     for i in 0..*max_order as usize {
-        let mut r = -*autoc.add(i + 1);
-        for j in 0..i {
-            r -= lpc[j] * *autoc.add(i - j);
+        let next_autoc = *autoc.add(i + 1);
+        let mut r = if i < 2 {
+            -next_autoc
+        } else {
+            // Match the pinned build's two-lane reduction before subtracting autoc[i + 1].
+            #[cfg(target_arch = "x86_64")]
+            let paired = x86::lp_paired_sum(autoc, lpc.as_ptr(), i);
+            #[cfg(not(target_arch = "x86_64"))]
+            let paired = {
+                let mut even = -(lpc[0] * *autoc.add(i));
+                let mut odd = -(lpc[1] * *autoc.add(i - 1));
+                for j in (2..(i & !1)).step_by(2) {
+                    even -= lpc[j] * *autoc.add(i - j);
+                    odd -= lpc[j + 1] * *autoc.add(i - j - 1);
+                }
+                odd + even
+            };
+            paired - next_autoc
+        };
+        if i & 1 != 0 {
+            r -= lpc[i - 1] * *autoc.add(1);
         }
         r /= err;
         lpc[i] = r;
         for j in 0..i / 2 {
             let k = i - 1 - j;
             let tmp = lpc[j];
-            lpc[j] += r * lpc[k];
-            lpc[k] += r * tmp;
+            lpc[j] = r * lpc[k] + tmp;
+            lpc[k] = tmp * r + lpc[k];
         }
         if i & 1 != 0 {
             let j = i / 2;
-            lpc[j] += lpc[j] * r;
+            lpc[j] = (r + 1.0) * lpc[j];
         }
         err *= 1.0 - r * r;
         let row = lp_coeff.add(i).cast::<f32>();
         for j in 0..=i {
-            *row.add(j) = (-lpc[j]) as f32;
+            *row.add(j) = -(lpc[j] as f32);
         }
         *error.add(i) = err;
         if err == 0.0 {
@@ -494,6 +512,19 @@ pub unsafe extern "C" fn FLAC__lpc_compute_best_order(
 #[cfg(target_arch = "x86_64")]
 mod x86 {
     use std::arch::x86_64::*;
+
+    #[target_feature(enable = "sse2")]
+    pub(super) unsafe fn lp_paired_sum(autoc: *const f64, lpc: *const f64, i: usize) -> f64 {
+        let a = _mm_loadu_pd(autoc.add(i - 1));
+        let products = _mm_mul_pd(_mm_shuffle_pd::<1>(a, a), _mm_loadu_pd(lpc));
+        let mut sum = _mm_xor_pd(products, _mm_set1_pd(-0.0));
+        for j in (2..(i & !1)).step_by(2) {
+            let a = _mm_loadu_pd(autoc.add(i - j - 1));
+            let products = _mm_mul_pd(_mm_shuffle_pd::<1>(a, a), _mm_loadu_pd(lpc.add(j)));
+            sum = _mm_sub_pd(sum, products);
+        }
+        _mm_cvtsd_f64(_mm_add_sd(_mm_unpackhi_pd(sum, sum), sum))
+    }
 
     // Lanes accumulate independent lags in increasing sample order.
     #[target_feature(enable = "sse2")]

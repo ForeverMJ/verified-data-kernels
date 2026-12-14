@@ -1922,12 +1922,12 @@ unsafe extern "C-unwind" fn image_read_colormap(arg: V) -> c_int {
     }
     match encoding {
         ENC_SRGB => png_set_alpha_mode_fixed(png, 0, 220000),
-        ENC_FILE => {
-            if p!(png, depth) > 8 {
-                png_set_scale_16(png);
-            }
-        }
+        ENC_FILE => {},
         _ => png_error(png, c"bad data option (internal error)".as_ptr()),
+    }
+    // The row mapper consumes byte samples even when the colormap entries are 16-bit.
+    if p!(png, depth) > 8 {
+        png_set_scale_16(png);
     }
     if entries > 256 || entries > (*image).colormap_entries {
         png_error(png, c"color map overflow (BAD internal error)".as_ptr());

@@ -1,14 +1,14 @@
 {
   "workerId": 0,
   "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
-  "round": 2,
+  "round": 1,
   "info": {
     "model": "openai/gpt-6.2-sol",
     "pure": true,
     "exit": 0,
     "timeout": false,
     "strays": 0,
-    "durationMs": 198655,
+    "durationMs": 114888,
     "config": {
       "model": "openai/gpt-6.2-sol",
       "plugin": [],
@@ -24,11 +24,11 @@
     }
   },
   "providerUnavailable": false,
-  "promptSha256": "a44ecf0043f7fc20bcce91559a20a64eeef8d6e7efc5357c413edde341cea742",
-  "responseSha256": "b375147409745d51175961b93e996383eeb1254947dd4f5d50ba544b4063110a",
-  "sourceSha256": "69347a5a51ca38b621ff0c911580aa316f6fda8ccb2400cc8b94309a98b087ff",
-  "seedSha256": "be4f4b7d54427a818f1b5e788e1a2881764e610e1298214ab53d02de950828ea",
-  "responseFormat": "source",
+  "promptSha256": "adc2bcf75392dc0b9d88afad7248ce74574c89670828ca1b2fd68a9c535c9d08",
+  "responseSha256": "faa3ae07d1fcf9e8628e65991c8234afd6855b7088bf424829c1135db7440c31",
+  "sourceSha256": "c518495e2c20a4acc59b78c849ab6095a100f3233b83f50e5fdcba04b03ba5e5",
+  "seedSha256": "69347a5a51ca38b621ff0c911580aa316f6fda8ccb2400cc8b94309a98b087ff",
+  "responseFormat": "edits",
   "gate": "merged",
   "counts": {
     "moduleSymbols": 37,

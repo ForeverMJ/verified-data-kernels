@@ -2,13 +2,13 @@
   "groupSymbols": 365,
   "publicFunctions": 271,
   "upstreamCases": 8,
-  "colorChecks": 0,
+  "colorChecks": 2,
   "rustSources": {
     "get": "53a3c768b0a4e7b68cc7622d7c86a09ea41a0f09eb0c41dca60549aaea90bc7e",
     "set": "3e0a91f6486503fde8e8d233a54694c6dca8248ef3b666a05fde702eaf80f0bb",
     "io": "0a53d7bdbc7270f7342ccbfca4dff799417cd4f2db867dccbe2e3fe7462aa6ea",
     "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36",
-    "reader": "0789d2515e80e1e1410e9f093a7eab7159d9f079b3227f3af3880f942516bdfb",
+    "reader": "dabbac74bc5803f662221b6f5c4ffa1dd28b10eca8327944c5664fc3a61d25a0",
     "core": "d37e0125a7690f347fa6dac1e3a441eaf52fce8a6ddc0f36fdfc3fcebd3830b2",
     "writer": "18e0afc1c10fa0ee38dbcfe0b49b9e28731769b442275aee03f6dce7f4c7ca9c",
     "writeutil": "7a519522726d81bdeef74d8af90f5f97aab63410e8c555d8903d2ab220ba3569"
@@ -17,6 +17,6 @@
     "pngrtran.c.o",
     "pngrutil.c.o"
   ],
-  "binarySha256": "3ece47f9cc5923485749040630e4493981d659813fbabcb1400bc5444da5ea04",
+  "binarySha256": "9eb3b91826a9093dcc8c8020eb7833ff123696ee50a6498e55e0d28490b325cf",
   "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25"
 }
