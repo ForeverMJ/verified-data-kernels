@@ -1,0 +1,30 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "checks": {
+    "c": {
+      "32": {
+        "headerPaths": 1,
+        "stripeBytes": 16
+      },
+      "64": {
+        "headerPaths": 1,
+        "stripeBytes": 32
+      }
+    },
+    "rust": {
+      "32": {
+        "headerPaths": 1,
+        "stripeBytes": 16
+      },
+      "64": {
+        "headerPaths": 1,
+        "stripeBytes": 32
+      }
+    }
+  },
+  "domain": "Initially empty buffered count and total length divisible by stripe size; input length a positive multiple of stripe size up to PTRDIFF_MAX, valid memory, state at 0x60002000 and input at 0x60004001. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
+  "result": "Both complete update calls return success and leave identical full states with empty buffers for any number of stripes."
+}

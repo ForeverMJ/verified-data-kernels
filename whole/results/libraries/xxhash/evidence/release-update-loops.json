@@ -1,0 +1,60 @@
+{
+  "abi": "Linux AMD64 System V",
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "proofs": {
+    "c": {
+      "XXH32_update": {
+        "loopOffset": 136,
+        "exitOffset": 224,
+        "readOffsets": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "branches": 2
+      },
+      "XXH64_update": {
+        "loopOffset": 136,
+        "exitOffset": 220,
+        "readOffsets": [
+          0,
+          8,
+          16,
+          24
+        ],
+        "branches": 2
+      }
+    },
+    "rust": {
+      "XXH32_update": {
+        "loopOffset": 304,
+        "exitOffset": 400,
+        "readOffsets": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "branches": 2
+      },
+      "XXH64_update": {
+        "loopOffset": 320,
+        "exitOffset": 420,
+        "readOffsets": [
+          0,
+          8,
+          16,
+          24
+        ],
+        "branches": 2
+      }
+    }
+  },
+  "domain": "At a recorded loop header: arbitrary lanes and input contents, at least one remaining stripe, valid nonwrapping nonnull input, arbitrary tail shorter than a stripe.",
+  "result": "Each iteration loads exactly four words, performs the same four lane updates, advances one stripe and repeats exactly when at least two stripes remained.",
+  "boundary": "Caller entry, initial partial stripe, final state stores and tail handling must connect to these loop invariants for arbitrary-length update calls."
+}
