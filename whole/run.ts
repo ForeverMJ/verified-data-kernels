@@ -159,13 +159,25 @@ async function migrate({task,workerId,branch}:any){
   const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
+  const repairDir=process.env.MIGRATION_REPAIR_ROUND
+  if(repairDir){
+    const old=JSON.parse(fs.readFileSync(join(repairDir,"receipt.json"),"utf8"))
+    const oldRepo=join(repairDir,"../product")
+    const oldContract=JSON.parse(fs.readFileSync(join(oldRepo,"contract.json"),"utf8"))
+    if(oldContract.pin!==baseline.pin || JSON.stringify(oldContract.api)!==JSON.stringify(spec.api))throw Error("repair contract mismatch")
+    previous=execFileSync("git",["-C",oldRepo,"show",branch+"-"+old.round+":lib.rs"],{encoding:"utf8"})
+    if(hash(previous)!==old.sourceSha256)throw Error("repair source digest mismatch")
+    feedback=fs.readFileSync(join(repairDir,"gate.log"),"utf8").slice(-3500)
+  }
   const report=await runRounds({
     loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
     markAbandoned:async()=>{},goalReached:async()=>accepted,budgetExhausted:async()=>false,
     runRound:async(n:number)=>{
       if(providerUnavailable)await Bun.sleep(Math.min(120000,30000*2**(n-2)))
       const attempt=join(dir,"round-"+n);fs.mkdirSync(attempt)
-      const prompt="Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. Return only completed source. Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
+      const seedHash=previous?hash(previous):undefined
+      const instructions=repairDir?'Return only JSON in the form {"edits":[{"old":"exact unique source fragment","new":"replacement"}]}. Edits apply sequentially and each old fragment must occur exactly once. For repeated identical text explicitly set "all":true. Preserve all existing functions. Supply the exact edits necessary to finish the migration.':'Return only completed source.'
+      const prompt="Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. "+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
       const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
       const child=Bun.spawn([process.execPath,join(here,"../tools/worker.ts"),engine,join(attempt,"empty"),promptFile,String(task.timeoutMs)],{env:{...process.env,MIGRATION_MODEL:"openai/gpt-6.2-sol"},stdout:"pipe",stderr:"pipe"})
       const [stdout,stderr,status]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
@@ -175,8 +187,23 @@ async function migrate({task,workerId,branch}:any){
       const providerError=events.find(e=>e.type==="error")?.error
       providerUnavailable=Boolean(providerError && /server error|unavailable|rate limit|overloaded/i.test(providerError.data?.message??""))
       let gate="no-candidate", counts={},sha=""
-      if (status===0 && !info.timeout && info.strays===0 && body && events.some(e=>e.type==="step_finish")){
-        previous=(body.match(/^```(?:rust|rs)?\s*\n([\s\S]*?)\n```$/)?.[1]??body)+"\n"
+      let candidate=body
+      if(repairDir && body){
+        try {
+          const patch=JSON.parse(body.replace(/^```(?:json)?\s*|\s*```$/g,""))
+          if(!Array.isArray(patch.edits)||!patch.edits.length)throw Error("expected a nonempty edits array")
+          candidate=previous
+          for(const edit of patch.edits){
+            if(typeof edit.old!=="string"||!edit.old||typeof edit.new!=="string")throw Error("invalid replacement")
+            const parts=candidate.split(edit.old)
+            if(parts.length<2 || (parts.length!==2 && edit.all!==true))throw Error("edit must match the source uniquely unless all is true")
+            candidate=parts.join(edit.new)
+          }
+          if(candidate===previous)throw Error("candidate did not change")
+        } catch(err){candidate=""; feedback=String(err)}
+      }
+      if (status===0 && !info.timeout && info.strays===0 && candidate && events.some(e=>e.type==="step_finish")){
+        previous=repairDir?candidate:(body.match(/^```(?:rust|rs)?\s*\n([\s\S]*?)\n```$/)?.[1]??body)+"\n"
         sha=hash(previous)
         git(repo,"switch","-qc",branch+"-"+n);fs.writeFileSync(join(repo,"lib.rs"),previous);git(repo,"add","lib.rs");git(repo,"commit","-qm","OpenCode generated API family")
         gate=mergeGate(repo,branch+"-"+n,()=>{
@@ -187,8 +214,8 @@ async function migrate({task,workerId,branch}:any){
           return profile.accept(counts,spec.api)
         })
         accepted=gate==="merged"
-      }else feedback=stderr.slice(-500)||"Worker did not return a completed text response."
-      record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,gate,counts})
+      }else if(!repairDir||!body||candidate)feedback=stderr.slice(-500)||"Worker did not return a completed text response."
+      record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,seedSha256:seedHash,responseFormat:repairDir?"edits":"source",gate,counts})
       console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
       return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
     }
