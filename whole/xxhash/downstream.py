@@ -6,6 +6,7 @@ from pathlib import Path
 import random
 import subprocess
 import tempfile
+from loaded_provider import verify_loaded
 
 LZ4_PIN = "da5269951e8ca02cafc0b3ed4eea79a8292d9c03"
 REQUIRED = {"XXH32","XXH32_reset","XXH32_update","XXH32_digest","XXH64"}
@@ -18,6 +19,7 @@ def run(source, provider, work):
     native, external = work/"bundled", work/"replacement"
     for implementation, output in [(lib/"xxhash.c",native),(provider,external)]:
         subprocess.run([*common,implementation,"-pthread","-o",output],check=True)
+    verify_loaded(external, provider)
     undefined = subprocess.check_output(["nm","-u",external],text=True)
     imports = {row.split()[-1].split("@")[0] for row in undefined.splitlines()}
     if not REQUIRED <= imports: raise ValueError("missing external xxHash references")
