@@ -1,0 +1,13 @@
+{
+  "abi": "Linux AMD64 System V, 32-bit enum representation",
+  "parameterIDsPerFunction": 4294967296,
+  "fields": [
+    "error",
+    "lowerBound",
+    "upperBound"
+  ],
+  "supportedCompressionParameterIDs": 39,
+  "supportedDecompressionParameterIDs": 7,
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "9c31180699032d3ab1217ed92ecb3a1ab73206e16447d9b734d0e36998e869ad"
+}
