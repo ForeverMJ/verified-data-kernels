@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert integration["binarySha256"]==passed["binarySha256"]==integration["upstreamCLI"]["candidateSha256"]==digest(lib)
     proofs={}
     for name,script,flags in (("common",here/"prove_common.py",[]),("ddict",here/"prove_ddict.py",[]),
-                              ("canonical",here.parent/"xxhash/prove.py",["--zstd","--canonical-only"])):
+                              ("hash",here.parent/"xxhash/prove.py",["--zstd"])):
         dest=root/(name+".json")
         subprocess.run([sys.executable,script,ref,lib,dest,*flags],check=True)
         proof=read(dest)
