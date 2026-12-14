@@ -31,6 +31,11 @@ def check(providers,images,bits,n,seeded):
     if not seeded:
         fields[552:560]=[claripy.BVV(0,8)]*8
     state=claripy.Concat(*fields)
+    products=compare_digest(providers,images,bits,state,[(SECRET,secret)])
+    return dict(length=n,mode="seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
+
+
+def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_window=None):
     returns=[]
     traces=[]
     for image,(project,sites) in zip(images,providers):
@@ -69,27 +74,30 @@ def check(providers,images,bits,n,seeded):
                             matched.add(i)
                             break
                     else:
-                        raise ValueError(("unmatched multiply",bits,n,seeded,pc))
+                        raise ValueError(("unmatched multiply",bits,hex(pc)))
                 trace.append((width,a,b))
                 s.globals["digest_product"]=(end,dst,index,width)
         for pc in sites.keys() | {end for end,_,_,_ in sites.values()}:
             checkpoints[pc]=lambda s,pc=pc:checkpoint(s,pc)
+        if extra_stops:
+            assert checkpoints.keys().isdisjoint(extra_stops[image])
+            checkpoints.update(extra_stops[image])
         replacements=[claripy.BVS(f"product_{i}_{w}",w,explicit_name=True)
                       for i in range(32) for w in (64,128)]
         out=paths(image,f"XXH3_{bits}bits_digest",[STATE],signature="unsigned long f(void *)",
-                  read_buffer=(STATE,state),extra_read_buffers=[(SECRET,secret)],inputs=[state,secret,*replacements],
+                  read_buffer=(STATE,state),extra_read_buffers=regions,inputs=[state,*(v for _,v in regions),*replacements,*extra_inputs],
                   width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
-                  resolve_unique_addresses=True)
+                  resolve_unique_addresses=True,symbolic_read_window=read_window,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
         returns.append(out[0][1])
         traces.append(trace)
     assert len(traces[0])==len(traces[1])
     a,b=[normalize(claripy.simplify(x)) for x in returns]
     assert not sat(a!=b) and sat(a!=(b^1))
-    return dict(length=n,mode="seeded" if seeded else "external secret",returnBits=bits,pairedProducts=len(traces[0]))
+    return len(traces[0])
 
 
-def projects(images):
+def projects(images,extra_symbols=()):
     result=[]
     for i,image in enumerate(images):
         project,_,_=provider(image,i==1)
@@ -103,7 +111,7 @@ def projects(images):
         # Disassemble only named hash-related function bodies to avoid decoding
         # embedded data as instructions. An unused checkpoint has no effect.
         symbols={(s.rebased_addr,s.size) for s in module.symbols if s.is_function and s.size
-                 and ("XXH3" in s.name or "short64" in s.name or "short128" in s.name or "mix16" in s.name or "mix32" in s.name)}
+                 and ("XXH3" in s.name or "short64" in s.name or "short128" in s.name or "mix16" in s.name or "mix32" in s.name or any(x in s.name for x in extra_symbols))}
         for start,size in sorted(symbols):
             for ins in project.arch.capstone.disasm(project.loader.memory.load(start,size),start):
                 if ins.mnemonic=="mul" and len(ins.operands)==1:

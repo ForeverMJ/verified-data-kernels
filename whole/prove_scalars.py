@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_window=None):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -40,6 +40,20 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         addr=getattr(s.inspect,"mem_"+kind+"_address")
         length=getattr(s.inspect,"mem_"+kind+"_length")
         size=length if isinstance(length,int) else s.solver.eval_one(length)
+        if symbolic_read_window is not None and kind=="read" and s.solver.symbolic(addr):
+            window,contents=symbolic_read_window
+            offsets=s.solver.eval_upto(addr-window,2)
+            if len(offsets)==1 and offsets[0]+size<=contents.size()//8:
+                # Model a read-only subrange of the caller state. Independent
+                # contents overapproximate any overlap with concrete reads.
+                start,data=read_buffer
+                assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
+                    addr.ULT(start),addr.UGT(start+data.size()//8-size))])
+                value=contents.get_bytes(offsets[0],size)
+                endness=s.inspect.mem_read_endness
+                assert endness in ("Iend_LE","Iend_BE")
+                s.inspect.mem_read_expr=value.reversed if endness=="Iend_LE" else value
+                return
         if read_base is not None and s.solver.symbolic(addr):
             assert kind == "read" and read_buffer is not None
             offset = s.solver.eval_one(addr - read_base)
@@ -97,7 +111,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         assert not manager.errored and not manager.unconstrained and not manager.deadended
         if not manager.active: break
         for s in manager.active:
-            assert (module.contains_addr(s.addr) and not p.is_hooked(s.addr)) or s.addr == permitted_hook, "external or modeled call"
+            assert (module.contains_addr(s.addr) and not p.is_hooked(s.addr)) or s.addr == permitted_hook or s.addr in permitted_hooks, "external or modeled call"
             if checkpoints and s.addr in checkpoints:
                 checkpoints[s.addr](s)
         manager.step(extra_stop_points=set(checkpoints or ()))
