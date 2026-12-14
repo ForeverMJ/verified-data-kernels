@@ -1,0 +1,10 @@
+{
+  "sourceSha256": "6fd208e11028cfa54c021828ac5407c09b51066fedefef8e611ba12e056115fa",
+  "gateSha256": "d865438b0f83a7c3b8380d162c3e9ec1d4615748509418ab0a4c21f002afc9a7",
+  "suppliedByPinnedCompanions": [
+    "adler32_simd_built",
+    "crc32_hw_built"
+  ],
+  "wrapperSymbols": 13,
+  "comparedBytes": 31180
+}

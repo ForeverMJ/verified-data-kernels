@@ -103,6 +103,19 @@ if(campaignName==="zlib-crc-host"){
   manifest.deflate.source.push(["crc32.c",1629,1853],["crc32.c",1939,2006],["crc32.c",2932,2955])
   manifest.deflate.note+=" For this x86_64 profile implement real carry-less multiply folding via std::arch intrinsics on supported CPUs and the scalar fallback. Export the companion internal crc32_hw_built symbol consistent with the compiled accelerated path for zlibCompileFlags. Actually use the hardware path on eligible input. The pinned binary reports hardware support compiled."
 }
+if(campaignName==="flac-format"){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:Object.keys(surface.declared_host_functions).filter(n=>n.startsWith("FLAC__format_")),
+    source:[["src/libFLAC/format.c",1,680],["include/FLAC/format.h",1,1150],["src/libFLAC/include/private/format.h",1,200]],
+    note:"Migrate this entire format.c including 80 exported format constants/string arrays, all 10 public functions, and linked internal Rice and allocation helpers. Preserve struct layout, stable storage, data export types and sizes including relocatable C string pointer arrays (mutable pointer data for version/vendor; Rust Sync wrapper allowed). All constants and diagnostics must match. PACKAGE_VERSION is 1.5.0, no GIT defines. Use C allocation when exposing C-owned buffers. Export five internal functions in the intermediate cdylib including Rice contents init/clear/ensure_size and partition order helpers. No C implementation linkage."}
+}
+if(campaignName==="zlib-adler-host"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.deflate={api:["adler32_z","adler32","adler32_combine","adler32_combine64"],
+    source:[["adler32.c",1,248],["adler32.c",637,950]],
+    note:"Port pinned Adler including its real x86 SIMD checksum path and runtime CPU check, correct scalar fallback and all unsigned long ABI behavior for unusual states. Provide adler32_simd_built() for zlibCompileFlags, reporting the actual compiled capability. Use std::arch x86_64 intrinsics (SAD or pmaddubsw), no external checksum implementations. Match short inputs and null buffers."}
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
@@ -110,6 +123,8 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-wrappers":{gate:"zlib/check_wrappers.sh",test:"zlib/wrappers.c",accept:v=>v.wrapperSymbols===13 && v.comparedBytes===31180},
   "zlib-gzip":{gate:"zlib/check_gzip.sh",test:"zlib/gzip.c",source:"zlib/source.py",accept:v=>v.gzipSymbols===32 && v.comparedBytes===26118},
   "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
+  "flac-format":{gate:"flac/check.sh",test:"flac/format.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
+  "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
   "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
   "zlib-inflate":{gate:"zlib/check.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},

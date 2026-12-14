@@ -13,7 +13,7 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv --ro-bind /u
     for helper in zcalloc zcfree z_errmsg; do grep "^$helper " symbols >/dev/null; done
     gcc -O2 -I/orig /checker/wrappers.c /reference.so -o original
     LD_LIBRARY_PATH=/tmp ./original > original.out
-    gcc -O2 -I/orig /checker/wrappers.c /tmp/block.so -Wl,--no-as-needed /reference.so -o port
+    gcc -O2 -I/orig /checker/wrappers.c /tmp/block.so /orig/adler32.c /orig/crc32.c -Wl,-E -Wl,--no-as-needed /reference.so -o port
     LD_LIBRARY_PATH=/tmp ./port > port.out
     cmp original.out port.out
     printf "{\"wrapperSymbols\":13,\"comparedBytes\":%s}\n" "$(wc -c <port.out)"'
