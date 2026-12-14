@@ -35,7 +35,8 @@ def check(image):
     src=claripy.If(claripy.Or(src==0,src.UGT(~length)),claripy.BVV(0x60004001,64),src)
     key=claripy.If(claripy.Or(key==0,key.UGT(~size)),claripy.BVV(0x60008003,64),key)
     batch, data, tail_key = [claripy.BVS(name,512) for name in ("batch_lanes","last_input","last_key")]
-    out_ptr = 0x60001000
+    raw_output = claripy.BVS("output",64)
+    out_ptr = claripy.If(claripy.And(raw_output!=0,raw_output.ULE((1<<64)-65)),raw_output,claripy.BVV(0x60001000,64))
     events=[]
     frame={}
 
@@ -67,7 +68,7 @@ def check(image):
     project.hook(call,consume,length=5)
     windows=[(src+length-64,data,src,length),(key+size-71,tail_key,key,size)]
     returns=paths(image,helper.name,[out_ptr,src,length,key,size],signature="void f(void *,void *,unsigned long,void *,unsigned long)",
-                  buffer=(out_ptr,claripy.BVS("old_output",512)),write=True,inputs=[batch,data,tail_key,src,length,key,size],
+                  buffer=(0x60001000,claripy.BVS("old_output",512)),write_base=out_ptr,write=True,inputs=[batch,data,tail_key,src,length,key,size,out_ptr],
                   project=project,permitted_hook=call,symbolic_read_windows=windows,
                   checkpoints={helper.rebased_addr:enter,base+0x157cc:finish})
     assert events==["batch","return"] and len(returns)==1 and not sat(claripy.Not(returns[0][0]))
@@ -91,7 +92,7 @@ if __name__=="__main__":
     args.report.write_text(json.dumps(dict(rustSha256=DIGEST["rust"],result=result,
         prerequisite="release-direct-update3.json",
         domain="Rust long_acc for lengths 241..PTRDIFF_MAX and key sizes 136..PTRDIFF_MAX. "
-               "Valid disjoint buffers with nonwrapping ends, output at 0x60001000.",
+               "Valid disjoint buffers with nonwrapping ends, including an arbitrary 64-byte output location.",
         observation="Correct initialization, zero starting position, complete-stripe batch arguments, "
                     "final unaligned input/key stripe, all eight output lanes and preserved caller registers."),
         indent=2)+"\n")

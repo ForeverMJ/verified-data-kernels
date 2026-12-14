@@ -23,6 +23,6 @@
     "finalLanes": 8
   },
   "prerequisite": "release-direct-update3.json",
-  "domain": "Rust long_acc for lengths 241..PTRDIFF_MAX and key sizes 136..PTRDIFF_MAX. Valid disjoint buffers with nonwrapping ends, output at 0x60001000.",
+  "domain": "Rust long_acc for lengths 241..PTRDIFF_MAX and key sizes 136..PTRDIFF_MAX. Valid disjoint buffers with nonwrapping ends, including an arbitrary 64-byte output location.",
   "observation": "Correct initialization, zero starting position, complete-stripe batch arguments, final unaligned input/key stripe, all eight output lanes and preserved caller registers."
 }

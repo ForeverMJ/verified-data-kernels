@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=()):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=(),write_base=None):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -64,6 +64,12 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                     assert endness in ("Iend_LE","Iend_BE")
                     s.inspect.mem_read_expr=value.reversed if endness=="Iend_LE" else value
                     return
+        if write_base is not None and kind=="write" and s.solver.symbolic(addr):
+            assert buffer and write
+            offset=s.solver.eval_one(addr-write_base)
+            assert offset+size<=buffer[1].size()//8
+            s.inspect.mem_write_address=buffer[0]+offset
+            return
         if read_base is not None and s.solver.symbolic(addr):
             assert kind == "read" and read_buffer is not None
             offset = s.solver.eval_one(addr - read_base)

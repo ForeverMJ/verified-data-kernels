@@ -1,0 +1,39 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "geometry": {
+    "stripesPerBlock": 16,
+    "stripeBytes": 64,
+    "blockBytes": 1024,
+    "finalKeyOffset": 121
+  },
+  "controller": {
+    "init": {
+      "0x40f4": 1,
+      "0x41cc": 1
+    },
+    "full": {
+      "0x40f4": 1,
+      "0x4145": 1
+    },
+    "scramble": {
+      "0x40f4": 1,
+      "0x41cc": 1,
+      "0x421e": 1
+    },
+    "partial": {
+      "0x41cc": 1,
+      "0x421e": 1
+    }
+  },
+  "pairedProducts": 12,
+  "prerequisites": [
+    "release-oneshot3-stripes.json",
+    "release-long-acc3.json",
+    "release-direct-update3.json"
+  ],
+  "domain": "XXH128 and locally bound XXH3_128bits_withSeed with seed zero, any valid disjoint nonwrapping input of 241..PTRDIFF_MAX bytes, all input byte values.",
+  "result": "Equal complete 128-bit return. Both use the same initial lanes, consume all complete 16-stripe blocks with scrambling, process the remaining complete stripes, apply the same final overlapping stripe and merge the lanes using the same default key."
+}

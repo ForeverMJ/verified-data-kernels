@@ -172,7 +172,7 @@ if __name__=="__main__":
         assert cases["c"]["empty"][field]==cases["rust"]["empty"][field]
     args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
         prerequisites=["release-secret-fill.json","release-secret-mix.json","release-secret-tail.json",
-                       "release-secret-seed.json"],
+                       "release-secret-seed.json","release-long-seed-hash.json"],
         result="For any valid output size 136..PTRDIFF_MAX the generators agree for an empty seed "
-               "and for all valid 1..240 byte seeds at arbitrary nonwrapping addresses. Longer seeds require equal initial "
+               "and all nonempty seeds through PTRDIFF_MAX at valid arbitrary nonwrapping addresses. The short and long proofs establish equal initial "
                "XXH128 seed hashes. Uses ordinary disjoint memcpy and local ELF binding."),indent=2)+"\n")
