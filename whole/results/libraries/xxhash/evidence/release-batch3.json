@@ -68,6 +68,6 @@
     ],
     "finalPositionStored": true
   },
-  "domain": "Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, C state at 0x60002000.",
+  "domain": "Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, any valid 64-byte aligned C state address.",
   "observation": "Batch selection, next input/key positions, all eight block-end scramble lanes, branch coverage and exact next batch registers."
 }

@@ -32,13 +32,16 @@ def check(image, rust, finishing, partial=False):
     end = source + 64*count + tail
     stack=claripy.BVS("stack",64)
     acc_addr=claripy.BVS("acc_address",64) if rust else stack+16
-    pos_addr=claripy.BVS("pos_address",64) if rust else POS
+    caller_state=claripy.BVS("caller_state",64)
+    pos_addr=claripy.BVS("pos_address",64) if rust else caller_state+520
     # The last PTRDIFF_MAX-sized update can have 63 tail bytes after its
     # complete stripes. Express the byte limit without rounding down.
     domain = claripy.And(block.UGE(9), block.ULE(((1<<63)-65)//8), residue.ULT(8),
                          pos.ULT(block), count.UGE(1), (acc_addr & 15)==0,
                          count.ULE(((1<<63)-1)//64),
                          (count*64+tail).ULE((1<<63)-1))
+    if not rust:
+        domain=claripy.And(domain,(caller_state&63)==0,caller_state!=0,caller_state.ULE((1<<64)-1-576))
     if not rust and not finishing:
         domain = claripy.And(domain, (count*64+tail).UGT(256))
     remaining_in_block = block-pos
@@ -86,17 +89,17 @@ def check(image, rust, finishing, partial=False):
         if finishing:
             regs.r15,regs.r14 = batch,batch*64
     else:
-        regs.rbx,regs.rbp,regs.r11,regs.r15 = STATE,key,source,end
-        regs.r8=STATE+256
+        regs.rbx,regs.rbp,regs.r11,regs.r15 = caller_state,key,source,end
+        regs.r8=caller_state+256
         if partial:
-            regs.rdi,regs.rax=batch,STATE+448
-            regs.r8=STATE+256
+            regs.rdi,regs.rax=batch,caller_state+448
+            regs.r8=caller_state+256
         elif finishing:
-            regs.r8=STATE+256
+            regs.r8=caller_state+256
             word(STACK, key)
             word(STACK+8, end)
             regs.rdi,regs.r10,regs.r12 = count,batch,block
-            regs.rdx,regs.rsi,regs.r13,regs.r9 = acc_addr,acc_addr+64,key+size-64,STATE+448
+            regs.rdx,regs.rsi,regs.r13,regs.r9 = acc_addr,acc_addr+64,key+size-64,caller_state+448
             regs.xmm1 = claripy.BVV(PRIME,32).concat(*[claripy.BVV(PRIME,32)]*3)
     # Only the scramble reads the final secret bytes. Verify its relative
     # address before redirecting each load to the concrete symbolic window.
@@ -107,6 +110,8 @@ def check(image, rust, finishing, partial=False):
         regions=[(acc_addr,ACC,64),(pos_addr,POS,8)]
         if not rust:
             regions.append((stack,STACK,16))
+            if kind=="read":
+                regions.extend([(caller_state+536,STATE+536,8),(caller_state+544,STATE+544,8)])
         for origin,mapped,length in regions:
             delta=claripy.simplify(addr-origin)
             if delta.concrete and delta.concrete_value+width<=length:
@@ -115,7 +120,7 @@ def check(image, rust, finishing, partial=False):
         if addr.concrete:
             at=addr.concrete_value
             assert not rust and kind=="read" and (
-                at==base+0x80c0 and width==16 or at in (STATE+536,STATE+544) and width==8)
+                at==base+0x80c0 and width==16)
             return
         assert kind=="read" and finishing
         at=s.solver.eval_one(addr-(key+size-64))
@@ -167,18 +172,18 @@ def check(image, rust, finishing, partial=False):
             else:
                 expected.extend([r.r15==after_pos,r.r8==0])
         else:
-            expected.extend([r.r11==next_input,r.rbx==STATE,r.r8==STATE+256,
+            expected.extend([r.r11==next_input,r.rbx==caller_state,r.r8==caller_state+256,
                              mem(POS,8)==(old_slot if off==C_FULL else after_pos)])
             if off==C_FULL:
                 expected.extend([r.r14-384==next_input,r.r15==0,r.r10==next_batch,
                                  r.rcx==key+after_pos*8,r.rdi==available,r.rdx==acc_addr,
                                  r.r12==block,r.r13==key+size-64,mem(STACK,8)==key,
-                                 mem(STACK+8,8)==end,r.xmm1==claripy.BVV(PRIME,32).concat(*[claripy.BVV(PRIME,32)]*3),r.r9==STATE+448,r.rsi==acc_addr+64])
+                                 mem(STACK+8,8)==end,r.xmm1==claripy.BVV(PRIME,32).concat(*[claripy.BVV(PRIME,32)]*3),r.r9==caller_state+448,r.rsi==acc_addr+64])
             elif off==C_PART:
                 expected.extend([r.r10-384==next_input,r.rbp==0,r.rdi==next_batch,
-                                 r.rcx==key+after_pos*8,r.rdx==acc_addr,r.rax==STATE+448,r.r15==end])
+                                 r.rcx==key+after_pos*8,r.rdx==acc_addr,r.rax==caller_state+448,r.r15==end])
             else:
-                expected.extend([r.rax==STATE+448,r.r15==end])
+                expected.extend([r.rax==caller_state+448,r.r15==end])
         assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*expected))]),(rust,finishing,hex(off))
     return dict(provider="rust" if rust else "c",entry=hex(entry),paths=len(states),positiveProgress=True,
                 exits=sorted({hex(s.addr-base) for s in states}))
@@ -196,5 +201,5 @@ if __name__=="__main__":
     cases.append(check(images[0],False,True,partial=True))
     frame=consume_frame3.verify(angr.Project(str(images[1]),auto_load_libs=False,use_sim_procedures=False))
     args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,rustFrame=frame,
-        domain="Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, C state at 0x60002000.",
+        domain="Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, any valid 64-byte aligned C state address.",
         observation="Batch selection, next input/key positions, all eight block-end scramble lanes, branch coverage and exact next batch registers."),indent=2)+"\n")
