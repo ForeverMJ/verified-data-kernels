@@ -1,0 +1,30 @@
+{
+  "c": {
+    "sha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "loopOffset": 64,
+    "exitOffset": 152,
+    "readOffsets": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "successorCount": 2
+  },
+  "rust": {
+    "sha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+    "loopOffset": 80,
+    "exitOffset": 171,
+    "readOffsets": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "successorCount": 2
+  },
+  "abi": "Linux AMD64 System V",
+  "domain": "Arbitrary four accumulator words, arbitrary stripe bytes, nonzero cursor, at least one remaining 16-byte stripe, 0..15 tail bytes, no address wrap.",
+  "theorem": "Both loop bodies implement the same four lane updates, advance the cursor by 16, and repeat exactly when more than one stripe remains. The remaining stripe count decreases by one.",
+  "boundary": "Starts at the loop headers with related registers. Initialization, tail processing and final hash are separate obligations."
+}

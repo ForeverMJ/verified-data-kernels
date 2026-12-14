@@ -1,0 +1,24 @@
+{
+  "abi": "Linux AMD64 System V",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "inputs": "All initial bytes at two fixed, aligned, disjoint source and destination addresses (0x60004000 and 0x60002000).",
+  "theorem": "Every final destination byte equals the corresponding source byte; the source is read-only.",
+  "functions": {
+    "XXH32_copyState": {
+      "stateBytes": 48,
+      "originalPaths": 1,
+      "candidatePaths": 1
+    },
+    "XXH64_copyState": {
+      "stateBytes": 88,
+      "originalPaths": 1,
+      "candidatePaths": 1
+    },
+    "XXH3_copyState": {
+      "stateBytes": 576,
+      "originalPaths": 1,
+      "candidate": "Tail call to imported memmove with unchanged pointers and exact state size; assumes libc memmove semantics."
+    }
+  }
+}
