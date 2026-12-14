@@ -1,4 +1,4 @@
-"""Emit active getter source and the host offsets of every accessed struct field."""
+"""Emit active module source and the host offsets of every accessed struct field."""
 import re
 import shutil
 import subprocess
@@ -7,17 +7,24 @@ import tempfile
 from pathlib import Path
 
 src = Path(sys.argv[1]).resolve()
+unit = "pngset.c" if sys.argv[2:] == ["set"] else "pngget.c"
 with tempfile.TemporaryDirectory() as work:
     root = Path(work)
     shutil.copyfile(src / "pnglibconf.h.prebuilt", root / "pnglibconf.h")
     gcc = ["gcc", "-O2", "-I" + work, "-I" + str(src)]
-    lines = subprocess.check_output([*gcc, "-E", src / "pngget.c"], text=True)
+    lines = subprocess.check_output([*gcc, "-E", src / unit], text=True)
+    if unit == "pngset.c":
+        for header in ("pnginfo.h", "pngstruct.h"):
+            print((src / header).read_text())
+        header = (src / "png.h").read_text()
+        for match in re.finditer(r"typedef struct png_\w+_struct\s*\{[^}]+\}\s*png_\w+;", header):
+            print(match[0])
     body = []
     active = False
     for line in lines.splitlines():
         marker = re.match(r'^# \d+ "([^"]+)"', line)
         if marker:
-            active = Path(marker[1]).name == "pngget.c"
+            active = Path(marker[1]).name == unit
         elif active and line.strip():
             body.append(line)
     source = "\n".join(body)

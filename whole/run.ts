@@ -103,11 +103,23 @@ if(campaignName==="zlib-crc-host"){
   manifest.deflate.source.push(["crc32.c",1629,1853],["crc32.c",1939,2006],["crc32.c",2932,2955])
   manifest.deflate.note+=" For this x86_64 profile implement real carry-less multiply folding via std::arch intrinsics on supported CPUs and the scalar fallback. Export the companion internal crc32_hw_built symbol consistent with the compiled accelerated path for zlibCompileFlags. Actually use the hardware path on eligible input. The pinned binary reports hardware support compiled."
 }
+if(campaignName==="zstd-ddict"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.zstd={api:["ZSTD_createDDict","ZSTD_createDDict_advanced","ZSTD_createDDict_byReference","ZSTD_estimateDDictSize","ZSTD_freeDDict","ZSTD_getDictID_fromDDict","ZSTD_initStaticDDict","ZSTD_sizeof_DDict"],
+    source:[],note:"Port zstd_ddict.c completely including linked internal ZSTD_DDict_dictContent, ZSTD_DDict_dictSize, ZSTD_copyDDictParameters and ZSTD_createDDict_advanced_internal. The supplied field offsets and sizes describe this Linux x86-64 ABI. Import ZSTD_loadDEntropy from the separate decompression module, with signature size_t(entropy*,const void*,size_t). Preserve the pinned signed error encoding, custom allocator callbacks, by-reference and by-copy, trained dictionaries, static workspaces and overflow handling. ZSTD_dlm_byCopy=0, byRef=1; ZSTD_dct_auto=0, rawContent=1, fullDict=2. Dictionary magic 0xEC30A437."}
+}
 if(campaignName==="zstd-common"){
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.zstd={api:["ZSTD_versionNumber","ZSTD_versionString","ZSTD_isDeterministicBuild","ZSTD_isError","ZSTD_getErrorCode","ZSTD_getErrorName","ZSTD_getErrorString"],
     source:[["lib/common/zstd_common.c",1,90],["lib/common/error_private.c",1,130],["lib/common/error_private.h",42,94],["lib/zstd_errors.h",55,135],["lib/zstd.h",230,250],["lib/common/portability_macros.h",235,256]],
     note:"Port both common modules in full. Export ERR_getErrorString for linkage of companion modules. This Linux build keeps full error strings and enables no output-changing options. Return stable NUL-terminated strings and match all size_t and enum bit patterns."}
+}
+if(campaignName==="png-set"){
+  const names=fs.readFileSync(join(here,"png/set-symbols.txt"),"utf8").trim().split("\n")
+  const internal=["png_check_keyword","png_ensure_fcTL_is_valid","png_set_text_2"]
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.png={api:names.filter(n=>!internal.includes(n)),source:[],
+    note:"Port all 49 linked functions in pngset.c including internal "+internal.join(", ")+". Match caller and library ownership, APNG metadata, palette/transparency, text and unknown chunks, chunk validity, allocator/error handling and setter side effects. Exact field offsets for this host are supplied. Import companion libpng functions via extern C, including png_get_valid from the Rust getter module, and standard C runtime as needed. Do not redefine the other modules."}
 }
 if(campaignName==="png-get"){
   for(const key of Object.keys(manifest)) delete manifest[key]
@@ -144,7 +156,9 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-wrappers":{gate:"zlib/check_wrappers.sh",test:"zlib/wrappers.c",accept:v=>v.wrapperSymbols===13 && v.comparedBytes===31180},
   "zlib-gzip":{gate:"zlib/check_gzip.sh",test:"zlib/gzip.c",source:"zlib/source.py",accept:v=>v.gzipSymbols===32 && v.comparedBytes===26118},
   "zlib-crc-host":{gate:"zlib/check_crc_host.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
+  "zstd-ddict":{gate:"zstd/check_ddict.sh",test:"zstd/ddict.c",source:"zstd/ddict_source.py",accept:v=>v.moduleFunctions===12 && v.dictionaryRoundTrips===15},
   "zstd-common":{gate:"zstd/check_common.sh",test:"zstd/common.py",accept:v=>v.publicFunctions===7 && v.comparedReturns===1051},
+  "png-set":{gate:"png/check_set.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.setterSymbols===49 && v.getterSymbols===82 && v.upstreamImages===3 && v.versionedFunctions===271},
   "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
   "flac-metadata":{gate:"flac/check_metadata.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===51 && v.upstreamChecks===177},
   "flac-format":{gate:"flac/check.sh",test:"flac/format.py",source:"flac/source.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
@@ -181,7 +195,7 @@ async function migrate({task,workerId,branch}:any){
   record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false,providerUnavailable=false
-  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const repairDir=process.env.MIGRATION_REPAIR_ROUND

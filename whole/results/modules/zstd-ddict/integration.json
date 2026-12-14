@@ -1,0 +1,16 @@
+{
+  "replacedCObjects": [
+    "error_private.c.o",
+    "zstd_common.c.o",
+    "zstd_ddict.c.o"
+  ],
+  "retainedCObjects": 28,
+  "rustSources": {
+    "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
+    "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831"
+  },
+  "publicFunctions": 186,
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "dictionaryRoundTrips": 15,
+  "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f"
+}

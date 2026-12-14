@@ -1,0 +1,23 @@
+{
+  "abi": "Linux System V AMD64",
+  "function": "ZSTD_estimateDDictSize",
+  "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "5a6674c530018988dc9f27002040c6aa2fe244656b207787f54a66dda09d32d2",
+  "sizeBits": 64,
+  "loadModes": {
+    "0": {
+      "cPaths": 1,
+      "rustPaths": 1,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "1": {
+      "cPaths": 1,
+      "rustPaths": 1,
+      "differentReturn": "unsat",
+      "uncoveredInputs": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}
