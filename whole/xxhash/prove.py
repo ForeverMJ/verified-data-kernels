@@ -1,0 +1,35 @@
+"""Symbolic validation of canonical conversions, value equality and version in the exact ELF pair."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import claripy
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from prove_scalars import paths,sat
+
+original,candidate,report=map(Path,sys.argv[1:])
+results={}
+def check(name,args,**kwargs):
+    reference,port=(paths(img,name,args,**kwargs) for img in [original,candidate])
+    def differs(mask):
+        return claripy.Or(*(claripy.And(a,b,x!=(y^mask)) for a,x in reference for b,y in port))
+    assert not sat(differs(0)) and sat(differs(1)),name
+    return len(reference),len(port)
+for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
+    word=claripy.BVS("word",bits,explicit_name=True)
+    storage=claripy.BVS("buffer",bits,explicit_name=True)
+    for write in [False,True]:
+        name=f'XXH{bits}_'+("canonicalFromHash" if write else "hashFromCanonical")
+        pcs=[]
+        for offset in range(bits//8):
+            ptr=0x60002000+offset
+            pcs.append(check(name,[ptr,word] if write else [ptr],signature=f"void f(void *, {ct})" if write else ct+" f(void *)",
+                             buffer=(ptr,storage),width=bits,write=write,inputs=[word,storage]))
+        results[name]=dict(allValueBits=bits,bufferAddresses=[hex(0x60002000+i) for i in range(bits//8)],
+                           paths=pcs,difference="unsat",bitFlipControl="sat")
+# System V AMD64 passes each 16-byte hash pair in two integer registers.
+args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
+results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),
+    allValueBits=256,difference="unsat",bitFlipControl="sat")
+report.write_text(json.dumps(dict(abi="Linux x86-64 System V",originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+                                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),functions=results),indent=2)+"\n")

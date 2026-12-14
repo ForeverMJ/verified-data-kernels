@@ -23,4 +23,6 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     python3 /checker/conformance.py /original /unicode /tmp/libutf8proc.so
     cc -O2 -std=gnu11 -I/original /checker/scalars.c -ldl -o compare
     ./compare /reference.so /tmp/libutf8proc.so
+    cc -O2 -std=gnu11 -I/original /checker/map_options.c -ldl -o compare_options
+    ./compare_options /reference.so /tmp/libutf8proc.so
     bash /checker/downstream.sh /netcdf /netcdf-build /tmp/libutf8proc.so /tmp/out'

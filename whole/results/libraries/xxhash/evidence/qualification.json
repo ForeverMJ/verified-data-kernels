@@ -1,0 +1,51 @@
+{
+  "suite": {
+    "linkedFunctions": 49,
+    "officialSanity": 1,
+    "cliComparisons": 4
+  },
+  "mixedStateCases": 5984,
+  "downstream": {
+    "downstream": "lz4/lz4",
+    "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+    "externalSymbols": [
+      "XXH32",
+      "XXH32_digest",
+      "XXH32_reset",
+      "XXH32_update",
+      "XXH64"
+    ],
+    "replacementSha256": "bb0c289b2f87abdd4921f9e5dbb6ac812ad1840d6bebd4adb62e63725ab7ab2b",
+    "cases": [
+      {
+        "bytes": 0,
+        "frameBytes": 15,
+        "frameSha256": "1829a9507d05badea902f965a15399c2e319389efb3577ddd9a70063d1c68a5b"
+      },
+      {
+        "bytes": 1,
+        "frameBytes": 24,
+        "frameSha256": "1d7e528e2af7cf4d205f3b85bffd1ca01244bec7672ccfa21b737c4f83a04317"
+      },
+      {
+        "bytes": 65536,
+        "frameBytes": 545,
+        "frameSha256": "c80da23af86252b245e5fabf8a14c36a7930e4a5794610a5a367710ce05272fb"
+      },
+      {
+        "bytes": 180000,
+        "frameBytes": 180039,
+        "frameSha256": "7b4b797fa267b837379c7355d8d6452465eb8a4d6856b9a929927bf1a525d1c6"
+      },
+      {
+        "bytes": 323192,
+        "frameBytes": 9578,
+        "frameSha256": "bff82d33074a3164471f43bb2b07dd9b06084da8eef2829cfbcc042b484a40eb"
+      }
+    ]
+  },
+  "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+  "nativeReplacementAccepted": true,
+  "generatedSourceSha256": "c214717ae9d75c92c68b1b395e023c6ebfa80f8b4bb386bed088000694a0b010",
+  "upstreamSanityChecks": 49948
+}

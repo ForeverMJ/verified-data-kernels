@@ -28,5 +28,20 @@
     "equalDatasetBytes": 164,
     "sha256": "13b9e3947e701c537bd87aaa7a2a243a6f574d0a850f4e137db583243c100d30"
   },
-  "claim": "Complete native host substitution in the tested profile. Universal equivalence for arbitrary sequences and callbacks is open."
+  "claim": "Complete native host substitution in the tested profile. Universal equivalence for arbitrary sequences and callbacks is open.",
+  "mapCustomComparisons": {
+    "cases": 524288,
+    "optionMasks": 32768,
+    "fixtures": 8,
+    "callbacks": [
+      "none",
+      "deterministic"
+    ],
+    "compared": [
+      "result length or error",
+      "output allocation presence",
+      "output bytes with terminator",
+      "callback sequence"
+    ]
+  }
 }

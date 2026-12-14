@@ -29,5 +29,72 @@
     "sourceSha256": "cfeb6c7526a80c267a30fa700c1e7c41905a57ed79fa8ecbb97b4e0145355ad2",
     "gate": "blocked",
     "counts": {}
+  },
+  {
+    "workerId": 1,
+    "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+    "round": 1,
+    "info": {
+      "model": "openai/gpt-6.2-sol",
+      "pure": true,
+      "exit": -1,
+      "timeout": true,
+      "strays": 0,
+      "durationMs": 968236,
+      "config": {
+        "model": "openai/gpt-6.2-sol",
+        "plugin": [],
+        "mcp": {},
+        "instructions": [],
+        "share": "disabled",
+        "permission": {
+          "*": "deny"
+        },
+        "enabled_providers": [
+          "openai"
+        ]
+      }
+    },
+    "promptSha256": "1b589c499aa301d0f3fe0fa701194e55c7da4ce7738f811c4ff7c86e6af0ebd2",
+    "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sourceSha256": "",
+    "gate": "no-candidate",
+    "counts": {}
+  },
+  {
+    "workerId": 1,
+    "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+    "round": 2,
+    "info": {
+      "model": "openai/gpt-6.2-sol",
+      "pure": true,
+      "exit": 0,
+      "timeout": false,
+      "strays": 0,
+      "durationMs": 114363,
+      "config": {
+        "model": "openai/gpt-6.2-sol",
+        "plugin": [],
+        "mcp": {},
+        "instructions": [],
+        "share": "disabled",
+        "permission": {
+          "*": "deny"
+        },
+        "enabled_providers": [
+          "openai"
+        ]
+      }
+    },
+    "promptSha256": "966a7ff6edd91078756a72421fd10ed354351b72d4feecb8bef19f0f99c8a9b6",
+    "responseSha256": "edb76498bc14fd5176de4bc418d9428ad01626d4032fb9fc152cc618044b2991",
+    "sourceSha256": "fea8d0023c4333fdbc3eea1a6383c368403917fd5ae4dce89832f516298ad4f1",
+    "gate": "merged",
+    "counts": {
+      "adler32_z": 450,
+      "adler32": 450,
+      "adler32_combine": 444,
+      "adler32_combine64": 444
+    }
   }
 ]

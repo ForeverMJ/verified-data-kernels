@@ -13,6 +13,7 @@ const {runRounds}=await import(join(engine,"src/orchestrator/roundLoop.ts"))
 const {mergeGate}=await import(join(engine,"src/orchestrator/git.ts"))
 const unicode=campaignName==="utf8proc-full"
 const xxhash=campaignName==="xxhash-full"
+const legacy=campaignName==="xxhash-stream"
 const full=unicode||xxhash
 const manifest=JSON.parse(fs.readFileSync(join(here,"wave.json"),"utf8"))
 if(unicode){
@@ -27,7 +28,14 @@ if(xxhash){
   manifest.xxhash={api:[...Object.keys(surface.declared_host_functions),...surface.extra_exported_functions],source:[],
     note:"Implement the complete scalar xxHash library, including exact legacy and XXH3 state layouts, allocations, reset/update/copy/digest, canonical converters, seeded/secret/secret-and-seed modes and key generation. Handle stack allocated, zero initialized and copied states exactly as in upstream. Never buffer all input or embed C. Keep scalar hot loops, preserved ABI and return codes. Keep the submission concise enough to fit one answer. Export all 49 symbols. Use std; guarded unsafe for FFI is allowed."}
 }
-const checker=join(here,unicode?"utf8proc/check.sh":xxhash?"xxhash/check.sh":"check.sh")
+if(legacy){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/xxhash.json"),"utf8"))
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.xxhash={api:Object.keys(surface.declared_host_functions).filter(k=>!k.startsWith("XXH3_")),
+    source:[["xxhash.h",1173,1219],["xxhash.h",1856,2550],["xxhash.h",4800,4843]],
+    note:"Port all the listed classic streaming, canonical and 128-bit value APIs. Use exact repr(C) caller-owned state layouts from the pin, no buffering of all previous input. Version is 805. Seeded one-shot and streaming must agree for all chunking. Do not implement XXH3 hashing in this task. Preserve the sign and integer value of comparison results."}
+}
+const checker=join(here,legacy?"xxhash/check_legacy.sh":unicode?"utf8proc/check.sh":xxhash?"xxhash/check.sh":"check.sh")
 const hash=(value:string|Buffer)=>createHash("sha256").update(value).digest("hex")
 const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stringify(data,null,2)+"\n");fs.renameSync(file+".tmp",file)}
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
@@ -42,7 +50,7 @@ async function migrate({task,workerId,branch}:any){
   const baseline=JSON.parse(fs.readFileSync(join(base,"baseline.json"),"utf8"))
   if (!spec.api.every((s:string)=>baseline.exported_functions.includes(s))) throw Error("API missing from baseline "+key)
   git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
-  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,unicode?"utf8proc/gate.py":xxhash?"xxhash/check.py":"compare.py"))),oracle:baseline.sha256})
+  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,legacy?"xxhash/legacy.c":unicode?"utf8proc/gate.py":xxhash?"xxhash/check.py":"compare.py"))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false
   const excerpts=xxhash?execFileSync("python3",[join(here,"xxhash/source.py"),join(base,"original")],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
@@ -68,7 +76,7 @@ async function migrate({task,workerId,branch}:any){
           fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
           if(run.status!==0){feedback=(run.stderr||String(run.error||run.signal)).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())
-          return xxhash ? counts.linkedFunctions===49 && counts.officialSanity===1 && counts.cliComparisons===4 : unicode ? counts.linkedFunctions===spec.api.length && counts.linkedData===1 && counts.upstreamExecutables===7 : spec.api.every((s:string)=>Number(counts[s])>0)
+          return legacy ? counts.legacyOutputBytes>0 : xxhash ? counts.linkedFunctions===49 && counts.officialSanity===1 && counts.cliComparisons===4 : unicode ? counts.linkedFunctions===spec.api.length && counts.linkedData===1 && counts.upstreamExecutables===7 : spec.api.every((s:string)=>Number(counts[s])>0)
         })
         accepted=gate==="merged"
       }else feedback=stderr.slice(-500)||"Worker did not return a completed text response."

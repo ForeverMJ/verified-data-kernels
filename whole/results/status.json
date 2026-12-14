@@ -25,7 +25,9 @@
       "XXH64"
     ],
     "wholeLibraryAccepted": false,
-    "attempts": 2
+    "attempts": 2,
+    "nativeReplacementAccepted": true,
+    "wholeLibraryEvidence": "libraries/xxhash/evidence/qualification.json"
   },
   {
     "key": "deflate",
@@ -34,9 +36,14 @@
     "declaredHostFunctions": 95,
     "extraExports": 0,
     "dataExports": 2,
-    "acceptedFamilyFunctions": [],
+    "acceptedFamilyFunctions": [
+      "adler32",
+      "adler32_combine",
+      "adler32_combine64",
+      "adler32_z"
+    ],
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 3
   },
   {
     "key": "utf8proc",
