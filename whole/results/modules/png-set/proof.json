@@ -1,0 +1,96 @@
+{
+  "abi": "Linux AMD64 System V",
+  "objectAddress": 1644167168,
+  "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+  "candidateSha256": "553ee5d2888223d642bc470a7ea3df927a19d86a7212f694bd9aff2923ede7e9",
+  "functions": {
+    "png_set_user_limits": {
+      "argumentBits": [
+        32,
+        32
+      ],
+      "objectBytes": 1248,
+      "pointerTuples": [
+        [
+          0
+        ],
+        [
+          1644167168
+        ]
+      ],
+      "differentFinalObject": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_set_chunk_cache_max": {
+      "argumentBits": [
+        32
+      ],
+      "objectBytes": 1248,
+      "pointerTuples": [
+        [
+          0
+        ],
+        [
+          1644167168
+        ]
+      ],
+      "differentFinalObject": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_set_chunk_malloc_max": {
+      "argumentBits": [
+        64
+      ],
+      "objectBytes": 1248,
+      "pointerTuples": [
+        [
+          0
+        ],
+        [
+          1644167168
+        ]
+      ],
+      "differentFinalObject": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_set_benign_errors": {
+      "argumentBits": [
+        32
+      ],
+      "objectBytes": 1248,
+      "pointerTuples": [
+        [
+          1644167168
+        ]
+      ],
+      "differentFinalObject": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "png_set_invalid": {
+      "argumentBits": [
+        32
+      ],
+      "objectBytes": 384,
+      "pointerTuples": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1644167168
+        ],
+        [
+          1627389952,
+          0
+        ],
+        [
+          1627389952,
+          1644167168
+        ]
+      ],
+      "differentFinalObject": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}

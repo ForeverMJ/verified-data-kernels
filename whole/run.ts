@@ -126,6 +126,16 @@ if(campaignName==="png-get"){
   manifest.png={api:fs.readFileSync(join(here,"png/get-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port every function in the configured pngget.c. The host offset/size table for private structures comes from the pinned C compiler. Use these byte offsets, correct signedness, null handling, ownership and out parameters. Only import the upstream companion helpers png_XYZ_from_xy, png_check_IHDR, png_fixed, png_muldiv, png_warning and libc as needed. Never delegate a getter to the C original. Linux x86-64."}
 }
+if(campaignName==="flac-bitio"){
+  const internal=fs.readFileSync(join(here,"flac/bitio-symbols.txt"),"utf8").trim().split("\n")
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:[],internal,source:[],note:"Implement all 52 internal functions from the entire configured bitreader.c and bitwriter.c as exported C ABI symbols in one Rust module. Linux x86-64 64-bit word mode and little endian. Preserve the exact object layouts, CRC state, callback short reads, pointer lifetime, buffer capacity and growth, UTF-8 encoded integers, Rice coding, unary bits, read limits, seek/sync and bit packing. Use C allocation and only companion CRC functions/tables and FLAC__STREAM_METADATA_LENGTH_LEN from the rest of libFLAC. Required linked symbols: "+internal.join(", ")}
+}
+if(campaignName==="flac-iterators"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:fs.readFileSync(join(here,"flac/iterator-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Implement all of pinned metadata_iterators.c including 45 functions and 2 exported string pointer arrays FLAC__Metadata_ChainStatusString and FLAC__Metadata_SimpleIteratorStatusString. Match seek/write callbacks, file/stat, immutability, padding, chain and iterator ownership, replacement/transfers, allocator, and error states. Use libc and pinned companion FLAC modules via extern C. The host is x86_64 glibc, native FLAC only. Implement actual file editing. All C callers may use library or application-owned metadata objects."}
+}
 if(campaignName==="flac-metadata"){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/flac.json"),"utf8"))
   const names=fs.readFileSync(join(here,"flac/metadata-symbols.txt"),"utf8").trim().split("\n")
@@ -160,6 +170,8 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zstd-common":{gate:"zstd/check_common.sh",test:"zstd/common.py",accept:v=>v.publicFunctions===7 && v.comparedReturns===1051},
   "png-set":{gate:"png/check_set.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.setterSymbols===49 && v.getterSymbols===82 && v.upstreamImages===3 && v.versionedFunctions===271},
   "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
+  "flac-bitio":{gate:"flac/check_bitio.sh",test:"flac/bitio.py",source:"flac/bitio_source.py",accept:v=>v.linkedFunctions===52 && v.upstreamSuites===2 && v.upstreamChecks===61},
+  "flac-iterators":{gate:"flac/check_iterators.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===45 && v.upstreamChecks===206},
   "flac-metadata":{gate:"flac/check_metadata.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===51 && v.upstreamChecks===177},
   "flac-format":{gate:"flac/check.sh",test:"flac/format.py",source:"flac/source.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
   "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
@@ -192,10 +204,10 @@ async function migrate({task,workerId,branch}:any){
   const baseline=JSON.parse(fs.readFileSync(join(base,"baseline.json"),"utf8"))
   if (!spec.api.every((s:string)=>baseline.exported_functions.includes(s))) throw Error("API missing from baseline "+key)
   git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
-  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
+  record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,internal:spec.internal,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false,providerUnavailable=false
-  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const repairDir=process.env.MIGRATION_REPAIR_ROUND
@@ -203,7 +215,7 @@ async function migrate({task,workerId,branch}:any){
     const old=JSON.parse(fs.readFileSync(join(repairDir,"receipt.json"),"utf8"))
     const oldRepo=join(repairDir,"../product")
     const oldContract=JSON.parse(fs.readFileSync(join(oldRepo,"contract.json"),"utf8"))
-    if(oldContract.pin!==baseline.pin || JSON.stringify(oldContract.api)!==JSON.stringify(spec.api))throw Error("repair contract mismatch")
+    if(oldContract.pin!==baseline.pin || JSON.stringify(oldContract.api)!==JSON.stringify(spec.api) || JSON.stringify(oldContract.internal)!==JSON.stringify(spec.internal))throw Error("repair contract mismatch")
     previous=execFileSync("git",["-C",oldRepo,"show",branch+"-"+old.round+":lib.rs"],{encoding:"utf8"})
     if(hash(previous)!==old.sourceSha256)throw Error("repair source digest mismatch")
     feedback=fs.readFileSync(join(repairDir,"gate.log"),"utf8").slice(-3500)
@@ -216,7 +228,13 @@ async function migrate({task,workerId,branch}:any){
       const attempt=join(dir,"round-"+n);fs.mkdirSync(attempt)
       const seedHash=previous?hash(previous):undefined
       const instructions=repairDir?'Return only JSON in the form {"edits":[{"old":"exact unique source fragment","new":"replacement"}]}. Edits apply sequentially and each old fragment must occur exactly once. For repeated identical text explicitly set "all":true. Preserve all existing functions. Supply the exact edits necessary to finish the migration.':'Return only completed source.'
-      const prompt="Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. "+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
+      const lines=previous.split("\n")
+      const diagnostics=repairDir && feedback.includes("error[E") ? [...feedback.matchAll(/--> [^\n]+?\.rs:(\d+):\d+/g)] : []
+      const locations=[...new Set(diagnostics.map(m=>Number(m[1])))].filter(line=>line>=1 && line<=lines.length)
+      const focused=locations.length>0 && locations.length<=8
+      const prompt=focused
+        ? "Repair the compiler errors in this Rust 2021 candidate. "+instructions+" The complete seed is stored by Boulder. Only the exact surrounding lines are shown here. Do not change unrelated code.\n"+locations.map(line=>lines.slice(Math.max(0,line-30),line+22).join("\n")).join("\n…\n")+"\nCompiler diagnostics:\n"+feedback
+        : "Migrate this public API family of "+baseline.repo+" to a standalone Rust 2021 lib.rs using stable Rust 1.90. "+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std for the standalone cdylib; do not use #![no_std]. No external dependencies or linking to the C original. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
       const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
       const child=Bun.spawn([process.execPath,join(here,"../tools/worker.ts"),engine,join(attempt,"empty"),promptFile,String(task.timeoutMs)],{env:{...process.env,MIGRATION_MODEL:"openai/gpt-6.2-sol"},stdout:"pipe",stderr:"pipe"})
       const [stdout,stderr,status]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
@@ -248,12 +266,12 @@ async function migrate({task,workerId,branch}:any){
         gate=mergeGate(repo,branch+"-"+n,()=>{
           const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so")],{encoding:"utf8",timeout:120000})
           fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
-          if(run.status!==0){feedback=(run.stderr||String(run.error||run.signal)).slice(-3500);return false}
+          if(run.status!==0){feedback=([run.stdout,run.stderr,run.error||run.signal].filter(Boolean).join("\n") || "gate exited "+run.status).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())
           return profile.accept(counts,spec.api)
         })
         accepted=gate==="merged"
-      }else if(!repairDir||!body||candidate)feedback=stderr.slice(-500)||"Worker did not return a completed text response."
+      }else if(!repairDir || !feedback)feedback=stderr.slice(-500)||"Worker did not return a completed text response."
       record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,seedSha256:seedHash,responseFormat:repairDir?"edits":"source",gate,counts})
       console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
       return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
