@@ -3,13 +3,15 @@
     "format": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
     "metadata": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
     "iterators": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
-    "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3"
+    "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3",
+    "framing": "0c2c1033a307a9371fca6ba4e8df1e7b6ec84a72415b0a8a9682191761462dc0",
+    "decoder": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
+    "encoder": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47"
   },
   "retainedCObjects": [
     "bitmath",
     "cpu",
     "crc",
-    "fixed",
     "fixed_intrin_avx2",
     "fixed_intrin_sse2",
     "fixed_intrin_sse42",
@@ -23,9 +25,6 @@
     "lpc_intrin_sse41",
     "md5",
     "memory",
-    "stream_decoder",
-    "stream_encoder",
-    "stream_encoder_framing",
     "stream_encoder_intrin_avx2",
     "stream_encoder_intrin_sse2",
     "stream_encoder_intrin_ssse3",
@@ -34,16 +33,20 @@
   "replacedCObjects": [
     "bitreader",
     "bitwriter",
+    "fixed",
     "format",
     "metadata_iterators",
-    "metadata_object"
+    "metadata_object",
+    "stream_decoder",
+    "stream_encoder",
+    "stream_encoder_framing"
   ],
   "upstreamTest": "src/test_libFLAC/main.c",
   "upstreamOutputBytes": 94468,
   "upstreamOutputSha256": "e26f16dcf7ef7b6945cc3413d39f08a5a2feecd4c42cbc11d016c26bc853e4db",
   "publicSymbols": 306,
   "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-  "binarySha256": "07eba1070c9b2d7f044190c2073c9c55af1cede06e41e290321d9dcf74779a1c",
+  "binarySha256": "1f3386732cbce64a91a222ef5900a95c747a9ac34a03f0c604408022f53de51d",
   "downstream": {
     "downstream": "libsndfile",
     "pin": "72f6af15e8f85157bd622ed45b979025828b7001",
@@ -61,7 +64,7 @@
     "seeksPerFile": 4,
     "framesPerFile": 5031,
     "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-    "candidateSha256": "07eba1070c9b2d7f044190c2073c9c55af1cede06e41e290321d9dcf74779a1c",
+    "candidateSha256": "1f3386732cbce64a91a222ef5900a95c747a9ac34a03f0c604408022f53de51d",
     "libsndfileSha256": "88b7e43a905f217db67a3975d5663b3c271ec1c6352adcf06171fc16ddc2bb32"
   }
 }

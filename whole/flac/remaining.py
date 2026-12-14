@@ -15,6 +15,10 @@ assert len(original)==len(replace)
 candidates=[Path(arg).resolve() for arg in sys.argv[3:]] or original
 dump=subprocess.check_output(["nm","-g","--defined-only",*candidates],stderr=subprocess.DEVNULL,text=True)
 defined={r[-1]:r[1] for line in dump.splitlines() if len(r:=line.split())==3}
+other_dump=subprocess.check_output(["nm","-g","--defined-only",*rest],text=True)
+owned_elsewhere={r[-1] for line in other_dump.splitlines() if len(r:=line.split())==3}
+duplicates=sorted(defined.keys() & owned_elsewhere)
+assert not duplicates, f"Export only symbols owned by this group. Remove overlapping C ABI exports: {duplicates}"
 for name,kind in group["symbols"].items():
     assert defined.get(name)==kind,(name,kind)
 expected={}

@@ -129,10 +129,30 @@ if(campaignName==="png-get"){
 const groups:Record<string,{units:string[],symbols:Record<string,string>}>=JSON.parse(fs.readFileSync(join(here,"flac/remaining.json"),"utf8"))
 const groupName=campaignName?.startsWith("flac-")?campaignName.slice(5):""
 const flacGroup=Object.hasOwn(groups,groupName)?groups[groupName]:undefined
+const pngGroups:typeof groups=JSON.parse(fs.readFileSync(join(here,"png/remaining.json"),"utf8"))
+const pngGroupName=campaignName?.startsWith("png-")?campaignName.slice(4):""
+const pngGroup=Object.hasOwn(pngGroups,pngGroupName)?pngGroups[pngGroupName]:undefined
+const zstdGroups:typeof groups=JSON.parse(fs.readFileSync(join(here,"zstd/remaining.json"),"utf8"))
+const zstdGroupName=campaignName?.startsWith("zstd-")?campaignName.slice(5):""
+const zstdGroup=Object.hasOwn(zstdGroups,zstdGroupName)?zstdGroups[zstdGroupName]:undefined
+const groupArgs=flacGroup?[groupName]:pngGroup?[pngGroupName]:zstdGroup?[zstdGroupName]:[]
+if(pngGroup || zstdGroup){
+  const selectedGroup=(pngGroup || zstdGroup)!
+  const key=pngGroup?"png":"zstd"
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory",key+".json"),"utf8"))
+  const publicNames=new Set([...Object.keys(surface.declared_host_functions),...surface.extra_exported_functions])
+  const api=Object.keys(selectedGroup.symbols).filter(n=>publicNames.has(n))
+  const internal=Object.keys(selectedGroup.symbols).filter(n=>!publicNames.has(n))
+  for(const name of Object.keys(manifest)) delete manifest[name]
+  const requirements=pngGroup
+    ? "Preserve the full pinned libpng behavior, including zlib, allocator callbacks, longjmp error paths, ownership, layout, transforms and APNG. Use supplied host offsets."
+    : "Preserve the full pinned Zstandard algorithms, actual bitstream encodings, native CPU/assembly paths, state layouts, deterministic output, allocation and threading. Match the exact Linux x86-64 configuration. Use Rust intrinsics or global_asm for native routines as applicable."
+  manifest[key]={api,internal,source:[],note:"Port all configured compilation units "+selectedGroup.units.join(", ")+". "+requirements+" Only import symbols owned by companion units or normal operating system/runtime dependencies. Never call another PNG or Zstandard provider. Required symbols (nm kinds): "+JSON.stringify(selectedGroup.symbols)}
+}
 if(flacGroup){
   const internal=Object.keys(flacGroup.symbols)
   for(const key of Object.keys(manifest)) delete manifest[key]
-  manifest.flac={api:[],internal,source:[],note:"Port the full pinned C units "+flacGroup.units.join(", ")+". Keep complete x86_64 native paths, CPU feature selection, and the actual ISA-specific intrinsics via std::arch where the original has SIMD. Match rounding, memory ownership, byte order, floating-point and integer overflow behavior and struct/data layout. Keep all entry points and data tables from the configured group. Use external C ABI calls only for companion modules and libc/libm. Required symbols (nm kinds): "+JSON.stringify(flacGroup.symbols)}
+  manifest.flac={api:[],internal,source:[],note:"Port the full pinned C units "+flacGroup.units.join(", ")+". Keep complete x86_64 native paths, CPU feature selection, and the actual ISA-specific intrinsics via std::arch where the original has SIMD. Match rounding, memory ownership, byte order, floating-point and integer overflow behavior and struct/data layout. Keep all entry points and data tables from the configured group. Use external C ABI calls only for companion modules and libc/libm. Export exactly the listed FLAC symbols. Keep any additional Rust helpers private without no_mangle. Required symbols (nm kinds): "+JSON.stringify(flacGroup.symbols)}
 }
 if(campaignName==="flac-encoder"){
   const symbols=fs.readFileSync(join(here,"flac/encoder-symbols.txt"),"utf8").trim().split("\n").map(s=>s.split(" "))
@@ -212,6 +232,8 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.upstreamBlockTests>0 && v.comparedBytes===15963340},
 }
 if(flacGroup) profiles[campaignName!]={gate:"flac/check_remaining.sh",test:"flac/roundtrip.c",source:"flac/remaining_source.py",accept:v=>v.moduleSymbols===Object.keys(flacGroup.symbols).length && v.comparedStreams===4 && v.comparedBytes===765929}
+if(pngGroup) profiles[campaignName!]={gate:"png/check_remaining.sh",test:"png/remaining.py",source:"png/remaining_source.py",accept:v=>v.groupSymbols===Object.keys(pngGroup.symbols).length && v.publicFunctions===271 && v.upstreamCases===8}
+if(zstdGroup) profiles[campaignName!]={gate:"zstd/check_remaining.sh",test:"zstd/stream.c",source:"zstd/remaining_source.py",accept:v=>v.groupSymbols===Object.keys(zstdGroup.symbols).length && v.encodedBytes===546231 && v.streams===6 && v.dictionaryRoundTrips===15}
 const profile=profiles[campaignName ?? "families"]
 if(!profile)throw Error("unknown campaign "+campaignName)
 const checker=join(here,profile.gate)
@@ -232,7 +254,7 @@ async function migrate({task,workerId,branch}:any){
   record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,internal:spec.internal,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false,providerUnavailable=false
-  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(flacGroup?[groupName]:campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:campaignName==="flac-encoder"?["encoder"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(groupArgs.length?groupArgs:campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:campaignName==="flac-encoder"?["encoder"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const repairDir=process.env.MIGRATION_REPAIR_ROUND
@@ -244,6 +266,15 @@ async function migrate({task,workerId,branch}:any){
     previous=execFileSync("git",["-C",oldRepo,"show",branch+"-"+old.round+":lib.rs"],{encoding:"utf8"})
     if(hash(previous)!==old.sourceSha256)throw Error("repair source digest mismatch")
     feedback=fs.readFileSync(join(repairDir,"gate.log"),"utf8").slice(-3500)
+    if(process.env.MIGRATION_REPLAY_GATE==="1"){
+      const seed=join(dir,"seed.rs")
+      fs.writeFileSync(seed,previous)
+      const replay=spawnSync("bash",[checker,key,seed,join(base,"original.so"),...groupArgs],{encoding:"utf8",timeout:120000})
+      const log=[replay.stdout,replay.stderr,replay.error||replay.signal].filter(Boolean).join("\n")
+      fs.writeFileSync(join(dir,"seed-gate.log"),log)
+      if(replay.status===0)throw Error("seed already passes current module gate")
+      feedback=log.slice(-3500)
+    }
   }
   const report=await runRounds({
     loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
@@ -254,7 +285,7 @@ async function migrate({task,workerId,branch}:any){
       const seedHash=previous?hash(previous):undefined
       const instructions=repairDir?'Return only JSON in the form {"edits":[{"old":"exact unique source fragment","new":"replacement"}]}. Edits apply sequentially and each old fragment must occur exactly once. For repeated identical text explicitly set "all":true. Preserve all existing functions. Supply the exact edits necessary to finish the migration.':'Return only completed source.'
       const lines=previous.split("\n")
-      const diagnostics=repairDir && feedback.includes("error[E") ? [...feedback.matchAll(/--> [^\n]+?\.rs:(\d+):\d+/g)] : []
+      const diagnostics=repairDir && /^error(?:\[|:)/m.test(feedback) ? [...feedback.matchAll(/--> [^\n]+?\.rs:(\d+):\d+/g)] : []
       const locations=[...new Set(diagnostics.map(m=>Number(m[1])))].filter(line=>line>=1 && line<=lines.length)
       const focused=locations.length>0 && locations.length<=8
       const prompt=focused
@@ -289,7 +320,7 @@ async function migrate({task,workerId,branch}:any){
         sha=hash(previous)
         git(repo,"switch","-qc",branch+"-"+n);fs.writeFileSync(join(repo,"lib.rs"),previous);git(repo,"add","lib.rs");git(repo,"commit","-qm","OpenCode generated API family")
         gate=mergeGate(repo,branch+"-"+n,()=>{
-          const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so"),...(flacGroup?[groupName]:[])],{encoding:"utf8",timeout:120000})
+          const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so"),...groupArgs],{encoding:"utf8",timeout:120000})
           fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
           if(run.status!==0){feedback=([run.stdout,run.stderr,run.error||run.signal].filter(Boolean).join("\n") || "gate exited "+run.status).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())

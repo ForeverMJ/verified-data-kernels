@@ -1,0 +1,113 @@
+{
+  "abi": "Linux AMD64 System V",
+  "sourceBuffer": 1627394048,
+  "outputBuffer": 1644171264,
+  "outputWords": 1,
+  "scalarRegisters": "length and order zero-extended to 64 bits",
+  "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "candidateSha256": "4603b221bccfe6cb24f5b4c3dd7782544aea8ebef1fa1d832edace31b2ddd88f",
+  "functions": {
+    "FLAC__fixed_compute_residual": {
+      "1": {
+        "symbolicBits": 64,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "2": {
+        "symbolicBits": 96,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "3": {
+        "symbolicBits": 128,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "4": {
+        "symbolicBits": 160,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      }
+    },
+    "FLAC__fixed_compute_residual_wide": {
+      "1": {
+        "symbolicBits": 64,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "2": {
+        "symbolicBits": 96,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "3": {
+        "symbolicBits": 128,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "4": {
+        "symbolicBits": 160,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      }
+    },
+    "FLAC__fixed_compute_residual_wide_33bit": {
+      "1": {
+        "symbolicBits": 128,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "2": {
+        "symbolicBits": 192,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "3": {
+        "symbolicBits": 256,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      },
+      "4": {
+        "symbolicBits": 320,
+        "cPaths": 1,
+        "rustPaths": 1,
+        "differentOutputWord": "unsat",
+        "uncoveredInputs": "unsat",
+        "invertedBitControl": "sat"
+      }
+    }
+  }
+}

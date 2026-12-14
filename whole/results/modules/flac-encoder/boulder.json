@@ -1,0 +1,37 @@
+{
+  "workerId": 0,
+  "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+  "round": 2,
+  "info": {
+    "model": "openai/gpt-6.2-sol",
+    "pure": true,
+    "exit": 0,
+    "timeout": false,
+    "strays": 0,
+    "durationMs": 116695,
+    "config": {
+      "model": "openai/gpt-6.2-sol",
+      "plugin": [],
+      "mcp": {},
+      "instructions": [],
+      "share": "disabled",
+      "permission": {
+        "*": "deny"
+      },
+      "enabled_providers": [
+        "openai"
+      ]
+    }
+  },
+  "providerUnavailable": false,
+  "promptSha256": "18ef9a00e9786ae6cd2a09f94b04959792524ce3184f3859a31a1bd8d98eeeed",
+  "responseSha256": "3f66d2d2f4cc24aac01145f9a7271a9c51421fa1e9d74017d32255ef6741c44c",
+  "sourceSha256": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47",
+  "seedSha256": "b6f9a39b47c7259adf12965f783b2bc25932bf6e989d5b3e1f3693a2b08d9c02",
+  "responseFormat": "edits",
+  "gate": "merged",
+  "counts": {
+    "moduleSymbols": 71,
+    "upstreamChecks": 187
+  }
+}

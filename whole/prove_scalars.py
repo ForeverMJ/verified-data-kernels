@@ -56,9 +56,13 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         manager.move(from_stash="active",to_stash="returned",filter_func=lambda s:s.addr==RETURN)
         for s in manager.stashes.pop("returned",[]):
             condition=claripy.And(*s.solver.constraints)
-            result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
-            if output_word is not None:
-                result=claripy.Concat(result,s.memory.load(output_word,4))
+            if width == 0:
+                assert output_word is not None and not write
+                result = s.memory.load(output_word, 4)
+            else:
+                result=s.memory.load(buffer[0],buffer[1].size()//8) if write else s.regs.rax[width-1:0]
+                if output_word is not None:
+                    result=claripy.Concat(result,s.memory.load(output_word,4))
             if (condition.variables|result.variables)-allowed: raise ValueError(("unmodeled input",(condition.variables|result.variables)-allowed))
             returns.append((condition,result))
         assert not manager.errored and not manager.unconstrained and not manager.deadended
