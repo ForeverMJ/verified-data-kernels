@@ -29,5 +29,39 @@
     "sourceSha256": "7287994eed7a8f7523fe0ca9c51e287bd803a1f2a35fd6206723f0a03133e027",
     "gate": "blocked",
     "counts": {}
+  },
+  {
+    "workerId": 0,
+    "engine": "518397f17cb5ec217bee6542298226d52d8700e0",
+    "round": 2,
+    "info": {
+      "model": "openai/gpt-6.2-sol",
+      "pure": true,
+      "exit": 0,
+      "timeout": false,
+      "strays": 0,
+      "durationMs": 117169,
+      "config": {
+        "model": "openai/gpt-6.2-sol",
+        "plugin": [],
+        "mcp": {},
+        "instructions": [],
+        "share": "disabled",
+        "permission": {
+          "*": "deny"
+        },
+        "enabled_providers": [
+          "openai"
+        ]
+      }
+    },
+    "promptSha256": "f592c1da24c06a9f6242ecf79c6922280880e5eac0b703796713e0d06343bbf4",
+    "responseSha256": "7924feefb7198f3107dd3beaadd1e072b4f25c5800c3d322f6d69cd4702521a1",
+    "sourceSha256": "d98fccbd16fcbceeb5ed8f927442bbf74ef61caa231c50cc061dd783b6ffc66d",
+    "gate": "merged",
+    "counts": {
+      "stbi_zlib_decode_buffer": 444,
+      "stbi_zlib_decode_noheader_buffer": 444
+    }
   }
 ]

@@ -24,3 +24,14 @@ To limit a recovery run, append `families` followed by the desired target keys. 
 Run `bun whole/run.ts "$BOULDER" "$RUN_ROOT/baselines" "$RUN_ROOT/unicode-jobs" utf8proc-full` to request all 31 functions and the data symbol. The seed supplies only immutable Unicode tables extracted using the pinned host ABI. The intermediate gate checks symbols and runs seven unchanged upstream executables.
 
 The additional `utf8proc/qualify.sh` gate adds the three upstream programs that consume the official Unicode 18 test data, a differential sweep over every code point index for specified scalar APIs, and an unchanged netCDF-C dataset writer. It expects the runtime layout in that script. Build netCDF-C at 3a6b1debf1557f07b606ce3653e44f0d711203be as a classic static build with HDF5, DAP, NCZarr, remote functionality, plugins, utilities and tests disabled. The downstream harness removes netCDF's bundled utf8proc object and redirects its two private symbol references to the selected provider. It compares the entire resulting classic dataset to the original build. Variable-length strings and arbitrary callback sequences still require a separate equivalence argument.
+
+## Binary equivalence for three FLAC functions
+
+The [symbolic proof](results/proofs/flac-scalars.json) covers every unsigned argument to the three format predicates in the recorded ELF pair. The checker follows both binaries to their returns, rejects unexplored paths and external calls, then asks the SMT solver whether any input can produce different return bits. It also asks whether a deliberately inverted return bit can differ. This claim concerns the System V x86-64 scalar returns with the original internal function binding.
+
+Use Python with angr 9.2.175, bitstring 4.3.1, pycparser 2.22 and setuptools below 81. Build the recorded candidate with Rust 1.90, then run the proof.
+
+```sh
+rustc -O --edition 2021 --crate-type=cdylib whole/results/candidates/flac/lib.rs -o /tmp/libflac-candidate.so
+python3 whole/prove_scalars.py "$RUN_ROOT/baselines/flac/original.so" /tmp/libflac-candidate.so /tmp/flac-proof.json
+```

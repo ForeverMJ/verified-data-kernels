@@ -90,9 +90,12 @@
     "declaredHostFunctions": 47,
     "extraExports": 0,
     "dataExports": 0,
-    "acceptedFamilyFunctions": [],
+    "acceptedFamilyFunctions": [
+      "stbi_zlib_decode_buffer",
+      "stbi_zlib_decode_noheader_buffer"
+    ],
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 2
   },
   {
     "key": "png",
@@ -119,8 +122,12 @@
     "declaredHostFunctions": 78,
     "extraExports": 108,
     "dataExports": 0,
-    "acceptedFamilyFunctions": [],
+    "acceptedFamilyFunctions": [
+      "ZSTD_getDictID_fromDict",
+      "ZSTD_getDictID_fromFrame",
+      "ZSTD_getFrameContentSize"
+    ],
     "wholeLibraryAccepted": false,
-    "attempts": 0
+    "attempts": 1
   }
 ]
