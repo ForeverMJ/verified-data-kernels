@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None):
     p=angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -37,10 +37,16 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
         state.memory.store(output_word,claripy.BVV(0x12345678,32))
     def memory(s,kind):
         addr=getattr(s.inspect,"mem_"+kind+"_address")
-        assert not s.solver.symbolic(addr), "symbolic pointer outside scalar contract"
-        address=s.solver.eval_one(addr)
         length=getattr(s.inspect,"mem_"+kind+"_length")
         size=length if isinstance(length,int) else s.solver.eval_one(length)
+        if read_base is not None and s.solver.symbolic(addr):
+            assert kind == "read" and read_buffer is not None
+            offset = s.solver.eval_one(addr - read_base)
+            assert offset + size <= read_buffer[1].size()//8
+            s.inspect.mem_read_address = read_buffer[0] + offset
+            return
+        assert not s.solver.symbolic(addr), "symbolic pointer outside scalar contract"
+        address=s.solver.eval_one(addr)
         if stack-65536 <= address and address+size <= stack+32: return
         if output_word is not None and output_word<=address and address+size<=output_word+4: return
         if buffer and buffer[0]<=address and address+size<=buffer[0]+buffer[1].size()//8:

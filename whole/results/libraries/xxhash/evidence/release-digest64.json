@@ -1,0 +1,172 @@
+{
+  "function": "XXH64_digest",
+  "stateAddress": "arbitrary valid aligned object, disjoint from private stack, no address wrap",
+  "stateBytes": 88,
+  "cases": [
+    {
+      "bufferedBytes": 0,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 1,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 2,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 3,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 4,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 5,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 6,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 7,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 8,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 9,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 10,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 11,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 12,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 13,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 14,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 15,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 16,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 17,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 18,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 19,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 20,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 21,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 22,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 23,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 24,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 25,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 26,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 27,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 28,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 29,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 30,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    },
+    {
+      "bufferedBytes": 31,
+      "referencePaths": 2,
+      "candidatePaths": 2
+    }
+  ],
+  "domain": "Arbitrary state bytes except the valid buffer count; for XXH64, total length modulo 32 equals the buffer count.",
+  "result": "All stated inputs covered, different return unsatisfiable, flipped-bit control satisfiable.",
+  "abi": "Linux AMD64 System V",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+}
