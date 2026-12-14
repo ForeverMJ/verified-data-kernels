@@ -4,6 +4,12 @@ The original ten revisions are frozen in `trial/targets.json`. FP16 has a separa
 
 The Linux x86-64 inventories match exported functions to GCC declarations from the selected headers. They also record additional function and data exports for review. Public macros, extended build modes and ABI layout obligations need separate checks. A family's sampled differential pass does not establish equivalence over arbitrary inputs or a complete library.
 
+## Native replacement results
+
+All ten pinned libraries passed the native replacement gate on Linux x86-64: FP16, xxHash, utf8proc, dr_wav, LZ4, zlib, stb_image, FLAC, libpng and Zstandard. FP16 has whole-library equivalence for its declared domain. The nine other verdicts cover the recorded tests and per-function proofs. See the [per-library ledger](results/status.json).
+
+The [Zstandard replacement](results/libraries/zstd) links 35 receipt-verified Boulder modules and replaces 31 upstream objects. The standalone shared library with 186 function exports reproduced the binary tested by the upstream CLI and libarchive. Its [qualification report](results/libraries/zstd/evidence/qualification.json) includes 11 upstream CLI tests, three byte-identical libarchive outputs, both parameter-bound queries over every 32-bit ID, and all 1,842,204 frames for inputs of zero through two bytes at compression levels −5 through 22. General equivalence for arbitrary streams and API call sequences remains open.
+
 ## Reproduce
 
 Use a durable working directory outside the source repository, with Rust 1.90, CMake 3.31, GCC, GNU binutils, Bun, bubblewrap, and Python 3. Supply a pinned Git cache containing each original repository under its upstream name. The baseline builder uses Git archives at the recorded commit. Supply a checkout of ForeverMJ/boulder-swarm at 518397f17cb5ec217bee6542298226d52d8700e0 with its Bun dependencies installed. OpenCode requires an authenticated OpenAI subscription.

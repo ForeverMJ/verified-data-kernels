@@ -159,8 +159,9 @@
       "ZSTD_getDictID_fromFrame",
       "ZSTD_getFrameContentSize"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
-    "attempts": 1
+    "attempts": 1,
+    "wholeLibraryEvidence": "libraries/zstd/evidence/qualification.json"
   }
 ]

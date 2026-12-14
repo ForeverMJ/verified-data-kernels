@@ -2,7 +2,7 @@
 
 Safe Rust primitives for image, speech, text, compressed-data and tensor pipelines. The crate has zero external runtime dependencies. It ships ten operations from ten pinned C upstreams. A separate verifier compares each shipping Rust function with the upstream oracle for **every input in its declared finite domain**.
 
-The [whole-library Boulder campaign](whole/README.md) tracks the same ten upstreams, with independent whole-library and API-family verdicts.
+All ten pinned libraries passed native replacement on Linux x86-64 in the [whole-library Boulder campaign](whole/README.md). FP16 also passed whole-library equivalence over its declared input domain. The other nine have function-specific proofs and integration evidence. The [ledger](whole/results/status.json) records both verdicts for each library.
 
 ## Use
 

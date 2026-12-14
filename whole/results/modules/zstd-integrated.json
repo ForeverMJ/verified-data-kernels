@@ -17,6 +17,7 @@
     "xxhash.c.o",
     "zdict.c.o",
     "zstd_common.c.o",
+    "zstd_compress.c.o",
     "zstd_compress_literals.c.o",
     "zstd_compress_sequences.c.o",
     "zstd_compress_superblock.c.o",
@@ -31,7 +32,7 @@
     "zstd_preSplit.c.o",
     "zstdmt_compress.c.o"
   ],
-  "retainedCObjects": 1,
+  "retainedCObjects": 0,
   "rustSources": {
     "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
     "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
@@ -63,6 +64,7 @@
     "encode11": "31b56e4797e94e6c61810d537f6320dcedaad8411fc1af7dd75330f88e585ec3",
     "encode12": "86a7e731d110a159f9599943fc4dd7a255893a1ac43c2d74df2b2d739f950302",
     "encode13": "41762df7eeed3b63e1eec7043a280dfb557ae00d0cd921d36a1abd9a176467e6",
+    "encode14": "652114384b12f7eeb80663c0a6dc01221d47ad727c3fb9735b2277f22829660c",
     "encode15": "6b8b5535a67e547eb83384cf76bbb315717fc725686702b33d74effd25c9a23e",
     "encode16": "15e94301de1588bad00d7c0f2d055774e7113a2a328d2eac91d9f0d32f592ce2",
     "encode17": "ab3838fa1222d1086c985510d10fe021889950d7516c225a9e3d6caf46184b46",
@@ -70,14 +72,12 @@
   },
   "publicFunctions": 186,
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-  "binarySha256": "ec2a9c2bdbb8fa8816b5913d9996c81a020f00a6263b44d0cd749768fc1db606",
+  "binarySha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
   "dictionaryRoundTrips": 15,
   "streamedFrames": 6,
   "frameBytes": 546231,
   "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
-  "retainedEncoderSlices": [
-    "encode14"
-  ],
+  "retainedEncoderSlices": [],
   "externalSequences": {
     "cases": 6,
     "frameDigest": "dd1b04f156afa8221a862da67202687429fb62f9ced0dcd6fe05c4425c2d679f"
@@ -98,7 +98,7 @@
   "upstreamCLI": {
     "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
     "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
-    "candidateSha256": "ec2a9c2bdbb8fa8816b5913d9996c81a020f00a6263b44d0cd749768fc1db606",
+    "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
     "tests": [
       "compression/basic.sh",
       "compression/compress-literals.sh",

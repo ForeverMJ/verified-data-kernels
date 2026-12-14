@@ -1,0 +1,565 @@
+{
+  "pin": "2a704a1c0f13a427081651d3e0e1380adbab3999",
+  "generatedModules": {
+    "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
+    "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
+    "entropy": "bc775dbf20d9fd5111904ff783da0efff1fd508d0f943ebe76a8b3dc5d320eae",
+    "hufwrite": "7daa91a88bfcff68c3d0924a3f680b962956346040ad6dea67346504b1bc1237",
+    "hufread": "34b22e10af43090bae8a3ba2e732974deea73b95b4dac5407f0691f5eb530483",
+    "thread": "1a285c5598ec371c274d8d12e6130f74ba069419a6cba4bb84c42e448392de9c",
+    "hash": "60d434aa2b19acbe9f0849fdef972bbf716765a8fee5e4902aac2909871e6efd",
+    "fast": "a9a254f954f384ebfd61b617b8a2a708cb9ba49674bbd55fd05bd0288781360e",
+    "lazy": "917b020050c3d8f038e889b2ad5389f65bedc34d9835f95d278333a66a6196cc",
+    "opt": "287e7ceaac1125d042fe82b152092cd5a1869d84fb07cb4754b21a06a2f701e4",
+    "ldm": "1a5701ffe603878d39d5fc61a7b8e2f43378073c9960ce89e344c12606f03acc",
+    "blocks": "90df9ffdcd9e7b926a7669ba7dedf3a771fa5f71146526fe3a3026485277a45f",
+    "mt": "43519a36a2bf58feee0bb5a2e190584b7c58134d1547fa7f5b4abd86cdb6e642",
+    "decode": "10edceacf67131abfa2831374306b58b5d55cf24362aac94c07f203883be7eff",
+    "decodeblock": "a38cab137e0676f14e57fef32f6c70fdfa7156b90a36b2c83df1e6c2909b4206",
+    "dictsort": "efdea56f5f370696638ae25ff96a7a81779c8757c50857cf25d8c3ebb08db1a5",
+    "dicttrain": "20bfe6d10f3e0d540abccc0446e87c64ad4608c9f8903b2e6d58b966b61bf57c",
+    "encode01": "f041a0f7778a2667ec29d914058d33d3918e36449569234eb8723ca9791de293",
+    "encode02": "e9cc185893d9a4ca62109f8e76601be03de3ee97849fdecfecc36bc06b4a22fa",
+    "encode03": "38b1e1fcb5404380f5d4f9cc94c368035391a6b9bde6b506ef614f0d4f8ea20c",
+    "encode04": "e7c3155d0e60b75eb4d8ad313e5a9ae70604f6a2446985814592ecf54324e8dd",
+    "encode05": "76500aea06d29b5d5eeef189e359d85754dec074b3826026baa828db3f38c5bb",
+    "encode06": "048f3108dd1d74bb684ea249a1adc920fcc5049eba175ac6f5a3ad89877917fa",
+    "encode07": "1e25b685f2144af4a431cd9dc5e9df77b7055df6ff8d78a43d07778a6abf41bf",
+    "encode08": "882a67f51cc9dc7a6089ed7198a3493361ed3da3abb5c8ae0b3e075a52fc7a79",
+    "encode09": "bd247e16e561020a8ec670ec56cec9df285dbdf5bdceb96b0682470cb8cec00c",
+    "encode10": "1acf8499d4801d3d532ad49811fd8039ba361e933c7d3f1d71e2206d5f63183c",
+    "encode11": "31b56e4797e94e6c61810d537f6320dcedaad8411fc1af7dd75330f88e585ec3",
+    "encode12": "86a7e731d110a159f9599943fc4dd7a255893a1ac43c2d74df2b2d739f950302",
+    "encode13": "41762df7eeed3b63e1eec7043a280dfb557ae00d0cd921d36a1abd9a176467e6",
+    "encode14": "652114384b12f7eeb80663c0a6dc01221d47ad727c3fb9735b2277f22829660c",
+    "encode15": "6b8b5535a67e547eb83384cf76bbb315717fc725686702b33d74effd25c9a23e",
+    "encode16": "15e94301de1588bad00d7c0f2d055774e7113a2a328d2eac91d9f0d32f592ce2",
+    "encode17": "ab3838fa1222d1086c985510d10fe021889950d7516c225a9e3d6caf46184b46",
+    "encode18": "430adb2dfec92b739c72885a3a076a477f0097b04b8835852c44a64d61c94346"
+  },
+  "binarySha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "integration": {
+    "replacedCObjects": [
+      "cover.c.o",
+      "debug.c.o",
+      "divsufsort.c.o",
+      "entropy_common.c.o",
+      "error_private.c.o",
+      "fastcover.c.o",
+      "fse_compress.c.o",
+      "fse_decompress.c.o",
+      "hist.c.o",
+      "huf_compress.c.o",
+      "huf_decompress.c.o",
+      "huf_decompress_amd64.S.o",
+      "pool.c.o",
+      "threading.c.o",
+      "xxhash.c.o",
+      "zdict.c.o",
+      "zstd_common.c.o",
+      "zstd_compress.c.o",
+      "zstd_compress_literals.c.o",
+      "zstd_compress_sequences.c.o",
+      "zstd_compress_superblock.c.o",
+      "zstd_ddict.c.o",
+      "zstd_decompress.c.o",
+      "zstd_decompress_block.c.o",
+      "zstd_double_fast.c.o",
+      "zstd_fast.c.o",
+      "zstd_lazy.c.o",
+      "zstd_ldm.c.o",
+      "zstd_opt.c.o",
+      "zstd_preSplit.c.o",
+      "zstdmt_compress.c.o"
+    ],
+    "retainedCObjects": 0,
+    "rustSources": {
+      "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
+      "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
+      "entropy": "bc775dbf20d9fd5111904ff783da0efff1fd508d0f943ebe76a8b3dc5d320eae",
+      "hufwrite": "7daa91a88bfcff68c3d0924a3f680b962956346040ad6dea67346504b1bc1237",
+      "hufread": "34b22e10af43090bae8a3ba2e732974deea73b95b4dac5407f0691f5eb530483",
+      "thread": "1a285c5598ec371c274d8d12e6130f74ba069419a6cba4bb84c42e448392de9c",
+      "hash": "60d434aa2b19acbe9f0849fdef972bbf716765a8fee5e4902aac2909871e6efd",
+      "fast": "a9a254f954f384ebfd61b617b8a2a708cb9ba49674bbd55fd05bd0288781360e",
+      "lazy": "917b020050c3d8f038e889b2ad5389f65bedc34d9835f95d278333a66a6196cc",
+      "opt": "287e7ceaac1125d042fe82b152092cd5a1869d84fb07cb4754b21a06a2f701e4",
+      "ldm": "1a5701ffe603878d39d5fc61a7b8e2f43378073c9960ce89e344c12606f03acc",
+      "blocks": "90df9ffdcd9e7b926a7669ba7dedf3a771fa5f71146526fe3a3026485277a45f",
+      "mt": "43519a36a2bf58feee0bb5a2e190584b7c58134d1547fa7f5b4abd86cdb6e642",
+      "decode": "10edceacf67131abfa2831374306b58b5d55cf24362aac94c07f203883be7eff",
+      "decodeblock": "a38cab137e0676f14e57fef32f6c70fdfa7156b90a36b2c83df1e6c2909b4206",
+      "dictsort": "efdea56f5f370696638ae25ff96a7a81779c8757c50857cf25d8c3ebb08db1a5",
+      "dicttrain": "20bfe6d10f3e0d540abccc0446e87c64ad4608c9f8903b2e6d58b966b61bf57c",
+      "encode01": "f041a0f7778a2667ec29d914058d33d3918e36449569234eb8723ca9791de293",
+      "encode02": "e9cc185893d9a4ca62109f8e76601be03de3ee97849fdecfecc36bc06b4a22fa",
+      "encode03": "38b1e1fcb5404380f5d4f9cc94c368035391a6b9bde6b506ef614f0d4f8ea20c",
+      "encode04": "e7c3155d0e60b75eb4d8ad313e5a9ae70604f6a2446985814592ecf54324e8dd",
+      "encode05": "76500aea06d29b5d5eeef189e359d85754dec074b3826026baa828db3f38c5bb",
+      "encode06": "048f3108dd1d74bb684ea249a1adc920fcc5049eba175ac6f5a3ad89877917fa",
+      "encode07": "1e25b685f2144af4a431cd9dc5e9df77b7055df6ff8d78a43d07778a6abf41bf",
+      "encode08": "882a67f51cc9dc7a6089ed7198a3493361ed3da3abb5c8ae0b3e075a52fc7a79",
+      "encode09": "bd247e16e561020a8ec670ec56cec9df285dbdf5bdceb96b0682470cb8cec00c",
+      "encode10": "1acf8499d4801d3d532ad49811fd8039ba361e933c7d3f1d71e2206d5f63183c",
+      "encode11": "31b56e4797e94e6c61810d537f6320dcedaad8411fc1af7dd75330f88e585ec3",
+      "encode12": "86a7e731d110a159f9599943fc4dd7a255893a1ac43c2d74df2b2d739f950302",
+      "encode13": "41762df7eeed3b63e1eec7043a280dfb557ae00d0cd921d36a1abd9a176467e6",
+      "encode14": "652114384b12f7eeb80663c0a6dc01221d47ad727c3fb9735b2277f22829660c",
+      "encode15": "6b8b5535a67e547eb83384cf76bbb315717fc725686702b33d74effd25c9a23e",
+      "encode16": "15e94301de1588bad00d7c0f2d055774e7113a2a328d2eac91d9f0d32f592ce2",
+      "encode17": "ab3838fa1222d1086c985510d10fe021889950d7516c225a9e3d6caf46184b46",
+      "encode18": "430adb2dfec92b739c72885a3a076a477f0097b04b8835852c44a64d61c94346"
+    },
+    "publicFunctions": 186,
+    "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+    "binarySha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+    "dictionaryRoundTrips": 15,
+    "streamedFrames": 6,
+    "frameBytes": 546231,
+    "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
+    "retainedEncoderSlices": [],
+    "externalSequences": {
+      "cases": 6,
+      "frameDigest": "dd1b04f156afa8221a862da67202687429fb62f9ced0dcd6fe05c4425c2d679f"
+    },
+    "dictionaryTraining": {
+      "methods": 6,
+      "returnedBytesAndParametersSha256": "ba101309a6ec693a1443531493a73f1384149464e1a30f42dc73b0e631e32c3f"
+    },
+    "libarchive": {
+      "binarySha256": "2d8605282b26359a0994017373bff09fc7c9a6ed9ab7e1a4fd980b8ffcf1cd40",
+      "archiveEntries": 4,
+      "tarZstdDigests": {
+        "1": "c486fd929d543ffb87c02effd10383fc48b1298c8abe14047ba1dad86b9e6953",
+        "5": "52a16af8543a40d4e719539fe447160bf73b4348d7e12a7827e900c44d62a714",
+        "16": "07e41965c4c5736f0391ab0a7b5c26ceeb7cdaba2532226298e565225d2dfe84"
+      }
+    },
+    "upstreamCLI": {
+      "cliSha256": "a649c4535c2cccca131c3877d30ffda4f30a9788dc642b84e88bd2f178f4390f",
+      "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+      "tests": [
+        "compression/basic.sh",
+        "compression/compress-literals.sh",
+        "compression/multiple-files.sh",
+        "compression/stream-size.sh",
+        "compression/row-match-finder.sh",
+        "compression/patch-from.sh",
+        "compression/multi-threaded.sh",
+        "dictionaries/golden.sh",
+        "determinism/basic.sh",
+        "determinism/reuse.sh",
+        "determinism/multithread.sh"
+      ],
+      "results": {
+        "reference": {
+          "exit": 0,
+          "log": [
+            "PASS: compression/basic.sh",
+            "----------------------------------------",
+            "PASS: compression/compress-literals.sh",
+            "----------------------------------------",
+            "PASS: compression/multi-threaded.sh",
+            "----------------------------------------",
+            "PASS: compression/multiple-files.sh",
+            "----------------------------------------",
+            "PASS: compression/patch-from.sh",
+            "----------------------------------------",
+            "PASS: compression/row-match-finder.sh",
+            "----------------------------------------",
+            "PASS: compression/stream-size.sh",
+            "----------------------------------------",
+            "PASS: dictionaries/golden.sh",
+            "----------------------------------------",
+            "PASS: determinism/basic.sh",
+            "----------------------------------------",
+            "PASS: determinism/multithread.sh",
+            "----------------------------------------",
+            "PASS: determinism/reuse.sh",
+            "----------------------------------------",
+            "PASSED all 11 tests!"
+          ]
+        },
+        "candidate": {
+          "exit": 0,
+          "log": [
+            "PASS: compression/basic.sh",
+            "----------------------------------------",
+            "PASS: compression/compress-literals.sh",
+            "----------------------------------------",
+            "PASS: compression/multi-threaded.sh",
+            "----------------------------------------",
+            "PASS: compression/multiple-files.sh",
+            "----------------------------------------",
+            "PASS: compression/patch-from.sh",
+            "----------------------------------------",
+            "PASS: compression/row-match-finder.sh",
+            "----------------------------------------",
+            "PASS: compression/stream-size.sh",
+            "----------------------------------------",
+            "PASS: dictionaries/golden.sh",
+            "----------------------------------------",
+            "PASS: determinism/basic.sh",
+            "----------------------------------------",
+            "PASS: determinism/multithread.sh",
+            "----------------------------------------",
+            "PASS: determinism/reuse.sh",
+            "----------------------------------------",
+            "PASSED all 11 tests!"
+          ]
+        }
+      }
+    }
+  },
+  "proofs": {
+    "common": {
+      "abi": "Linux System V AMD64",
+      "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+      "functions": {
+        "ZSTD_isError": {
+          "inputBits": 64,
+          "returnBits": 32,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "ZSTD_getErrorCode": {
+          "inputBits": 64,
+          "returnBits": 32,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    },
+    "ddict": {
+      "abi": "Linux System V AMD64",
+      "function": "ZSTD_estimateDDictSize",
+      "referenceSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+      "sizeBits": 64,
+      "loadModes": {
+        "0": {
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentReturn": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "1": {
+          "cPaths": 1,
+          "rustPaths": 1,
+          "differentReturn": "unsat",
+          "uncoveredInputs": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    },
+    "hash": {
+      "abi": "Linux x86-64 System V",
+      "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+      "functions": {
+        "ZSTD_XXH32_hashFromCanonical": {
+          "allValueBits": 32,
+          "bufferAddresses": [
+            "0x60002000",
+            "0x60002001",
+            "0x60002002",
+            "0x60002003"
+          ],
+          "paths": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        },
+        "ZSTD_XXH32_canonicalFromHash": {
+          "allValueBits": 32,
+          "bufferAddresses": [
+            "0x60002000",
+            "0x60002001",
+            "0x60002002",
+            "0x60002003"
+          ],
+          "paths": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        },
+        "ZSTD_XXH64_hashFromCanonical": {
+          "allValueBits": 64,
+          "bufferAddresses": [
+            "0x60002000",
+            "0x60002001",
+            "0x60002002",
+            "0x60002003",
+            "0x60002004",
+            "0x60002005",
+            "0x60002006",
+            "0x60002007"
+          ],
+          "paths": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        },
+        "ZSTD_XXH64_canonicalFromHash": {
+          "allValueBits": 64,
+          "bufferAddresses": [
+            "0x60002000",
+            "0x60002001",
+            "0x60002002",
+            "0x60002003",
+            "0x60002004",
+            "0x60002005",
+            "0x60002006",
+            "0x60002007"
+          ],
+          "paths": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        },
+        "ZSTD_XXH32": {
+          "cases": [
+            {
+              "length": 0,
+              "bufferAddress": "0x0",
+              "allInputBits": 32,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 1,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 40,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 2,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 48,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 3,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 56,
+              "cPaths": 1,
+              "rustPaths": 1
+            }
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        },
+        "ZSTD_XXH64": {
+          "cases": [
+            {
+              "length": 0,
+              "bufferAddress": "0x0",
+              "allInputBits": 64,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 1,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 72,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 2,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 80,
+              "cPaths": 1,
+              "rustPaths": 1
+            },
+            {
+              "length": 3,
+              "bufferAddress": "0x60001101",
+              "allInputBits": 88,
+              "cPaths": 1,
+              "rustPaths": 1
+            }
+          ],
+          "difference": "unsat",
+          "bitFlipControl": "sat"
+        }
+      }
+    },
+    "sizes": {
+      "abi": "Linux AMD64 System V, internal calls bound to the tested ELF",
+      "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+      "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+      "functions": {
+        "ZSTD_estimateDCtxSize": {
+          "symbolicArgumentBits": 0,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "ZSTD_decodingBufferSize_min": {
+          "symbolicArgumentBits": 128,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "ZSTD_estimateDStreamSize": {
+          "symbolicArgumentBits": 64,
+          "cPaths": 1,
+          "rustPaths": 1,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        },
+        "ZSTD_compressBound": {
+          "symbolicArgumentBits": 64,
+          "cPaths": 3,
+          "rustPaths": 2,
+          "uncoveredInputs": "unsat",
+          "differentReturn": "unsat",
+          "invertedBitControl": "sat"
+        }
+      }
+    }
+  },
+  "parameterBounds": {
+    "abi": "Linux AMD64 System V, 32-bit enum representation",
+    "parameterIDsPerFunction": 4294967296,
+    "fields": [
+      "error",
+      "lowerBound",
+      "upperBound"
+    ],
+    "supportedCompressionParameterIDs": 39,
+    "supportedDecompressionParameterIDs": 7,
+    "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+    "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0"
+  },
+  "shortFrames": {
+    "lengths": [
+      0,
+      1,
+      2
+    ],
+    "levels": [
+      -5,
+      22
+    ],
+    "cases": 1842204,
+    "comparedFrameBytes": 20257020,
+    "observations": "complete encoded frames, both cross-decoded payloads"
+  }
+}
