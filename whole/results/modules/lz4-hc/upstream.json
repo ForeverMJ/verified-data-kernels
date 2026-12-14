@@ -1,0 +1,11 @@
+{
+  "provider": "Generated Rust hc module plus the remaining pinned C modules",
+  "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+  "sourceSha256": "fdc90964b1bc8ac674a848949b33fccea8f9214ebb2fa51c9b53e46cd83ec30c",
+  "binarySha256": "0eab23d953e71da8954d36c3f9b7f5557b316a0db8310b324b1f6c23aa49faf4",
+  "upstream": "tests/unit/unittest -s1",
+  "tests": 230,
+  "failed": 0,
+  "failingTests": [],
+  "wholeLibraryAccepted": false
+}

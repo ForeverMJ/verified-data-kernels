@@ -1,0 +1,13 @@
+{
+  "provider": "Generated Rust block module plus the remaining pinned C modules",
+  "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+  "sourceSha256": "133093e88dc449c6965e4b03c510ca205752cfdd6c59d6f43e4c857e2a4b6aa3",
+  "binarySha256": "d383615adac88e05a3d1a7e094e8be9a29a620ed2b2df8829453b332e38d6a88",
+  "upstream": "tests/unit/unittest -s1",
+  "tests": 230,
+  "failed": 1,
+  "failingTests": [
+    "lz4.decompress_incomplete_lastTokenMatchLength"
+  ],
+  "wholeLibraryAccepted": false
+}

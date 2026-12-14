@@ -14,4 +14,8 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv --ro-bind /u
         ./blocks > "$(basename "$lib").out"
     done
     cmp reference.so.out block.so.out
-    printf "{\"blockSymbols\":50,\"comparedBytes\":%s}\n" "$(wc -c <reference.so.out)"'
+    gcc -O2 -I/orig/lib -I/orig/tests/tools -I/orig/programs /orig/tests/unit/unittest.c /orig/tests/unit/unittest_lz4.c /orig/tests/tools/datagen.c /orig/programs/timefn.c /tmp/block.so /reference.so -o unit
+    ./unit -s1 > unit.log || { tail -80 unit.log >&2; exit 1; }
+    tests=$(sed -n "s/.*] \([0-9]*\) tests, 0 failed.*/\1/p" unit.log)
+    test "$tests" -gt 0
+    printf "{\"blockSymbols\":50,\"upstreamBlockTests\":%s,\"comparedBytes\":%s}\n" "$tests" "$(wc -c <reference.so.out)"'

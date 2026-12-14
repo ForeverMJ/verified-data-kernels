@@ -17,7 +17,8 @@ const legacy=campaignName==="xxhash-stream"
 const drwav=campaignName==="drwav-full"
 const block=campaignName==="lz4-block"
 const hc=campaignName==="lz4-hc"
-const full=unicode||xxhash||drwav
+const stb=campaignName==="stb-full"
+const full=unicode||xxhash||drwav||stb
 const manifest=JSON.parse(fs.readFileSync(join(here,"wave.json"),"utf8"))
 if(unicode){
   const surface=JSON.parse(fs.readFileSync(join(here,"inventory/utf8proc.json"),"utf8"))
@@ -47,21 +48,41 @@ if(drwav){
 if(block){
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.lz4={api:fs.readFileSync(join(here,"lz4/block-symbols.txt"),"utf8").trim().split("\n"),source:[],
-    note:"Implement every function in the pinned lib/lz4.c block codec. For valid inputs the compressed bytes must match upstream C exactly, including accelerations, table types, dictionary histories, destination sizes and streaming. Match every public and exposed internal ABI and caller-owned state layouts. No FFI to LZ4 or other codecs. Prioritize faithfully porting the original compressor's match search and sequence encoding and bounded reads/writes."}
+    note:"Implement every function in the pinned lib/lz4.c block codec. For valid inputs the compressed bytes must match upstream C exactly, including accelerations, table types, dictionary histories, destination sizes and streaming. Match every public and exposed internal ABI and caller-owned state layouts. No FFI to LZ4 or other codecs. The previous candidate passed the byte corpus but diverged from upstream incomplete decoding semantics. Audit the streaming and partial decoding states against the pinned source. Prioritize faithfully porting the original compressor's match search and sequence encoding and bounded reads/writes."}
 }
 if(hc){
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.lz4={api:fs.readFileSync(join(here,"lz4/hc-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port all of lz4hc.c to Rust, match compressed bytes at every compression level including optimal parser and hash-chain paths. Match ABI for caller-owned state, dictionary and streaming. As upstream does, you may import LZ4_compressBound from the separately built block codec. Do not import any other LZ4 symbol or link upstream HC code. Implement core internal helpers locally."}
 }
+if(campaignName==="lz4-frame"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.lz4={api:fs.readFileSync(join(here,"lz4/frame-symbols.txt"),"utf8").trim().split("\n"),source:[],
+    note:"Port the complete lz4frame.c and lz4file.c modules including decompression state machine, dictionaries, custom allocation, checksums, block and frame options, resume and FILE seeking. Import the same LZ4_* block and HC and XXH32* symbols as the C modules from separately built components via extern C. No importing any LZ4F_* functions or using external frame codecs. All 46 functions are required in one lib.rs. Match upstream return and frame bytes."}
+}
+if(campaignName==="lz4-hash"){
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.lz4={api:fs.readFileSync(join(here,"lz4/hash-symbols.txt"),"utf8").trim().split("\n"),
+    source:[["lib/xxhash.h",1,328],["lib/xxhash.c",1,1035]],
+    note:"Port precisely the bundled xxhash version 0.6.5. Preserve caller-owned state layouts, streaming state copies, canonical encoding, allocation and the behavior of each function at this pin. Implement the algorithms entirely in Rust, no other hash provider."}
+}
+if(stb){
+  const surface=JSON.parse(fs.readFileSync(join(here,"inventory/stb.json"),"utf8"))
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.stb={api:Object.keys(surface.declared_host_functions),source:[],
+    note:"Port the complete pinned stb_image.h ABI and supported decoding formats, including JPEG (progressive and baseline), PNG, BMP, TGA, GIF, PSD, HDR, PIC if enabled and PNM. Match the exact pinned info2 structure, decoding math, conversion to 8/16/float, color and option handling, file positions, callbacks, memory ownership and bundled inflate functions. Use Rust for all codecs, no bindings to other image libraries, no format placeholders. Complete standalone source."}
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
+  "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},
   "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
   "xxhash-full":{gate:"xxhash/check.sh",test:"xxhash/check.py",source:"xxhash/source.py",accept:v=>v.linkedFunctions===49 && v.officialSanity===1 && v.cliComparisons===4},
   "xxhash-stream":{gate:"xxhash/check_legacy.sh",test:"xxhash/legacy.c",accept:v=>v.legacyOutputBytes===51748},
+  "lz4-hash":{gate:"lz4/check_hash.sh",test:"lz4/hash.c",accept:v=>v.hashSymbols===19 && v.comparedBytes===459564},
+  "lz4-frame":{gate:"lz4/check_frame.sh",test:"lz4/frames.c",source:"lz4/frame_source.py",accept:v=>v.frameSymbols===46 && v.comparedBytes===785994},
   "lz4-hc":{gate:"lz4/check_hc.sh",test:"lz4/hc.c",source:"lz4/hc_source.py",accept:v=>v.hcSymbols===34 && v.comparedBytes===91713},
-  "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.comparedBytes===15963340},
+  "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.upstreamBlockTests>0 && v.comparedBytes===15963340},
 }
 const profile=profiles[campaignName ?? "families"]
 if(!profile)throw Error("unknown campaign "+campaignName)
@@ -71,7 +92,7 @@ const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stri
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
 fs.mkdirSync(output)
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
-const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:drwav?900000:600000}))
+const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb)?900000:600000}))
 record(join(output,"goal.yaml"),{L2:specs})
 const assignments=dispatch(await loadTasks(output),3)
 async function migrate({task,workerId,branch}:any){
@@ -84,6 +105,7 @@ async function migrate({task,workerId,branch}:any){
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false
   const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original")],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const report=await runRounds({
     loadState:async()=>({round:0,history:[]}),saveState:async(s:unknown)=>record(join(dir,"state.json"),s),
     markAbandoned:async()=>{},goalReached:async()=>accepted,budgetExhausted:async()=>false,
