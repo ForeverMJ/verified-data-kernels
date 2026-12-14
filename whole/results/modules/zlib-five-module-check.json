@@ -1,0 +1,72 @@
+{
+  "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
+  "originalSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+  "candidateSha256": "0c0526d0f5be6312eb9b56b66bbfb9de4f6bc8ab3b467e69923b232e52ab3fa7",
+  "exports": {
+    "functions": 95,
+    "data": 2
+  },
+  "tests": {
+    "encode": {
+      "bytes": 6056283,
+      "sha256": "820bd61694502661c32318d46d31052ce3fcaf102323242fa864d7189352291d"
+    },
+    "stream": {
+      "bytes": 1912575,
+      "sha256": "a29cede286e099646a43a0ba8bfd62560b1f26542d3a612c905bbbd324493dd9"
+    },
+    "wrappers": {
+      "bytes": 31180,
+      "sha256": "b7e2e5c4158731d235b3c6f7f204d20c5c9efdc030a0a9829460b8dec4e97a88"
+    },
+    "gzip": {
+      "bytes": 26118,
+      "sha256": "2c0675f4896bd82816ad67dae2f0ce205ee426b2e24b4ce7e7202ce1dfa6e315"
+    },
+    "upstream-example": {
+      "bytes": 424,
+      "sha256": "78856cd4aea39ef76968f92e3bf26634b989b374dd9f492c84ebad7117f3c339"
+    }
+  },
+  "crc": {
+    "crcFunctions": 8,
+    "tableEntries": 256,
+    "calls": 1900
+  },
+  "downstream": {
+    "client": "libpng pngtest",
+    "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
+    "linkedLibpngSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25",
+    "referenceSha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidateSha256": "0c0526d0f5be6312eb9b56b66bbfb9de4f6bc8ab3b467e69923b232e52ab3fa7",
+    "images": {
+      "pngtest.png": {
+        "outputBytes": 8831,
+        "sha256": "b7a468324556bf6924058acb0fb477320355da0d864728e614be83ffa6966148"
+      },
+      "pngbar.png": {
+        "outputBytes": 2403,
+        "sha256": "24a581204718845fc8c924a6b796f3daeb7ccd5e6689a349446dcdcbce7f9ea5"
+      },
+      "pngnow.png": {
+        "outputBytes": 2069,
+        "sha256": "bc8af12c6b70e9a11b881a1d8f509e31dea99bf97884748d193ce5900a27b2d2"
+      }
+    }
+  },
+  "generatedModules": {
+    "adler-host": "23c7c1676eff7eaf1dcc7ccc3631a84f1dc75390243aa88fa836efb7e1effe84",
+    "crc-host": "cd9a4fd1f4fbc91c849ea449c2316769ad2191626e5bf0423043664d4cb3ff0c",
+    "wrappers": "6fd208e11028cfa54c021828ac5407c09b51066fedefef8e611ba12e056115fa",
+    "encode": "3e10b7aa5256d789d079f5be4c894a26ce8bfadc55cc68c2377dd45284030eb4",
+    "gzip": "eda53404289e54350c5014725dcf59cd0b2eb50bd955695179741eddfd6637d4"
+  },
+  "remainingCModules": [
+    "inflate.c",
+    "infback.c",
+    "inftrees.c",
+    "inffast.c"
+  ],
+  "nativeReplacementAccepted": false,
+  "wholeLibraryAccepted": false
+}

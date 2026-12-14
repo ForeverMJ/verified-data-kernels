@@ -72,7 +72,7 @@ if(stb){
   manifest.stb={api:Object.keys(surface.declared_host_functions),source:[],
     note:"Port the complete pinned stb_image.h ABI and supported decoding formats, including JPEG (progressive and baseline), PNG, BMP, TGA, GIF, PSD, HDR, PIC if enabled and PNM. Match the exact pinned info2 structure, decoding math, conversion to 8/16/float, color and option handling, file positions, callbacks, memory ownership and bundled inflate functions. Use Rust for all codecs, no bindings to other image libraries, no format placeholders. Complete standalone source."}
 }
-if(campaignName==="zlib-inflate"){
+if(campaignName==="zlib-inflate" || campaignName==="zlib-inflate-link"){
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.deflate={api:fs.readFileSync(join(here,"zlib/inflate-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port the full inflate.c, infback.c, inftrees.c and inffast.c algorithm and all public inflate* APIs to Rust. Match the pinned implementation's incremental consumption, totals, data_type, checksums, gzip headers, bit state, window/dictionaries, custom allocators and callback ABI. The separate checksum and allocation modules expose adler32, crc32, zcalloc, zcfree through C ABI. Do not call an external inflater or zlib. Provide the complete code as one lib.rs."}
@@ -116,6 +116,9 @@ if(campaignName==="zlib-adler-host"){
     source:[["adler32.c",1,248],["adler32.c",637,950]],
     note:"Port pinned Adler including its real x86 SIMD checksum path and runtime CPU check, correct scalar fallback and all unsigned long ABI behavior for unusual states. Provide adler32_simd_built() for zlibCompileFlags, reporting the actual compiled capability. Use std::arch x86_64 intrinsics (SAD or pmaddubsw), no external checksum implementations. Match short inputs and null buffers."}
 }
+if(campaignName==="zlib-inflate-link"){
+  manifest.deflate.note+=" This is the integrated module. Remove local allocator and checksum definitions and import adler32, crc32, zcalloc, zcfree from companion modules with the same ABI. Export the exact NUL-terminated 49-byte read-only inflate_copyright object from the supplied inftrees.c. Preserve the accepted stream implementation. For this seed the only required changes are companion linkage and the missing data export."
+}
 const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:Record<string,number>,api:string[])=>boolean}>={
   families:{gate:"check.sh",test:"compare.py",accept:(v,api)=>api.every(s=>v[s]>0)},
   "utf8proc-full":{gate:"utf8proc/check.sh",test:"utf8proc/gate.py",accept:(v,api)=>v.linkedFunctions===api.length && v.linkedData===1 && v.upstreamExecutables===7},
@@ -126,6 +129,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "flac-format":{gate:"flac/check.sh",test:"flac/format.py",accept:v=>v.functions===15 && v.dataExports===80 && v.upstreamChecks===175},
   "zlib-adler-host":{gate:"zlib/check_adler.sh",test:"zlib/adler.py",accept:v=>v.adlerFunctions===4 && v.calls===5632},
   "zlib-crc":{gate:"zlib/check_crc.sh",test:"zlib/crc.py",accept:v=>v.crcFunctions===8 && v.tableEntries===256 && v.calls===1900},
+  "zlib-inflate-link":{gate:"zlib/check_link_inflate.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "zlib-inflate":{gate:"zlib/check.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},
   "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
