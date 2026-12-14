@@ -1,0 +1,37 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "loops": [
+    {
+      "loop": "block",
+      "head": "0x2998",
+      "exit": "0x29f0",
+      "returningPaths": 2,
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    },
+    {
+      "loop": "remainder",
+      "head": "0x2c50",
+      "exit": "0x2ca8",
+      "returningPaths": 2,
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    },
+    {
+      "loop": "rust",
+      "head": "0x15450",
+      "exit": "0x15539",
+      "returningPaths": 2,
+      "lanes": 8,
+      "inputAdvance": 64,
+      "secretAdvance": 8
+    }
+  ],
+  "domain": "Arbitrary eight input lanes, 64 data bytes, 64 secret bytes; valid disjoint accumulator, input and secret windows, accumulator aligned to 16. For a batch of N stripes, 0 <= i < N <= PTRDIFF_MAX/64, and the remaining secret covers 64 + 8*(N-i-1) bytes.",
+  "observation": "Each loop writes the same eight updated lanes and advances counters and data/key positions. It takes the back edge exactly if another stripe remains. The surrounding batch initialization, block-end scramble and update return are separate obligations."
+}

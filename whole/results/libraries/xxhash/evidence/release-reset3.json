@@ -234,7 +234,7 @@
   "stateBytes": 576,
   "stateAddress": "0x60002000",
   "domain": "Null state or a valid 64-byte aligned state at the recorded address with arbitrary initial bytes or corresponding provider-local default-secret pointers. Arbitrary seeds, caller secret addresses and sizes at reset; subsequent secret dereferences are outside this check.",
-  "observation": "Return code and every final state byte. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
+  "observation": "Return code and every final state byte. Successful caller-secret resets establish empty counts, stripe position zero, mode, seed, external address and block geometry. Errors preserve all state bytes. On default-secret branches extSecret must point to the tested ELF's own immutable, byte-identical 192-byte secret. Locally bound XXH3 calls.",
   "defaultSecretSha256": "2cf2f88bf9b71283059b6df53e5bcde20adbfd9e8d6ce2c1ab106262bb283bed",
   "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
   "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
