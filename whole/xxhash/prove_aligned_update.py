@@ -1,5 +1,6 @@
 """Compose the full-stripe lemma with XXH32/64_update entry and return code."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 import sys
@@ -14,13 +15,20 @@ from prove_update_loop import DIGEST, LOOPS, prove
 import hashlib
 
 
+STATE_BACKING = 0x60002000
+INPUT_BACKING = 0x60004001
+
+
 class TailCopy(Copy):
     def run(self, dst, src, length):
         # In the suffix the compiler may call memcpy even for zero bytes.
         # Verify its ABI arguments before applying the disjoint-copy contract.
-        if self.state.globals.get("prefix_size",0) and not self.state.solver.satisfiable(extra_constraints=[src != 0x60004001]):
-            assert not self.state.solver.satisfiable(extra_constraints=[length != self.state.globals["prefix_size"]])
-            return super().run(dst,src,length)
+        prefix, prefix_source, prefix_dst = self.state.globals["classic_prefix"]
+        if prefix and not self.state.solver.satisfiable(extra_constraints=[src != prefix_source]):
+            assert not self.state.solver.satisfiable(extra_constraints=[claripy.Or(length != prefix, dst != prefix_dst)])
+            self.state.memory.store(dst, self.state.memory.load(src, prefix), size=prefix)
+            self.clobber_volatile_registers()
+            return dst
         address, source, count, contents = self.state.globals["tail_copy"]
         solver = self.state.solver
         assert not solver.satisfiable(extra_constraints=[
@@ -49,15 +57,19 @@ def reach(project,state,target,hook):
     return result
 
 
-def check(project,side,bits,hook,used,with_loop):
+def check(project,side,bits,hook,used,with_loop,state_mod8=0):
     width=bits//8
     stripe=4*width
     size,count_offset=(48,40) if bits==32 else (88,72)
-    data,state_addr=0x60004001,0x60002000
+    data=claripy.BVS("input_address",64)
+    state_addr=claripy.BVS("state_address",64)
     length=claripy.BVS("length",64)
     # An actual readable array must also be disjoint from the live call stack.
     prefix_size=stripe-used if used else 0
-    domain=claripy.And(length.UGT(stripe),length.ULE((1<<63)-1),
+    domain=claripy.And(data != 0, data.ULE(~length), state_addr != 0, (state_addr & 7) == state_mod8,
+                       state_addr.ULE((1<<64)-1-size),
+                       claripy.Or((data+length).ULE(state_addr), (state_addr+size).ULE(data)),
+                       length.UGT(stripe),length.ULE((1<<63)-1),
                        length.UGE(prefix_size+stripe) if with_loop else length.ULT(prefix_size+stripe))
     assert sat(domain)
     tail=(length-prefix_size) & (stripe-1)
@@ -74,10 +86,10 @@ def check(project,side,bits,hook,used,with_loop):
     initial=[claripy.BVS(f"state_{i}",8) for i in range(size)]
     initial[0]=(initial[0] & (256-stripe)) | used
     initial[count_offset:count_offset+4]=[claripy.BVV(n,8) for n in used.to_bytes(4,"little")]
-    st.memory.store(state_addr,claripy.Concat(*initial))
-    st.globals["prefix_size"]=prefix_size
+    st.memory.store(STATE_BACKING,claripy.Concat(*initial))
+    st.globals["classic_prefix"]=(prefix_size,data,state_addr+buffer_offset+used)
     if prefix:
-        st.memory.store(data,claripy.Concat(*prefix) if len(prefix)>1 else prefix[0])
+        st.memory.store(INPUT_BACKING,claripy.Concat(*prefix) if len(prefix)>1 else prefix[0])
     state_after_fill=list(initial)
     if used:
         state_after_fill[buffer_offset+used:buffer_offset+stripe]=prefix
@@ -95,10 +107,23 @@ def check(project,side,bits,hook,used,with_loop):
         addr=getattr(s.inspect,"mem_"+kind+"_address")
         n=getattr(s.inspect,"mem_"+kind+"_length")
         n=n if isinstance(n,int) else s.solver.eval_one(n)
+        if s.solver.symbolic(addr):
+            if not s.solver.satisfiable():
+                setattr(s.inspect,"mem_"+kind+"_address",stack-64)
+                return
+            regions=[(state_addr, STATE_BACKING, size)]
+            if kind=="read" and prefix_size:
+                regions.append((data, INPUT_BACKING, prefix_size))
+            for base,backing,extent in regions:
+                offsets=s.solver.eval_upto(addr-base,2)
+                if len(offsets)==1 and offsets[0]+n<=extent:
+                    setattr(s.inspect,"mem_"+kind+"_address",backing+offsets[0])
+                    return
+            raise AssertionError(("access outside state and input prefix",hex(s.addr),kind,addr,n))
         a=s.solver.eval_one(addr)
-        if kind=="read" and data<=a and a+n<=data+prefix_size: return
+        if STATE_BACKING<=a and a+n<=STATE_BACKING+size: return
         if kind=="read" and a == project.loader.main_object.imports["memcpy"].rebased_addr and n==8: return
-        assert state_addr<=a and a+n<=state_addr+size or stack-512<=a and a+n<=stack+8
+        assert stack-512<=a and a+n<=stack+8
     for kind in ("read","write"):
         st.inspect.b("mem_"+kind,when=angr.BP_BEFORE,action=lambda s,k=kind:memory(s,k))
     headers=reach(project,st,start+h,hook) if with_loop else [st]
@@ -150,11 +175,27 @@ def check(project,side,bits,hook,used,with_loop):
         for i, byte in enumerate(contents):
             expected[buffer_offset+i]=claripy.If(tail.UGT(i),byte,state_after_fill[buffer_offset+i])
         for v in returns:
-            actual=v.memory.load(state_addr,size)
+            actual=v.memory.load(STATE_BACKING,size)
             assert not v.solver.satisfiable(extra_constraints=[claripy.Or(v.regs.eax!=0,actual!=claripy.Concat(*expected))])
     return dict(stripeBytes=stripe,loopHeaderPaths=len(headers) if with_loop else 0,
                 minimumLength=max(stripe+1,prefix_size+stripe) if with_loop else stripe+1,
                 maximumLength=(1<<63)-1 if with_loop else prefix_size+stripe-1)
+
+
+def verify_family(task):
+    side, image, bits = task
+    project, hook = load(image,TailCopy)
+    prove(project,side,bits)
+    stripe=bits//2
+    cases=[]
+    for state_mod8 in range(0,8,bits//8):
+        for used in range(stripe):
+            case=dict(initialCount=used,stateAddressMod8=state_mod8,
+                      loop=check(project,side,bits,hook,used,True,state_mod8))
+            if 0<used<stripe-1:
+                case["withoutLoop"]=check(project,side,bits,hook,used,False,state_mod8)
+            cases.append(case)
+    return side,str(bits),cases
 
 
 if __name__=="__main__":
@@ -162,17 +203,14 @@ if __name__=="__main__":
     for arg in ("original","candidate","report"):
         cli.add_argument(arg,type=Path)
     a=cli.parse_args()
-    result={}
+    result={"c":{}, "rust":{}}
+    tasks=[]
     for side,image in (("c",a.original),("rust",a.candidate)):
         assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
-        p,hook=load(image,TailCopy)
-        result[side]={}
-        for bits in (32,64):
-            prove(p,side,bits)
-            stripe=bits//2
-            result[side][str(bits)]=[dict(initialCount=used,loop=check(p,side,bits,hook,used,True),
-                **({"withoutLoop":check(p,side,bits,hook,used,False)} if 0<used<stripe-1 else {}))
-                for used in range(stripe)]
+        tasks.extend((side,image,bits) for bits in (32,64))
+    with ProcessPoolExecutor(max_workers=len(tasks)) as pool:
+        for side,bits,cases in pool.map(verify_family,tasks):
+            result[side][bits]=cases
     a.report.write_text(json.dumps(dict(sha256=DIGEST,checks=result,
-        domain="Any valid initial buffer count equal to total length modulo stripe size; arbitrary input length greater than one stripe through PTRDIFF_MAX, valid memory, state at 0x60002000 and input at 0x60004001. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
+        domain="Any valid initial buffer count equal to total length modulo stripe size; arbitrary input length greater than one stripe through PTRDIFF_MAX, arbitrary valid aligned state and disjoint nonwrapping input addresses. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
         result="Both complete update calls return success and leave identical full states for any number of stripes and every possible tail length, including its buffer contents and count."),indent=2)+"\n")

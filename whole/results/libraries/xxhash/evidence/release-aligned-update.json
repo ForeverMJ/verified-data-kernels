@@ -8,6 +8,7 @@
       "32": [
         {
           "initialCount": 0,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -17,6 +18,7 @@
         },
         {
           "initialCount": 1,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -32,6 +34,7 @@
         },
         {
           "initialCount": 2,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -47,6 +50,7 @@
         },
         {
           "initialCount": 3,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -62,6 +66,7 @@
         },
         {
           "initialCount": 4,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -77,6 +82,7 @@
         },
         {
           "initialCount": 5,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -92,6 +98,7 @@
         },
         {
           "initialCount": 6,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -107,6 +114,7 @@
         },
         {
           "initialCount": 7,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -122,6 +130,7 @@
         },
         {
           "initialCount": 8,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -137,6 +146,7 @@
         },
         {
           "initialCount": 9,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -152,6 +162,7 @@
         },
         {
           "initialCount": 10,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -167,6 +178,7 @@
         },
         {
           "initialCount": 11,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -182,6 +194,7 @@
         },
         {
           "initialCount": 12,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -197,6 +210,7 @@
         },
         {
           "initialCount": 13,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -212,6 +226,7 @@
         },
         {
           "initialCount": 14,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -227,6 +242,251 @@
         },
         {
           "initialCount": 15,
+          "stateAddressMod8": 0,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 0,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 31,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 30
+          }
+        },
+        {
+          "initialCount": 2,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 30,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 29
+          }
+        },
+        {
+          "initialCount": 3,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 29,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 28
+          }
+        },
+        {
+          "initialCount": 4,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 28,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 27
+          }
+        },
+        {
+          "initialCount": 5,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 27,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 26
+          }
+        },
+        {
+          "initialCount": 6,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 26,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 25
+          }
+        },
+        {
+          "initialCount": 7,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 25,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 24
+          }
+        },
+        {
+          "initialCount": 8,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 24,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 23
+          }
+        },
+        {
+          "initialCount": 9,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 23,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 22
+          }
+        },
+        {
+          "initialCount": 10,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 22,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 21
+          }
+        },
+        {
+          "initialCount": 11,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 21,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 20
+          }
+        },
+        {
+          "initialCount": 12,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 20,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 19
+          }
+        },
+        {
+          "initialCount": 13,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 19,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 18
+          }
+        },
+        {
+          "initialCount": 14,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 18,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 17
+          }
+        },
+        {
+          "initialCount": 15,
+          "stateAddressMod8": 4,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -238,6 +498,7 @@
       "64": [
         {
           "initialCount": 0,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -247,6 +508,7 @@
         },
         {
           "initialCount": 1,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -262,6 +524,7 @@
         },
         {
           "initialCount": 2,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -277,6 +540,7 @@
         },
         {
           "initialCount": 3,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -292,6 +556,7 @@
         },
         {
           "initialCount": 4,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -307,6 +572,7 @@
         },
         {
           "initialCount": 5,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -322,6 +588,7 @@
         },
         {
           "initialCount": 6,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -337,6 +604,7 @@
         },
         {
           "initialCount": 7,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -352,6 +620,7 @@
         },
         {
           "initialCount": 8,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -367,6 +636,7 @@
         },
         {
           "initialCount": 9,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -382,6 +652,7 @@
         },
         {
           "initialCount": 10,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -397,6 +668,7 @@
         },
         {
           "initialCount": 11,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -412,6 +684,7 @@
         },
         {
           "initialCount": 12,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -427,6 +700,7 @@
         },
         {
           "initialCount": 13,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -442,6 +716,7 @@
         },
         {
           "initialCount": 14,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -457,6 +732,7 @@
         },
         {
           "initialCount": 15,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -472,6 +748,7 @@
         },
         {
           "initialCount": 16,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -487,6 +764,7 @@
         },
         {
           "initialCount": 17,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -502,6 +780,7 @@
         },
         {
           "initialCount": 18,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -517,6 +796,7 @@
         },
         {
           "initialCount": 19,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -532,6 +812,7 @@
         },
         {
           "initialCount": 20,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -547,6 +828,7 @@
         },
         {
           "initialCount": 21,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -562,6 +844,7 @@
         },
         {
           "initialCount": 22,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -577,6 +860,7 @@
         },
         {
           "initialCount": 23,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -592,6 +876,7 @@
         },
         {
           "initialCount": 24,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -607,6 +892,7 @@
         },
         {
           "initialCount": 25,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -622,6 +908,7 @@
         },
         {
           "initialCount": 26,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -637,6 +924,7 @@
         },
         {
           "initialCount": 27,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -652,6 +940,7 @@
         },
         {
           "initialCount": 28,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -667,6 +956,7 @@
         },
         {
           "initialCount": 29,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -682,6 +972,7 @@
         },
         {
           "initialCount": 30,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -697,6 +988,7 @@
         },
         {
           "initialCount": 31,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -710,6 +1002,7 @@
       "32": [
         {
           "initialCount": 0,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -719,6 +1012,7 @@
         },
         {
           "initialCount": 1,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -734,6 +1028,7 @@
         },
         {
           "initialCount": 2,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -749,6 +1044,7 @@
         },
         {
           "initialCount": 3,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -764,6 +1060,7 @@
         },
         {
           "initialCount": 4,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -779,6 +1076,7 @@
         },
         {
           "initialCount": 5,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -794,6 +1092,7 @@
         },
         {
           "initialCount": 6,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -809,6 +1108,7 @@
         },
         {
           "initialCount": 7,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -824,6 +1124,7 @@
         },
         {
           "initialCount": 8,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -839,6 +1140,7 @@
         },
         {
           "initialCount": 9,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -854,6 +1156,7 @@
         },
         {
           "initialCount": 10,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -869,6 +1172,7 @@
         },
         {
           "initialCount": 11,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -884,6 +1188,7 @@
         },
         {
           "initialCount": 12,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -899,6 +1204,7 @@
         },
         {
           "initialCount": 13,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -914,6 +1220,7 @@
         },
         {
           "initialCount": 14,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -929,6 +1236,251 @@
         },
         {
           "initialCount": 15,
+          "stateAddressMod8": 0,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 0,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 17,
+            "maximumLength": 9223372036854775807
+          }
+        },
+        {
+          "initialCount": 1,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 31,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 30
+          }
+        },
+        {
+          "initialCount": 2,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 30,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 29
+          }
+        },
+        {
+          "initialCount": 3,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 29,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 28
+          }
+        },
+        {
+          "initialCount": 4,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 28,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 27
+          }
+        },
+        {
+          "initialCount": 5,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 27,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 26
+          }
+        },
+        {
+          "initialCount": 6,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 26,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 25
+          }
+        },
+        {
+          "initialCount": 7,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 25,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 24
+          }
+        },
+        {
+          "initialCount": 8,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 24,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 23
+          }
+        },
+        {
+          "initialCount": 9,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 23,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 22
+          }
+        },
+        {
+          "initialCount": 10,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 22,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 21
+          }
+        },
+        {
+          "initialCount": 11,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 21,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 20
+          }
+        },
+        {
+          "initialCount": 12,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 20,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 19
+          }
+        },
+        {
+          "initialCount": 13,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 19,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 18
+          }
+        },
+        {
+          "initialCount": 14,
+          "stateAddressMod8": 4,
+          "loop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 1,
+            "minimumLength": 18,
+            "maximumLength": 9223372036854775807
+          },
+          "withoutLoop": {
+            "stripeBytes": 16,
+            "loopHeaderPaths": 0,
+            "minimumLength": 17,
+            "maximumLength": 17
+          }
+        },
+        {
+          "initialCount": 15,
+          "stateAddressMod8": 4,
           "loop": {
             "stripeBytes": 16,
             "loopHeaderPaths": 1,
@@ -940,6 +1492,7 @@
       "64": [
         {
           "initialCount": 0,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -949,6 +1502,7 @@
         },
         {
           "initialCount": 1,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -964,6 +1518,7 @@
         },
         {
           "initialCount": 2,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -979,6 +1534,7 @@
         },
         {
           "initialCount": 3,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -994,6 +1550,7 @@
         },
         {
           "initialCount": 4,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1009,6 +1566,7 @@
         },
         {
           "initialCount": 5,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1024,6 +1582,7 @@
         },
         {
           "initialCount": 6,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1039,6 +1598,7 @@
         },
         {
           "initialCount": 7,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1054,6 +1614,7 @@
         },
         {
           "initialCount": 8,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1069,6 +1630,7 @@
         },
         {
           "initialCount": 9,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1084,6 +1646,7 @@
         },
         {
           "initialCount": 10,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1099,6 +1662,7 @@
         },
         {
           "initialCount": 11,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1114,6 +1678,7 @@
         },
         {
           "initialCount": 12,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1129,6 +1694,7 @@
         },
         {
           "initialCount": 13,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1144,6 +1710,7 @@
         },
         {
           "initialCount": 14,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1159,6 +1726,7 @@
         },
         {
           "initialCount": 15,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1174,6 +1742,7 @@
         },
         {
           "initialCount": 16,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1189,6 +1758,7 @@
         },
         {
           "initialCount": 17,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1204,6 +1774,7 @@
         },
         {
           "initialCount": 18,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1219,6 +1790,7 @@
         },
         {
           "initialCount": 19,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1234,6 +1806,7 @@
         },
         {
           "initialCount": 20,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1249,6 +1822,7 @@
         },
         {
           "initialCount": 21,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1264,6 +1838,7 @@
         },
         {
           "initialCount": 22,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1279,6 +1854,7 @@
         },
         {
           "initialCount": 23,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1294,6 +1870,7 @@
         },
         {
           "initialCount": 24,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1309,6 +1886,7 @@
         },
         {
           "initialCount": 25,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1324,6 +1902,7 @@
         },
         {
           "initialCount": 26,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1339,6 +1918,7 @@
         },
         {
           "initialCount": 27,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1354,6 +1934,7 @@
         },
         {
           "initialCount": 28,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1369,6 +1950,7 @@
         },
         {
           "initialCount": 29,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1384,6 +1966,7 @@
         },
         {
           "initialCount": 30,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1399,6 +1982,7 @@
         },
         {
           "initialCount": 31,
+          "stateAddressMod8": 0,
           "loop": {
             "stripeBytes": 32,
             "loopHeaderPaths": 1,
@@ -1409,6 +1993,6 @@
       ]
     }
   },
-  "domain": "Any valid initial buffer count equal to total length modulo stripe size; arbitrary input length greater than one stripe through PTRDIFF_MAX, valid memory, state at 0x60002000 and input at 0x60004001. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
+  "domain": "Any valid initial buffer count equal to total length modulo stripe size; arbitrary input length greater than one stripe through PTRDIFF_MAX, arbitrary valid aligned state and disjoint nonwrapping input addresses. Arbitrary other state bytes, all input bytes. Standard disjoint memcpy semantics.",
   "result": "Both complete update calls return success and leave identical full states for any number of stripes and every possible tail length, including its buffer contents and count."
 }
