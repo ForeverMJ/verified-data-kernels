@@ -1,0 +1,67 @@
+{
+  "rustModuleSources": {
+    "format": "72c277c858b065f91c4fc2de3d468fe378565120878ab645d58a10cfb058ca97",
+    "metadata": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
+    "iterators": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
+    "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3"
+  },
+  "retainedCObjects": [
+    "bitmath",
+    "cpu",
+    "crc",
+    "fixed",
+    "fixed_intrin_avx2",
+    "fixed_intrin_sse2",
+    "fixed_intrin_sse42",
+    "fixed_intrin_ssse3",
+    "float",
+    "lpc",
+    "lpc_intrin_avx2",
+    "lpc_intrin_fma",
+    "lpc_intrin_neon",
+    "lpc_intrin_sse2",
+    "lpc_intrin_sse41",
+    "md5",
+    "memory",
+    "stream_decoder",
+    "stream_encoder",
+    "stream_encoder_framing",
+    "stream_encoder_intrin_avx2",
+    "stream_encoder_intrin_sse2",
+    "stream_encoder_intrin_ssse3",
+    "window"
+  ],
+  "replacedCObjects": [
+    "bitreader",
+    "bitwriter",
+    "format",
+    "metadata_iterators",
+    "metadata_object"
+  ],
+  "upstreamTest": "src/test_libFLAC/main.c",
+  "upstreamOutputBytes": 94468,
+  "upstreamOutputSha256": "e26f16dcf7ef7b6945cc3413d39f08a5a2feecd4c42cbc11d016c26bc853e4db",
+  "publicSymbols": 306,
+  "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "binarySha256": "07eba1070c9b2d7f044190c2073c9c55af1cede06e41e290321d9dcf74779a1c",
+  "downstream": {
+    "downstream": "libsndfile",
+    "pin": "72f6af15e8f85157bd622ed45b979025828b7001",
+    "cases": {
+      "audio-8-1.flac": "998cd7848bd7e07b114bdd01ac9156b08f66fa3a6003e2bde9c10dd15b1abc9a",
+      "audio-8-2.flac": "86eb42b64ec012463e22fedabc2f67e9d5fab91a76142c27e4f70a66595054f1",
+      "audio-8-6.flac": "80003a606caf1309f1dd2bde69fc2932d076a981c15a72526364d6124dc9a276",
+      "audio-16-1.flac": "3eeea897394c6367b67cb32bf24619dfa8ee5dffb720c0fbc391c2596285c1d8",
+      "audio-16-2.flac": "2fbb4556f1b7318d3849e3bf252ec01d092cab216bdd9afa703ee0a5dde68930",
+      "audio-16-6.flac": "6b6341ef4dfa76045e33d0db37a10e6bc01ec5e0c348de6642c11d664c6449f8",
+      "audio-24-1.flac": "833e622e85448fab84216191bbc0fef1702b3ea0b0d7a95a33bcdec13a55a29b",
+      "audio-24-2.flac": "46b43faf6b8602f8543f881accf0a89b74428ed90f6670b4bea9ad7f1e671ef3",
+      "audio-24-6.flac": "c5f31eef481d528fe955512351aa97e1bbef6ad7b465641463073e5eb7f9e075"
+    },
+    "seeksPerFile": 4,
+    "framesPerFile": 5031,
+    "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+    "candidateSha256": "07eba1070c9b2d7f044190c2073c9c55af1cede06e41e290321d9dcf74779a1c",
+    "libsndfileSha256": "88b7e43a905f217db67a3975d5663b3c271ec1c6352adcf06171fc16ddc2bb32"
+  }
+}

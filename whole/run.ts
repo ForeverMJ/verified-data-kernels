@@ -126,6 +126,21 @@ if(campaignName==="png-get"){
   manifest.png={api:fs.readFileSync(join(here,"png/get-symbols.txt"),"utf8").trim().split("\n"),source:[],
     note:"Port every function in the configured pngget.c. The host offset/size table for private structures comes from the pinned C compiler. Use these byte offsets, correct signedness, null handling, ownership and out parameters. Only import the upstream companion helpers png_XYZ_from_xy, png_check_IHDR, png_fixed, png_muldiv, png_warning and libc as needed. Never delegate a getter to the C original. Linux x86-64."}
 }
+const groups:Record<string,{units:string[],symbols:Record<string,string>}>=JSON.parse(fs.readFileSync(join(here,"flac/remaining.json"),"utf8"))
+const groupName=campaignName?.startsWith("flac-")?campaignName.slice(5):""
+const flacGroup=Object.hasOwn(groups,groupName)?groups[groupName]:undefined
+if(flacGroup){
+  const internal=Object.keys(flacGroup.symbols)
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:[],internal,source:[],note:"Port the full pinned C units "+flacGroup.units.join(", ")+". Keep complete x86_64 native paths, CPU feature selection, and the actual ISA-specific intrinsics via std::arch where the original has SIMD. Match rounding, memory ownership, byte order, floating-point and integer overflow behavior and struct/data layout. Keep all entry points and data tables from the configured group. Use external C ABI calls only for companion modules and libc/libm. Required symbols (nm kinds): "+JSON.stringify(flacGroup.symbols)}
+}
+if(campaignName==="flac-encoder"){
+  const symbols=fs.readFileSync(join(here,"flac/encoder-symbols.txt"),"utf8").trim().split("\n").map(s=>s.split(" "))
+  const internal=["process_frame_thread_","process_frame_thread_inner_"]
+  for(const key of Object.keys(manifest)) delete manifest[key]
+  manifest.flac={api:symbols.filter(([n,k])=>k==="T" && !internal.includes(n)).map(([n])=>n),internal,source:[],
+    note:"Port all configured stream_encoder.c including its frame and subframe selection, native multithreaded paths and callbacks, metadata handling, verification decoder, checked allocation, settings, file and stream initialization and finalization. Match the upstream compressed bytes across compression levels. Native FLAC Linux x86_64, no Ogg, 64 bit words. Link companion modules via extern C and libc/pthreads. Export all distinct symbols including arrays and the two thread routines: "+symbols.map(s=>s.join(" ")).join(", ")}
+}
 if(campaignName==="flac-decoder"){
   const symbols=fs.readFileSync(join(here,"flac/decoder-symbols.txt"),"utf8").trim().split("\n").map(s=>s.split(" "))
   const internal=["FLAC__stream_decoder_get_input_bytes_unconsumed"]
@@ -177,6 +192,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zstd-common":{gate:"zstd/check_common.sh",test:"zstd/common.py",accept:v=>v.publicFunctions===7 && v.comparedReturns===1051},
   "png-set":{gate:"png/check_set.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.setterSymbols===49 && v.getterSymbols===82 && v.upstreamImages===3 && v.versionedFunctions===271},
   "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
+  "flac-encoder":{gate:"flac/check_encoder.sh",test:"flac/decoder.py",source:"flac/decoder_source.py",accept:v=>v.moduleSymbols===71 && v.upstreamChecks===187},
   "flac-decoder":{gate:"flac/check_decoder.sh",test:"flac/decoder.py",source:"flac/decoder_source.py",accept:v=>v.moduleSymbols===52 && v.upstreamChecks===403},
   "flac-bitio":{gate:"flac/check_bitio.sh",test:"flac/bitio.py",source:"flac/bitio_source.py",accept:v=>v.linkedFunctions===52 && v.upstreamSuites===2 && v.upstreamChecks===61},
   "flac-iterators":{gate:"flac/check_iterators.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===45 && v.upstreamChecks===206},
@@ -195,6 +211,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "lz4-hc":{gate:"lz4/check_hc.sh",test:"lz4/hc.c",source:"lz4/hc_source.py",accept:v=>v.hcSymbols===34 && v.comparedBytes===91713},
   "lz4-block":{gate:"lz4/check.sh",test:"lz4/blocks.c",source:"lz4/source.py",accept:v=>v.blockSymbols===50 && v.upstreamBlockTests>0 && v.comparedBytes===15963340},
 }
+if(flacGroup) profiles[campaignName!]={gate:"flac/check_remaining.sh",test:"flac/roundtrip.c",source:"flac/remaining_source.py",accept:v=>v.moduleSymbols===Object.keys(flacGroup.symbols).length && v.comparedStreams===4 && v.comparedBytes===765929}
 const profile=profiles[campaignName ?? "families"]
 if(!profile)throw Error("unknown campaign "+campaignName)
 const checker=join(here,profile.gate)
@@ -215,7 +232,7 @@ async function migrate({task,workerId,branch}:any){
   record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,internal:spec.internal,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
   let previous="",feedback="",accepted=false,providerUnavailable=false
-  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
+  const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(flacGroup?[groupName]:campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:campaignName==="flac-encoder"?["encoder"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
   const repairDir=process.env.MIGRATION_REPAIR_ROUND
@@ -272,7 +289,7 @@ async function migrate({task,workerId,branch}:any){
         sha=hash(previous)
         git(repo,"switch","-qc",branch+"-"+n);fs.writeFileSync(join(repo,"lib.rs"),previous);git(repo,"add","lib.rs");git(repo,"commit","-qm","OpenCode generated API family")
         gate=mergeGate(repo,branch+"-"+n,()=>{
-          const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so")],{encoding:"utf8",timeout:120000})
+          const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so"),...(flacGroup?[groupName]:[])],{encoding:"utf8",timeout:120000})
           fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
           if(run.status!==0){feedback=([run.stdout,run.stderr,run.error||run.signal].filter(Boolean).join("\n") || "gate exited "+run.status).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())
