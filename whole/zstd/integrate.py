@@ -88,6 +88,8 @@ with tempfile.TemporaryDirectory() as tmp:
     if archive_lib:
         record["libarchive"]=dict(binarySha256=digest(archive_lib),archiveEntries=4,
                                   tarZstdDigests={k:expected[k] for k in ("1","5","16")})
+    if os.environ.get("ZSTD_ARTIFACT"):
+        Path(os.environ["ZSTD_ARTIFACT"]).write_bytes(hybrid.read_bytes())
     if os.environ.get("ZSTD_TEST_CLI"):
         upstream=root/"upstream.json"
         subprocess.run([sys.executable, here/"upstream.py", base/"original", os.environ["ZSTD_TEST_CLI"],

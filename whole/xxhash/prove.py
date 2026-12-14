@@ -7,7 +7,15 @@ import claripy
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from prove_scalars import paths,sat
 
-original,candidate,report=map(Path,sys.argv[1:])
+import argparse
+cli=argparse.ArgumentParser()
+for arg in ("original","candidate","report"):
+    cli.add_argument(arg,type=Path)
+cli.add_argument("--zstd",action="store_true",help="Check the namespaced legacy hash APIs in libzstd")
+cli.add_argument("--canonical-only",action="store_true",help="Prove just the four canonical conversions")
+options=cli.parse_args()
+original,candidate,report=options.original,options.candidate,options.report
+prefix="ZSTD_" if options.zstd else ""
 results={}
 def check(name,args,**kwargs):
     reference,port=(paths(img,name,args,**kwargs) for img in [original,candidate])
@@ -19,7 +27,7 @@ for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
     word=claripy.BVS("word",bits,explicit_name=True)
     storage=claripy.BVS("buffer",bits,explicit_name=True)
     for write in [False,True]:
-        name=f'XXH{bits}_'+("canonicalFromHash" if write else "hashFromCanonical")
+        name=prefix+f'XXH{bits}_'+("canonicalFromHash" if write else "hashFromCanonical")
         pcs=[]
         for offset in range(bits//8):
             ptr=0x60002000+offset
@@ -28,21 +36,23 @@ for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
         results[name]=dict(allValueBits=bits,bufferAddresses=[hex(0x60002000+i) for i in range(bits//8)],
                            paths=pcs,difference="unsat",bitFlipControl="sat")
 # System V AMD64 passes each 16-byte hash pair in two integer registers.
-args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
-results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),
-    allValueBits=256,difference="unsat",bitFlipControl="sat")
-for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
-    seed=claripy.BVS("seed",bits,explicit_name=True)
-    cases=[]
-    for length in range(4):
-        data=claripy.BVS("bytes",8*length,explicit_name=True) if length else None
-        address=0x60001101 if length else 0
-        count=check("XXH"+str(bits),[address,length,seed],
-                    signature=f"{ct} f(void *,unsigned long,{ct})",width=bits,
-                    inputs=[seed,data] if length else [seed],
-                    buffer=(address,data) if length else None)
-        cases.append(dict(length=length,bufferAddress=hex(address),allInputBits=bits+8*length,
-                          cPaths=count[0],rustPaths=count[1]))
-    results["XXH"+str(bits)]=dict(cases=cases,difference="unsat",bitFlipControl="sat")
+if not options.zstd and not options.canonical_only:
+    args=[claripy.BVS("hash"+str(i),64,explicit_name=True) for i in range(4)]
+    results["XXH128_isEqual"]=dict(paths=check("XXH128_isEqual",args,signature="int f(unsigned long,unsigned long,unsigned long,unsigned long)",inputs=args),
+        allValueBits=256,difference="unsat",bitFlipControl="sat")
+if not options.canonical_only:
+    for bits,ct in [(32,"unsigned int"),(64,"unsigned long long")]:
+        seed=claripy.BVS("seed",bits,explicit_name=True)
+        cases=[]
+        for length in range(4):
+            data=claripy.BVS("bytes",8*length,explicit_name=True) if length else None
+            address=0x60001101 if length else 0
+            count=check(prefix+"XXH"+str(bits),[address,length,seed],
+                        signature=f"{ct} f(void *,unsigned long,{ct})",width=bits,
+                        inputs=[seed,data] if length else [seed],
+                        buffer=(address,data) if length else None)
+            cases.append(dict(length=length,bufferAddress=hex(address),allInputBits=bits+8*length,
+                              cPaths=count[0],rustPaths=count[1]))
+        results[prefix+"XXH"+str(bits)]=dict(cases=cases,difference="unsat",bitFlipControl="sat")
 report.write_text(json.dumps(dict(abi="Linux x86-64 System V",originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                                  candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),functions=results),indent=2)+"\n")
