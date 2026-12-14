@@ -1,22 +1,21 @@
 {
-  "groupSymbols": 199,
+  "groupSymbols": 236,
   "publicFunctions": 271,
   "upstreamCases": 8,
   "rustSources": {
     "get": "53a3c768b0a4e7b68cc7622d7c86a09ea41a0f09eb0c41dca60549aaea90bc7e",
     "set": "3e0a91f6486503fde8e8d233a54694c6dca8248ef3b666a05fde702eaf80f0bb",
     "io": "0a53d7bdbc7270f7342ccbfca4dff799417cd4f2db867dccbe2e3fe7462aa6ea",
-    "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36"
+    "transforms": "224f1c1ed416e6eb54386bb413a9557080d376445dbbe4795486508a4815df36",
+    "reader": "0789d2515e80e1e1410e9f093a7eab7159d9f079b3227f3af3880f942516bdfb"
   },
   "retainedCObjects": [
     "png.c.o",
-    "pngpread.c.o",
-    "pngread.c.o",
     "pngrtran.c.o",
     "pngrutil.c.o",
     "pngwrite.c.o",
     "pngwutil.c.o"
   ],
-  "binarySha256": "e7139d9d812396a5cf22f2ac1a3f364b0f3b6fd31c568cec6ae854115ecf85ae",
+  "binarySha256": "ef75b6ba53b4cc1a302df5b81ffa498809add73dc172ff721c176effdef52079",
   "referenceSha256": "ffca6e0a7d73703b1ffc2670b0cb4d619a4ae322f7c8f9689db745cb30c5fa25"
 }

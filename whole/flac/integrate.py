@@ -1,4 +1,5 @@
 """Replace selected FLAC build units, compare the complete upstream executable and test libsndfile."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -6,8 +7,14 @@ import subprocess
 import sys
 import tempfile
 
-base, rustc, sndrepo, sndfile, output = (Path(x).resolve() for x in sys.argv[1:6])
-requested=sys.argv[6:]
+cli=argparse.ArgumentParser()
+for key in ("base","rustc","sndrepo","sndfile","output"):
+    cli.add_argument(key,type=Path)
+cli.add_argument("modules",nargs="+")
+cli.add_argument("--artifact",type=Path)
+options=cli.parse_args()
+base,rustc,sndrepo,sndfile,output=(getattr(options,key).resolve() for key in ("base","rustc","sndrepo","sndfile","output"))
+requested=options.modules
 here=Path(__file__).resolve().parent
 units={
     "format":["format"], "metadata":["metadata_object"], "iterators":["metadata_iterators"],
@@ -73,4 +80,6 @@ with tempfile.TemporaryDirectory() as tmp:
                 upstreamTest="src/test_libFLAC/main.c",upstreamOutputBytes=len(logs[1]),
                 upstreamOutputSha256=hashlib.sha256(logs[1]).hexdigest(),publicSymbols=len(exports),
                 referenceSha256=digest(ref),binarySha256=digest(hybrid),downstream=json.loads(test.read_text()))
+    if options.artifact:
+        options.artifact.write_bytes(hybrid.read_bytes())
     output.write_text(json.dumps(record,indent=2)+"\n")

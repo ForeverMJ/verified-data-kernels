@@ -1,0 +1,51 @@
+{
+  "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "candidateSha256": "9a7834f16e775194ae0969b692fda989797f907f1d50f00a109e407e533231de",
+  "framesPerChannel": 9221,
+  "cases": {
+    "preset0-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset0-16bit-2ch-2threads": "295dbae4be2832ec2e294b767f6ccdc803192f8c2f3a0c5bafd8ba220a8a67ba",
+    "preset0-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+    "preset0-32bit-2ch-1threads": "9c069ca43344069b1ab5be95828f2c2befe7789dc7ecb208292c9cec44a16a06",
+    "preset1-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset1-16bit-2ch-2threads": "64b1260ad2921a0a065942c1f7efa32ba4cdd02f36464b2101f7c940504459bf",
+    "preset1-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+    "preset1-32bit-2ch-1threads": "fd8e017eb6bffef015b9b63a7e4f05d8a6c386161805ac79d1872aa7cc152cc8",
+    "preset2-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset2-16bit-2ch-2threads": "dd35f5abd7bc59b22e02314ad30576dbff83a6b10d9515379943311a523b5b13",
+    "preset2-24bit-6ch-3threads": "f74b560909b3414b5398a792e74b63fc84f8b167384ff8d612ec2bab4c16de93",
+    "preset2-32bit-2ch-1threads": "4f763781b0ce48013d428f36a4a76764f9383491bdf5bcdbc42aac4b17366cc2",
+    "preset3-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset3-16bit-2ch-2threads": "c941dc0640ba96707c3d16b2c617cdef3b4a7393ad2a130a26b4da86188d3bee",
+    "preset3-24bit-6ch-3threads": "f0f1486c2cede2f5fe85f9dd0862211d80158d086acdd05c2564767898b30797",
+    "preset3-32bit-2ch-1threads": "be807f995a136e8f0348e12b99977e2336b590ac80cb7b07ef962c8170c2d2f3",
+    "preset4-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset4-16bit-2ch-2threads": "e0506770ec228cf9c3832d97863c525ea4a0dc195046e2a8f51dd686450c46ac",
+    "preset4-24bit-6ch-3threads": "f0f1486c2cede2f5fe85f9dd0862211d80158d086acdd05c2564767898b30797",
+    "preset4-32bit-2ch-1threads": "6291b9f862ad6d70d3aa26fe417aed7143fe00aca7c22b613d87a4cc07dc1212",
+    "preset5-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset5-16bit-2ch-2threads": "e981e88b4a8809205e3eea3f4c42db15ecd01ab9c847fb8a7921728f352cef2f",
+    "preset5-24bit-6ch-3threads": "59ac32a1641a039603bc9a6f81e04cbde2682029277e791eca92b7a61d58aa9c",
+    "preset5-32bit-2ch-1threads": "592d546f8220c0f7cb1f257db85d65f72cc2f721f80e44d0c89afc5d988bc087",
+    "preset6-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset6-16bit-2ch-2threads": "3f654a9ae30777bf8a374d98af1ae988d10004af1c69d5e46fab653eb029d95a",
+    "preset6-24bit-6ch-3threads": "f836065d23faee0fff3fede03468da4f773bba5aae84e448441abef26be0cbd7",
+    "preset6-32bit-2ch-1threads": "656323364e902dd0741877c17d498cc07026925a9f980cadff4f20746c5a3e34",
+    "preset7-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset7-16bit-2ch-2threads": "a8870fbec41f7980c4e64ce2542548986577aa767cc329fb7d0983ced0ee016b",
+    "preset7-24bit-6ch-3threads": "1576749b2d4bd598d037d7af0ab32ecb61dc9ad28403b0f72fd323373d9f97f1",
+    "preset7-32bit-2ch-1threads": "656323364e902dd0741877c17d498cc07026925a9f980cadff4f20746c5a3e34",
+    "preset8-8bit-1ch-1threads": "f788dad99e776ebb1e77e8c583787eed666e05b9c5cca578090f2072d7ee3fb9",
+    "preset8-16bit-2ch-2threads": "0038d21b09203a23f608b372849d77f9225176bf05b51b7a1156eca053a48637",
+    "preset8-24bit-6ch-3threads": "e3471e1e0f36eeeabbf88655dbd75e1d65b3951e0199969a9cf6e52631322346",
+    "preset8-32bit-2ch-1threads": "1ad452c8fc09376ab5c2daf8928aad68d4c3d1c156d64b26a004d58080c34f8a"
+  },
+  "disagreements": {
+    "preset7-24bit-6ch-3threads": {
+      "referenceBytes": 56486,
+      "candidateBytes": 56987,
+      "firstDifference": 9862,
+      "candidateSha256": "5a7b5c3eb6f6a6dda9401ec3e27beb7af316caac84468dec23f87ec9ccf8c7fb"
+    }
+  }
+}

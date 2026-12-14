@@ -1,0 +1,33 @@
+{
+  "angr": "9.2.175",
+  "abi": "Linux x86-64 System V",
+  "domain": "all unsigned 32-bit arguments",
+  "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "candidateSha256": "3a979021e6a155685db2f93c6bb24410061da85ebce44b741fedf5fbd38593f8",
+  "functions": {
+    "FLAC__format_sample_rate_is_valid": {
+      "argumentBits": 32,
+      "cPaths": 1,
+      "rustPaths": 1,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "FLAC__format_sample_rate_is_subset": {
+      "argumentBits": 32,
+      "cPaths": 3,
+      "rustPaths": 3,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    },
+    "FLAC__format_blocksize_is_subset": {
+      "argumentBits": 64,
+      "cPaths": 2,
+      "rustPaths": 3,
+      "uncoveredInputs": "unsat",
+      "differentReturn": "unsat",
+      "invertedBitControl": "sat"
+    }
+  }
+}

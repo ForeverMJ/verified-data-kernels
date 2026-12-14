@@ -151,9 +151,8 @@ mod x86 {
 
     macro_rules! narrow {
         ($name:ident, $isa:literal, $abs:ident) => {
-            #[no_mangle]
             #[target_feature(enable = $isa)]
-            pub unsafe extern "C" fn $name(data: *const i32, len: u32, bits: *mut f32) -> u32 {
+            pub(super) unsafe fn $name(data: *const i32, len: u32, bits: *mut f32) -> u32 {
                 let end = (len as i32).max(0) as isize;
                 let mut i = 0;
                 let mut sums = [_mm_setzero_si128(); 5];
@@ -184,9 +183,8 @@ mod x86 {
         _mm256_loadu_si256(p.cast())
     }
 
-    #[no_mangle]
     #[target_feature(enable = "avx2")]
-    pub unsafe extern "C" fn FLAC__fixed_compute_best_predictor_wide_intrin_avx2(
+    pub(super) unsafe fn FLAC__fixed_compute_best_predictor_wide_intrin_avx2(
         data: *const i32,
         len: u32,
         bits: *mut f32,
@@ -229,9 +227,8 @@ mod x86 {
         ($name:ident, $isa:literal, $lanes:literal, $load:ident,
          $zero:ident, $splat:ident, $cmp:ident, $xor:ident, $sub:ident,
          $add:ident, $or:ident, $store:ident) => {
-            #[no_mangle]
             #[target_feature(enable = $isa)]
-            pub unsafe extern "C" fn $name(data: *const i32, len: u32, bits: *mut f32) -> u32 {
+            pub(super) unsafe fn $name(data: *const i32, len: u32, bits: *mut f32) -> u32 {
                 let end = len as i32 as isize;
                 let mut totals = [0; 5];
                 let mut peaks = [0; 5];
@@ -282,7 +279,7 @@ mod x86 {
 }
 
 #[cfg(target_arch = "x86_64")]
-pub use x86::*;
+use x86::*;
 
 #[no_mangle]
 pub unsafe extern "C" fn FLAC__fixed_compute_best_predictor(

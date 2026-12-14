@@ -4,19 +4,27 @@
     "metadata": "20b35afd8c152209dabaa51eb899bbb9069c997f7a6a6f79889e0199472ee27c",
     "iterators": "80b1b6a53a6e1c32f2e248c4bb3e63e6941eb4d16df568dcdfd1374729efaa4c",
     "bitio": "521000cb46de51faeffe6bb581442a076b5bd58c202c02a3a491f1ae55b93ca3",
-    "framing": "0c2c1033a307a9371fca6ba4e8df1e7b6ec84a72415b0a8a9682191761462dc0",
+    "framing": "e4735eb3a23918fea5b2e09168685ada4d95917b6c027b75ac15065c6d27fb8e",
     "decoder": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
-    "encoder": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47"
+    "encoder": "47acbfe28f4594a1731cc853c4dab6df3ba588cc65cc3971fff40e0e89829a47",
+    "simd": "c5cd895723097e4078058dbc626f7e9101ec5bc7759e80a773055927ba501ac9",
+    "support": "221188ea599cf55e94b534f64937d8ff1b9179eecb378b5e503e7dd32d1fdb0c",
+    "lpc": "69347a5a51ca38b621ff0c911580aa316f6fda8ccb2400cc8b94309a98b087ff"
   },
-  "retainedCObjects": [
+  "retainedCObjects": [],
+  "replacedCObjects": [
     "bitmath",
+    "bitreader",
+    "bitwriter",
     "cpu",
     "crc",
+    "fixed",
     "fixed_intrin_avx2",
     "fixed_intrin_sse2",
     "fixed_intrin_sse42",
     "fixed_intrin_ssse3",
     "float",
+    "format",
     "lpc",
     "lpc_intrin_avx2",
     "lpc_intrin_fma",
@@ -25,28 +33,22 @@
     "lpc_intrin_sse41",
     "md5",
     "memory",
-    "stream_encoder_intrin_avx2",
-    "stream_encoder_intrin_sse2",
-    "stream_encoder_intrin_ssse3",
-    "window"
-  ],
-  "replacedCObjects": [
-    "bitreader",
-    "bitwriter",
-    "fixed",
-    "format",
     "metadata_iterators",
     "metadata_object",
     "stream_decoder",
     "stream_encoder",
-    "stream_encoder_framing"
+    "stream_encoder_framing",
+    "stream_encoder_intrin_avx2",
+    "stream_encoder_intrin_sse2",
+    "stream_encoder_intrin_ssse3",
+    "window"
   ],
   "upstreamTest": "src/test_libFLAC/main.c",
   "upstreamOutputBytes": 94468,
   "upstreamOutputSha256": "e26f16dcf7ef7b6945cc3413d39f08a5a2feecd4c42cbc11d016c26bc853e4db",
   "publicSymbols": 306,
   "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-  "binarySha256": "1f3386732cbce64a91a222ef5900a95c747a9ac34a03f0c604408022f53de51d",
+  "binarySha256": "3a979021e6a155685db2f93c6bb24410061da85ebce44b741fedf5fbd38593f8",
   "downstream": {
     "downstream": "libsndfile",
     "pin": "72f6af15e8f85157bd622ed45b979025828b7001",
@@ -64,7 +66,7 @@
     "seeksPerFile": 4,
     "framesPerFile": 5031,
     "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-    "candidateSha256": "1f3386732cbce64a91a222ef5900a95c747a9ac34a03f0c604408022f53de51d",
+    "candidateSha256": "3a979021e6a155685db2f93c6bb24410061da85ebce44b741fedf5fbd38593f8",
     "libsndfileSha256": "88b7e43a905f217db67a3975d5663b3c271ec1c6352adcf06171fc16ddc2bb32"
   }
 }

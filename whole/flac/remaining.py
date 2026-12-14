@@ -33,5 +33,11 @@ for index,units in enumerate((original,candidates)):
         assert data.startswith(b"fLaC")
         if index==0: expected[level]=data
         else: assert data==expected[level],level
+if sys.argv[2] in ("simd","lpc") and Path("/pinned-flac").exists():
+    artifact=Path.cwd()/"module.so"
+    subprocess.run(["cc","-shared","-Wl,-z,defs","-Wl,-soname,libFLAC.so.14",
+                    *rest,*candidates,"-ldl","-lpthread","-lm","-o",artifact],check=True)
+    subprocess.run([sys.executable,here/"streams.py","/pinned-flac",base/"original.so",
+                    artifact,Path.cwd()/"streams.json"],check=True)
 print(json.dumps(dict(moduleSymbols=len(group["symbols"]), comparedStreams=len(expected),
                       comparedBytes=sum(map(len,expected.values())))))

@@ -1,0 +1,42 @@
+{
+  "replacedCObjects": [
+    "debug.c.o",
+    "entropy_common.c.o",
+    "error_private.c.o",
+    "fse_compress.c.o",
+    "fse_decompress.c.o",
+    "hist.c.o",
+    "huf_decompress.c.o",
+    "huf_decompress_amd64.S.o",
+    "pool.c.o",
+    "threading.c.o",
+    "zstd_common.c.o",
+    "zstd_ddict.c.o",
+    "zstd_decompress_block.c.o"
+  ],
+  "retainedCObjects": 18,
+  "rustSources": {
+    "common": "f6e3f6319e665f0ad1c432c96f373e745e88c786b0b37dfad16ea36c0714e204",
+    "ddict": "143aee73b6f0ceec45aad24b5b0852dd87250c2adef6d09ca62f792f287d0831",
+    "entropy": "bc775dbf20d9fd5111904ff783da0efff1fd508d0f943ebe76a8b3dc5d320eae",
+    "hufread": "34b22e10af43090bae8a3ba2e732974deea73b95b4dac5407f0691f5eb530483",
+    "thread": "1a285c5598ec371c274d8d12e6130f74ba069419a6cba4bb84c42e448392de9c",
+    "decodeblock": "a38cab137e0676f14e57fef32f6c70fdfa7156b90a36b2c83df1e6c2909b4206"
+  },
+  "publicFunctions": 186,
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "binarySha256": "2231315e3d90fd7ec922cfb2f7cc1c5806e668e57b66862e26355745bb4db37f",
+  "dictionaryRoundTrips": 15,
+  "streamedFrames": 6,
+  "frameBytes": 546231,
+  "clientOutputSha256": "1d9c777b58f5c05c4cb5e9f07b0093eecb0e273334a5ccae697a85d6a2ddfb9f",
+  "libarchive": {
+    "binarySha256": "2d8605282b26359a0994017373bff09fc7c9a6ed9ab7e1a4fd980b8ffcf1cd40",
+    "archiveEntries": 4,
+    "tarZstdDigests": {
+      "1": "c486fd929d543ffb87c02effd10383fc48b1298c8abe14047ba1dad86b9e6953",
+      "5": "52a16af8543a40d4e719539fe447160bf73b4348d7e12a7827e900c44d62a714",
+      "16": "07e41965c4c5736f0391ab0a7b5c26ceeb7cdaba2532226298e565225d2dfe84"
+    }
+  }
+}

@@ -5,7 +5,7 @@
   "outputWords": 1,
   "scalarRegisters": "length and order zero-extended to 64 bits",
   "referenceSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-  "candidateSha256": "4603b221bccfe6cb24f5b4c3dd7782544aea8ebef1fa1d832edace31b2ddd88f",
+  "candidateSha256": "0fad45d9b68b12ed6fbe9038afe7dba46420780b815fea326d463c501c23c0c9",
   "functions": {
     "FLAC__fixed_compute_residual": {
       "1": {
