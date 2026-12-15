@@ -1,0 +1,34 @@
+{
+  "reportSha256": {
+    "buffer3": "7ea6ea03e8696ceffe08f2865251cabca885bf1a5b24f7eb9f91771470ad80a2",
+    "transition3": "e3326d660b3e545e975c2b189f6c308010b3ee8daf22d8dbc0aad8992d32b04a",
+    "direct-update3": "0b6d9caac3ed3ac5073470c1db3f9c71c1554c828d91d84734aabfd7665834fc",
+    "default-update3": "a3dccb60a418ecd3401851654de5e2e0f261b37f391504c91b9e25a48689d2da"
+  },
+  "images": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "obligations": [
+    "exactly one of append, bounded consume, or direct consume",
+    "64 bits, occupied, bounded, inline key",
+    "64 bits, occupied, bounded, variable caller key",
+    "64 bits, occupied, bounded, provider-local key",
+    "64 bits, occupied, direct, inline key",
+    "64 bits, occupied, direct, variable caller key",
+    "64 bits, occupied, direct, provider-local key",
+    "64 bits, empty, direct, inline key",
+    "64 bits, empty, direct, variable caller key",
+    "64 bits, empty, direct, provider-local key",
+    "128 bits, occupied, bounded, inline key",
+    "128 bits, occupied, bounded, variable caller key",
+    "128 bits, occupied, bounded, provider-local key",
+    "128 bits, occupied, direct, inline key",
+    "128 bits, occupied, direct, variable caller key",
+    "128 bits, occupied, direct, provider-local key",
+    "128 bits, empty, direct, inline key",
+    "128 bits, empty, direct, variable caller key",
+    "128 bits, empty, direct, provider-local key"
+  ],
+  "scope": "Integer case coverage only. Recorded wrapper proofs supply semantics within each case and retain their individual address and memory assumptions."
+}
