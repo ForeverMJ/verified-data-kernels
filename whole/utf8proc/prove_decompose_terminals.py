@@ -2,9 +2,60 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
+from elftools.elf.elffile import ELFFile
 import z3 as z
+
+
+def lump_actions(candidate, cp, category, flags):
+    # -1 means pass through without clearing LUMP, even if a substitution
+    # would happen to produce the input character itself.
+    def select(cases, otherwise=-1):
+        result = z.IntVal(otherwise) if isinstance(otherwise, int) else otherwise
+        for condition, value in reversed(cases):
+            result = z.If(condition, value, result)
+        return result
+
+    def one_of(*points):
+        return z.Or(*[cp == point for point in points])
+
+    newline = (flags & 0x180) == 0x180
+    c_result = select([
+        (category == 23, 32), (one_of(0x2018, 0x2019, 0x2bc, 0x2c8), 39),
+        (z.Or(category == 13, cp == 0x2212), 45), (one_of(0x2044, 0x2215), 47),
+        (cp == 0x2236, 58), (one_of(0x2039, 0x2329, 0x3008), 60),
+        (one_of(0x203a, 0x232a, 0x3009), 62), (cp == 0x2216, 92),
+        (z.Or((cp & 0xfffffffd) == 0x2c4, one_of(0x2038, 0x2303)), 94),
+        (z.Or(category == 12, cp == 0x2cd), 95), (cp == 0x2cb, 96),
+        (cp == 0x2223, 124), (cp == 0x223c, 126),
+        (z.And(newline, z.ULE(category-24, 1)), 10)])
+
+    # Tail at 689b9. Several jump-table slots dispatch back to this
+    # block, including the U+2223 slot whose eventual result is '|'.
+    tail = select([(category == 12, 95), (cp == 0x2cb, 96), (cp == 0x2cd, 95),
+                   (cp == 0x2223, 124), (cp == 0x223c, 126),
+                   (z.And(z.Or(category == 24, category == 25), (~flags & 0x180) == 0), 10)])
+    targets = {0x687c9: 45, 0x68924: 92, 0x6894d: 47, 0x68993: 62,
+               0x6899d: 60, 0x689af: 94, 0x689d7: 58, 0x689b9: tail}
+    choices = []
+    with candidate.open("rb") as stream:
+        section = ELFFile(stream).get_section_by_name(".rodata")
+        for base, start, count in ((0x819c, 0x2038, 13), (0x81d0, 0x2212, 37)):
+            pos = base - section["sh_addr"]
+            if not 0 <= pos <= section["sh_size"] - 4*count:
+                raise ValueError("jump table outside rodata")
+            stream.seek(section["sh_offset"] + pos)
+            offsets = struct.unpack(f"<{count}i", stream.read(4*count))
+            choices.extend((cp == start+i, targets[base+off]) for i, off in enumerate(offsets))
+    rust_result = select([
+        (category == 23, 32),
+        (z.Or(z.ULT(cp-0x2018, 2), one_of(0x2bc, 0x2c8)), 39),
+        (category == 13, 45), *choices,
+        (one_of(0x2329, 0x3008), 60), (one_of(0x232a, 0x3009), 62),
+        (one_of(0x2303, 0x2c4, 0x2c6), 94)], tail)
+    return c_result, rust_result
 
 
 def verify(original, candidate):
@@ -45,6 +96,12 @@ def verify(original, candidate):
     prove("same reject, drop or continue before punctuation substitution", [], c_filter == rust_filter)
     prove("same entry guard for punctuation substitution", [],
           (ch & 0x10 != 0) == (flags & 0x1000 != 0))
+
+    c_sub, rust_sub = lump_actions(candidate, cp, category, flags)
+    prove("same punctuation replacement or pass-through including both ELF jump tables",
+          [z.ULE(cp, 0x10ffff)], c_sub == rust_sub)
+    prove("substitution clears only LUMP in the options",
+          [], z.Concat(z.Extract(31,16,flags), ch & 0xef, cl) == (flags & 0xffffefff))
 
     # After the LUMP decision the effective options and property record
     # must correspond. Negative tags designate direct actions. A value
@@ -103,7 +160,7 @@ def verify(original, candidate):
                       "Hangul dispatch and output values, and byte footprints of ordinary, "
                       "boundary and Hangul terminals for nonnegative capacities backed by valid storage. "
                       "Option and record fields are arbitrary in the reject/drop and post-substitution dispatch summaries. "
-                      "The actual punctuation substitution, recursive calls and boundary-state effects are separate.")
+                      "The punctuation summary uses both compiled Rust jump tables. Recursive calls and boundary-state effects are separate.")
 
 
 if __name__ == "__main__":
