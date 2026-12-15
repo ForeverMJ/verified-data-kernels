@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "table": [
+    32,
+    8232,
+    8233,
+    10
+  ],
+  "obligations": [
+    "zero cursors satisfy loop entry",
+    "identical lookahead guards",
+    "lookahead in bounds",
+    "same word and next read index",
+    "advance, terminate and preserve cursor order",
+    "all other words including unread suffix preserved",
+    "identical updated buffer"
+  ],
+  "scope": "Manually transcribed newline-pass summaries for positive signed lengths, valid aligned nonwrapping buffers, either newline option set, STRIPCC clear. Both append one word, stop when the next read index reaches length, and pass the write count to the compose-bit check (C 2399, Rust 690d0). Composition and stripping require separate evidence."
+}
