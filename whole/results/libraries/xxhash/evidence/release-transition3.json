@@ -878,6 +878,6 @@
       "secretLengthMod8": 7
     }
   ],
-  "domain": "State 0x60002000, any disjoint nonnull readable input with a nonwrapping end address. Any occupied byte count u in 1..256 and update length 256-u+t for any t in 1..256. Every stripe position, arbitrary state and bytes. 192-byte inline secret or external secret of any valid size 136..PTRDIFF_MAX at 0x60008003.",
+  "domain": "Any valid 64-byte aligned caller state, any disjoint nonnull readable input with a nonwrapping end address. Any occupied byte count u in 1..256 and update length 256-u+t for any t in 1..256. Every stripe position, arbitrary state and bytes. 192-byte inline secret or external secret of any valid size 136..PTRDIFF_MAX at any valid disjoint nonwrapping address.",
   "observation": "Equal success code and all 576 state bytes. C inline copies independently verified; Rust memcpy assumes standard disjoint semantics."
 }
