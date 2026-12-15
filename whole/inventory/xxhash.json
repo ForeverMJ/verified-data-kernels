@@ -3,6 +3,18 @@
   "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
   "profile": "Linux x86-64 host shared library",
   "sha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "extended_header_profile": {
+    "compilerFlag": "-DXXH_STATIC_LINKING_ONLY",
+    "additionalDeclarations": {
+      "XXH128": "XXH128_hash_t XXH128 (const void *, size_t, XXH64_hash_t);",
+      "XXH3_128bits_reset_withSecretandSeed": "XXH_errorcode XXH3_128bits_reset_withSecretandSeed (XXH3_state_t *, const void *, size_t, XXH64_hash_t);",
+      "XXH3_128bits_withSecretandSeed": "XXH128_hash_t XXH3_128bits_withSecretandSeed (const void *, size_t, const void *, size_t, XXH64_hash_t);",
+      "XXH3_64bits_reset_withSecretandSeed": "XXH_errorcode XXH3_64bits_reset_withSecretandSeed (XXH3_state_t *, const void *, size_t, XXH64_hash_t);",
+      "XXH3_64bits_withSecretandSeed": "XXH64_hash_t XXH3_64bits_withSecretandSeed (const void *, size_t, const void *, size_t, XXH64_hash_t);",
+      "XXH3_generateSecret": "XXH_errorcode XXH3_generateSecret (void *, size_t, const void *, size_t);",
+      "XXH3_generateSecret_fromSeed": "void XXH3_generateSecret_fromSeed (void *, XXH64_hash_t);"
+    }
+  },
   "headers": [
     "xxhash.h"
   ],
