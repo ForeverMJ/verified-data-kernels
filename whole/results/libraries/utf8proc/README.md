@@ -23,3 +23,10 @@ The property proof also covers `utf8proc_category_string` for all signed 32-bit 
 The same checker covers `utf8proc_tolower`, `utf8proc_toupper` and `utf8proc_totitle` for every 32-bit input. Each C and Rust entry selects the same 16-bit property field. The checker follows both providers to the sequence table, compares every word and verifies bounds for every reachable one- or two-word mapping. With the sentinel field both entries return the original input. This result concerns single-code-point case conversion. String case folding uses a separate decomposition path.
 
 For recursive normalization, the checker decodes every case-folding and decomposition sequence referenced by the 8,555 property records. It checks sequence reads and surrogate pairs and follows each decoded code point back to its property record. The resulting graph contains 5,265 distinct sequences and is acyclic even when either mapping may be chosen at each step. A path uses at most four mapping steps, and a fully expanded tree has at most 18 leaves. These bounds apply to the sequence tables. Hangul, punctuation lumping, grapheme markers, caller buffers and the compiled recursive control flow require separate checks.
+
+The [single-code-point buffer replay](evidence/decomposition-buffers.json) exercises every input from U+0000 through U+10FFFF in five option combinations, including compatibility decomposition with case folding and grapheme markers. Starting with boundary state zero, it compares the sizing query and all capacities from zero through the required length plus one. It compares returned lengths, final state and the entire initialized destination region including guards. For a short buffer the public API permits unspecified contents; the replay records the observed byte agreement of these builds. Reproduce on glibc Linux from the repository root:
+
+```sh
+cc -O2 -std=gnu11 -Iwhole/results/libraries/utf8proc/include whole/utf8proc/decomposition_buffers.c -ldl -o /tmp/utf8proc-buffers
+/tmp/utf8proc-buffers ORIGINAL_SO CARGO_RELEASE_SO
+```

@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "lengthQueries": 5570560,
+  "bufferComparisons": 17915502,
+  "firstCodePoint": 0,
+  "lastCodePoint": 1114111,
+  "initialBoundaryState": 0,
+  "options": [
+    16,
+    20,
+    1024,
+    1044,
+    3092
+  ],
+  "capacities": "Zero through required length plus one, inclusive, and NULL with zero capacity."
+}

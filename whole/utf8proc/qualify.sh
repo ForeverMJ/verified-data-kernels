@@ -25,4 +25,6 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     ./compare /reference.so /tmp/libutf8proc.so
     cc -O2 -std=gnu11 -I/original /checker/map_options.c -ldl -o compare_options
     ./compare_options /reference.so /tmp/libutf8proc.so
+    cc -O2 -std=gnu11 -I/original /checker/decomposition_buffers.c -ldl -o compare_buffers
+    ./compare_buffers /reference.so /tmp/libutf8proc.so
     bash /checker/downstream.sh /netcdf /netcdf-build /tmp/libutf8proc.so /tmp/out'
