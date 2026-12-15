@@ -1,0 +1,22 @@
+{
+  "original": {
+    "sha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "cases": 11141170
+  },
+  "candidate": {
+    "sha256": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f",
+    "cases": 11141170
+  },
+  "options": [
+    0,
+    2048
+  ],
+  "cursorGapsBytes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "observations": "Five-word input; independent byte encoding, signed return, terminator, untouched buffer bytes and guards."
+}
