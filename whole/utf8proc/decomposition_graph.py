@@ -29,6 +29,13 @@ def graph_bounds(first, second, properties, words):
     # Fields at offsets 8 and 10 are uint16 sequence indexes. Including both
     # edges overapproximates any choice of CASEFOLD, COMPAT and NORMALIZE.
     fields = list(struct.iter_unpack("<8xHH12x", properties))
+    # Both source implementations clear LUMP on the recursive substitution.
+    # Every replacement listed in their punctuation/space/newline rules is
+    # terminal once LUMP is cleared, including when CASEFOLD is still set.
+    lump_targets = sorted(map(ord, "\n '-/:<>\\^_`|~"))
+    for cp in lump_targets:
+        assert fields[record(cp)] == (0xffff, 0xffff)
+    hangul_records = {record(cp) for cp in range(0xac00, 0xd7a4)}
     active = set()
 
     @cache
@@ -37,16 +44,24 @@ def graph_bounds(first, second, properties, words):
             raise ValueError(f"recursive mapping cycle through property {i}")
         active.add(i)
         depth, leaves = 0, 1
+        # A Hangul terminal emits up to three Jamo. Any other terminal
+        # emits at most its scalar and one boundary marker. A LUMP target
+        # is outside Hangul and follows the same two-word bound.
+        output_words = 3 if i in hangul_records else 2
         for index in fields[i]:
             if index == 0xffff:
                 continue
             children = [visit(child) for child in decode(index)]
-            depth = max(depth, 1 + max(d for d, _ in children))
-            leaves = max(leaves, sum(n for _, n in children))
+            depth = max(depth, 1 + max(d for d, _, _ in children))
+            leaves = max(leaves, sum(n for _, n, _ in children))
+            output_words = max(output_words, sum(w for _, _, w in children))
         active.remove(i)
-        return depth, leaves
+        return depth, leaves, output_words
 
     bounds = [visit(i) for i in range(len(fields))]
     return dict(propertyRecords=len(bounds), distinctSequences=decode.cache_info().currsize,
-                maxSequenceSteps=max(d for d, _ in bounds),
-                maxExpandedLeaves=max(n for _, n in bounds))
+                maxSequenceSteps=max(d for d, _, _ in bounds),
+                maxExpandedLeaves=max(n for _, n, _ in bounds),
+                terminalLumpTargets=lump_targets,
+                maxRecursiveEdgesIncludingLump=1 + max(d for d, _, _ in bounds),
+                maxOutputWordsPerScalar=max(w for _, _, w in bounds))

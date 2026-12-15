@@ -59,7 +59,25 @@
     "propertyRecords": 8555,
     "distinctSequences": 5265,
     "maxSequenceSteps": 4,
-    "maxExpandedLeaves": 18
+    "maxExpandedLeaves": 18,
+    "terminalLumpTargets": [
+      10,
+      32,
+      39,
+      45,
+      47,
+      58,
+      60,
+      62,
+      92,
+      94,
+      95,
+      96,
+      124,
+      126
+    ],
+    "maxRecursiveEdgesIncludingLump": 5,
+    "maxOutputWordsPerScalar": 36
   },
   "caseMapping": {
     "tolower": {
