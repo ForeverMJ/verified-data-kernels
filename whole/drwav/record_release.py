@@ -7,6 +7,35 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ledger import HERE, check_generation, load, write
 
 
+def check_write_environment(path):
+    # W64 mono PCM8. Scaling the positive product by 1/8 is exact in
+    # binary64. Rounding frames*8 to 53 significant bits before scaling
+    # therefore gives the same frame count as rounding frames directly.
+    expected = {}
+    for mode in (0, 1024, 2048, 3072):  # nearest, down, up, toward zero
+        for frames in (0, 1, 2**53-1, 2**53, 2**53+1, 2**53+3):
+            unit = 1 << max(0, frames.bit_length() - 53)
+            quotient, remainder = divmod(frames, unit)
+            nearest_up = 2*remainder > unit or (2*remainder == unit and quotient % 2 == 1)
+            increment = remainder != 0 and (mode == 2048 or (mode == 0 and nearest_up))
+            rounded = (quotient + increment) * unit
+            for preset in (0, 1):
+                flags = (4 if preset else 0) | (32 if remainder else 0)
+                expected[mode, frames, preset] = (104 + rounded + rounded % 8, flags, mode)
+
+    for line in path.read_text().splitlines():
+        name, *fields = line.split()
+        assert name == "drwav_target_write_size_bytes"
+        row = dict(field.split("=") for field in fields)
+        key = tuple(int(row[k]) for k in ("mode", "frames", "preset"))
+        observed = tuple(int(row[k]) for k in ("size", "flags", "after"))
+        wanted = expected.pop(key)
+        if observed != wanted:
+            raise ValueError(f"write-size environment {key}: expected {wanted}, got {observed}")
+    if expected:
+        raise ValueError(f"missing write-size environment cases: {sorted(expected)}")
+
+
 def record(job, original, out):
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -20,15 +49,7 @@ def record(job, original, out):
     check_generation(receipt, source)
 
     environment = out / "write-size-env.txt"
-    rows = [dict(field.split("=") for field in line.split()[1:])
-            for line in environment.read_text().splitlines()]
-    # glibc x86-64 fenv constants on the pinned target.
-    expected = {(mode, frames, preset) for mode in (0, 1024, 2048, 3072)
-                for frames in (0, 1, 2**53-1, 2**53, 2**53+1, 2**53+3)
-                for preset in (0, 1)}
-    assert len(rows) == len(expected)
-    assert {(int(r["mode"]), int(r["frames"]), int(r["preset"])) for r in rows} == expected
-    assert all(r["mode"] == r["after"] for r in rows)
+    check_write_environment(environment)
     records = {"write-size-env.txt": digest(environment)}
     for name in ("check_write_sizes", "check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
                  "prove", "upstream", "downstream"):
