@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=(),write_base=None,relative_window_bounds=False):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=(),write_base=None,relative_window_bounds=False,precondition=claripy.BoolV(True)):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -24,6 +24,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
     assert symbol and symbol.is_function
     signature=signature or "int f("+", ".join(["unsigned int"]*len(args))+")"
     state=p.factory.call_state(symbol.rebased_addr,*args,prototype=signature,ret_addr=RETURN)
+    state.add_constraints(precondition)
     stack=state.solver.eval_one(state.regs.rsp)
     canary = state.solver.eval_one(state.regs.fs) + 0x28 if stack_canary else None
     if canary is not None:
@@ -149,7 +150,7 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                 checkpoints[s.addr](s)
         manager.step(extra_stop_points=set(checkpoints or ()))
     else: raise RuntimeError("unexplored blocks remain")
-    assert returns and not sat(claripy.Not(claripy.Or(*(condition for condition,_ in returns))))
+    assert returns and not sat(claripy.And(precondition,claripy.Not(claripy.Or(*(condition for condition,_ in returns)))))
     return returns
 
 def verify(c,r):

@@ -9,7 +9,7 @@ import claripy
 
 from prove_crossing3 import BufferCopy
 from prove_short_digest3 import SECRET, STATE, caller_address, compare_digest, projects, sat, normalize
-from prove_update_loop import DIGEST
+from prove_update_loop import release_hashes
 
 
 class DigestCopy(BufferCopy):
@@ -81,8 +81,7 @@ class Scramble:
 
 
 def setup(images):
-    for image,side in zip(images,("c","rust")):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
+    release_hashes(*images)
     providers=projects(images,("merge3","long64","long128"))
     hooks={}
     for image,(project,_) in zip(images,providers):
@@ -100,7 +99,7 @@ def setup(images):
     return providers,hooks,total
 
 
-def compare_long(providers,images,bits,state,regions,hooks,windows,crossing,local_default=False):
+def compare_long(providers,images,bits,state,regions,hooks,windows,crossing,local_default=False,precondition=claripy.BoolV(True)):
     scramble=Scramble(providers,images,bits) if crossing else None
     inputs=[window[1] for window in windows]
     if scramble:
@@ -108,7 +107,7 @@ def compare_long(providers,images,bits,state,regions,hooks,windows,crossing,loca
     products=compare_digest(providers,images,bits,state,regions,hooks,
                             extra_stops=scramble.stops if scramble else None,
                             extra_inputs=inputs,read_windows=windows,local_default=local_default,
-                            state_address=caller_address("state_address",576,64,STATE))
+                            state_address=caller_address("state_address",576,64,STATE),precondition=precondition)
     if scramble:
         scramble.verify()
     return products

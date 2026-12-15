@@ -7,7 +7,10 @@ from pathlib import Path
 
 import claripy
 
-from prove_long_digest3 import SECRET, STATE, caller_address, compare_long, setup
+from proof_checkpoint import resumable
+from prove_update_loop import release_hashes
+
+from prove_long_digest3 import STATE, caller_address, compare_long, setup
 
 
 def verify_partition(task):
@@ -17,21 +20,22 @@ def verify_partition(task):
     for count,distance,residue in layouts:
         # size = 64 + 8*per_block + remainder is a bijection between
         # legal (block count, remainder) pairs and sizes 136..PTRDIFF_MAX.
-        raw=claripy.BVS("block_count",60,explicit_name=True).zero_extend(4)
+        per_block=claripy.BVS("block_count",60,explicit_name=True).zero_extend(4)
         largest=((1<<63)-1-64)//8
-        per_block=claripy.If(claripy.Or(raw.ULT(9),raw.UGT(largest)),claripy.BVV(9,64),raw)
+        valid=claripy.And(per_block.UGE(9),per_block.ULE(largest))
         remainder=(claripy.BVS("secret_size_mod8",3,explicit_name=True).zero_extend(61)
                    if residue is None else claripy.BVV(residue,64))
         size=(per_block<<3)+64+remainder
-        key=caller_address("key_address",size,1,SECRET)
+        key=claripy.BVS("key_address",64,explicit_name=True)
+        valid=claripy.And(valid,key!=0,key.ULE(~size))
         state_ptr=caller_address("state_address",576,64,STATE)
         k=max(0,(count-1)//64)
         # Distance zero groups all positions with at least k+1 stripes
         # remaining. Positive distances cross the block on that stripe.
         pos=per_block-distance
         if distance==0:
-            rawpos=claripy.BVS("stripe_pos",64,explicit_name=True)
-            pos=claripy.If(rawpos.ULT(per_block-k),rawpos,claripy.BVV(0,64))
+            pos=claripy.BVS("stripe_pos",64,explicit_name=True)
+            valid=claripy.And(valid,pos.ULT(per_block-k))
         used=claripy.BVV(count,32)
         if count>64:
             used=used+claripy.BVS("offset",6,explicit_name=True).zero_extend(26)
@@ -46,7 +50,7 @@ def verify_partition(task):
         if count>64:
             windows.append((state_ptr+256+used.zero_extend(32)-64,claripy.BVS("last",512,explicit_name=True),state_ptr,576))
         for bits in (64,128):
-            products=compare_long(providers,images,bits,state,[],hooks,windows,distance!=0)
+            products=compare_long(providers,images,bits,state,[],hooks,windows,distance!=0,precondition=valid)
             results.append(dict(bufferedMin=count,bufferedMax=count+63 if count>64 else count,
                                 secretLengthMod8=residue,scrambleOnStripe=distance or None,returnBits=bits,pairedProducts=products))
     return results
@@ -57,10 +61,12 @@ if __name__=="__main__":
     for key in ("original","candidate","report"):
         parser.add_argument(key,type=Path)
     parser.add_argument("--jobs",type=int,default=1)
+    parser.add_argument("--checkpoint-dir",type=Path,help="trusted completed layout proofs")
     args=parser.parse_args()
     if args.jobs<1:
         parser.error("jobs must be positive")
     images=(args.original,args.candidate)
+    hashes=release_hashes(*images)
     layouts=[]
     for count in (193,129,65):
         k=(count-1)//64
@@ -72,9 +78,9 @@ if __name__=="__main__":
             layouts.extend((count,distance,residue) for residue in residues)
     layouts.extend((count,0,None) for count in range(65))
     workers=min(len(layouts),args.jobs)
-    with ProcessPoolExecutor(workers) as pool:
-        cases=sorted((case for batch in pool.map(verify_partition,[(images,layouts[i::workers])
-                        for i in range(workers)]) for case in batch),
+    check=resumable(verify_partition,args.checkpoint_dir,hashes)
+    with ProcessPoolExecutor(workers,max_tasks_per_child=1) as pool:
+        cases=sorted((case for batch in pool.map(check,[(images,[layout]) for layout in layouts]) for case in batch),
                      key=lambda c:(c["bufferedMin"],c["scrambleOnStripe"] or 0,c["secretLengthMod8"] or 0,c["returnBits"]))
     args.report.write_text(json.dumps(dict(originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),

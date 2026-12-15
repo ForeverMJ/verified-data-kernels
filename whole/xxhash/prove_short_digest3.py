@@ -53,7 +53,7 @@ def check(providers,images,bits,n,seeded,inline_secret=False,local_default=False
     return dict(length=n,mode="default" if local_default else "inline seeded" if inline_secret else "seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
 
 
-def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=(),local_default=False,state_address=None):
+def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=(),local_default=False,state_address=None,precondition=claripy.BoolV(True)):
     call=(f"XXH3_{bits}bits_digest",[STATE if state_address is None else state_address],"unsigned long f(void *)")
     local_buffers = {}
     if local_default:
@@ -64,10 +64,10 @@ def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_
             local_buffers[image] = STATE, local_state
     inputs=[state,*extra_inputs] if state_address is None else [state,state_address,*extra_inputs]
     return compare_products(providers,images,bits,call,(STATE,state),regions,inputs,
-                            allowed_hooks,extra_stops,read_windows,local_buffers,read_base=state_address)
+                            allowed_hooks,extra_stops,read_windows,local_buffers,read_base=state_address,precondition=precondition)
 
 
-def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_hooks=None,extra_stops=None,read_windows=(),local_buffers=None,read_base=None):
+def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_hooks=None,extra_stops=None,read_windows=(),local_buffers=None,read_base=None,precondition=claripy.BoolV(True)):
     """Match traced multiply operands, then compare the complete return."""
     name,args,signature=call
     returns=[]
@@ -103,7 +103,7 @@ def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_ho
                                                        (a is t[2] and b is t[1])))
                     for i,c,d in candidates:
                         different=claripy.And(claripy.Or(a!=c,b!=d),claripy.Or(a!=d,b!=c))
-                        if not sat(different):
+                        if not sat(claripy.And(precondition,different)):
                             index=i
                             matched.add(i)
                             break
@@ -120,14 +120,14 @@ def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_ho
                       for i in range(32) for w in (64,128)]
         out=paths(image,name,args,signature=signature,
                   read_buffer=local_buffers[image] if local_buffers else buffer,extra_read_buffers=regions,inputs=[*inputs,*(v for _,v in regions),*replacements],
-                  width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
+                  width=bits,project=project,precondition=precondition,stack_canary=True,max_steps=400,checkpoints=checkpoints,
                   resolve_unique_addresses=True,symbolic_read_windows=read_windows,read_base=read_base,relative_window_bounds=read_base is not None,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
-        assert len(out)==1 and not sat(claripy.Not(out[0][0]))
+        assert len(out)==1 and not sat(claripy.And(precondition,claripy.Not(out[0][0])))
         returns.append(out[0][1])
         traces.append(trace)
     assert len(traces[0])==len(traces[1])
     a,b=[normalize(claripy.simplify(x)) for x in returns]
-    assert not sat(a!=b) and sat(a!=(b^1))
+    assert not sat(claripy.And(precondition,a!=b)) and sat(claripy.And(precondition,a!=(b^1)))
     return len(traces[0])
 
 
