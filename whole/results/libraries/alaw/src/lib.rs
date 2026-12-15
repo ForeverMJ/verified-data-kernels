@@ -201,7 +201,10 @@ export!(drwav_guid_equal(a:*const u8,b:*const u8)->u32 {
     (a.cast::<[u8;16]>().read() == b.cast::<[u8;16]>().read()) as u32
 });
 export!(drwav_fourcc_equal(a:*const u8,b:*const c_char)->u32 {
-    (a.cast::<[u8;4]>().read() == b.cast::<[u8;4]>().read()) as u32
+    for i in 0..4 {
+        if *a.add(i) as i32 != *b.add(i) as i32 {return 0}
+    }
+    1
 });
 export!(drwav_fmt_get_format(f:*const drwav_fmt)->u16 {
     match f.as_ref() { None=>0,Some(f) if f.formatTag==0xfffe=>u16::from_le_bytes([f.subFormat[0],f.subFormat[1]]),

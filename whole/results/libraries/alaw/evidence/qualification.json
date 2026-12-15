@@ -1,12 +1,13 @@
 {
   "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
-  "generatedSourceSha256": "42501ef5b76744a59d8838f21f2de94a8c1111ca0c5fe95fb0a681786df62cb5",
-  "binarySha256": "ea12c1a860fb73bda908de793d80e2d46abc6e3aa5ccc3f7b60469e58083ed3f",
+  "generatedSourceSha256": "171c7b63e06e693d0c801a2fcd05be68bb3083b61e01d2dd3e3e4ca6b8d5eb1b",
+  "binarySha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
   "nativeReplacementAccepted": true,
   "wholeLibraryAccepted": false,
   "initialGate": {
     "linkedFunctions": 94,
-    "roundTripBytes": 28582
+    "roundTripBytes": 28582,
+    "fourccBytePairs": 262144
   },
   "upstream": {
     "upstream": "dr_libs_test",

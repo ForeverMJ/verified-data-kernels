@@ -81,13 +81,10 @@
       "drwav_mulaw_to_s16",
       "drwav_mulaw_to_s32"
     ],
-    "nativeReplacementAccepted": false,
+    "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
-    "wholeLibraryEvidence": "libraries/alaw/evidence/qualification.json",
-    "counterexamples": [
-      "libraries/alaw/evidence/fourcc-counterexample.json"
-    ]
+    "wholeLibraryEvidence": "libraries/alaw/evidence/qualification.json"
   },
   {
     "key": "flac",

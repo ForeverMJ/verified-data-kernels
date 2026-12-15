@@ -6,7 +6,7 @@ The Linux x86-64 inventories match exported functions to GCC declarations from t
 
 ## Native replacement results
 
-Nine of ten pinned libraries pass the current native replacement gate on Linux x86-64. The published dr_wav candidate passed the original integration suite, then failed the [FourCC signed-char regression](results/libraries/alaw/evidence/fourcc-counterexample.json). FP16 has whole-library equivalence for its declared domain. The nine other verdicts cover the recorded tests and per-function proofs. See the [per-library ledger](results/status.json).
+All ten pinned libraries pass native replacement on Linux x86-64. Boulder repaired the dr_wav FourCC mismatch, and the repaired binary passed the original integration suite and the [symbolic identifier checks](results/libraries/alaw/evidence/identifier-proof.json). FP16 has whole-library equivalence over its declared domain. The [ledger](results/status.json) records the proof boundary for each library.
 
 The [Zstandard replacement](results/libraries/zstd) links 35 receipt-verified Boulder modules and replaces 31 upstream objects. The standalone shared library with 186 function exports reproduced the binary tested by the upstream CLI and libarchive. Its [qualification report](results/libraries/zstd/evidence/qualification.json) includes 11 upstream CLI tests, three byte-identical libarchive outputs, both parameter-bound queries over every 32-bit ID, and all 1,842,204 frames for inputs of zero through two bytes at compression levels −5 through 22. General equivalence for arbitrary streams and API call sequences remains open.
 
