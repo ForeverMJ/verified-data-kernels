@@ -19,5 +19,6 @@
     "all other words including unread suffix preserved",
     "identical updated buffer"
   ],
+  "noncomposeExit": "With COMPOSE clear both move the write count from r8 to rax and return via their private stack frames with no additional caller writes.",
   "scope": "Manually transcribed newline-pass summaries for positive signed lengths, valid aligned nonwrapping buffers, any of mask 0x380 set. Both handle CRLF, replacement, tab, dropped controls and CHARBOUND rewind, stop when the next read index reaches length, and pass the write count to the compose-bit check (C 2399, Rust 690d0). Subsequent composition requires separate evidence."
 }

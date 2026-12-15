@@ -6,8 +6,9 @@
   "reportSha256": {
     "rust-reencode-step": "95ac6299d3b56e86637e93ac5c69bd410b951749ee8c6f72007d5ab722f463d0",
     "reencode-bounds": "ad953e82e49d3ec40cd713fd2a981645a05e02c9c23610e5788582490603afd5",
-    "normalize-entry": "b1bdadd9adc083e21bded93bbc7f981ac5c6ab15467da6cd2a276cd72fa21faf"
+    "normalize-entry": "b1bdadd9adc083e21bded93bbc7f981ac5c6ab15467da6cd2a276cd72fa21faf",
+    "newlines": "7be21560885da40f1a8718acfb04ef41ef3fea340864735d68fa0a0bef4c99b8"
   },
   "signedWordPartitions": 7,
-  "scope": "Linux AMD64, local binding. For arbitrary valid normalized buffers satisfying the cursor proof's 4*n+1 storage assumptions, marker reencoding agrees byte-for-byte, including skipped words, the terminator and the byte count. When marker mode is set and the normalization mask 0x388 is clear, this covers the public call for any nonnegative representable buffer length in that domain."
+  "scope": "Linux AMD64, local binding. For arbitrary valid normalized buffers satisfying the cursor proof's 4*n+1 storage assumptions, marker reencoding agrees byte-for-byte, including skipped words, the terminator and the byte count. When marker mode is set and COMPOSE (0x8) is clear, the identity or verified newline/control pass yields equal buffers and lengths before encoding. This covers the public call for any nonnegative representable buffer length in that domain."
 }

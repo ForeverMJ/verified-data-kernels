@@ -9,6 +9,23 @@ import z3 as z
 from elftools.elf.elffile import ELFFile
 
 
+def check_noncompose_exit(image, start, test_and_transfer, end, epilogue):
+    # The final rel32 in each matched sequence branches to the epilogue.
+    # With COMPOSE clear C takes JE, Rust falls through JNE to MOV and JMP.
+    with image.open("rb") as stream:
+        elf = ELFFile(stream)
+        symbol, = elf.get_section_by_name(".dynsym").get_symbol_by_name("utf8proc_normalize_utf32")
+        section = elf.get_section(symbol["st_shndx"])
+        assert section["sh_flags"] & 4
+        for pc, raw in ((start, test_and_transfer), (end, epilogue)):
+            assert symbol["st_value"] <= pc and pc+len(raw) <= symbol["st_value"]+symbol["st_size"]
+            stream.seek(section["sh_offset"] + pc - section["sh_addr"])
+            if stream.read(len(raw)) != raw:
+                raise ValueError(f"unexpected normalize return block at {pc:x}")
+        assert start + len(test_and_transfer) + int.from_bytes(
+            test_and_transfer[-4:], "little", signed=True) == end
+
+
 def prove(original, candidate):
     hashes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (original, candidate)]
     # The hand-transcribed basic blocks below apply to exactly these release images.
@@ -83,7 +100,13 @@ def prove(original, candidate):
     check("all other words including unread suffix preserved",
           z.Implies(index != write, updated[index] == memory[index]))
     check("identical updated buffer", updated == z.If(r_append, z.Store(memory, write, r_out), memory))
-    return dict(sha256=dict(zip(("original", "candidate"), hashes)), table=table, obligations=claims,
+    check_noncompose_exit(original, 0x2399, bytes.fromhex("4c89c0 83e208 0f8421010000"),
+                          0x24c6, bytes.fromhex("5b5d415c415d415e415fc3"))
+    check_noncompose_exit(candidate, 0x690d0, bytes.fromhex("f6c208 7508 4c89c0 e948020000"),
+                          0x69325, bytes.fromhex("4883c408 5b415c415d415e415f5dc3"))
+    return dict(sha256=dict(zip(("original", "candidate"), hashes)), table=list(table), obligations=claims,
+                noncomposeExit="With COMPOSE clear both move the write count from r8 to rax and "
+                               "return via their private stack frames with no additional caller writes.",
                 scope="Manually transcribed newline-pass summaries for positive signed lengths, "
                       "valid aligned nonwrapping buffers, any of mask 0x380 set. "
                       "Both handle CRLF, replacement, tab, dropped controls and CHARBOUND rewind, stop when the next read index reaches length, and "

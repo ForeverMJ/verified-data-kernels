@@ -7,6 +7,7 @@ from pathlib import Path
 import z3 as z
 
 from prove_reencode_bounds import c_reencode
+from prove_newlines import prove as prove_newlines
 
 
 def check(original, candidate, evidence):
@@ -27,6 +28,10 @@ def check(original, candidate, evidence):
             assert set(report["obligations"].values()) == {"unsat"}
         else:
             assert report["sha256"] == hashes
+
+    newline_report = evidence / "newlines.json"
+    assert prove_newlines(original, candidate) == json.loads(newline_report.read_bytes())
+    records["newlines"] = digest(newline_report)
 
     cp = z.BitVec("word", 32)
     low = lambda x: z.Extract(7, 0, x)
@@ -66,7 +71,7 @@ def check(original, candidate, evidence):
                 scope="Linux AMD64, local binding. For arbitrary valid normalized buffers satisfying the "
                       "cursor proof's 4*n+1 storage assumptions, marker reencoding agrees byte-for-byte, "
                       "including skipped words, the terminator and the byte count. When marker mode is set "
-                      "and the normalization mask 0x388 is clear, this covers the public call for any "
+                      "and COMPOSE (0x8) is clear, the identity or verified newline/control pass yields equal buffers and lengths before encoding. This covers the public call for any "
                       "nonnegative representable buffer length in that domain.")
 
 
