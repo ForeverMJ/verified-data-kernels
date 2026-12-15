@@ -145,6 +145,39 @@ def check_checksum_bits(libs, contexts):
     return count
 
 
+def check_rle_payloads(libs, contexts):
+    cases = 0
+    for last in (0, 1):
+        for size in (0, 1, 2, 31, 255):
+            header = bytes.fromhex("28b52ffd 00 00") + (
+                (size << 3) | 2 | last).to_bytes(3, "little")
+            for null_dst in (False, True):
+                for capacity in sorted({max(0, size-1), size}):
+                    for byte in (0, 0x80, 255):
+                        for lib, ctx in zip(libs, contexts):
+                            assert lib.ZSTD_decompressBegin(ctx) == 0
+                            for chunk in (header[:5], header[5:6], header[6:]):
+                                assert lib.ZSTD_decompressContinue(ctx, None, 0, chunk, len(chunk)) == 0
+                            assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 1
+                            old = bytearray([0x55] * (size + 3))
+                            old[2] = byte
+                            buf = ct.create_string_buffer(bytes(old), len(old))
+                            dst = None if null_dst else ct.byref(buf, 1)
+                            rc = lib.ZSTD_decompressContinue(ctx, dst, capacity, ct.byref(buf, 2), 1)
+                            if capacity < size or (null_dst and size):
+                                error = -70 if capacity < size else -74
+                                assert rc == ct.c_size_t(error).value
+                                assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 0
+                            else:
+                                assert rc == size
+                                old[1:1+size] = bytes([byte]) * size
+                                assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == (0 if last else 3)
+                                assert lib.ZSTD_nextInputType(ctx) == (0 if last else 1)
+                            assert buf.raw == old
+                        cases += 1
+    return cases
+
+
 def check_raw_overlap(libs, contexts):
     # One six-byte raw block. Vary prefix length, destination displacement
     # and capacity. The full backing buffer is compared after each call.
@@ -235,12 +268,13 @@ def compare(original, candidate):
         assert stages == set(range(6))
         raw_splits = check_raw_splits(libs, contexts)
         overlap_cases = check_raw_overlap(libs, contexts)
+        rle_cases = check_rle_payloads(libs, contexts)
         empty_blocks = check_empty_blocks(libs, contexts)
         checksum_cases = check_checksum_bits(libs, contexts)
     finally:
         for lib, ctx in zip(libs, contexts):
             assert lib.ZSTD_freeDCtx(ctx) == 0
-    return dict(rawOverlapAndCapacityCases=overlap_cases, checksumBitAndModeCases=checksum_cases, frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
+    return dict(rlePayloadCases=rle_cases, rawOverlapAndCapacityCases=overlap_cases, checksumBitAndModeCases=checksum_cases, frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 
