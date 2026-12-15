@@ -23,7 +23,7 @@ def execute(path, name, loads):
         decoder.detail = True
         code = {i.address: i for i in decoder.disasm(stream.read(size), start)}
     regs = {"rdi": z.BitVec("stream", 64), "rsi": z.BitVec("check", 64)}
-    aliases = dict(eax="rax", edx="rdx", ecx="rcx", esi="rsi")
+    aliases = dict(eax="rax", edx="rdx", ecx="rcx", esi="rsi", al="rax", cl="rcx")
     work = [(start, regs, z.BoolVal(True), None, (), ())]
     returns = []
     while work:
@@ -58,18 +58,20 @@ def execute(path, name, loads):
         if op == "ret":
             returns.append((guard, regs["rax"], trace, writes))
             continue
-        if op in ("je", "jne", "ja", "jbe"):
+        if op in ("je", "jne", "ja", "jbe", "jb"):
             x, y = flags
-            take = {"je": x == y, "jne": x != y, "ja": z.UGT(x, y), "jbe": z.ULE(x, y)}[op]
+            take = {"je": x == y, "jne": x != y, "ja": z.UGT(x, y), "jb": z.ULT(x, y), "jbe": z.ULE(x, y)}[op]
             work.append((args[0].imm, regs.copy(), z.And(guard, take), flags, trace, writes))
             guard = z.And(guard, z.Not(take))
         elif op == "mov" and args[0].type == X86_OP_MEM:
             assert args[0].size == 4
             writes += ((z.simplify(address(args[0])), value(args[1], 32)),)
         elif op == "sete":
-            assert ins.op_str == "al" and flags is not None
+            assert ins.op_str in ("al", "cl") and flags is not None
+            parent = aliases[ins.op_str]
+            prior = regs.get(parent, z.BitVec("initial_" + parent, 64))
             x, y = flags
-            regs["rax"] = z.Concat(z.Extract(63, 8, regs["rax"]),
+            regs[parent] = z.Concat(z.Extract(63, 8, prior),
                                    z.If(x == y, z.BitVecVal(1, 8), z.BitVecVal(0, 8)))
         elif op == "jmp":
             after = args[0].imm
@@ -83,6 +85,9 @@ def execute(path, name, loads):
             width = args[0].size * 8
             if op == "lea":
                 result = z.Extract(width - 1, 0, address(args[1]))
+            elif op == "movzx":
+                bits = args[1].size * 8
+                result = z.ZeroExt(width - bits, value(args[1], bits))
             elif op == "movsxd":
                 result = z.SignExt(32, value(args[1], 32))
             elif op in ("cmove", "cmovne"):
@@ -100,7 +105,12 @@ def execute(path, name, loads):
                           "and": lambda: left & right, "or": lambda: left | right,
                           "shl": lambda: left << right, "sar": lambda: left >> right}[op]()
                 flags = None
-            regs[aliases.get(dest, dest)] = result if width == 64 else z.ZeroExt(64 - width, result)
+            parent = aliases.get(dest, dest)
+            if width == 8:
+                regs[parent] = z.Concat(z.Extract(63, 8, regs[parent]), result)
+            else:
+                assert width in (32, 64)
+                regs[parent] = result if width == 64 else z.ZeroExt(32, result)
         work.append((after, regs, guard, flags, trace, writes))
     return returns
 
