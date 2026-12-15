@@ -1,0 +1,11 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "functions": [
+    "crc32",
+    "crc32_z"
+  ],
+  "scope": "Pinned Linux AMD64 SysV code with local binding. Every unsigned long initial CRC. Null input returns zero for every representable length in the respective ABI. Nonnull input with zero length returns the zero-extended low 32 bits of the seed. Neither case touches the caller buffer. Ordinary stack and return address."
+}
