@@ -52,6 +52,39 @@ def compare(original, candidate):
                         assert results[0] == results[1]
                         assert results[0] == n if ok else results[0] > size(-128).value
                         reads += 1
+    # Keep the physical input to eight bytes while varying the encoded 32-bit
+    # length. Each case must reject before copying or publishing the variant.
+    rejected_headers = 0
+    for declared in (1, 0x7fffffff, 0x80000000, 0xfffffff7, 0xfffffff8, 0xffffffff):
+        for magic in (0x184d2a4f, 0x184d2a50, 0x184d2a5f, 0x184d2a60):
+            frame = struct.pack("<II", magic, declared)
+            for available in (7, 8):
+                for capacity in (0, 1):
+                    wanted = -72 if available < 8 or 0x184d2a50 <= magic <= 0x184d2a5f else -14
+                    for lib in libs:
+                        out = uint(0xdeadbeef)
+                        dst = ct.c_ubyte(0xa5)
+                        result = lib.ZSTD_readSkippableFrame(ct.byref(dst), capacity,
+                            ct.byref(out), frame, available)
+                        assert (result, dst.value, out.value) == (size(wanted).value, 0xa5, 0xdeadbeef)
+                    rejected_headers += 1
+
+    # The public C interface copies payload first and then writes magicVariant.
+    # An aligned output word within the payload destination observes that order.
+    aliased_read_outputs = 0
+    for variant in range(16):
+        payload = bytes(range(32))
+        frame = struct.pack("<II", 0x184d2a50 + variant, len(payload)) + payload
+        for index in range(8):
+            expected = bytearray(payload)
+            struct.pack_into("<I", expected, index * 4, variant)
+            for lib in libs:
+                words = (uint * 8)()
+                out = ct.cast(ct.byref(words, index * 4), ct.POINTER(uint))
+                result = lib.ZSTD_readSkippableFrame(words, len(payload), out, frame, len(frame))
+                assert result == len(payload) and bytes(words) == expected
+            aliased_read_outputs += 1
+
     header_aliases = 0
     for variant in range(16):
         for offset in range(8):
@@ -64,6 +97,7 @@ def compare(original, candidate):
                     assert result == len(wanted) and storage.raw == wanted + b"\xa5"
                 header_aliases += 1
     return dict(writeCases=writes, readCases=reads, headerAliasWrites=header_aliases,
+                truncatedHeaderReads=rejected_headers, aliasedReadOutputs=aliased_read_outputs,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 
