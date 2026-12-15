@@ -135,5 +135,44 @@
       "original": 4,
       "candidate": 36
     }
-  ]
+  ],
+  "extendedReplay": {
+    "harnessSha256": "acf316308c1d19a67cc1291cbb056da97712606d9d4c37d6a9e8e82c187d2df3",
+    "callsPerImage": 96,
+    "differencesByWidth": {
+      "8": {
+        "size": 0,
+        "flags": 16,
+        "after": 0
+      },
+      "12": {
+        "size": 0,
+        "flags": 0,
+        "after": 0
+      }
+    },
+    "firstMismatchByWidth": {
+      "8": {
+        "original": {
+          "mode": 0,
+          "frames": 1,
+          "preset": 0,
+          "size": 106,
+          "flags": 0,
+          "after": 0,
+          "bits": 8
+        },
+        "candidate": {
+          "mode": 0,
+          "frames": 1,
+          "preset": 0,
+          "size": 106,
+          "flags": 32,
+          "after": 0,
+          "bits": 8
+        }
+      },
+      "12": null
+    }
+  }
 }
