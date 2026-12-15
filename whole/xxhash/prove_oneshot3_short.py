@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 import claripy
 from prove_short_digest3 import SECRET, compare_products, projects
 from prove_update_loop import DIGEST, release_hashes
+from proof_checkpoint import resumable
 
 def shot(projs,imgs,n,bits,mode,null=False):
     seed=claripy.BVS("seed",64,explicit_name=True)
@@ -39,19 +40,27 @@ def shot(projs,imgs,n,bits,mode,null=False):
     return dict(name=name,length=n,products=count,nullInput=null)
 
 
+def prove_length(task):
+    (projs, imgs), n = task
+    cases = []
+    for bits in (64, 128):
+        modes = ["", "_withSeed", "_withSecret", "_withSecretandSeed"]
+        if bits == 128:
+            modes.append("alias")
+        for mode in modes:
+            cases.append(shot(projs, imgs, n, bits, mode))
+            if n == 0:
+                cases.append(shot(projs, imgs, n, bits, mode, True))
+    return cases
+
+
 def partition(task):
-    imgs,lengths=task
-    projs=projects(imgs)
-    cases=[]
+    imgs, lengths, checkpoint, hashes = task
+    projs = projects(imgs)
+    check = resumable(prove_length, checkpoint, hashes)
+    cases = []
     for n in lengths:
-        for bits in (64,128):
-            modes=["","_withSeed","_withSecret","_withSecretandSeed"]
-            if bits==128:
-                modes.append("alias")
-            for mode in modes:
-                cases.append(shot(projs,imgs,n,bits,mode))
-                if n==0:
-                    cases.append(shot(projs,imgs,n,bits,mode,True))
+        cases.extend(check(((projs, imgs), n)))
         print(f"Verified all short one-shot exports for length {n}", file=sys.stderr, flush=True)
     return cases
 
@@ -84,6 +93,7 @@ if __name__=="__main__":
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
     cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--checkpoint-dir", type=Path, help="Trusted local cache of completed lengths")
     cli.add_argument("--native-report",type=Path,help="Bind a new repair to its completed downstream replay")
     args=cli.parse_args()
     if not __debug__:
@@ -94,9 +104,9 @@ if __name__=="__main__":
     hashes=verified_images(*imgs,args.native_report)
     workers=min(args.jobs,241)
     if workers == 1:
-        cases = partition((imgs, range(241)))
+        cases = partition((imgs, range(241), args.checkpoint_dir, hashes))
     else:
-        tasks = [(imgs, range(i, 241, workers)) for i in range(workers)]
+        tasks = [(imgs, range(i, 241, workers), args.checkpoint_dir, hashes) for i in range(workers)]
         with ProcessPoolExecutor(workers) as pool:
             cases = [case for batch in pool.map(partition, tasks) for case in batch]
     check_coverage(cases)
