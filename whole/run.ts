@@ -262,7 +262,7 @@ async function migrate({task,workerId,branch}:any){
   git(repo,"init","-q","-b","main");git(repo,"config","user.name","Boulder");git(repo,"config","user.email","boulder@localhost")
   record(join(repo,"contract.json"),{pin:baseline.pin,api:spec.api,internal:spec.internal,checker:hash(fs.readFileSync(join(here,profile.test))),oracle:baseline.sha256})
   git(repo,"add",".");git(repo,"commit","-qm","Freeze first API family and oracle before generation")
-  let previous="",feedback="",accepted=false,providerUnavailable=false
+  let previous="",feedback="",editError="",accepted=false,providerUnavailable=false
   const excerpts=profile.source?execFileSync("python3",[join(here,profile.source),join(base,"original"),...(groupArgs.length?groupArgs:campaignName==="zlib-encode"?["deflate"]:campaignName==="zlib-gzip"?["gzip"]:campaignName==="png-set"?["set"]:campaignName==="flac-iterators"?["iterators"]:campaignName==="flac-encoder"?["encoder"]:[])],{encoding:"utf8"}):spec.source.map(([file,start,end]:[string,number,number])=>fs.readFileSync(join(base,"original",file),"utf8").split("\n").slice(start-1,end).join("\n")).join("\n")
   if(campaignName==="zlib-crc-host")previous=fs.readFileSync(join(here,"results/modules/zlib-crc/lib.rs"),"utf8")
   if(block)previous=fs.readFileSync(join(here,"results/modules/lz4-block/lib.rs"),"utf8")
@@ -305,7 +305,7 @@ async function migrate({task,workerId,branch}:any){
       const rustWriteSize=writeSizeMismatch && previous.match(/^export!\(drwav_target_write_size_bytes\([\s\S]*?^\}\);/m)?.[0]
       const cWriteSize=writeSizeMismatch && excerpts.match(/^extern drwav_uint64 drwav_target_write_size_bytes\([^;\n]*\)\n\{[\s\S]*?return fileSizeBytes;\n\}/m)?.[0]
       const stateInputSource=repairDir && xxhash && stateInputContext(previous,excerpts,feedback)
-      const prompt=stateInputSource
+      const taskPrompt=stateInputSource
         ? stateInputSource+"\n"+instructions+"\nGate diagnostic:\n"+feedback
         : rustWriteSize && cWriteSize
         ? "Repair drwav_target_write_size_bytes for the pinned Linux x86-64 ABI. Preserve the C return value, caller rounding mode and floating-point exception flags for all defined inputs. No tools or third-party crates. "+instructions+"\nPinned C implementation:\n"+cWriteSize+"\nRust seed function:\n"+rustWriteSize+"\nNative gate diagnostic (reference first):\n"+feedback
@@ -314,6 +314,8 @@ async function migrate({task,workerId,branch}:any){
         : focused
         ? "Repair the compiler errors in this Rust 2021 candidate. "+instructions+" The complete seed is stored by Boulder. Only the exact surrounding lines are shown here. Do not change unrelated code.\n"+locations.map(line=>lines.slice(Math.max(0,line-30),line+22).join("\n")).join("\n…\n")+"\nCompiler diagnostics:\n"+feedback
         : "Migrate this public API family of "+baseline.repo+(groupArgs.length?" to one Rust 2021 staticlib module using stable Rust 1.90. ":" to a standalone Rust 2021 lib.rs using stable Rust 1.90. ")+instructions+" Export the exact upstream ABI with #[no_mangle] pub (unsafe where appropriate) extern \"C\" fn. Use std. No third-party crates or linking to an installed original library. No tools. Preserve buffer lengths, state and return values. Implement every listed function.\n"+spec.api.join(", ")+"\n"+spec.note+"\nPinned upstream excerpts:\n"+excerpts+(previous?"\nPrevious candidate:\n"+previous:"")+(feedback?"\nGate diagnostic:\n"+feedback:"")
+      const prompt=editError ? taskPrompt+"\nPrevious edit response was rejected: "+editError : taskPrompt
+      editError=""
       const promptFile=join(attempt,"prompt");fs.writeFileSync(promptFile,prompt)
       const child=Bun.spawn([process.execPath,join(here,"../tools/worker.ts"),engine,join(attempt,"empty"),promptFile,String(task.timeoutMs)],{env:{...process.env,MIGRATION_MODEL:"openai/gpt-6.2-sol"},stdout:"pipe",stderr:"pipe"})
       const [stdout,stderr,status]=await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited])
@@ -338,7 +340,7 @@ async function migrate({task,workerId,branch}:any){
             candidate=parts.join(edit.new)
           }
           if(candidate===previous)throw Error("candidate did not change")
-        } catch(err){candidate=""; feedback=String(err)}
+        } catch(err){candidate=""; editError=String(err)}
       }
       if (status===0 && !info.timeout && info.strays===0 && candidate && events.some(e=>e.type==="step_finish")){
         previous=repairDir?candidate:(body.match(/^```(?:rust|rs)?\s*\n([\s\S]*?)\n```$/)?.[1]??body)+"\n"
