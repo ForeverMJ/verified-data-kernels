@@ -22,6 +22,27 @@
     "successive truncated child prefixes have the concatenated length",
     "child writes exactly the new prefix suffix without touching earlier words"
   ],
+  "recursiveCalls": {
+    "original": [
+      {
+        "call": "0x1fce",
+        "slot": "0x59060",
+        "localDefinition": "0x1a40"
+      }
+    ],
+    "candidate": [
+      {
+        "call": "0x68465",
+        "slot": "0xa7398",
+        "localDefinition": "0x68590"
+      },
+      {
+        "call": "0x68510",
+        "slot": "0xa7398",
+        "localDefinition": "0x68590"
+      }
+    ]
+  },
   "checkedControlBlocks": {
     "original": [
       "0x2180",

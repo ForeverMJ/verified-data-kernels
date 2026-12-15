@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
@@ -41,6 +42,50 @@ def check_control_blocks(path, rust):
             if stream.read(len(code)) != code:
                 raise ValueError(f"error exit differs at {pc:x}")
     return [hex(pc) for pc in blocks]
+
+
+def recursive_calls(path, rust):
+    # SysV argument four is ECX (options), five is R8 (last boundary state).
+    # Check the saves and the loads at every summarized recursive call.
+    with path.open("rb") as stream:
+        elf = ELFFile(stream)
+
+        def code(pc, size):
+            offset, = elf.address_offsets(pc, size)
+            stream.seek(offset)
+            return stream.read(size)
+
+        blocks = ({
+            0x6836e: "4c89442418 894c240c",
+            0x6845c: "8b4c240c 4c8b442418",
+            0x68507: "8b4c240c 4c8b442418",
+        } if rust else {
+            0x1f3e: "894c2404", 0x1f4a: "4c89442408",
+            0x1fb4: "4c8b442408 8b4c2404",
+        })
+        for pc, pattern in blocks.items():
+            expected = bytes.fromhex(pattern)
+            assert code(pc, len(expected)) == expected
+        result = []
+        for pc in ((0x68465, 0x68510) if rust else (0x1fce,)):
+            indirect = pc
+            if not rust:
+                call = code(pc, 5)
+                assert call[0] == 0xe8
+                plt = pc + 5 + struct.unpack("<i", call[1:])[0]
+                assert code(plt, 4) == bytes.fromhex("f30f1efa")
+                indirect = plt + 4
+            ins = code(indirect, 6)
+            assert ins[:2] == bytes.fromhex("ff15" if rust else "ff25")
+            slot = indirect + 6 + struct.unpack("<i", ins[2:])[0]
+            section = elf.get_section_by_name(".rela.dyn" if rust else ".rela.plt")
+            reloc, = (r for r in section.iter_relocations() if r["r_offset"] == slot)
+            assert reloc["r_info_type"] == (6 if rust else 7) and reloc["r_addend"] == 0
+            symbol = elf.get_section(section["sh_link"]).get_symbol(reloc["r_info_sym"])
+            assert symbol.name == "utf8proc_decompose_char" and symbol["st_info"]["type"] == "STT_FUNC"
+            assert symbol["st_shndx"] != "SHN_UNDEF"
+            result.append(dict(call=hex(pc), slot=hex(slot), localDefinition=hex(symbol["st_value"])))
+        return result
 
 
 def verify(original, candidate):
@@ -169,6 +214,7 @@ def verify(original, candidate):
     prove("child writes exactly the new prefix suffix without touching earlier words", nonnegative,
           actual_child == z.And(pos >= prior_end, pos < new_end))
     return dict(images=images, obligations=claims,
+                recursiveCalls=dict(original=recursive_calls(original, False), candidate=recursive_calls(candidate, True)),
                 checkedControlBlocks=dict(original=check_control_blocks(original, False),
                                           candidate=check_control_blocks(candidate, True)),
                 scope="Manual x86-64 cursor summaries assuming equal successful decode widths and "
