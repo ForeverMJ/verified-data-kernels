@@ -1,0 +1,112 @@
+"""Audit the finite partitions used by the six XXH3 digest proof reports."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+
+from elftools.elf.elffile import ELFFile
+
+
+def dispatch(image, rust):
+    # Prefix of each pinned public entry, through its first conditional jump.
+    prefix = bytes.fromhex(
+        "41574156534883ec404889fa488b9f100200004881fbf00000007622" if rust else
+        "f30f1efa4157415641554989fd415455534881eca8000000488b9f380200004c8ba710020000"
+        "64488b042528000000488984249800000031c0488d47404885db480f44d84981fcf00000000f878f000000")
+    entries = {}
+    with image.open("rb") as file:
+        elf = ELFFile(file)
+        for width in (64, 128):
+            name = f"XXH3_{width}bits_digest"
+            symbol, = elf.get_section_by_name(".dynsym").get_symbol_by_name(name)
+            start = symbol["st_value"]
+            segment, = [s for s in elf.iter_segments() if s["p_type"] == "PT_LOAD" and s["p_flags"] == 5
+                        and 0 <= start - s["p_vaddr"] <= s["p_filesz"] - len(prefix)]
+            file.seek(segment["p_offset"] + start - segment["p_vaddr"])
+            if file.read(len(prefix)) != prefix:
+                raise ValueError(f"unexpected dispatch in {image}: {name}")
+            fallthrough = start + len(prefix)
+            short, long = (fallthrough + 0x22, fallthrough) if rust else (fallthrough, fallthrough + 0x8f)
+            entries[name] = dict(shortEntry=hex(short), longEntry=hex(long))
+    return entries
+
+
+def verify(directory, binaries):
+    reports = {}
+    images = None
+
+    def load(name):
+        nonlocal images
+        raw = (directory / f"release-{name}.json").read_bytes()
+        report = json.loads(raw)
+        pair = report.get("sha256") or dict(c=report["originalSha256"], rust=report["candidateSha256"])
+        if images is None:
+            images = pair
+        if pair != images:
+            raise ValueError(f"image mismatch for {name}")
+        reports[name] = hashlib.sha256(raw).hexdigest()
+        return report["cases"]
+
+    def exact(label, actual, expected):
+        actual, expected = Counter(actual), Counter(expected)
+        if actual != expected:
+            raise ValueError(f"{label}: missing {list((expected-actual).items())[:2]}, "
+                             f"unexpected {list((actual-expected).items())[:2]}")
+
+    widths = (64, 128)
+    for name, modes in (("default-short3", ["default"]), ("seeded-digest3", ["inline seeded"]),
+                        ("short-digest3", ["external secret", "seeded"])):
+        exact(name, ((c["returnBits"], c["length"], c["mode"]) for c in load(name)),
+              ((bits, n, mode) for bits in widths for n in range(241) for mode in modes))
+
+    # Expand each reported occupancy interval. A complete stripe is consumed
+    # only when at least one byte remains for the final stripe.
+    def stripes(count):
+        return max(0, (count - 1) // 64)
+
+    for name in ("default-long3", "long-digest3"):
+        observed = []
+        for c in load(name):
+            depth = 9 if c.get("externalSecret") else 16
+            if name == "default-long3" and c["secretStorage"] != "ELF default":
+                raise ValueError("default-key case uses the wrong storage")
+            pos = c["stripePosition"]
+            for n in range(c["bufferedMin"], c["bufferedMax"] + 1):
+                for p in range(depth) if pos == "all" else [pos]:
+                    observed.append((c["returnBits"], depth, n, p, c["scrambled"]))
+        depths = (16,) if name == "default-long3" else (9, 16)
+        exact(name, observed, ((bits, depth, n, p, p + stripes(n) >= depth)
+                               for bits in widths for depth in depths
+                               for n in range(257) for p in range(depth)))
+
+    # For every legal key size, depth >= 9 and at most three stripes are
+    # consumed. Distances 1..k cross a boundary. All distances above k
+    # belong to the single no-scramble case, represented by None.
+    observed = []
+    for c in load("variable-digest3"):
+        residue = c["secretLengthMod8"]
+        for n in range(c["bufferedMin"], c["bufferedMax"] + 1):
+            for r in range(8) if residue is None else [residue]:
+                observed.append((c["returnBits"], n, c["scrambleOnStripe"], r))
+    exact("variable key", observed, ((bits, n, distance, r) for bits in widths
+          for n in range(257) for distance in [None, *range(1, stripes(n) + 1)] for r in range(8)))
+    edges = {}
+    for side, path in binaries.items():
+        if hashlib.sha256(path.read_bytes()).hexdigest() != images[side]:
+            raise ValueError(f"image hash differs from report: {path}")
+        edges[side] = dispatch(path, side == "rust")
+    return dict(dispatchEdges=edges, images=images, reportSha256=reports, shortLengths=[0, 240],
+                longUnsignedLengths=[241, 2**64 - 1], independentLongOccupancies=[0, 256],
+                scope="Coverage of recorded case partitions. Unsigned total length selects the path, "
+                      "including after modular wrap. Each constituent proof retains its address, "
+                      "memory, key-lifetime and machine-code assumptions.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    for name in ("evidence", "original", "candidate", "report"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    args.report.write_text(json.dumps(verify(args.evidence, dict(c=args.original, rust=args.candidate)), indent=2) + "\n")
