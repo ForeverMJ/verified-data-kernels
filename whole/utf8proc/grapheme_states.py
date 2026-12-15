@@ -25,11 +25,16 @@ def run(original, candidate):
     assert data == tables(candidate, True)
     first = struct.unpack("<4352H", data["stage1"])
     second = struct.unpack("<47360H", data["stage2"])
+    assert max(first) + 255 < len(second) and max(second) < len(data["properties"]) // 24
+    tables(original, False, "grapheme_break_stateful")
+    assert tables(candidate, True, "grapheme_break_stateful") == data
     representatives = {}
     for cp in range(0x110000):
         record = second[first[cp >> 8] + (cp & 255)]
         classes = data["properties"][24 * record + 21]
         representatives.setdefault(classes, cp)
+
+    assert data["properties"][21] in representatives  # record zero for out-of-range inputs
 
     libs = [provider(p) for p in (original, candidate)]
     pairs = [(a, b) for a in representatives.values() for b in representatives.values()]
@@ -60,9 +65,11 @@ def run(original, candidate):
                         for k,p in (("original",original),("candidate",candidate))},
                 representatives=representatives, reachableStates=sorted(reached),
                 statelessPairs=len(pairs), statefulTransitions=transitions,
-                domain="All sequences of pairs over the listed representative code points, "
-                       "starting from zero or using NULL state. Each non-null step compares "
-                       "the public return and next state.")
+                statefulDomain="Both AMD64 wrappers reduce every signed 32-bit code point to the "
+                               "same boundary and Indic classes before entering the transition helper. "
+                               "Under local binding and the SysV ABI, the closure covers every input "
+                               "pair sequence with NULL or a valid disjoint state initially zero.",
+                statelessDomain="Public stateless calls compared on the listed representatives.")
 
 
 if __name__ == "__main__":

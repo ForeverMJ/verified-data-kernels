@@ -68,6 +68,28 @@ RUST_CASE = """
 """
 
 
+# Both tails pass (left class, right class, left Indic class, right Indic
+# class, state pointer) in EDI, ESI, EDX, ECX and R8 respectively.
+C_GRAPHEME = """
+f3 0f 1e fa 41 54 41 89 f4 55 53 48 89 d3 e8 callee
+44 89 e7 48 89 c5 e8 second_callee 0f b6 7d 15 49 89 d8 5b
+0f b6 70 15 5d 89 fa 41 5c 83 e7 3f 89 f1 c0 ea 06 83 e6 3f
+c0 e9 06 0f b6 d2 0f b6 c9 e9 transition
+"""
+RUST_GRAPHEME = """
+50 49 89 d0 81 ff 00 00 11 00 73 4b 89 f8 c1 e8 08 48 8b 0d stage1
+0f b7 04 41 40 0f b6 ff 48 01 c7 48 81 ff 00 b9 00 00
+0f 83 96 00 00 00 48 8b 05 stage2 0f b7 3c 78 48 81 ff 6b 21 00 00
+0f 83 8c 00 00 00 48 89 f8 81 fe 00 00 11 00 72 0e 31 ff eb 3e
+31 c0 81 fe 00 00 11 00 73 f2 89 f1 c1 e9 08 48 8b 15 right_stage1
+0f b7 0c 4a 40 0f b6 fe 48 01 cf 48 81 ff 00 b9 00 00 73 45
+48 8b 0d right_stage2 0f b7 3c 79 48 81 ff 6b 21 00 00 73 3f
+48 8d 04 40 48 8b 0d properties 0f b6 54 c1 15 89 d0 83 e0 3f
+48 8d 34 7f 0f b6 4c f1 15 89 ce 83 e6 3f c1 ea 06 c1 e9 06
+89 c7 58 e9 transition
+"""
+
+
 def tables(path, rust, name="get_property"):
     with path.open("rb") as stream:
         elf = ELFFile(stream)
@@ -96,6 +118,8 @@ def tables(path, rust, name="get_property"):
                 template = RUST_CASE
             else:
                 template = C_CASE.replace("FIELD", field)
+        elif name == "grapheme_break_stateful":
+            template = RUST_GRAPHEME if rust else C_GRAPHEME
         elif rust:
             first, second, result = RUST_RESULTS[name]
             template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
@@ -116,6 +140,16 @@ def tables(path, rust, name="get_property"):
                 destinations[token] = pc + disp
         if not (rust and name in CASE_OFFSETS):
             assert pc <= symbol["st_value"] + symbol["st_size"]
+        if name == "grapheme_break_stateful":
+            symbols = elf.get_section_by_name(".symtab")
+            helper, = [s for s in symbols.iter_symbols()
+                       if s["st_info"]["type"] == "STT_FUNC" and "grapheme_break_extended" in s.name]
+            assert helper["st_value"] == destinations["transition"]
+            if rust:
+                for stage in ("stage1", "stage2"):
+                    assert destinations[stage] == destinations["right_" + stage]
+            else:
+                assert destinations["callee"] == destinations["second_callee"]
         if not rust and name != "get_property":
             # The C wrapper passes EDI unchanged. Its PLT stub must bind
             # to the property function certified above under local binding.
