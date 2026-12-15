@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "reportSha256": {
+    "composition-tables": "c80779357f9e9b25389acbd2afc23781b0667f53be759a373fb9e5a80ec37fc4",
+    "rust-reencode-step": "95ac6299d3b56e86637e93ac5c69bd410b951749ee8c6f72007d5ab722f463d0",
+    "reencode-bounds": "ad953e82e49d3ec40cd713fd2a981645a05e02c9c23610e5788582490603afd5",
+    "marker-bytes": "f9325347b29966889f238ac110b17c1b228752151e10232ff54235f510749ce0"
+  },
+  "scalarEncoderPaths": 6,
+  "result": "Equal signed return, output bytes, terminator when written and remaining caller buffer for utf8proc_reencode in plain and CHARBOUND modes, across all option bits.",
+  "domain": "Pinned Linux AMD64 releases with local ELF binding, private stack and valid aligned nonwrapping in-place storage. For nonnegative n, 4*n+1 bytes fit a representable allocation. For negative length a writable terminator byte is needed if normalization returns zero. Inherits normalization's pinned instruction-summary assumptions."
+}
