@@ -5,5 +5,5 @@
   },
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
   "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
-  "scope": "Linux AMD64, all source sizes, destination capacities and unsigned variants. Exact return on each rejected call, including size_t addition wrap. Only private stack traffic on rejection. Successful calls reach header construction; payload effects excluded."
+  "scope": "Linux AMD64, all source sizes, destination capacities and unsigned variants. Exact return on each rejected call, including size_t addition wrap. Only private stack traffic on rejection. Success uses hand-audited instruction summaries: equal little-endian magic and size stores before copying source bytes to destination+8, and equal total returned. Assumes valid nonwrapping storage, standard memcpy on disjoint payload copy ranges, no interposition, and an unobservable zero-byte copy. Input may alias the frame header."
 }

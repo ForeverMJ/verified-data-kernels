@@ -52,7 +52,18 @@ def compare(original, candidate):
                         assert results[0] == results[1]
                         assert results[0] == n if ok else results[0] > size(-128).value
                         reads += 1
-    return dict(writeCases=writes, readCases=reads,
+    header_aliases = 0
+    for variant in range(16):
+        for offset in range(8):
+            for n in range(1, 9-offset):
+                header = struct.pack("<II", 0x184d2a50 + variant, n)
+                wanted = header + header[offset:offset+n]
+                for lib in libs:
+                    storage = ct.create_string_buffer(b"\xa5" * (9+n), 9+n)
+                    result = lib.ZSTD_writeSkippableFrame(storage, 8+n, ct.byref(storage, offset), n, variant)
+                    assert result == len(wanted) and storage.raw == wanted + b"\xa5"
+                header_aliases += 1
+    return dict(writeCases=writes, readCases=reads, headerAliasWrites=header_aliases,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 
