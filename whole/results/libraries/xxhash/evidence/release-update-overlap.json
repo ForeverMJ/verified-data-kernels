@@ -1,0 +1,20 @@
+{
+  "images": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "reportSha256": {
+    "buffer3": "7ea6ea03e8696ceffe08f2865251cabca885bf1a5b24f7eb9f91771470ad80a2",
+    "transition3": "e3326d660b3e545e975c2b189f6c308010b3ee8daf22d8dbc0aad8992d32b04a",
+    "direct-update3": "0ffa43e253aeaa6bd1704fc0b59ededb0357a15c4d26de3f51f40114834e5f79"
+  },
+  "obligations": [
+    "coincident input and key reads share a byte",
+    "state writes preserve the input",
+    "state writes preserve the key even for empty input",
+    "every copied byte comes from an in-range input address",
+    "buffer copy retains the value at an overlapping key byte",
+    "each copy preserves the shared key and input"
+  ],
+  "scope": "Shared external message and key; both are readable, stable during the call, and disjoint from the caller state and private stack. Byte-level specialization of the published update summaries. Their machine-code and libc assumptions apply."
+}
