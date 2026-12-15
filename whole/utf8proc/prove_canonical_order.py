@@ -2,9 +2,12 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 import z3 as z
+
+from prove_property import tables
 
 
 def verify(original, candidate):
@@ -13,6 +16,16 @@ def verify(original, candidate):
     if images != {"original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
                   "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"}:
         raise ValueError("canonical-order summaries require the audited ELF images")
+    data = tables(original, False, "decompose_custom")
+    if data != tables(candidate, True, "decompose_custom"):
+        raise ValueError("canonical-order lookup tables differ")
+    stage1 = struct.unpack("<4352H", data["stage1"])
+    stage2 = struct.unpack("<47360H", data["stage2"])
+    records = len(data["properties"]) // 24
+    if max(stage1) + 255 >= len(stage2) or max(stage2) >= records:
+        raise ValueError("reachable property lookup outside storage")
+    classes = {struct.unpack_from("<h", data["properties"], 24 * i + 2)[0]
+               for i in set(stage2)}
     p, n, index = z.Ints("pos length index")
     a = z.Array("buffer", z.IntSort(), z.BitVecSort(32))
     left, right = a[p], a[p+1]
@@ -64,6 +77,9 @@ def verify(original, candidate):
               z.Implies(index < p, inv(third,x)+inv(third,y) == inv(post_third,post_left)+inv(post_third,post_right)),
               z.Implies(index > p+1, inv(x,third)+inv(y,third) == inv(post_left,post_third)+inv(post_right,post_third)))))
     return dict(sha256=images, obligations=checks,
+                lookup=dict(codePoints=len(stage1)*256, propertyRecords=records,
+                            combiningClasses=sorted(classes),
+                            tableSha256={k: hashlib.sha256(v).hexdigest() for k, v in data.items()}),
                 scope="Hand-transcribed canonical-order loop after decomposition, for a shared valid "
                       "aligned nonwrapping buffer of Unicode-range words or negative markers and identical "
                       "combining-class tables. Both begin at zero, exit at pos >= length-1, and preserve "

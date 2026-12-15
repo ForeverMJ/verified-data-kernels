@@ -196,6 +196,16 @@ def tables(path, rust, name="get_property"):
                 pc = 0x1a80
                 template = """44 89 d8 45 0f b6 d3 41 89 cd c1 f8 08 48 98 0f b7 04 47
                     44 01 d0 48 98 41 0f b7 04 41 48 8d 04 40 4c 8d 14 c6 41 0f b7 02"""
+        elif name == "decompose_custom":
+            # Canonical-order loop preheader. Resolve its own three base
+            # registers, independently of the public property lookup.
+            if rust:
+                pc = 0x68d54
+                template = """48 8b 35 stage1 48 8d 05 panic_location 4c 8b 05 stage2
+                    48 8d 15 second_location 4c 8b 0d properties 41 ba 01 00 00 00 eb 14"""
+            else:
+                pc = 0x21e7
+                template = "48 8d 1d stage2 4c 8d 1d stage1 4c 8d 0d properties 49 83 ff 01 7f 65"
         elif name in CASE_OFFSETS:
             field = f"{CASE_OFFSETS[name]:02x}"
             if rust:
@@ -252,7 +262,7 @@ def tables(path, rust, name="get_property"):
             offsets = struct.unpack("<5i", read(base, 20))
             assert [base + x - symbol["st_value"] for x in offsets] == [
                 0x140, 0xfe, 0x10a, 0xfe, 0x10a]
-        if not rust and name not in ("get_property", "decompose_char"):
+        if not rust and name not in ("get_property", "decompose_char", "decompose_custom"):
             # The C wrapper passes EDI unchanged. Its PLT stub must bind
             # to the property function certified above under local binding.
             stub = destinations["callee"]
