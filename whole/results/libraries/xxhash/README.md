@@ -18,6 +18,8 @@ The [machine-code comparison](evidence/repaired-leaves.json) certifies 18 self-c
 
 The [XXH3 reset proof](evidence/repaired-reset3.json) also replays the complete return and state checks on the repaired binary, including the 192-byte seeded secret generator.
 
+The [ABI proof](evidence/repaired-abi-addresses.json) covers valid caller addresses for canonical conversions, disjoint state copies, classic resets and null-input updates. The [allocator proof](evidence/repaired-allocator.json) checks creation and deallocation for all three hash families, including allocation failure and null-handle release under its Linux allocator model.
+
 ## Earlier build
 
 The following reports apply to the earlier Cargo binary with SHA-256 `f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0`. Its [source and reproduction guide](https://github.com/ForeverMJ/verified-data-kernels/tree/6099c7c/whole/results/libraries/xxhash) are pinned separately. The repaired binary has a different hash.
