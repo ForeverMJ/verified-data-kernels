@@ -1,0 +1,15 @@
+{
+  "images": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "obligations": [
+    "NUL-mode overflow guards agree",
+    "bounded successful decode advances without signed overflow",
+    "same remaining word capacity",
+    "same output pointer whenever a word can be written",
+    "identical error, overflow and next output cursor",
+    "successful output advance preserves the loop bound"
+  ],
+  "scope": "Manual x86-64 cursor summaries assuming equal successful decode widths and equal decompose_char counts. Nonnegative capacities with storage for any positive capacity. No output-pointer equality is required at zero room. Callback effects, callee writes and canonical ordering are separate."
+}
