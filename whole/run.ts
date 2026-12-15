@@ -241,6 +241,12 @@ if(zstdGroup) profiles[campaignName!]={gate:"zstd/check_remaining.sh",test:"zstd
 const profile=profiles[campaignName ?? "families"]
 if(!profile)throw Error("unknown campaign "+campaignName)
 const checker=join(here,profile.gate)
+function checkerFailure(run: {error?: Error, signal: string | null, status: number | null}) {
+  if (run.error) return run.error.message
+  if (run.signal) return "terminated by "+run.signal
+  if (run.status===126 || run.status===127) return "checker command unavailable (exit "+run.status+")"
+  return ""
+}
 const hash=(value:string|Buffer)=>createHash("sha256").update(value).digest("hex")
 const record=(file:string,data:unknown)=>{fs.writeFileSync(file+".tmp",JSON.stringify(data,null,2)+"\n");fs.renameSync(file+".tmp",file)}
 const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{encoding:"utf8"}).trim()
@@ -276,6 +282,8 @@ async function migrate({task,workerId,branch}:any){
       const replay=spawnSync("bash",[checker,key,seed,join(base,"original.so"),...groupArgs],{encoding:"utf8",timeout:120000})
       const log=[replay.stdout,replay.stderr,replay.error||replay.signal].filter(Boolean).join("\n")
       fs.writeFileSync(join(dir,"seed-gate.log"),log)
+      const failure=checkerFailure(replay)
+      if(failure)throw Error("seed checker failed: "+failure+"; see "+join(dir,"seed-gate.log"))
       if(replay.status===0)throw Error("seed already passes current module gate")
       feedback=log.slice(-3500)
     }
@@ -316,6 +324,7 @@ async function migrate({task,workerId,branch}:any){
       providerUnavailable=Boolean(providerError && /server error|unavailable|rate limit|overloaded/i.test(providerError.data?.message??""))
       const launchFailed=events.length===0 && (info.exit===126 || info.exit===127)
       let gate=launchFailed?"worker-launch-failed":"no-candidate", counts={},sha=""
+      let checkerError=""
       let candidate=body
       if(repairDir && body){
         try {
@@ -337,14 +346,18 @@ async function migrate({task,workerId,branch}:any){
         git(repo,"switch","-qc",branch+"-"+n);fs.writeFileSync(join(repo,"lib.rs"),previous);git(repo,"add","lib.rs");git(repo,"commit","-qm","OpenCode generated API family")
         gate=mergeGate(repo,branch+"-"+n,()=>{
           const run=spawnSync("bash",[checker,key,join(repo,"lib.rs"),join(base,"original.so"),...groupArgs],{encoding:"utf8",timeout:120000})
-          fs.writeFileSync(join(attempt,"gate.log"),run.stdout+run.stderr)
+          checkerError=checkerFailure(run)
+          fs.writeFileSync(join(attempt,"gate.log"),[run.stdout,run.stderr,checkerError].filter(Boolean).join("\n"))
+          if(checkerError)return false
           if(run.status!==0){feedback=([run.stdout,run.stderr,run.error||run.signal].filter(Boolean).join("\n") || "gate exited "+run.status).slice(-3500);return false}
           counts=JSON.parse(run.stdout.trim())
           return profile.accept(counts,spec.api)
         })
+        if(checkerError)gate="checker-failed"
         accepted=gate==="merged"
       }else if(!repairDir || !feedback)feedback=stderr.slice(-500)||"Worker did not return a completed text response."
       record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,seedSha256:seedHash,responseFormat:repairDir?"edits":"source",gate,counts})
+      if(checkerError)throw Error("candidate checker failed: "+checkerError+"; see "+join(attempt,"gate.log"))
       if(launchFailed)throw Error("OpenCode launcher exited "+info.exit+" before emitting any events; verify OPENCODE_BIN runs with an isolated HOME. See "+join(attempt,"empty/stderr.log"))
       console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
       return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
