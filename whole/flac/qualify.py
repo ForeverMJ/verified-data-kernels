@@ -37,7 +37,12 @@ with tempfile.TemporaryDirectory() as tmp:
     candidate = root / "standalone.so"
     subprocess.run([sys.executable, here / "build.py", args.rustc, candidate], check=True)
     assert digest(candidate) == digest(lib)
-    reports = {}
+    data_report = root / "data-exports.json"
+    subprocess.run([sys.executable, here.parent / "compare_data_exports.py",
+                    here.parent / "inventory/flac.json", ref, lib, data_report], check=True)
+    data = json.loads(data_report.read_text())
+    assert data["sha256"] == {"original": digest(ref), "candidate": digest(lib)}
+    reports = {"dataExports": data}
     for name, checker, extra in (("streams", here/"streams.py", [args.flac_cli]),
                                  ("scalar", here.parent/"prove_scalars.py", []),
                                  ("residual", here/"prove_residual.py", [])):

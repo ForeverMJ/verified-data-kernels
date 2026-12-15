@@ -8,5 +8,10 @@
     "deflate_copyright": "206465666c61746520312e342e302e3120436f7079726967687420313939352d32303236204a65616e2d6c6f7570204761696c6c7920616e64204d61726b2041646c65722000",
     "inflate_copyright": "20696e666c61746520312e342e302e3120436f7079726967687420313939352d32303236204d61726b2041646c65722000"
   },
-  "scope": "Loaded initial data, public symbol sizes and nm storage classes on Linux AMD64. Pointer-valued FLAC exports are compared by the strings they reference."
+  "referencePermissions": {
+    "deflate_copyright": "r--",
+    "inflate_copyright": "r--"
+  },
+  "permissionDifferences": {},
+  "scope": "Loaded initial data, public symbol sizes, loaded mapping permissions and nm storage classes on Linux AMD64. Pointer-valued FLAC exports are compared by the strings they reference."
 }
