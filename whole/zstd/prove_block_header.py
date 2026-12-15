@@ -63,12 +63,57 @@ def check_consumer(path, rust, parser_entry):
         assert f.read(len(counter)) == counter
         check_skip_dispatch(elf, f, rust)
         check_payload_calls(elf, f, rust)
+        check_trace_target(elf, f, rust)
         update, = elf.get_section_by_name(".symtab").get_symbol_by_name("ZSTD_XXH64_update")
         update_pc = 0xbfc3c if rust else 0xa33f3
         offset, = elf.address_offsets(update_pc, 6)
         f.seek(offset)
         assert call_target(elf, f, update_pc, rust) == update["st_value"]
     return hex(pc), hex(history_pc)
+
+
+def check_trace_target(elf, f, rust):
+    pc = 0xbf9cd if rust else 0xa2fe0
+    offset, = elf.address_offsets(pc, 6)
+    f.seek(offset)
+    target = call_target(elf, f, pc, rust)
+    offset, = elf.address_offsets(target, 10)
+    f.seek(offset)
+    if rust:
+        # Local assembly accessor loads the weak end hook into RAX.
+        assert f.read(3) == bytes.fromhex("488b05")
+        slot = target + 7 + struct.unpack("<i", f.read(4))[0]
+        assert f.read(1) == bytes.fromhex("c3")
+    else:
+        assert f.read(6) == bytes.fromhex("f30f1efa ff25")
+        slot = target + 10 + struct.unpack("<i", f.read(4))[0]
+        assert slot == 0xd3f98  # Also tested at a2f70.
+    relocs = elf.get_section_by_name(".rela.dyn")
+    reloc, = (r for r in relocs.iter_relocations() if r["r_offset"] == slot)
+    symbol = elf.get_section(relocs["sh_link"]).get_symbol(reloc["r_info_sym"])
+    assert reloc["r_info_type"] == 6 and symbol["st_info"]["bind"] == "STB_WEAK"
+    assert symbol.name == "ZSTD_trace_decompress_end"
+
+
+def check_checksum_trace():
+    # Summaries of C a2f40..a2fe0 and Rust bf987..bfa27. Model each
+    # 8-byte record slot in increasing address order (little endian).
+    token, hook, dsize, attrs, decoded, consumed, ctx = z.BitVecs(
+        "trace_token trace_hook dict_size dict_attrs trace_decoded trace_consumed trace_ctx", 64)
+    validate, word = z.BitVecs("trace_validate trace_word", 32)
+    digest = z.BitVec("trace_digest", 64)
+    good = word == z.Extract(31, 0, digest)
+    c_calls = z.And(z.Or(validate == 0, good), hook != 0, token != 0)
+    rust_skips = z.Or(z.And(validate != 0, z.Not(good)), token == 0, hook == 0)
+    impossible(c_calls == rust_skips)
+    zero = z.BitVecVal(0, 64)
+    # C zeroes two consecutive slots and conditionally overwrites both.
+    # Rust always stores dictionary size and conditionally loads attributes.
+    c = [z.BitVecVal(0x100002968,64), z.If(dsize != 0, attrs, zero),
+         z.If(dsize != 0, dsize, zero), decoded, consumed, zero, zero, ctx]
+    rust = [z.Concat(z.BitVecVal(1,32), z.BitVecVal(10600,32)),
+            z.If(dsize == 0, zero, attrs), dsize, decoded, consumed, zero, zero, ctx]
+    impossible(z.Or(*(a != b for a,b in zip(c,rust))))
 
 
 def check_skip_dispatch(elf, f, rust):
@@ -298,6 +343,7 @@ def verify(original, candidate):
     check_raw_copy_guards()
     check_rle_guards()
     check_raw_finish()
+    check_checksum_trace()
     check_continuity()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
     # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
@@ -333,6 +379,11 @@ def verify(original, candidate):
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
                 continuityCallSites=[pair[1] for pair in sites],
+                checksumTrace="At checksum stage with corresponding decoder contexts, ordinary stable source "
+                "and matching low 32 digest bits when validation is active, both call the resolved weak end hook "
+                "exactly when the trailer passes or validation is off, the hook exists, and token is nonzero. "
+                "Equal token and corresponding 64-byte trace records for arbitrary sizes and dictionary fields. "
+                "Compares arguments at the call boundary; digest computation and callback effects excluded.",
                 rlePayload="On stages 3/4 with an accepted readable RLE payload byte, for all 21-bit sizes, "
                 "both clear expected, reject insufficient capacity (-70) or a null destination for nonzero output "
                 "(-74), otherwise fill the same range with the original source byte before checking the block "
