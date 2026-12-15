@@ -67,6 +67,42 @@ def trace(lib, ctx, frame, data):
     return steps
 
 
+def check_raw_splits(libs, contexts):
+    # This pin accepts partial raw block input in both regular and last-block
+    # stages. Exercise every composition of each six-byte block's length.
+    payload = b"abcdefghijkl"
+    frame = bytes.fromhex("28b52ffd 20 0c 300000") + payload[:6] + bytes.fromhex("310000") + payload[6:]
+    src = ct.create_string_buffer(frame)
+    partitions = []
+    for mask in range(32):
+        cuts = [0] + [i for i in range(1, 6) if mask & (1 << (i-1))] + [6]
+        partitions.append([end - start for start, end in zip(cuts, cuts[1:])])
+    calls = 0
+    for first in partitions:
+        for last in partitions:
+            for lib, ctx in zip(libs, contexts):
+                assert lib.ZSTD_decompressBegin(ctx) == 0
+                out = ct.create_string_buffer(14)
+                consumed = produced = 0
+                for stage, chunks in ((0, [5]), (0, [1]), (1, [3]), (2, first),
+                                      (1, [3]), (3, last)):
+                    remaining = sum(chunks)
+                    for chunk in chunks:
+                        assert lib.ZSTD_nextInputType(ctx) == stage
+                        assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == remaining
+                        n = lib.ZSTD_decompressContinue(ctx, ct.byref(out, 1+produced), 12-produced,
+                                                        ct.byref(src, consumed), chunk)
+                        assert n == (chunk if stage in (2, 3) else 0)
+                        remaining -= chunk
+                        consumed += chunk
+                        produced += n
+                        calls += 1
+                assert consumed == len(frame) and produced == len(payload)
+                assert out.raw == b"\0" + payload + b"\0"
+                assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 0
+    return dict(partitionPairs=len(partitions)**2, callsPerProvider=calls//len(libs))
+
+
 def compare(original, candidate):
     libs = [provider(p) for p in (original, candidate)]
     for lib in libs:
@@ -84,10 +120,11 @@ def compare(original, candidate):
                 calls += len(left)-1
                 cases += 1
         assert stages == set(range(6))
+        raw_splits = check_raw_splits(libs, contexts)
     finally:
         for lib, ctx in zip(libs, contexts):
             assert lib.ZSTD_freeDCtx(ctx) == 0
-    return dict(frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages),
+    return dict(frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 
