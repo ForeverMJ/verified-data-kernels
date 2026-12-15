@@ -41,7 +41,12 @@ class DirectInput:
             else:
                 conditions.extend([r.rbx==self.state_address,r.r8==self.state_address+256,r.r11==self.source,r.r15==self.end,
                                    r.rbp==key,word(STATE+536)==self.block,word(STATE+544)==self.size-64])
-            assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
+            # Each conjunct is independently required. Splitting avoids asking
+            # Z3 to solve a disjunction across unrelated symbolic address terms.
+            for index, condition in enumerate(conditions):
+                assert not s.solver.satisfiable(extra_constraints=[claripy.Not(condition)]), (
+                    "direct batch precondition", "rust" if rust else "c", index)
+
             self.incoming.append(s.memory.load(acc,64))
             s.memory.store(acc,self.result,size=64)
             s.memory.store(slot,self.result_pos,size=8,endness="Iend_LE")
