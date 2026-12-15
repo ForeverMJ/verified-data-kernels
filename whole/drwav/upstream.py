@@ -1,5 +1,6 @@
 """Run pinned dr_libs WAV decoding and seeking tests against an external provider."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -28,6 +29,11 @@ def qualify(source, provider, sample, includes):
         imports = subprocess.check_output(["nm", "-u", binary], text=True).split()
         if "drwav_read_pcm_frames_s16" not in imports:
             raise ValueError("test program must use the external WAV decoder")
+        loaded = subprocess.check_output(["ldd", binary], text=True)
+        resolved = [Path(word).resolve() for line in loaded.splitlines()
+                    for word in line.split() if word.startswith("/")]
+        if provider.resolve() not in resolved:
+            raise ValueError("upstream executable did not load the tested WAV provider")
         corpus = work / "wav"
         corpus.mkdir()
         shutil.copyfile(sample, corpus / "speech.wav")
@@ -51,7 +57,8 @@ def qualify(source, provider, sample, includes):
                 raise ValueError(f"missing decoding or seeking pass for {path.name}")
         if "Decoding: 0 failed" not in output or "Seeking:  0 failed" not in output:
             raise ValueError(output)
-        return {"upstream": "dr_libs_test", "wavFiles": len(list(corpus.iterdir())), "decodingFailures": 0, "seekingFailures": 0}
+        return {"upstream": "dr_libs_test", "providerSha256": hashlib.sha256(provider.read_bytes()).hexdigest(),
+                "wavFiles": len(list(corpus.iterdir())), "decodingFailures": 0, "seekingFailures": 0}
 
 
 if __name__ == "__main__":
