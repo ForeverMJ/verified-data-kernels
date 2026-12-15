@@ -300,7 +300,8 @@ async function migrate({task,workerId,branch}:any){
       const body=events.filter(e=>e.type==="text").map(e=>e.part.text).join("\n").trim()
       const providerError=events.find(e=>e.type==="error")?.error
       providerUnavailable=Boolean(providerError && /server error|unavailable|rate limit|overloaded/i.test(providerError.data?.message??""))
-      let gate="no-candidate", counts={},sha=""
+      const launchFailed=events.length===0 && (info.exit===126 || info.exit===127)
+      let gate=launchFailed?"worker-launch-failed":"no-candidate", counts={},sha=""
       let candidate=body
       if(repairDir && body){
         try {
@@ -330,6 +331,7 @@ async function migrate({task,workerId,branch}:any){
         accepted=gate==="merged"
       }else if(!repairDir || !feedback)feedback=stderr.slice(-500)||"Worker did not return a completed text response."
       record(join(attempt,"receipt.json"),{workerId,engine:git(engine,"rev-parse","HEAD"),round:n,info,providerUnavailable,promptSha256:hash(prompt),responseSha256:hash(body),sourceSha256:sha,seedSha256:seedHash,responseFormat:repairDir?"edits":"source",gate,counts})
+      if(launchFailed)throw Error("OpenCode launcher exited "+info.exit+" before emitting any events; verify OPENCODE_BIN runs with an isolated HOME. See "+join(attempt,"empty/stderr.log"))
       console.log(key,n,gate,Math.round((info.durationMs||0)/1000)+"s",feedback.slice(-180))
       return [{taskId:key,passed:Number(accepted),total:1,passRate:Number(accepted),produced:accepted?["lib.rs"]:[],continuationAllowed:!accepted}]
     }

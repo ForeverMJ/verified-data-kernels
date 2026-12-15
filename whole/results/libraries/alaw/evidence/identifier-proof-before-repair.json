@@ -1,0 +1,32 @@
+{
+  "sha256": {
+    "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "candidate": "ea12c1a860fb73bda908de793d80e2d46abc6e3aa5ccc3f7b60469e58083ed3f"
+  },
+  "functions": {
+    "drwav_guid_equal": {
+      "original": {
+        "result": "equal",
+        "paths": 17
+      },
+      "candidate": {
+        "result": "equal",
+        "paths": 1
+      }
+    },
+    "drwav_fourcc_equal": {
+      "original": {
+        "result": "equal",
+        "paths": 4
+      },
+      "candidate": {
+        "result": "different",
+        "leftHex": "80808080",
+        "rightHex": "80808080",
+        "expected": 0,
+        "actual": 1
+      }
+    }
+  },
+  "domain": "Two valid readable objects of the required size at arbitrary nonwrapping addresses disjoint from the private stack; all byte values. System V AMD64 with signed plain char. Complete 32-bit return and no caller writes."
+}
