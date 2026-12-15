@@ -1,0 +1,8 @@
+{
+  "candidateSha256": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f",
+  "paths": {
+    "plain": 10,
+    "marker": 12
+  },
+  "scope": "One iteration from each Rust loop head, with arbitrary signed 32-bit word, cursor offsets and base. Compares every output address and byte, cursor increments and exit decision with UTF-8 including the optional -1 marker. The checked entry initializes the counters after normalization and the exit appends the terminator or propagates a negative normalization return."
+}
