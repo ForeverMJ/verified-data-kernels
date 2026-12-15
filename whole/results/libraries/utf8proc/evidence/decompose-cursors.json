@@ -14,7 +14,9 @@
     "recursive child index and countdown stay paired",
     "child calls preserve capacity and positive-room address relation",
     "zero room stays zero throughout recursive descent",
-    "both recursive loops decode the same child scalar"
+    "both recursive loops decode the same child scalar",
+    "successive truncated child prefixes have the concatenated length",
+    "child writes exactly the new prefix suffix without touching earlier words"
   ],
   "scope": "Manual x86-64 cursor summaries assuming equal successful decode widths and equal decompose_char counts. Nonnegative capacities with storage for any positive capacity. No output-pointer equality is required at zero room. The sequence-loop summaries compare child iteration, scalar decoding and output arguments. Callback effects, callee writes and canonical ordering are separate."
 }

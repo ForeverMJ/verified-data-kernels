@@ -98,6 +98,19 @@ def verify(original, candidate):
     rust_scalar = z.If((z.ZeroExt(16,first) & 0xf800) == 0xd800,
                        high + low + 65536, z.ZeroExt(16, first))
     prove("both recursive loops decode the same child scalar", [], c_scalar == rust_scalar)
+    # Concatenating the next successful child's output is an append to
+    # the logical stream, even when its physical destination is full.
+    emitted, child, room, pos = z.Ints("emitted child_words capacity_words position")
+    nonnegative = [emitted >= 0, child >= 0, room >= 0]
+    available = z.If(room > emitted, room-emitted, 0)
+    prior_end = z.If(emitted < room, emitted, room)
+    stored_words = z.If(child < available, child, available)
+    new_end = z.If(emitted+child < room, emitted+child, room)
+    prove("successive truncated child prefixes have the concatenated length", nonnegative,
+          prior_end + stored_words == new_end)
+    actual_child = z.And(pos >= emitted, pos < emitted+stored_words)
+    prove("child writes exactly the new prefix suffix without touching earlier words", nonnegative,
+          actual_child == z.And(pos >= prior_end, pos < new_end))
     return dict(images=images, obligations=claims,
                 scope="Manual x86-64 cursor summaries assuming equal successful decode widths and "
                       "equal decompose_char counts. Nonnegative capacities with storage for any "

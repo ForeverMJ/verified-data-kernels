@@ -142,6 +142,27 @@ def tables(path, rust, name="get_property"):
             helper_name = "decompose_sequence" if rust else "seqindex_write_char_decomposed"
             helper, = [s for s in elf.get_section_by_name(".symtab").iter_symbols()
                        if s["st_info"]["type"] == "STT_FUNC" and helper_name in s.name]
+            def relative_target(addr, opcode):
+                assert read(addr, len(opcode), True) == opcode
+                end = addr + len(opcode) + 4
+                return end + struct.unpack("<i", read(end-4, 4, True))[0]
+
+            # The public entry selects the helper; the helper calls back
+            # into the public entry. Check both Rust destination branches.
+            edge = 0x6883a if rust else 0x1cfa
+            assert relative_target(edge, bytes.fromhex("e8" if rust else "e9")) == helper["st_value"]
+            if rust:
+                slot = relative_target(0x68465, bytes.fromhex("ff15"))
+                assert relative_target(0x68510, bytes.fromhex("ff15")) == slot
+                relocations = elf.get_section_by_name(".rela.dyn")
+            else:
+                stub = relative_target(0x1fce, bytes.fromhex("e8"))
+                slot = relative_target(stub, bytes.fromhex("f30f1efaff25"))
+                relocations = elf.get_section_by_name(".rela.plt")
+            reloc, = [r for r in relocations.iter_relocations() if r["r_offset"] == slot]
+            target = elf.get_section(relocations["sh_link"]).get_symbol(reloc["r_info_sym"])
+            assert reloc["r_info_type"] == (6 if rust else 7) and reloc["r_addend"] == 0
+            assert target.name == symbol.name and target["st_value"] == symbol["st_value"]
             for key, loads in sites.items():
                 owner = helper if key == "sequences" else symbol
                 for addr, opcode in loads:
@@ -306,7 +327,7 @@ if __name__ == "__main__":
                              "plus three times the same category. All 30 terminated names match.",
         decompositionLookup="Both compiled property lookups use the verified two-stage tables. "
                             "ASCII substitutions address the same records directly in Rust. "
-                            "Both recursive helpers read the verified sequence words.",
+                            "Both recursive helpers read the verified sequence words and call the public decompose_char under local binding.",
         decompositionGraph=graph_bounds(first, second, original["properties"], words),
         caseMapping=case_mapping,
         caseResult="Both return the input for the sentinel, the first word for a single-word "
