@@ -30,6 +30,8 @@ SIZES = {"stage1": 0x1100 * 2, "stage2": 0xb900 * 2, "properties": 0x216b * 24}
 # Bounds checks are unreachable by the two table maxima. Their branch
 # displacements still identify the exact pinned code shape.
 RUST_RESULTS = {
+    "category_string": ("60", "4a", "48 8b 0d properties 48 0f bf 04 c1 89 c7 "
+                        "48 83 f8 1d 77 10 48 8d 0c 7f 48 8d 05 names 48 01 c8 59 c3"),
     "get_property": ("34", "1e", "c1 e0 03 48 03 05 properties 59 c3"),
     "category": ("35", "1f", "48 8b 0d properties 0f bf 04 c1 59 c3"),
     "charwidth": ("3b", "25", "48 8b 0d properties 8b 44 c1 14 c1 e8 04 83 e0 03 59 c3"),
@@ -65,6 +67,9 @@ def tables(path, rust, name="get_property"):
             template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
         elif name == "get_property":
             template = C_LOOKUP
+        elif name == "category_string":
+            template = ("f3 0f 1e fa 48 83 ec 08 e8 callee 48 8d 15 names "
+                        "48 83 c4 08 89 c0 48 8d 04 40 48 01 d0 c3")
         else:
             template = "f3 0f 1e fa 48 83 ec 08 e8 callee " + C_FIELDS[name]
         for token in template.split():
@@ -86,6 +91,9 @@ def tables(path, rust, name="get_property"):
             reloc, = [r for r in plt.iter_relocations() if r["r_offset"] == slot]
             target = elf.get_section(plt["sh_link"]).get_symbol(reloc["r_info_sym"])
             assert reloc["r_info_type"] == 7 and reloc["r_addend"] == 0
+            if name == "category_string":
+                assert target.name == "utf8proc_category"
+                return {"names": read(destinations["names"], 30 * 3)}
             assert target.name == "utf8proc_get_property"
             return None
         if rust:
@@ -98,7 +106,10 @@ def tables(path, rust, name="get_property"):
                 assert r["r_info_type"] == 8 and r["r_info_sym"] == 0
                 destinations[name] = r["r_addend"]
         assert destinations["properties"] % 4 == 0
-        return {k: read(destinations[k], n) for k,n in SIZES.items()}
+        result = {k: read(destinations[k], n) for k,n in SIZES.items()}
+        if "names" in destinations:
+            result["names"] = read(destinations["names"], 30 * 3)
+        return result
 
 
 if __name__ == "__main__":
@@ -117,12 +128,21 @@ if __name__ == "__main__":
     for field in C_FIELDS:
         tables(args.original, False, field)
         assert tables(args.candidate, True, field) == original
+    names = tables(args.original, False, "category_string")["names"]
+    candidate_strings = tables(args.candidate, True, "category_string")
+    assert candidate_strings.pop("names") == names and candidate_strings == original
+    categories = [record[0] for record in struct.iter_unpack("<h22x", original["properties"])]
+    assert min(categories) >= 0 and max(categories) < 30
+    assert names[2::3] == bytes(30) and 0 not in names[0::3] + names[1::3]
     args.report.write_text(json.dumps(dict(
         sha256={k:hashlib.sha256(getattr(args,k).read_bytes()).hexdigest() for k in ("original","candidate")},
         tables={k:dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k,v in original.items()},
         fieldResults={"utf8proc_category":"sign-extended little-endian int16 at offset 0",
                       "utf8proc_charwidth":"bits 4 and 5 of byte 20",
                       "utf8proc_charwidth_ambiguous":"bit 6 of byte 20"},
+        categoryStrings=[names[i:i+2].decode("ascii") for i in range(0,len(names),3)],
+        categoryStringResult="For every code point both return their immutable name table base "
+                             "plus three times the same category. All 30 terminated names match.",
         maxStage1=max(first), maxStage2=max(second), recordBytes=24, propertyRecords=8555,
         domain="All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and "
                "normal dynamic relocations and locally bound library calls. In-range code points select the same table index. "
