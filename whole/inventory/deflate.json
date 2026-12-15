@@ -3,6 +3,16 @@
   "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
   "profile": "Linux x86-64 host shared library",
   "sha256": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+  "data_object_layout": {
+    "deflate_copyright": {
+      "nmType": "R",
+      "bytes": 70
+    },
+    "inflate_copyright": {
+      "nmType": "R",
+      "bytes": 49
+    }
+  },
   "headers": [
     "zlib.h"
   ],

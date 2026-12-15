@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "pin": "3a4e51569cbdf19726935cd308e69d395d051935",
+  "initialValues": {
+    "deflate_copyright": "206465666c61746520312e342e302e3120436f7079726967687420313939352d32303236204a65616e2d6c6f7570204761696c6c7920616e64204d61726b2041646c65722000",
+    "inflate_copyright": "20696e666c61746520312e342e302e3120436f7079726967687420313939352d32303236204d61726b2041646c65722000"
+  },
+  "scope": "Loaded initial data, public symbol sizes and nm storage classes on Linux AMD64. Pointer-valued FLAC exports are compared by the strings they reference."
+}

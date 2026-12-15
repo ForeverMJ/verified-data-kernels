@@ -3,6 +3,12 @@
   "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
   "profile": "Linux x86-64 host shared library",
   "sha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "data_object_layout": {
+    "utf8proc_utf8class": {
+      "nmType": "R",
+      "bytes": 256
+    }
+  },
   "headers": [
     "utf8proc.h"
   ],

@@ -45,7 +45,14 @@ def inventory(key,work):
     # Keep unmatched symbols visible for later extended/experimental API review.
     # Also retain data export names; ABI users can reference those without calling functions.
     nm=subprocess.check_output(["nm","-D","--defined-only","--format=posix",work/"original.so"],text=True)
-    data=sorted({l.split()[0].split("@")[0] for l in nm.splitlines() if l.split()[1] in ("D","B","R","V")})
+    objects = {}
+    for line in nm.splitlines():
+        fields = line.split()
+        if fields[1] in ("D", "B", "R", "V"):
+            objects[fields[0].split("@")[0]] = {"nmType": fields[1], "bytes": int(fields[3], 16)}
+    data = sorted(objects)
+    if objects:
+        report["data_object_layout"] = {name: objects[name] for name in data}
     extended_flags = {
         "xxhash": ["-DXXH_STATIC_LINKING_ONLY"],
         "zstd": ["-DZSTD_STATIC_LINKING_ONLY", "-DZDICT_STATIC_LINKING_ONLY"],
