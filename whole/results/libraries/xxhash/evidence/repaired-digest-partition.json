@@ -1,0 +1,31 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "priorSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "repairedSha256": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9",
+  "priorPartition": "release-digest-partition.json",
+  "partitionSha256": "e5276ed51d1ffd938f71c715dd97500a72d856178bf7f7114d267bddd7a40f68",
+  "repairedDispatch": {
+    "XXH3_64bits_digest": {
+      "shortEntry": "0x1837e",
+      "longEntry": "0x1835c"
+    },
+    "XXH3_128bits_digest": {
+      "shortEntry": "0x1849e",
+      "longEntry": "0x1847c"
+    }
+  },
+  "functions": {
+    "XXH3_64bits_digest": 71,
+    "XXH3_128bits_digest": 60,
+    "_ZN6xxhash7consume17h09346529d7c07819E": 168,
+    "_ZN6xxhash10digest_acc17hcd7464194118058cE": 223,
+    "_ZN6xxhash6merge317hfc01b1c004d33625E": 104,
+    "_ZN6xxhash7long12817hb864f0fd0896d54eE": 79,
+    "_ZN6xxhash7short6417h0ad25d1499720375E": 443,
+    "_ZN6xxhash8short12817h48570200430a48bbE": 469,
+    "_ZN6xxhash5mix1617h448a06b66f6793b3E": 59,
+    "_ZN6xxhash5mix3217hff72bd2a7e5d2257E": 84
+  },
+  "scope": "Coverage of recorded case partitions. Unsigned total length selects the path, including after modular wrap. Each constituent proof retains its address, memory, key-lifetime and machine-code assumptions.",
+  "result": "Both public digest returns retain the six prior proofs on their returning input domains, including the short path after counter wrap. Assumes provider-local bindings, ordinary stable caller memory separate from private frames and standard memcpy."
+}

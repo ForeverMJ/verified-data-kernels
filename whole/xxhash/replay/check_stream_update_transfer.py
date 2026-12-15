@@ -16,14 +16,14 @@ U64 = "XXH3_64bits_update"
 U128 = "XXH3_128bits_update"
 CONSUME = "_ZN6xxhash7consume17h09346529d7c07819E"
 KEY = "_ZN6xxhash14DEFAULT_SECRET17h00529bd110f660cbE"
-EXTRA = set("cmovae cmove movaps movdqa movdqu paddq pmuludq pshufd psllq psrlq xor".split()) | {"pxor", "ret"}
+EXTRA = set("cmovae cmove movaps movdqa movdqu paddq pmuludq pshufd psllq psrlq xor".split()) | {"pxor", "ret", "mul"}
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def signature(path):
+def signature(path, functions=(U64, U128, CONSUME)):
     decoder = Cs(CS_ARCH_X86, CS_MODE_64)
     decoder.detail = True
     relocations = {}
@@ -43,7 +43,8 @@ def signature(path):
         key = symbols[KEY]
         assert key["st_size"] == 192
         result = {"defaultKey": (key["st_value"], sha(read(key["st_value"], 192, 4)))}
-        for name in (U64, U128, CONSUME):
+        entries = {symbols[name]["st_value"]: name for name in functions}
+        for name in functions:
             sym = symbols[name]
             start = sym["st_value"]
             body = read(start, sym["st_size"], 5)
@@ -54,11 +55,14 @@ def signature(path):
             for i in code:
                 pc = i.address
                 if i.mnemonic in BRANCHES:
-                    assert i.operands[0].type == X86_OP_IMM and i.operands[0].imm in offsets
+                    assert i.operands[0].type == X86_OP_IMM
+                    if i.operands[0].imm not in offsets:
+                        assert i.mnemonic == "jmp"
+                        normalized.append((pc, i.size, "jump " + entries[start + i.operands[0].imm]))
+                        continue
                 if i.mnemonic == "call":
                     if i.bytes[0] == 0xe8:
-                        assert name == U64 and start + i.operands[0].imm == symbols[CONSUME]["st_value"]
-                        op = "call consume"
+                        op = "call " + entries[start + i.operands[0].imm]
                     else:
                         assert i.size == 6 and i.bytes[:2] == b"\xff\x15"
                         slot = start + pc + i.size + i.disp
@@ -76,6 +80,9 @@ def signature(path):
                         addr = start + pc + i.size + i.disp
                         assert addr % 16 == 0
                         op = "load xmm4 " + read(addr, 16, 4).hex()
+                    elif i.mnemonic == "lea" and start + pc + i.size + i.disp == key["st_value"]:
+                        assert i.size == 7 and i.bytes[:3] == bytes.fromhex("488d15")
+                        op = "default key into rdx"
                     else:
                         # The address is passed exclusively to an unmodeled panic call.
                         # From here to that call there is no branch, exit or allowed call.
