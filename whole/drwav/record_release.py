@@ -1,10 +1,23 @@
 """Bind the replayed dr_wav checks to the merged source and both ELF images."""
 import hashlib
 from pathlib import Path
+import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ledger import HERE, check_generation, load, write
+
+
+def check_exports(image, inventory):
+    expected = {name: "T" for name in (*inventory["declared_host_functions"], *inventory["extra_exported_functions"])}
+    assert not inventory["data_exports"]
+    listing = subprocess.check_output(["nm", "-D", "--defined-only", "--format=posix", image], text=True)
+    observed = dict(line.split()[:2] for line in listing.splitlines())
+    if observed != expected:
+        missing = sorted(expected.items() - observed.items())
+        unexpected = sorted(observed.items() - expected.items())
+        raise ValueError(f"{image}: missing exports {missing}, unexpected exports {unexpected}")
+    return len(observed)
 
 
 def check_write_environment(path):
@@ -43,6 +56,7 @@ def record(job, original, out):
     inventory = load(HERE / "inventory/alaw.json")
     images = dict(original=digest(original), candidate=digest(out / "libdrwav.so"))
     assert images["original"] == inventory["sha256"]
+    export_count = check_exports(out / "libdrwav.so", inventory)
     source = digest(out / "candidate.rs")
     receipt, = [p for p in job.glob("round-*/receipt.json")
                 if load(p)["gate"] == "merged" and load(p)["sourceSha256"] == source]
@@ -69,7 +83,7 @@ def record(job, original, out):
             assert all(report[side + "Sha256"] == value for side, value in images.items())
     write(out / "qualification.json", dict(
         pin=inventory["pin"], generatedSourceSha256=source, originalSha256=images["original"],
-        binarySha256=images["candidate"], initialGate=load(receipt)["counts"],
+        binarySha256=images["candidate"], exportedFunctions=export_count, initialGate=load(receipt)["counts"],
         nativeReplacementAccepted=True, wholeLibraryAccepted=False, reportSha256=records,
         upstream=load(out / "upstream.json"), downstream=load(out / "downstream.json"),
         scope="Pinned Linux x86-64 external ABI. Native workloads cover selected I/O paths. "
