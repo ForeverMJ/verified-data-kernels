@@ -1,0 +1,79 @@
+{
+  "sha256": {
+    "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "candidate": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22"
+  },
+  "functions": {
+    "drwav_u8_to_s16": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 2,
+      "outputSha256": "2b56f7438c530b350c0cb32506e4157ffae30c985371168a9a2482bc8de7d145"
+    },
+    "drwav_u8_to_s32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "b0996426da2fab43419ad884b52bf9ccc88d74b6ce1de26406556d7c6a8da58a"
+    },
+    "drwav_u8_to_f32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "9568f931ee9064e415b8831a14e7f6128c399b028e7648c557082456f24eb5fc"
+    },
+    "drwav_alaw_to_s16": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 2,
+      "outputSha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174"
+    },
+    "drwav_alaw_to_s32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "0731d3a6ff4a753fd98ff1785f746b52670d725947cf2da10947362bd5f1c769"
+    },
+    "drwav_alaw_to_f32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "d4f2bd1be9bad67461eab90762a5ddd77cb74e988c585d4a3a51a7204bdd09ec"
+    },
+    "drwav_mulaw_to_s16": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 2,
+      "outputSha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827"
+    },
+    "drwav_mulaw_to_s32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "2b4ac8dd6b092006561c881af010b81ddefa1d0467a3e1b0ebf6b5f641a3404e"
+    },
+    "drwav_mulaw_to_f32": {
+      "inputCodes": 256,
+      "outputBytesPerSample": 4,
+      "outputSha256": "34371823a5daca165d7cae3c7afa7ea7683ab9176cc8423deaa23c97199adc7f"
+    },
+    "drwav_s16_to_s32": {
+      "inputCodes": 65536,
+      "outputBytesPerSample": 4,
+      "outputSha256": "9207d7eb28680a098c73dbe536d1ff7b94311dc417b9a385e0af6660683e93ca"
+    },
+    "drwav_s16_to_f32": {
+      "inputCodes": 65536,
+      "outputBytesPerSample": 4,
+      "outputSha256": "b2622520278f822e2b1478ce623f0af019e5e6fec44cc302eafe92b2a58815c6"
+    },
+    "drwav_s24_to_s16": {
+      "inputCodes": 16777216,
+      "outputBytesPerSample": 2,
+      "outputSha256": "14e15dc8bc4615a6e9bd09192b39b33a63db3ae81d0e311153d45bf414aac598"
+    },
+    "drwav_s24_to_s32": {
+      "inputCodes": 16777216,
+      "outputBytesPerSample": 4,
+      "outputSha256": "067c4e4d09cfba267d3fcb305b54cdeb4c393658e683d266db893f4b292756ce"
+    },
+    "drwav_s24_to_f32": {
+      "inputCodes": 16777216,
+      "outputBytesPerSample": 4,
+      "outputSha256": "1f010873bcb0c9d5f481d4ca86af95e3cf15a211908d71c15e894e91bd609d24"
+    }
+  },
+  "scope": "All source sample bit patterns in ascending code order in disjoint buffers, 256 or 65536 samples per call, default host floating-point environment. Output bytes, input preservation and 32-byte output guards compared."
+}
