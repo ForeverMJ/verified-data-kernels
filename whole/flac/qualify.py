@@ -39,7 +39,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert digest(candidate) == digest(lib)
     data_report = root / "data-exports.json"
     subprocess.run([sys.executable, here.parent / "compare_data_exports.py",
-                    here.parent / "inventory/flac.json", ref, lib, data_report], check=True)
+                    here.parent / "inventory/flac.json", ref, lib, data_report,
+                    "--require-matching-permissions"], check=True)
     data = json.loads(data_report.read_text())
     assert data["sha256"] == {"original": digest(ref), "candidate": digest(lib)}
     reports = {"dataExports": data}

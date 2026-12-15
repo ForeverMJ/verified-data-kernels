@@ -2,7 +2,7 @@
 
 Safe Rust primitives for image, speech, text, compressed-data and tensor pipelines. The crate has zero external runtime dependencies. It ships ten operations from ten pinned C upstreams. A separate verifier compares each shipping Rust function with the upstream oracle for **every input in its declared finite domain**.
 
-All ten pinned libraries pass native replacement on Linux x86-64. Boulder repaired the dr_wav FourCC mismatch, and the repaired binary passed the original integration suite and the [symbolic identifier checks](whole/results/libraries/alaw/evidence/identifier-proof.json). FP16 has whole-library equivalence over its declared domain. The [ledger](whole/results/status.json) records the proof boundary for each library.
+Nine of the ten pinned libraries currently pass native replacement on Linux x86-64. The FLAC candidate passes the upstream and downstream workloads, but its [eight exported decoder status tables](whole/results/libraries/flac/evidence/decoder-permissions-counterexample.json) have different loaded permissions. Boulder repaired the dr_wav FourCC mismatch, and the repaired binary passed the original integration suite and the [symbolic identifier checks](whole/results/libraries/alaw/evidence/identifier-proof.json). FP16 has whole-library equivalence over its declared domain. The [ledger](whole/results/status.json) records the proof boundary for each library.
 
 ## Use
 

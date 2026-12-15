@@ -1,0 +1,48 @@
+{
+  "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
+  "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+  "observation": "Loaded permissions of exported decoder status pointer tables on Linux x86-64",
+  "cases": [
+    {
+      "symbol": "FLAC__StreamDecoderErrorStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderInitStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderLengthStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderReadStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderSeekStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderStateString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderTellStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    },
+    {
+      "symbol": "FLAC__StreamDecoderWriteStatusString",
+      "original": "r--",
+      "candidate": "rw-"
+    }
+  ]
+}

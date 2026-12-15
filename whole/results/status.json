@@ -98,10 +98,13 @@
       "FLAC__format_sample_rate_is_subset",
       "FLAC__format_sample_rate_is_valid"
     ],
-    "nativeReplacementAccepted": true,
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1,
-    "wholeLibraryEvidence": "libraries/flac/evidence/qualification.json"
+    "wholeLibraryEvidence": "libraries/flac/evidence/qualification.json",
+    "counterexamples": [
+      "libraries/flac/evidence/decoder-permissions-counterexample.json"
+    ]
   },
   {
     "key": "stb",
