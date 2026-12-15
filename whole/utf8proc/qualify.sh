@@ -34,4 +34,7 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     cc -O2 -std=gnu11 -I/original /checker/reencode_buffers.c -ldl -o compare_reencode
     ./compare_reencode /reference.so
     ./compare_reencode /tmp/libutf8proc.so
+    cc -O2 -std=gnu11 -I/original /checker/control_sequences.c -ldl -o compare_controls
+    ./compare_controls /reference.so
+    ./compare_controls /tmp/libutf8proc.so
     bash /checker/downstream.sh /netcdf /netcdf-build /tmp/libutf8proc.so /tmp/out'
