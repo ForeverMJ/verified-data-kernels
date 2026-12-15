@@ -7,9 +7,17 @@
     "ZSTD_isSkippableFrame": {
       "original": 2,
       "candidate": 2
+    },
+    "ZSTD_getDictID_fromDict": {
+      "original": 3,
+      "candidate": 3
+    },
+    "ZDICT_getDictID": {
+      "original": 3,
+      "candidate": 3
     }
   },
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
   "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
-  "scope": "Linux AMD64. All size_t values and 32-bit magic words. Below four bytes both return zero without reading input. Otherwise exactly four readable bytes at the input address are required. No caller memory writes."
+  "scope": "Linux AMD64. All size_t values and header words. Frame checks read the first four bytes only for sizes >=4. Dictionary checks read the first four bytes only for sizes >=8, and read the next four only for matching dictionary magic. All observed reads require valid stable memory. No caller memory writes."
 }

@@ -1,4 +1,4 @@
-"""Compare both frame-recognition exports including the short-input read guard."""
+"""Compare frame and dictionary header queries including their guarded reads."""
 import argparse
 import hashlib
 import json
@@ -15,13 +15,20 @@ def verify(original, candidate):
     source, size = z.BitVecs("stream check", 64)
     load = z.Function("read32", z.BitVecSort(64), z.BitVecSort(32))
     magic = load(source)
-    short = z.ULT(size, 4)
     stats = {}
-    for name in ("ZSTD_isFrame", "ZSTD_isSkippableFrame"):
-        matches = (magic & 0xfffffff0) == 0x184d2a50
-        if name == "ZSTD_isFrame":
-            matches = z.Or(matches, magic == 0xfd2fb528)
-        expected = z.If(z.And(z.Not(short), matches), z.BitVecVal(1, 64), z.BitVecVal(0, 64))
+    for name in ("ZSTD_isFrame", "ZSTD_isSkippableFrame", "ZSTD_getDictID_fromDict", "ZDICT_getDictID"):
+        dictionary = name in ("ZSTD_getDictID_fromDict", "ZDICT_getDictID")
+        enough = z.UGE(size, 8 if dictionary else 4)
+        if dictionary:
+            has_id = z.And(enough, magic == 0xec30a437)
+            expected = z.If(has_id, z.ZeroExt(32, load(source + 4)), z.BitVecVal(0, 64))
+            required = [(enough, source), (has_id, source + 4)]
+        else:
+            matches = (magic & 0xfffffff0) == 0x184d2a50
+            if name == "ZSTD_isFrame":
+                matches = z.Or(matches, magic == 0xfd2fb528)
+            expected = z.If(z.And(enough, matches), z.BitVecVal(1, 64), z.BitVecVal(0, 64))
+            required = [(enough, source)]
         stats[name] = {}
         for label, image in (("original", original), ("candidate", candidate)):
             paths = execute(image, name, {32: load})
@@ -29,18 +36,21 @@ def verify(original, candidate):
             for guard, result, reads, writes in paths:
                 assert not writes
                 impossible(z.And(guard, result != expected))
-                if reads:
-                    (address, width), = reads
-                    assert width == 32
-                    impossible(z.And(guard, z.Or(short, address != source)))
-                else:
-                    impossible(z.And(guard, z.Not(short)))
+                assert len(reads) <= len(required)
+                for i, (needed, address) in enumerate(required):
+                    if i < len(reads):
+                        observed, width = reads[i]
+                        assert width == 32
+                        impossible(z.And(guard, z.Or(z.Not(needed), observed != address)))
+                    else:
+                        impossible(z.And(guard, needed))
             stats[name][label] = len(paths)
     return dict(functions=stats, originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
-                scope="Linux AMD64. All size_t values and 32-bit magic words. Below four bytes "
-                      "both return zero without reading input. Otherwise exactly four readable "
-                      "bytes at the input address are required. No caller memory writes.")
+                scope="Linux AMD64. All size_t values and header words. Frame checks read the first four bytes "
+                      "only for sizes >=4. Dictionary checks read the first four bytes only for sizes >=8, "
+                      "and read the next four only for matching dictionary magic. All observed reads require "
+                      "valid stable memory. No caller memory writes.")
 
 
 if __name__ == "__main__":
