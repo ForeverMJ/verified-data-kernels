@@ -11,6 +11,7 @@ if [[ -n ${XXHASH_MIRI_ROOT:-} ]]; then
     --setenv MIRI_SYSROOT /sysroot --setenv CARGO_BUILD_JOBS 1 --chdir /tmp \
     /bin/bash -ec 'if ! python3 /checker/record_generator_miri.py /tmp/results --candidate /candidate.rs; then
       cat /tmp/results/stacked.log /tmp/results/tree.log >&2
+      echo "XXH3_generateSecret overlap contract: the destination is seed[136..272] of a 288-byte allocation. Copy the disjoint prefix first, then hash all 288 post-copy bytes. Keep shared Rust references disjoint from writes for their full lifetime." >&2
       exit 1
     fi'
 fi
