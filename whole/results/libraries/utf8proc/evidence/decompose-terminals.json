@@ -6,6 +6,9 @@
   "hangulSyllables": 11172,
   "obligations": [
     "identical normalization dispatch to Hangul",
+    "same reject, drop or continue before punctuation substitution",
+    "same entry guard for punctuation substitution",
+    "same drop, ordinary, boundary or exact recursive sequence after substitution",
     "same destination byte footprint for 1 output words",
     "zero capacity suppresses all 1-word terminal writes",
     "same destination byte footprint for 2 output words",
@@ -13,5 +16,5 @@
     "same destination byte footprint for 3 output words",
     "zero capacity suppresses all 3-word terminal writes"
   ],
-  "scope": "Manual summaries of the two pinned Linux AMD64 releases. Hangul dispatch and output values, and byte footprints of ordinary, boundary and Hangul terminals for nonnegative capacities backed by valid storage. Boundary selection, recursive calls and writes to caller boundary state are separate."
+  "scope": "Manual summaries of the two pinned Linux AMD64 releases. Hangul dispatch and output values, and byte footprints of ordinary, boundary and Hangul terminals for nonnegative capacities backed by valid storage. Option and record fields are arbitrary in the reject/drop and post-substitution dispatch summaries. The actual punctuation substitution, recursive calls and boundary-state effects are separate."
 }

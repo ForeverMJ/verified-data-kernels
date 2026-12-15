@@ -29,6 +29,41 @@ def verify(original, candidate):
     prove("identical normalization dispatch to Hangul", [z.ULE(cp, 0x10ffff)],
           c_hangul == z.Not(rust_skips))
 
+    # C 1ac3..1ae8 and 1ba0..1bc0 split on REJECTNA before
+    # testing IGNORE and STRIPNA. Rust 68633..68664 uses a common tail.
+    category, kind, decomp, fold = z.BitVecs("category kind decomp fold", 16)
+    prop20 = z.BitVec("property_byte_20", 8)
+    cl, ch = z.Extract(7, 0, flags), z.Extract(15, 8, flags)
+    unassigned = category == 0
+    ignored = z.And(cl & 0x20 != 0, prop20 & 4 != 0)
+    # -4 and 0 are terminal returns; 1 denotes continuing to the LUMP test.
+    c_filter = z.If(cl & 0x40 != 0,
+                    z.If(unassigned, -4, z.If(ignored, 0, 1)),
+                    z.If(ignored, 0, z.If(z.And(ch & 0x40 != 0, unassigned), 0, 1)))
+    rust_filter = z.If(z.And(flags & 0x40 != 0, unassigned), -4,
+                       z.If(ignored, 0, z.If(z.And(flags & 0x4000 != 0, unassigned), 0, 1)))
+    prove("same reject, drop or continue before punctuation substitution", [], c_filter == rust_filter)
+    prove("same entry guard for punctuation substitution", [],
+          (ch & 0x10 != 0) == (flags & 0x1000 != 0))
+
+    # After the LUMP decision the effective options and property record
+    # must correspond. Negative tags designate direct actions. A value
+    # in 0..65534 identifies the exact recursive sequence argument.
+    c_terminal = z.If(ch & 8 != 0, -2, -1)
+    c_recursive = z.If(z.And(flags & 24 != 0, decomp != 0xffff,
+                             z.Or(kind == 0, cl & 4 != 0)), z.BV2Int(decomp), c_terminal)
+    c_action = z.If(z.And(ch & 0x20 != 0, z.ULE(category-6, 2)), -3,
+                    z.If(z.And(ch & 4 != 0, fold != 0xffff), z.BV2Int(fold), c_recursive))
+    # Rust 6866f..6868f sign-extends the category before subtracting
+    # six; 68823..68869 tries fold first, then decomposition and CHARBOUND.
+    r_terminal = z.If(flags & 0x800 == 0, -1, -2)
+    r_recursive = z.If(z.Or(cl & 24 == 0, decomp == 0xffff), r_terminal,
+                       z.If(z.Or(flags & 4 != 0, kind == 0), z.BV2Int(decomp), r_terminal))
+    r_action = z.If(z.And(flags & 0x2000 != 0, z.ULT(z.SignExt(16, category)-6, 3)), -3,
+                    z.If(z.Or(flags & 0x400 == 0, fold == 0xffff), r_recursive, z.BV2Int(fold)))
+    prove("same drop, ordinary, boundary or exact recursive sequence after substitution",
+          [], c_action == r_action)
+
     # C 1cff..1d86 and Rust 68694..68779 use different reciprocal
     # multipliers. Exhaust the input range before checking output capacity.
     for s in range(11172):
@@ -67,7 +102,8 @@ def verify(original, candidate):
                 scope="Manual summaries of the two pinned Linux AMD64 releases. "
                       "Hangul dispatch and output values, and byte footprints of ordinary, "
                       "boundary and Hangul terminals for nonnegative capacities backed by valid storage. "
-                      "Boundary selection, recursive calls and writes to caller boundary state are separate.")
+                      "Option and record fields are arbitrary in the reject/drop and post-substitution dispatch summaries. "
+                      "The actual punctuation substitution, recursive calls and boundary-state effects are separate.")
 
 
 if __name__ == "__main__":
