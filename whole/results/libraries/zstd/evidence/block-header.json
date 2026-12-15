@@ -11,6 +11,7 @@
     "0xa2e43",
     "0xbf78b"
   ],
+  "rawCopy": "For positive accepted raw prefixes through the 21-bit block length on stages 3/4, insufficient destination capacity returns -70 and a null destination with sufficient capacity returns -74, before copying or decrementing expected. Otherwise both call libc memmove(dst, src, supplied) and subtract supplied from expected before the block-limit check. Assumes valid possibly overlapping buffers disjoint from the live decoder context, standard libc and ABI. Ends before checksum updates or frame completion.",
   "skippableStages": "Under the standard copy contracts, for an accepted 0..8-byte header tail in valid disjoint storage, stage 6 completes the eight-byte header, zero-extends its little-endian 32-bit payload size into expected, sets stage 7 and returns zero. Stage 7 accepts the wanted length and clears stage and expected with return zero, without reading payload bytes.",
   "beforeStageDispatch": "Every accepted call reaches the checked history helper with the original context, destination and capacity. Both then add the supplied input length to the same 64-bit consumed counter modulo 2^64 and range-check the unchanged stage against seven.",
   "continuity": "Pinned ZSTD_checkContinuity helper bodies leave the same four history pointers for every matching valid ordinary context, destination address and capacity. Includes window trimming. Compares final context state, excluding concurrent access and faults.",

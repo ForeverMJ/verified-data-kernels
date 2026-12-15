@@ -62,6 +62,7 @@ def check_consumer(path, rust, parser_entry):
         f.seek(address + (6 if rust else 5))
         assert f.read(len(counter)) == counter
         check_skip_dispatch(elf, f, rust)
+        check_raw_copy_call(elf, f, rust)
     return hex(pc), hex(history_pc)
 
 
@@ -92,6 +93,52 @@ def check_skip_dispatch(elf, f, rust):
         # prefix or the newly supplied tail, in little-endian order.
         size_bytes = [old[i] if i < 8-n else src[i-(8-n)] for i in range(4, 8)]
         impossible(z.Concat(*reversed(copied[4:])) != z.Concat(*reversed(size_bytes)))
+
+
+def check_raw_copy_call(elf, f, rust):
+    # Both jump-table entries for regular/last payload reach the same
+    # dispatch. The kind-zero branch leads to the copy below.
+    table = 0x1a396c if rust else 0xc6d20
+    offset, = elf.address_offsets(table + 12, 8)
+    f.seek(offset)
+    assert all(table + delta == (0xbf7c6 if rust else 0xa2e80)
+               for delta in struct.unpack("<ii", f.read(8)))
+    if rust:
+        pc = 0xbfb16
+        setup = bytes.fromhex("4889cf 4c89e6 4c89f2")
+        section = ".rela.dyn"
+    else:
+        pc = 0xa2ebe
+        setup = bytes.fromhex("4889ea 4c89f6 4c89ef 4989ec")
+        section = ".rela.plt"
+    offset, = elf.address_offsets(pc-len(setup), len(setup)+6)
+    f.seek(offset)
+    assert f.read(len(setup)) == setup
+    if rust:
+        assert f.read(2) == bytes.fromhex("ff15")
+        slot = pc + 6 + struct.unpack("<i", f.read(4))[0]
+    else:
+        assert f.read(1) == bytes.fromhex("e8")
+        plt = pc + 5 + struct.unpack("<i", f.read(4))[0]
+        offset, = elf.address_offsets(plt, 10)
+        f.seek(offset)
+        assert f.read(6) == bytes.fromhex("f30f1efa ff25")
+        slot = plt + 10 + struct.unpack("<i", f.read(4))[0]
+    relocs = elf.get_section_by_name(section)
+    reloc, = (r for r in relocs.iter_relocations() if r["r_offset"] == slot)
+    assert reloc["r_info_type"] == (6 if rust else 7)
+    assert elf.get_section(relocs["sh_link"]).get_symbol(reloc["r_info_sym"]).name == "memmove"
+
+
+def check_raw_copy_guards():
+    # C a2ea0..a2edd / Rust bfaeb..bfb41. The accepted prefix is
+    # positive, no larger than the 21-bit block size decoded earlier.
+    n, expected, capacity, dst = z.BitVecs("raw_n raw_expected raw_capacity raw_dst", 64)
+    reachable = z.And(n != 0, z.ULE(n, expected), z.ULE(expected, (1 << 21)-1))
+    c_rc = z.If(z.ULT(capacity, n), -70, z.If(dst == 0, -74, 0))
+    rust_rc = z.If(z.UGT(n, capacity), -70, z.If(z.And(n != 0, dst == 0), -74, 0))
+    impossible(z.And(reachable, c_rc != rust_rc))
+    impossible(z.And(reachable, z.Or(z.UGT(n, -120), z.UGT(expected-n, expected))))
 
 
 def call_target(elf, f, pc, rust):
@@ -193,6 +240,7 @@ def verify(original, candidate):
     sites = [check_consumer(path, rust, entry) for path, rust, entry in
              ((original, False, entries[0]), (candidate, True, entries[1]))]
     check_entry_guard()
+    check_raw_copy_guards()
     check_continuity()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
     # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
@@ -228,6 +276,12 @@ def verify(original, candidate):
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
                 continuityCallSites=[pair[1] for pair in sites],
+                rawCopy="For positive accepted raw prefixes through the 21-bit block length on stages 3/4, "
+                "insufficient destination capacity returns -70 and a null destination with sufficient capacity "
+                "returns -74, before copying or decrementing expected. Otherwise both call libc memmove(dst, "
+                "src, supplied) and subtract supplied from expected before the block-limit check. Assumes valid "
+                "possibly overlapping buffers disjoint from the live decoder context, standard libc and ABI. "
+                "Ends before checksum updates or frame completion.",
                 skippableStages="Under the standard copy contracts, for an accepted 0..8-byte header tail in "
                 "valid disjoint storage, stage 6 completes the eight-byte header, zero-extends its little-endian "
                 "32-bit payload size into expected, sets stage 7 and returns zero. Stage 7 accepts the wanted "
