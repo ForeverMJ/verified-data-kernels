@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
+import sys
 from pathlib import Path
 
 import claripy
@@ -49,6 +50,7 @@ def partition(task):
                 cases.append(shot(projs,imgs,n,bits,mode))
                 if n==0:
                     cases.append(shot(projs,imgs,n,bits,mode,True))
+        print(f"Verified all short one-shot exports for length {n}", file=sys.stderr, flush=True)
     return cases
 
 
@@ -63,8 +65,12 @@ if __name__=="__main__":
     imgs=args.original,args.candidate
     hashes=release_hashes(*imgs)
     workers=min(args.jobs,241)
-    with ProcessPoolExecutor(workers) as pool:
-        cases=[c for batch in pool.map(partition,[(imgs,range(i,241,workers)) for i in range(workers)]) for c in batch]
+    if workers == 1:
+        cases = partition((imgs, range(241)))
+    else:
+        tasks = [(imgs, range(i, 241, workers)) for i in range(workers)]
+        with ProcessPoolExecutor(workers) as pool:
+            cases = [case for batch in pool.map(partition, tasks) for case in batch]
     cases.sort(key=lambda c:(c["name"],c["length"],c["nullInput"]))
     args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
