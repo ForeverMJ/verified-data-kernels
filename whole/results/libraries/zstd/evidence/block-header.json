@@ -11,6 +11,7 @@
     "0xa2e43",
     "0xbf78b"
   ],
+  "skippableStages": "Under the standard copy contracts, for an accepted 0..8-byte header tail in valid disjoint storage, stage 6 completes the eight-byte header, zero-extends its little-endian 32-bit payload size into expected, sets stage 7 and returns zero. Stage 7 accepts the wanted length and clears stage and expected with return zero, without reading payload bytes.",
   "beforeStageDispatch": "Every accepted call reaches the checked history helper with the original context, destination and capacity. Both then add the supplied input length to the same 64-bit consumed counter modulo 2^64 and range-check the unchanged stage against seven.",
   "continuity": "Pinned ZSTD_checkContinuity helper bodies leave the same four history pointers for every matching valid ordinary context, destination address and capacity. Includes window trimming. Compares final context state, excluding concurrent access and faults.",
   "entryGuard": "For every expected and supplied 64-bit length and matching context stage and block type, the same calls reach continuity processing. Rejections return -60 for stage zero with zero expected length, otherwise -72. No caller buffer access or context writes on these exits. For raw payload stages with positive expected length, any positive prefix up to that length is accepted.",

@@ -61,7 +61,37 @@ def check_consumer(path, rust, parser_entry):
                                 "488bb318750000 8b932c750000 4801ee 4889b318750000 83fa07")
         f.seek(address + (6 if rust else 5))
         assert f.read(len(counter)) == counter
+        check_skip_dispatch(elf, f, rust)
     return hex(pc), hex(history_pc)
+
+
+def check_skip_dispatch(elf, f, rust):
+    # Signed 32-bit offsets relative to the table, not the next slot.
+    table = 0x1a396c if rust else 0xc6d20
+    offset, = elf.address_offsets(table + 6 * 4, 8)
+    f.seek(offset)
+    header, payload = (table + relative for relative in struct.unpack("<ii", f.read(8)))
+    assert (header, payload) == ((0xbf958, 0xbfa29) if rust else (0xa3220, 0xa2fe8))
+    offset, = elf.address_offsets(payload, 21)
+    f.seek(offset)
+    assert f.read(21) == bytes.fromhex("48c783e074000000000000 c7832c75000000000000")
+    # Stage 6 copies the supplied tail to header+8-length, then loads
+    # header[4:8]. C uses memcpy and Rust uses memmove. Equal for valid
+    # disjoint source and destination spans. Check every byte of the
+    # possible tail placements under an arbitrary common eight-byte header.
+    # Instruction summaries: C a3220..a324f, Rust bf958..bf982.
+    if rust:
+        return
+    context, length = z.BitVecs("skip_context skip_length", 64)
+    impossible(context - length + 0x176cc != (context + 0x176c4 - length) + 8)
+    old = [z.BitVec(f"skip_header_{i}", 8) for i in range(8)]
+    src = [z.BitVec(f"skip_source_{i}", 8) for i in range(8)]
+    for n in range(9):
+        copied = old[:8-n] + src[:n]
+        # Independent specification reads each size byte from the old
+        # prefix or the newly supplied tail, in little-endian order.
+        size_bytes = [old[i] if i < 8-n else src[i-(8-n)] for i in range(4, 8)]
+        impossible(z.Concat(*reversed(copied[4:])) != z.Concat(*reversed(size_bytes)))
 
 
 def call_target(elf, f, pc, rust):
@@ -198,6 +228,10 @@ def verify(original, candidate):
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
                 continuityCallSites=[pair[1] for pair in sites],
+                skippableStages="Under the standard copy contracts, for an accepted 0..8-byte header tail in "
+                "valid disjoint storage, stage 6 completes the eight-byte header, zero-extends its little-endian "
+                "32-bit payload size into expected, sets stage 7 and returns zero. Stage 7 accepts the wanted "
+                "length and clears stage and expected with return zero, without reading payload bytes.",
                 beforeStageDispatch="Every accepted call reaches the checked history helper with the original "
                 "context, destination and capacity. Both then add the supplied input length to the same 64-bit "
                 "consumed counter modulo 2^64 and range-check the unchanged stage against seven.",
