@@ -28,7 +28,6 @@ unsafe impl Sync for StatusString {}
 macro_rules! strings {
     ($name:ident, $n:literal, $prefix:literal, $($suffix:literal),+ $(,)?) => {
         #[no_mangle]
-        #[link_section = ".data"]
         pub static $name: [StatusString; $n] = [
             $(StatusString(concat!("FLAC__STREAM_DECODER_", $prefix, $suffix, "\0").as_ptr().cast())),+
         ];

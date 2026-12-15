@@ -1,7 +1,7 @@
 {
   "sha256": {
     "original": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
-    "candidate": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c"
+    "candidate": "d137e0b53ee28a10784b80a281b2605e16f748c7c68bd9d412094497a941e6d8"
   },
   "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
   "initialValues": {
@@ -371,39 +371,6 @@
     "FLAC__VENDOR_STRING": "rw-",
     "FLAC__VERSION_STRING": "rw-"
   },
-  "permissionDifferences": {
-    "FLAC__StreamDecoderErrorStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderInitStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderLengthStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderReadStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderSeekStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderStateString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderTellStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    },
-    "FLAC__StreamDecoderWriteStatusString": {
-      "original": "r--",
-      "candidate": "rw-"
-    }
-  },
+  "permissionDifferences": {},
   "scope": "Loaded initial data, public symbol sizes, loaded mapping permissions and nm storage classes on Linux AMD64. Pointer-valued FLAC exports are compared by the strings they reference."
 }

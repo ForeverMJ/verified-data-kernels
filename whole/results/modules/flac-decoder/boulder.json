@@ -8,7 +8,7 @@
     "exit": 0,
     "timeout": false,
     "strays": 0,
-    "durationMs": 5270,
+    "durationMs": 8798,
     "config": {
       "model": "openai/gpt-6.2-sol",
       "plugin": [],
@@ -24,14 +24,15 @@
     }
   },
   "providerUnavailable": false,
-  "promptSha256": "f5af8e99cde0261be1407f6df8d8a4efc53583b99a6f78a622e56e4a310382bd",
-  "responseSha256": "393ac4eaf7b277f382583a9e46d742d5317660b8c4969faf95e9496523238cea",
-  "sourceSha256": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
-  "seedSha256": "6f29c81ff5ed9ea8e935995bea877949b6dcb7e0c7de290dc0ae16eb34a56230",
+  "promptSha256": "1cedb5f0d2a193811faf93efa17b42a36145e384e106ad0b58221a90ddc21e66",
+  "responseSha256": "f443db5dafe7bb28ecaa7195d9f6fb1eb037910d34c36e507b4c0ae234d6c222",
+  "sourceSha256": "283c8fde4f54251231a1462a109fe1198ccf2b39c271f69d993d060504e21e11",
+  "seedSha256": "237b5d5619bc9a415ed42151809a19d541d7b5a0a05da364611138af89e2289f",
   "responseFormat": "edits",
   "gate": "merged",
   "counts": {
     "moduleSymbols": 52,
-    "upstreamChecks": 403
+    "upstreamChecks": 403,
+    "dataObjects": 97
   }
 }
