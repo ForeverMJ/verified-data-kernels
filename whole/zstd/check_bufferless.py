@@ -67,6 +67,47 @@ def trace(lib, ctx, frame, data):
     return steps
 
 
+def check_empty_blocks(libs, contexts):
+    raw = b"abc"
+    # Borrow the checksum of the same payload from a reference frame.
+    encoder = libs[0].ZSTD_createCCtx()
+    assert encoder
+    try:
+        assert libs[0].ZSTD_CCtx_setParameter(encoder, 201, 1) == 1
+        buf = ct.create_string_buffer(256)
+        size = libs[0].ZSTD_compress2(encoder, buf, len(buf), raw, len(raw))
+        assert 4 <= size <= len(buf)
+        checksum_bytes = buf.raw[size-4:size]
+    finally:
+        assert libs[0].ZSTD_freeCCtx(encoder) == 0
+
+    cases = 0
+    for prefix_empty in range(3):
+        for suffix_empty in range(4):
+            for checksum in (False, True):
+                for known_size in (False, True):
+                    descriptor = (32 if known_size else 0) | (4 if checksum else 0)
+                    header = bytes.fromhex("28b52ffd") + bytes([descriptor, len(raw) if known_size else 0])
+                    blocks = [b""] * prefix_empty + [raw] + [b""] * suffix_empty
+                    encoded = bytearray(header)
+                    expected_stages = [(5, 0, 0), (1, 0, 0)]
+                    for i, block in enumerate(blocks):
+                        last = i+1 == len(blocks)
+                        encoded.extend(((len(block) << 3) | int(last)).to_bytes(3, "little"))
+                        encoded.extend(block)
+                        expected_stages.append((3, 1, 0))
+                        if block:
+                            expected_stages.append((len(block), 3 if last else 2, len(block)))
+                    if checksum:
+                        encoded.extend(checksum_bytes)
+                        expected_stages.append((4, 4, 0))
+                    expected_stages.append((0, 0, 0))
+                    for lib, ctx in zip(libs, contexts):
+                        assert trace(lib, ctx, bytes(encoded), raw) == expected_stages
+                    cases += 1
+    return cases
+
+
 def check_raw_splits(libs, contexts):
     # This pin accepts partial raw block input in both regular and last-block
     # stages. Exercise every composition of each six-byte block's length.
@@ -121,10 +162,11 @@ def compare(original, candidate):
                 cases += 1
         assert stages == set(range(6))
         raw_splits = check_raw_splits(libs, contexts)
+        empty_blocks = check_empty_blocks(libs, contexts)
     finally:
         for lib, ctx in zip(libs, contexts):
             assert lib.ZSTD_freeDCtx(ctx) == 0
-    return dict(frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits,
+    return dict(frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 
