@@ -3,6 +3,32 @@
   "pin": "59fa3402cb19b6b7c85b916f138cfb03c7b27504",
   "profile": "Linux x86-64 host shared library",
   "sha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "additional_source_declarations": {
+    "FLAC__stream_encoder_disable_constant_subframes": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_disable_constant_subframes (FLAC__StreamEncoder *, FLAC__bool);"
+    },
+    "FLAC__stream_encoder_disable_fixed_subframes": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_disable_fixed_subframes (FLAC__StreamEncoder *, FLAC__bool);"
+    },
+    "FLAC__stream_encoder_disable_instruction_set": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_disable_instruction_set (FLAC__StreamEncoder *, int);"
+    },
+    "FLAC__stream_encoder_disable_verbatim_subframes": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_disable_verbatim_subframes (FLAC__StreamEncoder *, FLAC__bool);"
+    },
+    "FLAC__stream_encoder_get_do_md5": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_get_do_md5 (const FLAC__StreamEncoder *);"
+    },
+    "FLAC__stream_encoder_set_do_md5": {
+      "source": "include/share/private.h",
+      "declaration": "FLAC__bool FLAC__stream_encoder_set_do_md5 (FLAC__StreamEncoder *, FLAC__bool);"
+    }
+  },
   "headers": [
     "FLAC/all.h"
   ],

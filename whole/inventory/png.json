@@ -208,6 +208,7 @@
     "png_set_invert_alpha": "void png_set_invert_alpha (png_struct *);",
     "png_set_invert_mono": "void png_set_invert_mono (png_struct *);",
     "png_set_keep_unknown_chunks": "void png_set_keep_unknown_chunks (png_struct *, int, const png_byte *, int);",
+    "png_set_longjmp_fn": "jmp_buf (*png_set_longjmp_fn (png_struct *, png_longjmp_ptr, size_t));",
     "png_set_mDCV": "void png_set_mDCV (const png_struct *, png_info *, double, double, double, double, double, double, double, double, double, double);",
     "png_set_mDCV_fixed": "void png_set_mDCV_fixed (const png_struct *, png_info *, png_fixed_point, png_fixed_point, png_fixed_point, png_fixed_point, png_fixed_point, png_fixed_point, png_fixed_point, png_fixed_point, png_uint_32, png_uint_32);",
     "png_set_mem_fn": "void png_set_mem_fn (png_struct *, void *, png_malloc_ptr, png_free_ptr);",
@@ -278,8 +279,6 @@
     "png_write_rows": "void png_write_rows (png_struct *, png_byte **, png_uint_32);",
     "png_write_sig": "void png_write_sig (png_struct *);"
   },
-  "extra_exported_functions": [
-    "png_set_longjmp_fn"
-  ],
+  "extra_exported_functions": [],
   "data_exports": []
 }

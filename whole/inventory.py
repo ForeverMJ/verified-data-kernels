@@ -27,6 +27,10 @@ def declarations(work, sub, headers, exports, defines=()):
         funcs={}
         for line in decl.read_text().splitlines():
             match=re.search(r'\*/ (?:extern |static )?(.*?\b(\w+) \(.*\);)$',line)
+            if match and match[2] not in exports:
+                # GCC parenthesizes a pointer return when the pointee is an
+                # array typedef, as in libpng's jmp_buf pointer.
+                match=re.search(r'\*/ (?:extern |static )?(.*?\(\*(\w+) \(.*\)\);)$', line)
             if match and match[2] in exports:
                 funcs[match[2]]=match[1]
     return funcs
@@ -52,10 +56,8 @@ def inventory(key,work):
         extended = declarations(work, sub, headers, exports, flags)
         if any(extended.get(name) != decl for name, decl in funcs.items()):
             raise ValueError(f"{key} extended declarations disagree with the default header")
-        profile = {"compilerFlags": flags,
-                   "additionalDeclarations": {n: extended[n] for n in sorted(set(extended) - set(funcs))}}
-        if key == "xxhash":
-            profile["compilerFlag"] = profile.pop("compilerFlags")[0]
+        profile = {"compilerFlag": flags[0]} if key == "xxhash" else {"compilerFlags": flags}
+        profile["additionalDeclarations"] = {n: extended[n] for n in sorted(set(extended) - set(funcs))}
         report["extended_header_profile"] = profile
         remaining = exports - set(extended)
         if key == "lz4":
@@ -70,6 +72,14 @@ def inventory(key,work):
             report["additional_source_declarations"] = dict(sorted(records.items()))
         if remaining:
             raise ValueError(f"{key} missing ABI declarations: {sorted(remaining)}")
+    if key == "flac":
+        private_header = "share/private.h"
+        remaining = exports - set(funcs)
+        private = declarations(work, sub, [*headers, private_header], remaining)
+        if set(private) != remaining:
+            raise ValueError("FLAC private declarations do not cover the remaining exports")
+        report["additional_source_declarations"] = {
+            n: {"source": sub + "/" + private_header, "declaration": private[n]} for n in sorted(private)}
     return dict(**report,headers=headers,declared_host_functions=dict(sorted(funcs.items())),
                 extra_exported_functions=sorted(exports-set(funcs)),data_exports=data)
 

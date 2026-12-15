@@ -123,8 +123,8 @@
     "key": "png",
     "upstream": "pnggroup/libpng",
     "pin": "0fdef309cc33a24081943c2ae4096950426e0216",
-    "declaredHostFunctions": 270,
-    "extraExports": 1,
+    "declaredHostFunctions": 271,
+    "extraExports": 0,
     "dataExports": 0,
     "acceptedFamilyFunctions": [
       "png_get_int_32",
