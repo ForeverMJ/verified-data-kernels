@@ -1,0 +1,38 @@
+{
+  "images": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "fixedProofSha256": "b0aca7965861843f3c50a43da1b4ed5268c5deb68f0360f23b5caad090c19f36",
+  "original": {
+    "storeSites": [
+      "0x14d4",
+      "0x153c",
+      "0x15b0",
+      "0x160c",
+      "0x1640"
+    ],
+    "inputLoadSites": [
+      "0x14ee",
+      "0x1520",
+      "0x1558",
+      "0x1567",
+      "0x1578",
+      "0x15c9",
+      "0x15d8"
+    ]
+  },
+  "candidate": {
+    "storeSites": [
+      "0x67702",
+      "0x6771a"
+    ],
+    "inputLoadSites": [
+      "0x6770d",
+      "0x67775",
+      "0x677e6",
+      "0x67809"
+    ]
+  },
+  "scope": "Pinned AMD64 instruction summaries and reachable memory-order check. Both write -1 before reading input, and no caller read follows the final store. Substitute the post-store prefix into the fixed-address result. C's pointer comparisons reduce to relative bounds; Rust tests lengths. Arbitrary valid readable input and aligned writable output, including overlapping ranges, with nonwrapping C address arithmetic and caller storage disjoint from the private stack. Single-threaded ordinary memory."
+}
