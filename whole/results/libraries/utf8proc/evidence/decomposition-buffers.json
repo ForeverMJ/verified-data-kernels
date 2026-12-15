@@ -16,5 +16,14 @@
     3092
   ],
   "capacities": "Zero through required length plus one, inclusive, and NULL with zero capacity.",
-  "zeroRoomProtectedPointerPairs": 5570560
+  "zeroRoomProtectedPointerPairs": 5570560,
+  "rejectedUnassignedProtectedPairs": 801723,
+  "rejectReplayOptions": [
+    "REJECTNA",
+    "STRIPNA",
+    "IGNORE",
+    "CHARBOUND",
+    "DECOMPOSE",
+    "CASEFOLD"
+  ]
 }

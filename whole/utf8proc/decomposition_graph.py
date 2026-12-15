@@ -7,6 +7,17 @@ def graph_bounds(first, second, properties, words):
     def record(cp):
         return second[first[cp >> 8] + (cp & 255)]
 
+    def assigned_child(cp):
+        if not 0 <= cp <= 0x10ffff or 0xd800 <= cp <= 0xdfff:
+            raise ValueError(f"invalid decomposition child U+{cp:04X}")
+        index = record(cp)
+        category, = struct.unpack_from("<h", properties, 24*index)
+        if category == 0:
+            raise ValueError(f"unassigned decomposition child U+{cp:04X}")
+        return index
+
+    sequence_targets = set()
+
     @cache
     def decode(index):
         cursor = index & 0x3fff
@@ -23,7 +34,8 @@ def graph_bounds(first, second, properties, words):
                 assert 0xd800 <= cp <= 0xdbff and 0xdc00 <= tail <= 0xdfff
                 cp = 0x10000 + ((cp & 1023) << 10) + (tail & 1023)
                 cursor += 1
-            children.append(record(cp))
+            children.append(assigned_child(cp))
+            sequence_targets.add(cp)
         return tuple(children)
 
     # Fields at offsets 8 and 10 are uint16 sequence indexes. Including both
@@ -34,7 +46,7 @@ def graph_bounds(first, second, properties, words):
     # terminal once LUMP is cleared, including when CASEFOLD is still set.
     lump_targets = sorted(map(ord, "\n '-/:<>\\^_`|~"))
     for cp in lump_targets:
-        assert fields[record(cp)] == (0xffff, 0xffff)
+        assert fields[assigned_child(cp)] == (0xffff, 0xffff)
     hangul_records = {record(cp) for cp in range(0xac00, 0xd7a4)}
     active = set()
 
@@ -62,6 +74,7 @@ def graph_bounds(first, second, properties, words):
     return dict(propertyRecords=len(bounds), distinctSequences=decode.cache_info().currsize,
                 maxSequenceSteps=max(d for d, _, _ in bounds),
                 maxExpandedLeaves=max(n for _, n, _ in bounds),
+                assignedSequenceTargetScalars=len(sequence_targets),
                 terminalLumpTargets=lump_targets,
                 maxRecursiveEdgesIncludingLump=1 + max(d for d, _, _ in bounds),
                 maxOutputWordsPerScalar=max(w for _, _, w in bounds))

@@ -11,16 +11,18 @@ typedef utf8proc_ssize_t (*decomposer)(int32_t, int32_t *, utf8proc_ssize_t,
                                       unsigned int, int32_t *);
 
 /* Each provider has its own ELF namespace, including its recursive PLT calls. */
-static decomposer load(const char *path) {
+static decomposer load(const char *path, __typeof__(utf8proc_category) **category) {
     void *lib = dlmopen(LM_ID_NEWLM, path, RTLD_NOW | RTLD_LOCAL);
     if (!lib) return NULL;
+    if (category) *category = dlsym(lib, "utf8proc_category");
     return (decomposer)dlsym(lib, "utf8proc_decompose_char");
 }
 
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
-    decomposer ref = load(argv[1]), rust = load(argv[2]);
-    if (!ref || !rust) return 2;
+    __typeof__(utf8proc_category) *category = NULL;
+    decomposer ref = load(argv[1], &category), rust = load(argv[2], NULL);
+    if (!ref || !rust || !category) return 2;
     const unsigned int modes[] = {
         UTF8PROC_DECOMPOSE, UTF8PROC_DECOMPOSE | UTF8PROC_COMPAT,
         UTF8PROC_CASEFOLD, UTF8PROC_DECOMPOSE | UTF8PROC_COMPAT | UTF8PROC_CASEFOLD,
@@ -71,7 +73,21 @@ int main(int argc, char **argv) {
             }
         }
     }
+    /* An unassigned input is rejected before touching output or updating
+       grapheme state, even with the drop and boundary options also set. */
+    const unsigned reject = UTF8PROC_REJECTNA | UTF8PROC_STRIPNA | UTF8PROC_IGNORE |
+                            UTF8PROC_CHARBOUND | UTF8PROC_DECOMPOSE | UTF8PROC_CASEFOLD;
+    uint64_t rejected = 0;
+    for (int32_t cp = 0; cp < 0x110000; ++cp) {
+        if (category(cp) != UTF8PROC_CATEGORY_CN) continue;
+        if (ref(cp, guard, 1, reject, guard+1) != UTF8PROC_ERROR_NOTASSIGNED ||
+            rust(cp, guard, 1, reject, guard+1) != UTF8PROC_ERROR_NOTASSIGNED) {
+            fprintf(stderr, "unexpected rejection result U+%04X\n", cp);
+            return 1;
+        }
+        ++rejected;
+    }
     if (munmap(guard, (size_t)page_size) != 0) return 2;
-    printf("{\"zeroRoomProtectedPointerPairs\":%" PRIu64 ",\"lengthQueries\":%" PRIu64 ",\"bufferComparisons\":%" PRIu64 "}\n", queries, queries, buffers);
+    printf("{\"rejectedUnassignedProtectedPairs\":%" PRIu64 ",\"zeroRoomProtectedPointerPairs\":%" PRIu64 ",\"lengthQueries\":%" PRIu64 ",\"bufferComparisons\":%" PRIu64 "}\n", rejected, queries, queries, buffers);
     return 0;
 }

@@ -61,6 +61,7 @@
     "distinctSequences": 5265,
     "maxSequenceSteps": 4,
     "maxExpandedLeaves": 18,
+    "assignedSequenceTargetScalars": 3631,
     "terminalLumpTargets": [
       10,
       32,
