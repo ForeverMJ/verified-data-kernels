@@ -54,19 +54,27 @@ int main(int argc, char **argv) {
                 return 1;
             }
             ++queries;
-            for (ptrdiff_t cap = 0; cap <= n + 1; ++cap) {
+            int32_t full[64];
+            for (ptrdiff_t cap = n + 1; cap >= 0; --cap) {
                 int32_t left[64], right[64];
                 memset(left, 0xa5, sizeof(left));
                 memcpy(right, left, sizeof(left));
                 state = other = 0;
                 ptrdiff_t l = ref(cp, left+1, cap, modes[m], &state);
                 ptrdiff_t r = rust(cp, right+1, cap, modes[m], &other);
-                if (l != n || r != n || state != other || memcmp(left, right, sizeof(left))) {
+                if (l != n || r != n || state != ref_guard_state || other != ref_guard_state ||
+                    memcmp(left, right, sizeof(left))) {
                     fprintf(stderr, "output mismatch U+%04X mode %u capacity %td\n", cp, modes[m], cap);
                     return 1;
                 }
+                if (cap == n + 1) memcpy(full, left + 1, n * sizeof(*full));
+                size_t emitted = (size_t)(cap < n ? cap : n);
+                if (memcmp(left + 1, full, emitted * sizeof(*full))) {
+                    fprintf(stderr, "truncated prefix mismatch U+%04X mode %u capacity %td\n", cp, modes[m], cap);
+                    return 1;
+                }
                 for (size_t k = 0; k < sizeof(left)/sizeof(left[0]); ++k) {
-                    if ((k == 0 || k > (size_t)cap) && (uint32_t)left[k] != UINT32_C(0xa5a5a5a5))
+                    if ((k == 0 || k > emitted) && (uint32_t)left[k] != UINT32_C(0xa5a5a5a5))
                         return 1;
                 }
                 ++buffers;

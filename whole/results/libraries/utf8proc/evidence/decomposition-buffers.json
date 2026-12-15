@@ -25,5 +25,6 @@
     "CHARBOUND",
     "DECOMPOSE",
     "CASEFOLD"
-  ]
+  ],
+  "bufferObservation": "Each capacity preserves the full-output prefix, leaves all other words untouched, and ends in the same boundary state as a zero-room call."
 }
