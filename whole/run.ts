@@ -291,7 +291,12 @@ async function migrate({task,workerId,branch}:any){
       const locations=[...new Set(diagnostics.map(m=>Number(m[1])))].filter(line=>line>=1 && line<=lines.length)
       const focused=locations.length>0 && locations.length<=8 && !feedback.includes("error[E0080]")
       const permissionSource=repairDir && permissionContext(previous,feedback)
-      const prompt=permissionSource
+      const writeSizeMismatch=repairDir && drwav && feedback.includes("drwav_target_write_size_bytes mode=")
+      const rustWriteSize=writeSizeMismatch && previous.match(/^export!\(drwav_target_write_size_bytes\([\s\S]*?^\}\);/m)?.[0]
+      const cWriteSize=writeSizeMismatch && excerpts.match(/^extern drwav_uint64 drwav_target_write_size_bytes\([^;\n]*\)\n\{[\s\S]*?return fileSizeBytes;\n\}/m)?.[0]
+      const prompt=rustWriteSize && cWriteSize
+        ? "Repair drwav_target_write_size_bytes for the pinned Linux x86-64 ABI. Preserve the C return value, caller rounding mode and floating-point exception flags for all defined inputs. No tools or third-party crates. "+instructions+"\nPinned C implementation:\n"+cWriteSize+"\nRust seed function:\n"+rustWriteSize+"\nNative gate diagnostic (reference first):\n"+feedback
+        : permissionSource
         ? "Repair the loaded data permissions of the named exported objects in this Rust 2021 library. Preserve the upstream ABI, contents and sizes. "+instructions+"\nRelevant seed lines:\n"+permissionSource+"\nGate diagnostic:\n"+feedback
         : focused
         ? "Repair the compiler errors in this Rust 2021 candidate. "+instructions+" The complete seed is stored by Boulder. Only the exact surrounding lines are shown here. Do not change unrelated code.\n"+locations.map(line=>lines.slice(Math.max(0,line-30),line+22).join("\n")).join("\n…\n")+"\nCompiler diagnostics:\n"+feedback

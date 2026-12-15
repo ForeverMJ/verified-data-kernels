@@ -18,6 +18,14 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
         ./test > "$stem.out" 2> "$stem.log" || { cat "$stem.log" >&2; exit 1; }
         grep -Fxq "fourccBytePairs=262144" "$stem.log"
     done
-    diff -u reference.so.env libdrwav.so.env
+    if ! cmp -s reference.so.env libdrwav.so.env; then
+        diff -U0 reference.so.env libdrwav.so.env | head -6 >&2
+        for provider in /reference.so /tmp/libdrwav.so; do
+            echo "$provider floating-point instructions:" >&2
+            objdump -d --no-show-raw-insn --disassemble=drwav_target_write_size_bytes "$provider" |
+                grep -E "cvtsi2sd|mulsd|comisd|subsd|cvttsd2si|[[:space:]]jae[[:space:]]" | cut -d "#" -f1 >&2
+        done
+        exit 1
+    fi
     cmp reference.so.out libdrwav.so.out
     printf "{\"linkedFunctions\":94,\"roundTripBytes\":%s,\"fourccBytePairs\":%s}\n" "$(wc -c <reference.so.out)" "$(sed -n s/^fourccBytePairs=//p libdrwav.so.log)"'
