@@ -8,16 +8,20 @@ from elftools.elf.elffile import ELFFile
 import z3 as z
 
 
-def check_error_exits(path, rust):
+def check_control_blocks(path, rust):
     # The C epilogue reads the private stack and the TLS canary. With
     # the canary intact, both epilogues restore registers and return.
     blocks = ({
+        0x68c8c: "40f6c501 7408 85ff 0f8487000000",
+        0x68c9a: "4d85c9 740a 488b742460 41ffd1 89c7",
         0x68ce1: "4885c0 0f88a0010000",         # negative child return
         0x68e8a: "4989c4 e953fcffff",           # preserve child's value
         0x68e92: "49c7c4fdffffff e947fcffff",   # invalid lead
         0x68bb4: "49c7c4fdffffff",              # inline decode errors
         0x68ae5: "4c89e0 4883c428 5b 415c 415d 415e 415f 5d c3",
     } if rust else {
+        0x2180: "85ff 0f855effffff",
+        0x20e6: "4d85ed 740e 488b742420 41ffd5 89442430 89c7",
         0x20de: "85ff 0f88f2000000",            # bounded decode error
         0x2167: "85ff 786d",                    # NUL-mode decode error
         0x211f: "4885c0 787c",                  # negative child return
@@ -60,6 +64,23 @@ def verify(original, candidate):
             raise ValueError(label)
         claims.append(label)
 
+    options, scalar = z.BitVecs("options scalar", 32)
+    callback = z.BitVec("callback", 64)
+    normalize = options & 24
+    c_invalid = z.Or(normalize == 24, options & 0x2018 == 0x2000)
+    strip_without_norm = z.And(options & 0x2000 != 0, normalize == 0)
+    prove("entry rejects exactly incompatible normalization and strip-mark flags", [],
+          c_invalid == z.Or(normalize == 24, strip_without_norm))
+    # At the successful decoded-scalar join, the counted loop accepts an
+    # embedded NUL, whereas the NUL-terminated loop exits before the callback.
+    nul = options & 1 != 0
+    c_call = z.If(nul, z.And(scalar != 0, callback != 0), callback != 0)
+    rust_call = z.And(z.Not(z.And(nul, scalar == 0)), callback != 0)
+    prove("same callback guard after successful decoding", [], c_call == rust_call)
+    # sub+jle tests signed subtraction flags (including signed overflow).
+    # At the initial cursor the empty and negative counted lengths exit.
+    prove("empty counted input exits before decoding", [read == 0, length <= 0],
+          z.And(read >= length, length-read <= 0))
     # C 20b5..20e0 and 2167..2185, Rust 68b35..68b3e and 68c6c..68c9a.
     cursors = [read >= 0, width >= 1, width <= 4]
     prove("NUL-mode overflow guards agree", cursors,
@@ -72,6 +93,10 @@ def verify(original, candidate):
     # caller storage. Once full, C can still pass an advanced pointer.
     valid = [written >= 0, written <= max_output, capacity >= 0,
              z.Implies(base == 0, capacity == 0)]
+    # Only a pass of at least two words can make a comparison or store.
+    c_sort = z.And(normalize != 0, written <= capacity, written > 1)
+    rust_sort = z.And(base != 0, normalize != 0, capacity >= written, written-1 > 0)
+    prove("same dispatch to nontrivial canonical ordering", valid, c_sort == rust_sort)
     c_room = z.If(written >= capacity, 0, capacity - written)
     c_pointer = z.If(base == 0, 0, base + 4*written)
     rust_stores = z.And(base != 0, capacity > written)
@@ -144,8 +169,8 @@ def verify(original, candidate):
     prove("child writes exactly the new prefix suffix without touching earlier words", nonnegative,
           actual_child == z.And(pos >= prior_end, pos < new_end))
     return dict(images=images, obligations=claims,
-                checkedErrorBlocks=dict(original=check_error_exits(original, False),
-                                        candidate=check_error_exits(candidate, True)),
+                checkedControlBlocks=dict(original=check_control_blocks(original, False),
+                                          candidate=check_control_blocks(candidate, True)),
                 scope="Manual x86-64 cursor summaries assuming equal successful decode widths and "
                       "equal decompose_char counts. Nonnegative capacities with storage for any "
                       "positive capacity. No output-pointer equality is required at zero room. "

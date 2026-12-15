@@ -4,8 +4,12 @@
     "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
   },
   "obligations": [
+    "entry rejects exactly incompatible normalization and strip-mark flags",
+    "same callback guard after successful decoding",
+    "empty counted input exits before decoding",
     "NUL-mode overflow guards agree",
     "bounded successful decode advances without signed overflow",
+    "same dispatch to nontrivial canonical ordering",
     "same remaining word capacity",
     "same output pointer whenever a word can be written",
     "identical error, overflow and next output cursor",
@@ -18,8 +22,10 @@
     "successive truncated child prefixes have the concatenated length",
     "child writes exactly the new prefix suffix without touching earlier words"
   ],
-  "checkedErrorBlocks": {
+  "checkedControlBlocks": {
     "original": [
+      "0x2180",
+      "0x20e6",
       "0x20de",
       "0x2167",
       "0x211f",
@@ -27,6 +33,8 @@
       "0x21a0"
     ],
     "candidate": [
+      "0x68c8c",
+      "0x68c9a",
       "0x68ce1",
       "0x68e8a",
       "0x68e92",

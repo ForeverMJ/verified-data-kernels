@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 #include "utf8proc.h"
 
 enum { WORDS = 24, CALLS = 12 };
@@ -77,6 +79,41 @@ static unsigned check_error_prefixes(decompose providers[2]) {
     return cases;
 }
 
+static int32_t unexpected_callback(int32_t cp, void *opaque) {
+    (void)cp;
+    (void)opaque;
+    abort();
+}
+
+static unsigned check_early_exits(decompose providers[2]) {
+    long page = sysconf(_SC_PAGESIZE);
+    if (page <= 0) abort();
+    void *guard = mmap(NULL, (size_t)page, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (guard == MAP_FAILED) abort();
+    const ptrdiff_t lengths[] = {INTPTR_MIN, -1, 0, 1};
+    const uint8_t empty[] = {0};
+    unsigned cases = 0;
+    for (unsigned mask = 0; mask < 16; ++mask) {
+        unsigned options = (mask & 1 ? UTF8PROC_COMPOSE : 0) |
+                           (mask & 2 ? UTF8PROC_DECOMPOSE : 0) |
+                           (mask & 4 ? UTF8PROC_STRIPMARK : 0) |
+                           (mask & 8 ? UTF8PROC_NULLTERM : 0);
+        int invalid = (mask & 3) == 3 || ((mask & 4) && !(mask & 3));
+        for (size_t i = 0; i < sizeof(lengths)/sizeof(*lengths); ++i) {
+            if (!invalid && !(mask & 8) && lengths[i] > 0) continue;
+            const uint8_t *input = (!invalid && (mask & 8)) ? empty : guard;
+            for (unsigned k = 0; k < 2; ++k) {
+                ptrdiff_t result = providers[k](input, lengths[i], guard, 1, options,
+                                                unexpected_callback, guard);
+                if (result != (invalid ? UTF8PROC_ERROR_INVALIDOPTS : 0)) abort();
+            }
+            ++cases;
+        }
+    }
+    if (munmap(guard, (size_t)page)) abort();
+    return cases;
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     decompose providers[] = {load(argv[1]), load(argv[2])};
@@ -122,7 +159,7 @@ int main(int argc, char **argv) {
         cases++;
     }
     if (!calls || !invalid || !rejected) return 1;
-    printf("{\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
-           check_error_prefixes(providers),cases,calls,invalid,rejected);
+    printf("{\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
+           check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
     return 0;
 }
