@@ -1,6 +1,5 @@
 """Check the long seeded XXH3 public paths for zero or arbitrary nonzero seeds."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -10,9 +9,9 @@ from prove_secret_entry import bind
 from prove_short_digest3 import compare_products, projects
 from prove_transition3 import equal
 from prove_plain_blocks import controller as plain_controller
-from prove_long_acc3 import INITIAL, size_at_least
+from prove_long_acc3 import INITIAL, size_at_least, accumulator_call
 from prove_reset3 import default_secret
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, release_hashes
 from prove_seed_blocks import controller, geometry, STARTS
 
 
@@ -39,9 +38,7 @@ def public(images,providers,seeded=False,bits=128,plain=False):
             if plain:start,end=(0x388f,0x3a74) if bits==128 else (0x33af,0x3591)
         else:
             assert contents==c_key
-            start,end=(0x18138,0x1813d) if bits==128 else (0x17be5,0x17bea)
-            ins,=project.arch.capstone.disasm(project.loader.memory.load(base+start,5),base+start)
-            assert ins.mnemonic=="call" and ins.operands[0].imm==base+0x155e0
+            start,end=accumulator_call(project,f"XXH3_{bits}bits_withSeed")
             if bits==128:
                 alias=module.get_symbol("XXH128")
                 thunk,=project.arch.capstone.disasm(project.loader.memory.load(alias.rebased_addr,alias.size),alias.rebased_addr)
@@ -104,13 +101,12 @@ if __name__=="__main__":
     cli.add_argument("--bits",type=int,choices=(64,128),default=128)
     args=cli.parse_args()
     images=args.original,args.candidate
-    for image,side in zip(images,("c","rust")):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(*images)
     providers=projects(images)
     controls={phase:plain_controller(providers[0][0],phase,args.bits) if args.plain else controller(providers[0][0],phase,args.nonzero_seed,args.bits) for phase in STARTS}
     count=public(images,providers,args.nonzero_seed,args.bits,args.plain)
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,geometry=geometry(),controller=controls,pairedProducts=count,
-        prerequisites=["release-oneshot3-stripes.json","release-long-acc3.json","release-direct-update3.json"],
+    args.report.write_text(json.dumps(dict(sha256=hashes,geometry=geometry(),controller=controls,pairedProducts=count,
+        prerequisites=["repaired-oneshot3-stripes.json","repaired-long-acc3.json","repaired-batch3.json"] if hashes!=DIGEST else ["release-oneshot3-stripes.json","release-long-acc3.json","release-direct-update3.json"],
         domain=((f"XXH3_{args.bits}bits with " if args.plain else "XXH128 and locally bound XXH3_128bits_withSeed with " if args.bits==128 else "XXH3_64bits_withSeed with ") + ("the default secret" if args.plain else "any nonzero seed" if args.nonzero_seed else "seed zero") + ", any valid disjoint "
                "nonwrapping input of 241..PTRDIFF_MAX bytes, all input byte values."),
         result=f"Equal complete {args.bits}-bit return. Both use the same initial lanes, consume all complete "

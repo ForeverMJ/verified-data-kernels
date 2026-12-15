@@ -1,6 +1,5 @@
 """Verify inner accumulation and scramble loops in the six long one-shot C routines."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +7,8 @@ import angr
 import claripy
 from capstone import CS_GRP_JUMP
 
-from prove_crossing3 import DIGEST, normalize, sat
+from prove_update_loop import release_hashes
+from prove_crossing3 import normalize, sat
 from prove_stripe3_loop import check as rust_stripe
 from prove_batch3 import check as rust_batch
 
@@ -132,15 +132,14 @@ if __name__ == "__main__":
     for name in ("original","candidate","report"):
         parser.add_argument(name,type=Path)
     args=parser.parse_args()
-    for path,side in ((args.original,"c"),(args.candidate,"rust")):
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(args.original,args.candidate)
     project=angr.Project(str(args.original),auto_load_libs=False,use_sim_procedures=False)
     cases=[verify(project,pc,acc,key,index,data,dd,kd)
            for heads,index,acc,data,key,dd,kd in STRIPES for pc in heads]
     cases.extend(verify(project,pc,acc,key,end_reg=end)
                  for heads,acc,key,end in SCRAMBLES for pc in heads)
     assert len({c["entry"] for c in cases})==len(cases)==32
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         rustStripe=rust_stripe(args.candidate,"rust"),rustBlock=rust_batch(args.candidate,True,True),
         domain="Eight arbitrary input lanes and all bytes of valid 64-byte operand windows. "
                "Accumulators aligned to 16. The scramble takes a vector filled with PRIME32_1.",

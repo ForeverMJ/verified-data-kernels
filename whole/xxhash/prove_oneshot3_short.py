@@ -1,13 +1,12 @@
 """Compare all nine XXH3 one-shot exports for messages through 240 bytes."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-import hashlib
 import json
 from pathlib import Path
 
 import claripy
 from prove_short_digest3 import SECRET, compare_products, projects
-from prove_update_loop import DIGEST
+from prove_update_loop import release_hashes
 
 def shot(projs,imgs,n,bits,mode,null=False):
     seed=claripy.BVS("seed",64,explicit_name=True)
@@ -62,12 +61,11 @@ if __name__=="__main__":
     if args.jobs<1:
         cli.error("jobs must be positive")
     imgs=args.original,args.candidate
-    for img,side in zip(imgs,("c","rust")):
-        assert hashlib.sha256(img.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(*imgs)
     workers=min(args.jobs,241)
     with ProcessPoolExecutor(workers) as pool:
         cases=[c for batch in pool.map(partition,[(imgs,range(i,241,workers)) for i in range(workers)]) for c in batch]
     cases.sort(key=lambda c:(c["name"],c["length"],c["nullInput"]))
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
         observation="Complete 64-bit or 128-bit one-shot return, including XXH128 alias."),indent=2)+"\n")

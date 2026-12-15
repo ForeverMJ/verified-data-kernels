@@ -1,0 +1,73 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+  },
+  "cases": [
+    {
+      "provider": "c",
+      "entry": "0x291e",
+      "paths": 2,
+      "positiveProgress": true,
+      "exits": [
+        "0x2998",
+        "0x2c50"
+      ]
+    },
+    {
+      "provider": "c",
+      "entry": "0x29f0",
+      "paths": 3,
+      "positiveProgress": true,
+      "exits": [
+        "0x2998",
+        "0x2c50",
+        "0x2cb9"
+      ]
+    },
+    {
+      "provider": "rust",
+      "entry": "0x1540d",
+      "paths": 1,
+      "positiveProgress": true,
+      "exits": [
+        "0x15450"
+      ]
+    },
+    {
+      "provider": "rust",
+      "entry": "0x15539",
+      "paths": 3,
+      "positiveProgress": true,
+      "exits": [
+        "0x15450",
+        "0x15565"
+      ]
+    },
+    {
+      "provider": "c",
+      "entry": "0x2ca8",
+      "paths": 1,
+      "positiveProgress": true,
+      "exits": [
+        "0x2cb9"
+      ]
+    }
+  ],
+  "rustFrame": {
+    "entry": "0x152e0",
+    "controller": "0x1540d",
+    "commit": "0x15565",
+    "restored": [
+      "rbx",
+      "rbp",
+      "r12",
+      "r13",
+      "r14",
+      "r15"
+    ],
+    "finalPositionStored": true
+  },
+  "domain": "Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, any valid 64-byte aligned C state address.",
+  "observation": "Batch selection, next input/key positions, all eight block-end scramble lanes, branch coverage and exact next batch registers."
+}

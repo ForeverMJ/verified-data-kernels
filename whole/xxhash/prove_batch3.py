@@ -1,6 +1,5 @@
 """Check direct-input stripe-batch selection and block-end transitions."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +7,8 @@ import angr
 import claripy
 
 import consume_frame3
-from prove_crossing3 import DIGEST, STATE, normalize, sat
+from prove_update_loop import release_hashes
+from prove_crossing3 import STATE, normalize, sat
 
 STACK = 0x60010000
 ACC = STACK + 16
@@ -195,11 +195,10 @@ if __name__=="__main__":
         cli.add_argument(name,type=Path)
     args=cli.parse_args()
     images=(args.original,args.candidate)
-    for img,side in zip(images,("c","rust")):
-        assert hashlib.sha256(img.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(args.original,args.candidate)
     cases=[check(img,rust,finish) for rust,img in enumerate(images) for finish in (False,True)]
     cases.append(check(images[0],False,True,partial=True))
     frame=consume_frame3.verify(angr.Project(str(images[1]),auto_load_libs=False,use_sim_procedures=False))
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,rustFrame=frame,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,rustFrame=frame,
         domain="Linux AMD64, arbitrary legal stripe position, key size 136..PTRDIFF_MAX, complete stripes plus a 1..64 byte tail within PTRDIFF_MAX. Valid disjoint live windows; symbolic aligned private accumulator addresses, any valid 64-byte aligned C state address.",
         observation="Batch selection, next input/key positions, all eight block-end scramble lanes, branch coverage and exact next batch registers."),indent=2)+"\n")

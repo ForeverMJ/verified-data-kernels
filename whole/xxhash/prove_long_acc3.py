@@ -6,14 +6,27 @@ from pathlib import Path
 
 import angr
 import claripy
+from capstone.x86 import X86_OP_IMM
 
 from prove_short_digest3 import normalize, paths, sat
 from prove_transition3 import equal
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, REPAIRED_SHA256
 
 INITIAL = [0xc2b2ae3d, 0x9e3779b185ebca87, 0xc2b2ae3d27d4eb4f, 0x165667b19e3779f9,
            0x85ebca77c2b2ae63, 0x85ebca77, 0x27d4eb2f165667c5, 0x9e3779b1]
 SAVED = ("rsp","rbp","rbx","r12","r13","r14","r15")
+
+
+def accumulator_call(project, name):
+    module = project.loader.main_object
+    entry = module.get_symbol(name)
+    helper, = [s for s in module.symbols if s.is_function and "8long_acc17" in s.name]
+    code = project.loader.memory.load(entry.rebased_addr, entry.size)
+    call, = [ins for ins in project.arch.capstone.disasm(code, entry.rebased_addr)
+             if ins.mnemonic == "call" and ins.operands[0].type == X86_OP_IMM
+             and ins.operands[0].imm == helper.rebased_addr]
+    start = call.address - module.mapped_base
+    return start, start + call.size
 
 
 def size_at_least(name,minimum):
@@ -87,10 +100,11 @@ if __name__=="__main__":
     for arg in ("candidate","report"):
         parser.add_argument(arg,type=Path)
     args=parser.parse_args()
-    assert hashlib.sha256(args.candidate.read_bytes()).hexdigest()==DIGEST["rust"]
+    digest=hashlib.sha256(args.candidate.read_bytes()).hexdigest()
+    assert digest in (DIGEST["rust"], REPAIRED_SHA256)
     result=check(args.candidate)
-    args.report.write_text(json.dumps(dict(rustSha256=DIGEST["rust"],result=result,
-        prerequisite="release-direct-update3.json",
+    args.report.write_text(json.dumps(dict(rustSha256=digest,result=result,
+        prerequisite="repaired-batch3.json" if digest==REPAIRED_SHA256 else "release-direct-update3.json",
         domain="Rust long_acc for lengths 241..PTRDIFF_MAX and key sizes 136..PTRDIFF_MAX. "
                "Valid disjoint buffers with nonwrapping ends, including an arbitrary 64-byte output location.",
         observation="Correct initialization, zero starting position, complete-stripe batch arguments, "

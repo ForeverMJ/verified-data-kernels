@@ -1,16 +1,15 @@
 """Compose long caller-secret XXH3 one-shot calls through both public returns."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import claripy
 
 from prove_external_blocks import controller, arithmetic, MAX_KEY, PHASES
-from prove_long_acc3 import INITIAL,size_at_least
+from prove_long_acc3 import INITIAL,size_at_least,accumulator_call
 from prove_short_digest3 import compare_products,projects
 from prove_transition3 import equal
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, release_hashes
 
 
 def valid_ptr(name,size,fallback):
@@ -29,14 +28,12 @@ def public(images,bits,combined):
     seed=claripy.BVS("seed",64)
     depth=claripy.LShR(size-64,3)
     allowed={}
+    name=f"XXH3_{bits}bits_withSecret"+("andSeed" if combined else "")
     seen=[]
     for rust,(image,(p,_)) in enumerate(zip(images,providers)):
         base=p.loader.main_object.mapped_base
         if rust:
-            start=((0x17dc8 if combined else 0x17d13) if bits==64 else (0x183ab if combined else 0x18323))
-            end=start+5
-            op,=p.arch.capstone.disasm(p.loader.memory.load(base+start,5),base+start)
-            assert op.mnemonic=="call" and op.operands[0].imm==base+0x155e0
+            start,end=accumulator_call(p,name)
         else:
             start,end=(0x361b,0x3817) if bits==64 else (0x3b2f,0x3d2a)
             op,=p.arch.capstone.disasm(p.loader.memory.load(base+start,3),base+start)
@@ -69,11 +66,9 @@ def public(images,bits,combined):
         allowed[image]={base+start}
     args=[src,n,key,size]
     types=["void *","unsigned long","void *","unsigned long"]
-    name=f"XXH3_{bits}bits_withSecret"
     if combined:
         args.append(seed)
         types.append("unsigned long")
-        name+="andSeed"
     windows=[(key+11,claripy.BVS("low_key_bytes",512),key,size)]
     if bits==128:
         windows.append((key+size-75,claripy.BVS("high_key_bytes",512),key,size))
@@ -90,14 +85,13 @@ if __name__=="__main__":
         cli.add_argument(name,type=Path)
     args=cli.parse_args()
     images=args.original,args.candidate
-    for image,side in zip(images,("c","rust")):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(*images)
     baseline=projects(images)[0][0]
     rules=arithmetic()
     controls={bits:{phase:controller(baseline,bits,phase) for phase in PHASES} for bits in (64,128)}
     cases=[public(images,bits,combined) for bits in (64,128) for combined in (False,True)]
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,integerLemmas=rules,controllers=controls,cases=cases,
-        prerequisites=["release-oneshot3-stripes.json","release-long-acc3.json","release-direct-update3.json"],
+    args.report.write_text(json.dumps(dict(sha256=hashes,integerLemmas=rules,controllers=controls,cases=cases,
+        prerequisites=["repaired-oneshot3-stripes.json","repaired-long-acc3.json","repaired-batch3.json"] if hashes!=DIGEST else ["release-oneshot3-stripes.json","release-long-acc3.json","release-direct-update3.json"],
         maxSecretBytes=MAX_KEY,
         domain="Valid nonwrapping disjoint input and key ranges, disjoint from the private stack. Input "
                "length 241..PTRDIFF_MAX, key length at least 136, and 64 times floor((key length - 64)/8) "
