@@ -1,0 +1,21 @@
+{
+  "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
+  "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+  "candidateSha256": "ea12c1a860fb73bda908de793d80e2d46abc6e3aa5ccc3f7b60469e58083ed3f",
+  "function": "drwav_fourcc_equal",
+  "abi": "Linux x86-64 with signed plain char",
+  "cases": [
+    {
+      "leftHex": "52494646",
+      "rightHex": "52494646",
+      "original": 1,
+      "candidate": 1
+    },
+    {
+      "leftHex": "80414243",
+      "rightHex": "80414243",
+      "original": 0,
+      "candidate": 1
+    }
+  ]
+}

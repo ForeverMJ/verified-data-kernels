@@ -4,7 +4,30 @@
 #include <stdlib.h>
 #include <string.h>
 static void emit(const void *p,size_t n){if(n && fwrite(p,1,n,stdout)!=n)exit(2);}
+/* Match the documented C parameter types on the pinned host ABI. */
+static int check_fourcc(void) {
+    for (unsigned pos=0; pos<4; ++pos) {
+        drwav_uint8 left[4]={'R','I','F','F'};
+        char right[4]={'R','I','F','F'};
+        for (unsigned a=0; a<256; ++a) {
+            left[pos]=(drwav_uint8)a;
+            for (unsigned b=0; b<256; ++b) {
+                ((unsigned char *)right)[pos]=(unsigned char)b;
+                drwav_bool32 expected=(int)left[pos]==(int)right[pos];
+                drwav_bool32 actual=drwav_fourcc_equal(left,right);
+                if (actual!=expected) {
+                    fprintf(stderr,"drwav_fourcc_equal byte %u: left=%02x right=%02x expected=%u got=%u\n",
+                            pos,a,b,(unsigned)expected,(unsigned)actual);
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
 int main(void){
+    if (!check_fourcc()) return 9;
     int16_t samples[1030];
     for(size_t i=0;i<1030;i++)samples[i]=(int16_t)(i*3937-2942);
     const drwav_container containers[]={drwav_container_riff,drwav_container_w64,drwav_container_rf64};
