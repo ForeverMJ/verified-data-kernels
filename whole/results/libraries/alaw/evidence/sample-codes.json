@@ -1,7 +1,7 @@
 {
   "sha256": {
     "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
-    "candidate": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e"
+    "candidate": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932"
   },
   "functions": {
     "drwav_u8_to_s16": {

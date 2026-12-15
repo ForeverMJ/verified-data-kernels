@@ -1258,9 +1258,24 @@ unsafe fn riff_size(c:i32,n:u64,m:M,k:u32)->u64 {
 }
 export!(drwav_target_write_size_bytes(f:F,n:u64,m:M,k:u32)->u64 {
     let Some(f)=f.as_ref() else {return 0};
-    let n=((n as i64).wrapping_mul(f.channels as i64).wrapping_mul(f.bitsPerSample as i64) as f64/8.0) as u64;
+    let product=(n as i64).wrapping_mul(f.channels as i64).wrapping_mul(f.bitsPerSample as i64);
+    let n: u64;
+    // Use the caller's MXCSR and execute only the conversion taken by C.
+    // The scaled signed product is at most 2^60, so C's >= 2^63 path is unreachable.
+    unsafe {
+        core::arch::asm!(
+            "cvtsi2sd {value}, {product}",
+            "mulsd {value}, {scale}",
+            "cvttsd2si {bytes}, {value}",
+            value = out(xmm_reg) _,
+            product = in(reg) product,
+            scale = in(xmm_reg) 0.125_f64,
+            bytes = lateout(reg) n,
+            options(nostack),
+        );
+    }
     match f.container {
-        RIFF|RF64=>8+riff_size(f.container,n,m,k),
+        RIFF|RF64=>8_u64.wrapping_add(riff_size(f.container,n,m,k)),
         W64=>riff_size(W64,n,m,k),
         _=>0
     }

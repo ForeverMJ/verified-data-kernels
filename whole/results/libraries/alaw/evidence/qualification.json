@@ -1,8 +1,9 @@
 {
   "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
-  "generatedSourceSha256": "201a2399184aa66a8165b9f7a8fdb8fd7e77ac0170c37def2a8047f4a908743a",
+  "generatedSourceSha256": "709b38af273600f381bfb5405ef53e42317797d731b3d3feb94415adac5f7111",
   "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
-  "binarySha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
+  "binarySha256": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932",
+  "exportedFunctions": 94,
   "initialGate": {
     "linkedFunctions": 94,
     "roundTripBytes": 28582,
@@ -11,17 +12,20 @@
   "nativeReplacementAccepted": true,
   "wholeLibraryAccepted": false,
   "reportSha256": {
-    "check_sample_codes": "f6f8d6de2ab5cc994b152d41fea815c087e86bf8b3c2d24b589173dcce954f8a",
-    "prove_reader_code": "81e85c42af47af485ac863c1401ae372dce77f98a9ef7fcf3cee9c303dc35af2",
-    "prove_state_accessors": "0dd44eb358c7377cd71e6ed43906631ce831f5d0ecb0aa5d45d456b36989414f",
-    "prove_queries": "c3f6ce30d05deb3f9f8afefc1131641ad7d2cd0985469e46d527e66fe57e1225",
-    "prove_identifiers": "e0537f82685b7c677c74d4de89fd882392154dfbbbbdb3739123a9315633a925",
-    "prove": "8249069aad7188708ff15bfc166f2fb3530b69d618b886ad0092d6f0f2ee00e6",
-    "upstream": "5f1d28d9832107bf2a21b1e66a027e8a7096766983bf3e4128eeb668f011da4a",
-    "downstream": "eff31bb6adfcebf84ee5bbb84ffebcd0438fefc5076ca190e33221a6ec5af6f6"
+    "write-size-env.txt": "74cb4e28a8ec30331a81cedbc7c4b365c45ceb80602b2e2b9b2af69cccde116d",
+    "check_write_sizes": "7d63ef5c5cda5e1d60b71bd12e6d0060bbc076a28c7c587b364b80f849646284",
+    "check_sample_codes": "4f0162f41d2602b78970c012088abaa2e63e0ba5dd78a6a244812f53ee40a6ed",
+    "prove_reader_code": "9b69103ff87f2d54afa095cd991389b370edb46b92e9f9b69cacf0726b32053c",
+    "prove_state_accessors": "f7eefec478dc012097aec7bc65f9a2c2083afc8f4ee5d56363248c5493d72b16",
+    "prove_queries": "ef16e9b835499bc44665f6fd2672fecddd954cad365384da1a8c6c21d13a4ac9",
+    "prove_identifiers": "312311ce073f58d59c1e27acbbecf64472e89917497a00a9221b946aa60d053b",
+    "prove": "6034f627ee600993cf714009346d16978b512f3594d4ad9a96df0a7d243311cb",
+    "upstream": "5e753812869f6cde5132dfd2208cdc169c3a90884de45435db6267db21cb98fa",
+    "downstream": "1ed4f7c344579c8c9f5419b72e0dc6d5498346e5d1fbedcaa7a9f2ebf667d95a"
   },
   "upstream": {
     "upstream": "dr_libs_test",
+    "providerSha256": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932",
     "wavFiles": 15,
     "decodingFailures": 0,
     "seekingFailures": 0
@@ -55,7 +59,11 @@
         "floatValues": 12324,
         "sha256": "416b2c087a41aa39f071734b90927bfe6799627122f60c33914150a019b33c81"
       }
-    ]
+    ],
+    "providerSha256": {
+      "pinned": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+      "replacement": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932"
+    }
   },
   "scope": "Pinned Linux x86-64 external ABI. Native workloads cover selected I/O paths. The accompanying proofs cover the functions and input domains named in each report."
 }

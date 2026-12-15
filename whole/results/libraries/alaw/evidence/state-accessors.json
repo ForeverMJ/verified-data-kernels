@@ -23,7 +23,7 @@
     }
   },
   "candidate": {
-    "sha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
+    "sha256": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932",
     "drwav_version": {
       "orderedNonNullStores": [
         0,
@@ -34,7 +34,7 @@
     },
     "drwav_version_string": {
       "readOnlyString": "0.14.7",
-      "imageRelativeAddress": "0x72cc"
+      "imageRelativeAddress": "0x72bc"
     },
     "drwav_take_ownership_of_metadata": {
       "returnInitialPointerOffset": 184,

@@ -27,5 +27,9 @@
       "floatValues": 12324,
       "sha256": "416b2c087a41aa39f071734b90927bfe6799627122f60c33914150a019b33c81"
     }
-  ]
+  ],
+  "providerSha256": {
+    "pinned": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "replacement": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932"
+  }
 }
