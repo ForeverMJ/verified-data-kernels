@@ -17,9 +17,14 @@
       "sha256": "644e1395eff217d21cca0f869d57456ab94580b7da3d2d8ab1c8e6f4375749e9"
     }
   },
+  "fieldResults": {
+    "utf8proc_category": "sign-extended little-endian int16 at offset 0",
+    "utf8proc_charwidth": "bits 4 and 5 of byte 20",
+    "utf8proc_charwidth_ambiguous": "bit 6 of byte 20"
+  },
   "maxStage1": 47104,
   "maxStage2": 8554,
   "recordBytes": 24,
   "propertyRecords": 8555,
-  "domain": "All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and normal dynamic relocations. In-range code points select the same table index. All other values select record zero. Every byte of every record agrees, including padding; returned addresses preserve equality and relative offsets within each provider."
+  "domain": "All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and normal dynamic relocations and locally bound library calls. In-range code points select the same table index. All other values select record zero. Every byte of every record agrees, including padding; returned addresses preserve equality and relative offsets within each provider."
 }

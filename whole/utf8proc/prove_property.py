@@ -18,21 +18,35 @@ f3 0f 1e fa 48 8d 05 properties 81 ff ff ff 10 00 77 2f
 # Rust uses unsigned comparisons and GOT loads. The two panic edges are
 # unreachable once the stage bounds below are checked. Out-of-range inputs
 # jump to xor edi,edi and return the first record, as does the C ja to ret.
-RUST_LOOKUP = """
+RUST_INDEX = """
 50 81 ff 00 00 11 00 73 42 89 f8 c1 e8 08 48 8b 0d stage1
-0f b7 04 41 40 0f b6 ff 48 01 c7 48 81 ff 00 b9 00 00 73 34
+0f b7 04 41 40 0f b6 ff 48 01 c7 48 81 ff 00 b9 00 00 73 stage_error
 48 8b 05 stage2 0f b7 3c 78 48 81 ff 6b 21 00 00 72 10
-48 8d 15 panic_location be 6b 21 00 00 eb 1e 31 ff 48 8d 04 7f
-c1 e0 03 48 03 05 properties 59 c3
+48 8d 15 panic_location be 6b 21 00 00 eb property_error 31 ff 48 8d 04 7f
 """
 SIZES = {"stage1": 0x1100 * 2, "stage2": 0xb900 * 2, "properties": 0x216b * 24}
 
 
-def tables(path, rust):
+# Bounds checks are unreachable by the two table maxima. Their branch
+# displacements still identify the exact pinned code shape.
+RUST_RESULTS = {
+    "get_property": ("34", "1e", "c1 e0 03 48 03 05 properties 59 c3"),
+    "category": ("35", "1f", "48 8b 0d properties 0f bf 04 c1 59 c3"),
+    "charwidth": ("3b", "25", "48 8b 0d properties 8b 44 c1 14 c1 e8 04 83 e0 03 59 c3"),
+    "charwidth_ambiguous": ("3b", "25", "48 8b 0d properties 0f b6 44 c1 14 24 40 c0 e8 06 59 c3"),
+}
+C_FIELDS = {
+    "category": "0f bf 00 48 83 c4 08 c3",
+    "charwidth": "0f b6 40 14 48 83 c4 08 c0 e8 04 83 e0 03 c3",
+    "charwidth_ambiguous": "0f b6 40 14 48 83 c4 08 c0 e8 06 83 e0 01 c3",
+}
+
+
+def tables(path, rust, name="get_property"):
     with path.open("rb") as stream:
         elf = ELFFile(stream)
         assert elf["e_machine"] == "EM_X86_64" and elf.little_endian and elf.elfclass == 64
-        symbol, = elf.get_section_by_name(".dynsym").get_symbol_by_name("utf8proc_get_property")
+        symbol, = elf.get_section_by_name(".dynsym").get_symbol_by_name("utf8proc_" + name)
         assert symbol["st_info"]["type"] == "STT_FUNC"
         segments = list(elf.iter_segments())
 
@@ -46,7 +60,14 @@ def tables(path, rust):
 
         pc = symbol["st_value"]
         destinations = {}
-        for token in (RUST_LOOKUP if rust else C_LOOKUP).split():
+        if rust:
+            first, second, result = RUST_RESULTS[name]
+            template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
+        elif name == "get_property":
+            template = C_LOOKUP
+        else:
+            template = "f3 0f 1e fa 48 83 ec 08 e8 callee " + C_FIELDS[name]
+        for token in template.split():
             if len(token) == 2:
                 assert read(pc, 1, True) == bytes.fromhex(token), hex(pc)
                 pc += 1
@@ -55,6 +76,18 @@ def tables(path, rust):
                 pc += 4
                 destinations[token] = pc + disp
         assert pc <= symbol["st_value"] + symbol["st_size"]
+        if not rust and name != "get_property":
+            # The C wrapper passes EDI unchanged. Its PLT stub must bind
+            # to the property function certified above under local binding.
+            stub = destinations["callee"]
+            assert read(stub, 6, True) == bytes.fromhex("f3 0f 1e fa ff 25")
+            slot = stub+10 + struct.unpack("<i", read(stub+6, 4, True))[0]
+            plt = elf.get_section_by_name(".rela.plt")
+            reloc, = [r for r in plt.iter_relocations() if r["r_offset"] == slot]
+            target = elf.get_section(plt["sh_link"]).get_symbol(reloc["r_info_sym"])
+            assert reloc["r_info_type"] == 7 and reloc["r_addend"] == 0
+            assert target.name == "utf8proc_get_property"
+            return None
         if rust:
             relocs = list(elf.get_section_by_name(".rela.dyn").iter_relocations())
             for name in SIZES:
@@ -81,12 +114,18 @@ if __name__ == "__main__":
     second = struct.unpack("<47360H", original["stage2"])
     assert max(first) + 255 < len(second)
     assert max(second) < len(original["properties"]) // 24
+    for field in C_FIELDS:
+        tables(args.original, False, field)
+        assert tables(args.candidate, True, field) == original
     args.report.write_text(json.dumps(dict(
         sha256={k:hashlib.sha256(getattr(args,k).read_bytes()).hexdigest() for k in ("original","candidate")},
         tables={k:dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k,v in original.items()},
+        fieldResults={"utf8proc_category":"sign-extended little-endian int16 at offset 0",
+                      "utf8proc_charwidth":"bits 4 and 5 of byte 20",
+                      "utf8proc_charwidth_ambiguous":"bit 6 of byte 20"},
         maxStage1=max(first), maxStage2=max(second), recordBytes=24, propertyRecords=8555,
         domain="All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and "
-               "normal dynamic relocations. In-range code points select the same table index. "
+               "normal dynamic relocations and locally bound library calls. In-range code points select the same table index. "
                "All other values select record zero. Every byte of every record agrees, including "
                "padding; returned addresses preserve equality and relative offsets within each provider."
     ), indent=2)+"\n")
