@@ -1,0 +1,31 @@
+{
+  "sha256": {
+    "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "candidate": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22"
+  },
+  "functions": {
+    "drwav_get_length_in_pcm_frames": {
+      "original": {
+        "result": "equal",
+        "returnPaths": 3
+      },
+      "candidate": {
+        "result": "different",
+        "outputAliasesQueriedField": true,
+        "originalFieldValue": 1
+      }
+    },
+    "drwav_get_cursor_in_pcm_frames": {
+      "original": {
+        "result": "equal",
+        "returnPaths": 3
+      },
+      "candidate": {
+        "result": "different",
+        "outputAliasesQueriedField": true,
+        "originalFieldValue": 1
+      }
+    }
+  },
+  "domain": "Linux x86-64 ABI. Null or valid aligned state and output, including aliases. All initial field values, entire final caller memory and the full int return. Ordinary memory disjoint from private stack, valid call and return."
+}
