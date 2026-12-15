@@ -85,6 +85,42 @@ def check_entry_guard():
                      (c == 0) != z.And(supplied != 0, z.ULE(supplied, expected))))
 
 
+def check_continuity():
+    # Pinned AMD64 helper bodies, C b2350..b2405 and Rust cbce0..cbd71.
+    # The four adjacent pointer fields start at DCtx+0x74c0. On a new
+    # segment C packs two pairs of pointers into SSE registers for storage.
+    prev, prefix, virtual, end, dst, capacity = z.BitVecs(
+        "prev prefix virtual_start dictionary_end dst capacity", 64)
+    window, processed = z.BitVecs("window processed", 64)
+    flag = z.BitVec("continuity_flag", 32)
+    moved = z.And(capacity != 0, prev != dst)
+    c_virtual = z.If(moved, dst - (prev - prefix), virtual)
+    rust_virtual = z.If(moved, (prefix - prev) + dst, virtual)
+    impossible(c_virtual != rust_virtual)
+    c_prev = z.If(moved, dst, prev)
+    rust_prev = z.If(z.Or(capacity == 0, dst == prev), prev, dst)
+    impossible(c_prev != rust_prev)
+    impossible(z.If(moved, prev, end) != z.If(z.Or(capacity == 0, dst == prev), end, prev))
+    c_trim = z.And(capacity != 0, flag != 0, processed != 0, z.UGE(processed, window))
+    rust_skip = z.Or(capacity == 0, flag == 0, processed == 0, z.ULT(processed, window))
+    impossible(c_trim == rust_skip)
+    # At the trim join, prove for arbitrary agreed prefix, virtual start
+    # and destination. This also covers the unchanged (contiguous) path.
+    distance = dst - prefix
+    available = prefix - virtual
+    impossible(prefix - available != virtual)
+    impossible(prefix + (distance - window) != prefix - (window - distance))
+    # Factor the final subtraction and quantify over the two distances.
+    distance, available = z.BitVecs("prefix_distance available_history", 64)
+    needed = window - distance
+    zero = z.BitVecVal(0, 64)
+    c_back = z.If(z.UGE(distance, window), zero,
+                  z.If(z.ULT(available, needed), available, needed))
+    remaining = z.If(z.UGE(window, distance), needed, zero)
+    rust_back = z.If(z.UGE(remaining, available), available, remaining)
+    impossible(c_back != rust_back)
+
+
 def verify(original, candidate):
     entries = [check_body(path, rust) for path, rust in ((original, False), (candidate, True))]
     length = z.BitVec("length", 64)
@@ -109,6 +145,7 @@ def verify(original, candidate):
     sites = [check_consumer(path, rust, entry) for path, rust, entry in
              ((original, False, entries[0]), (candidate, True, entries[1]))]
     check_entry_guard()
+    check_continuity()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
     # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
     # write expected, block type and RLE size before branching on zero.
@@ -142,6 +179,9 @@ def verify(original, candidate):
     r_empty = z.If(r_type == 0, r_finish, corrupt)
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=sites,
+                continuity="Pinned ZSTD_checkContinuity helper bodies leave the same four history pointers for every "
+                "matching valid ordinary context, destination address and capacity. Includes window trimming. "
+                "Compares final context state, excluding concurrent access and faults.",
                 entryGuard="For every expected and supplied 64-bit length and matching context stage and block type, "
                 "the same calls reach continuity processing. Rejections return -60 for stage zero with zero "
                 "expected length, otherwise -72. No caller buffer access or context writes on these exits. "
