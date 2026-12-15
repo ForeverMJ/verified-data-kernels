@@ -9,6 +9,7 @@ import struct
 
 from elftools.elf.elffile import ELFFile
 from prove_property import tables
+from composition_cursor import obligations
 
 
 def composition_arrays(path, rust):
@@ -125,6 +126,16 @@ def composition_arrays(path, rust):
                        "41 01 ea 4d 63 d2 47 0f b7 54 55 00 4f 8d 14 52 4f 8d 14 d7 "
                        "e9 79 fe ff ff"),
             ])
+        # Start/end of composition for a positive pass length. C counts output
+        # words in RAX and compares its byte cursor against the one-past end;
+        # Rust counts both words and compares the incremented index with R8.
+        if rust:
+            blocks.extend([(0x1ed,"49 89 f0 f6 c2 08 75 08 4c 89 c0 e9 48 02 00 00"),
+                           (0x443,"31 c0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3")])
+        else:
+            blocks.extend([(0xbc,"83 e2 08 0f 84 21 01 00 00 48 85 c0 0f 8e 52 02 00 00"),
+                           (0x1e6,"5b 5d 41 5c 41 5d 41 5e 41 5f c3"),
+                           (0x320,"31 c0 e9 bf fe ff ff")])
         for offset, instructions in blocks:
             expected = bytes.fromhex(instructions)
             assert read(start+offset,len(expected),5) == expected
@@ -336,6 +347,12 @@ def run(original, candidate):
                              "out-of-range word or successful composition. Appending a nonstarter "
                              "preserves the starter and its cached record. Rust recomputes the "
                              "record using the same two-stage tables and 24-byte stride.",
+                cursorInduction=obligations(),
+                cursorScope="Given corresponding words and per-step decisions at the composition "
+                            "pass entry, each append or starter replacement preserves the unread "
+                            "suffix and a valid starter index; both loops advance one input word "
+                            "and return the same output length. Valid aligned nonwrapping buffer "
+                            "with representable one-past address. Earlier control conversion is separate.",
                 barrierCases=barrier_cases,
                 barrierStep="For all words outside 0..0x10ffff both checked blocks store the "
                             "unchanged word, increment both cursors and reset the starter and "

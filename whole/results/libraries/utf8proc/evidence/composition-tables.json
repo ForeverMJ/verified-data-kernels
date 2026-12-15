@@ -15,6 +15,15 @@
   "distinctLookupRows": 391,
   "lookupIntervals": 2100,
   "starterCache": "C initializes its cached property pointer to NULL, looks up the current starter on a cache miss, and invalidates on a new starter, out-of-range word or successful composition. Appending a nonstarter preserves the starter and its cached record. Rust recomputes the record using the same two-stage tables and 24-byte stride.",
+  "cursorInduction": {
+    "entry": "unsat",
+    "barrier": "unsat",
+    "newStarter": "unsat",
+    "appendMark": "unsat",
+    "compose": "unsat",
+    "exit": "unsat"
+  },
+  "cursorScope": "Given corresponding words and per-step decisions at the composition pass entry, each append or starter replacement preserves the unread suffix and a valid starter index; both loops advance one input word and return the same output length. Valid aligned nonwrapping buffer with representable one-past address. Earlier control conversion is separate.",
   "barrierCases": 9610,
   "barrierStep": "For all words outside 0..0x10ffff both checked blocks store the unchanged word, increment both cursors and reset the starter and maximum class (-1). C also clears its cached starter property.",
   "tripleOutcomes": {
