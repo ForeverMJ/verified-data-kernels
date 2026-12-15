@@ -351,10 +351,11 @@ async function migrate({task,workerId,branch}:any){
     }
   },3)
   record(join(dir,"result.json"),{key,pin:baseline.pin,wholeLibraryAccepted:false,familyAccepted:accepted,api:spec.api,report})
+  return accepted
 }
 for (const assignment of assignments) {
   try {
-    await migrate(assignment)
+    if (!await migrate(assignment)) process.exitCode=1
   } catch (error) {
     console.error(assignment.task.id,String(error))
     process.exitCode=1
