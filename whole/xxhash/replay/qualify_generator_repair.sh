@@ -44,6 +44,7 @@ bash "$here/../qualify.sh" "$out/candidate.rs" "$runtime" "$out/libxxhash.so" > 
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
 python3 "$here/../prove.py" "$base/original.so" "$out/libxxhash.so" "$out/release-proof.json"
+python3 "$here/../prove_oneshot3_short.py" "$base/original.so" "$out/libxxhash.so" "$out/oneshot-short.json" --jobs 1
 python3 - "$out" "$whole" <<'PY'
 from pathlib import Path
 import hashlib, json, sys
@@ -60,6 +61,8 @@ native = load(out / "native.json")
 overlap = load(out / "overlap.json")
 miri = load(out / "miri/generator-miri.json")
 binary = digest(out / "libxxhash.so")
+short = load(out / "oneshot-short.json")
+assert short["sha256"] == {"c": load(whole / "inventory/xxhash.json")["sha256"], "rust": binary}
 proof = load(out / "release-proof.json")
 prior_proof = load(evidence / "cargo-release-proof.json")
 assert proof["originalSha256"] == prior_proof["originalSha256"] and proof["candidateSha256"] == binary
@@ -90,5 +93,5 @@ previous_overlap = load(evidence / "release-generator-overlap.json")
 assert all(overlap[k] == previous_overlap[k] for k in ("cases", "outputSha256", "distinguishHashOrdering"))
 print(json.dumps(dict(sourceSha256=miri["sourceSha256"], candidateSha256=binary,
                       sameAsPriorRelease=binary == prior["downstream"]["replacementSha256"],
-                      mixedStateCases=native["mixedStateCases"], overlapCases=overlap["cases"])))
+                      shortOneshotCases=len(short["cases"]), mixedStateCases=native["mixedStateCases"], overlapCases=overlap["cases"])))
 PY

@@ -54,6 +54,18 @@ def partition(task):
     return cases
 
 
+def check_coverage(cases):
+    names = {"XXH128"} | {
+        f"XXH3_{bits}bits{suffix}" for bits in (64, 128)
+        for suffix in ("", "_withSeed", "_withSecret", "_withSecretandSeed")
+    }
+    expected = {(name, n, False) for name in names for n in range(241)}
+    expected.update((name, 0, True) for name in names)
+    observed = {(c["name"], c["length"], c["nullInput"]) for c in cases}
+    if observed != expected or len(cases) != len(expected):
+        raise ValueError("incomplete or duplicated XXH3 short one-shot coverage")
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     for name in ("original","candidate","report"):
@@ -71,6 +83,7 @@ if __name__=="__main__":
         tasks = [(imgs, range(i, 241, workers)) for i in range(workers)]
         with ProcessPoolExecutor(workers) as pool:
             cases = [case for batch in pool.map(partition, tasks) for case in batch]
+    check_coverage(cases)
     cases.sort(key=lambda c:(c["name"],c["length"],c["nullInput"]))
     args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
