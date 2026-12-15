@@ -28,6 +28,24 @@ def composition_arrays(path, rust):
                             "19 d2 09 ea 66 45 85 ff 4c 0f 44 e9 89 d5")] if rust else
                   [(0x19e, "66 85 f6 0f 84 a1 00 00 00 66 41 39 f0 44 0f 4c c6"),
                    (0x248, "49 89 d9 41 b8 ff ff ff ff 45 31 d2 e9 56 ff ff ff")])
+        # Both loops copy an out-of-range word to the write cursor, reset the
+        # starter and signed maximum class, then advance or return at the end.
+        # The later signed comparison permits a lookup only for a live starter
+        # and a current class strictly larger than the saved maximum.
+        if rust:
+            blocks.extend([
+                (0x230, "44 89 0c 87 48 ff c0 66 bd ff ff 45 31 ed 49 ff c4 "
+                        "4d 39 c4 0f 84 fb 01 00 00 46 8b 0c a7 49 81 f9 00 00 11 00 73 d9"),
+                (0x297, "44 0f b7 7c ca 02 4d 85 ed 0f 84 5a 01 00 00 "
+                        "66 41 39 ef 0f 8e 50 01 00 00"),
+            ])
+        else:
+            blocks.extend([
+                (0x1bc, "8b 11 81 fa ff ff 10 00 0f 86 36 ff ff ff 48 83 c1 04 "
+                        "89 14 87 41 b8 ff ff ff ff 45 31 d2 48 83 c0 01 45 31 c9 "
+                        "4c 39 d9 75 d6"),
+                (0x123, "0f b7 73 02 4d 85 c9 74 6c 66 44 39 c6 7e 66"),
+            ])
         for offset, instructions in blocks:
             expected = bytes.fromhex(instructions)
             assert read(start+offset,len(expected),5) == expected
@@ -122,6 +140,21 @@ def run(original, candidate):
     # A stable representative per class, including class zero to replace the
     # starter. When a representative itself composes, the third word must
     # see the new starter and the previous blocking class stays unchanged.
+    barrier_cases = 0
+    for (left, right), joined in mappings.items():
+        for barrier in (-0x80000000,-2,-1,0x110000,0x7fffffff):
+            # First isolate the two halves of a known pair. Then check the
+            # same reset with unequal read/write cursors after compaction.
+            for words, want, length in (
+                    ([left,barrier,right,barrier,left,right], [left,barrier,right,barrier,joined,right], 5),
+                    ([left,right,barrier,left,right], [joined,barrier,joined,left,right], 3)):
+                for lib in providers:
+                    data = (c.c_int32*(len(words)+2))(-77,*words,-88)
+                    result = lib.utf8proc_normalize_utf32(
+                        c.cast(c.byref(data,4),c.POINTER(c.c_int32)),len(words),8)
+                    assert result == length and list(data) == [-77,*want,-88], (
+                        words,result,list(data))
+                barrier_cases += 1
     outcomes = {}
     for (left, right), joined in mappings.items():
         for cls, middle in representatives.items():
@@ -155,6 +188,10 @@ def run(original, candidate):
                 records=len(rows), tableEntries=len(covered), storedPairsReplayed=pairs,
                 hangulPairsReplayed=hangul, combiningClasses=len(representatives),
                 appendClassStateCases=(len(class_values)+1)*len(class_values),
+                barrierCases=barrier_cases,
+                barrierStep="For all words outside 0..0x10ffff both checked blocks store the "
+                            "unchanged word, increment both cursors and reset the starter and "
+                            "maximum class (-1). C also clears its cached starter property.",
                 tripleOutcomes=outcomes, options=8,
                 scope="Every nonsentinel property row is nonempty, strictly sorted and in bounds. "
                       "Both load identical second/combined arrays. Native pair calls cover every "
