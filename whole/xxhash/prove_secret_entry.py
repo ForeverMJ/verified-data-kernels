@@ -11,7 +11,7 @@ from prove_reset3 import default_secret
 from prove_short_digest3 import paths, sat
 from prove_transition3 import equal
 from prove_update import Copy
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, release_hashes
 
 RETURN=0x70001000
 
@@ -26,7 +26,7 @@ def bind(project,name):
     return symbol.rebased_addr
 
 
-def verify(image,rust,empty):
+def verify(image,rust,empty,repaired=False):
     project=angr.Project(str(image),auto_load_libs=False,use_sim_procedures=False)
     module=project.loader.main_object
     base=module.mapped_base
@@ -41,7 +41,7 @@ def verify(image,rust,empty):
         domain=claripy.And(domain,k!=0,k.ULE((1<<63)-1),ptr!=0,ptr.ULE(~k))
     key=own if empty else ptr
     length=claripy.BVV(192,64) if empty else k
-    if rust:
+    if rust and not repaired:
         domain=claripy.And(domain,count.UGE(1),count.ULE((1<<63)-1),r.ULT(length))
     words=[claripy.BVS(name,64) for name in ("hash_low","hash_high")]
     permitted=set()
@@ -59,7 +59,7 @@ def verify(image,rust,empty):
             return words[0]
     project.hook(hash_entry,Hash(),replace=True)
     permitted.add(hash_entry)
-    if rust:
+    if rust and not repaired:
         for off,reg,width in ((0x15b53,"r14",3),(0x15b5d,"r14d",3)):
             at=base+off
             ins,=project.arch.capstone.disasm(project.loader.memory.load(at,width),at)
@@ -77,7 +77,7 @@ def verify(image,rust,empty):
             prototype="int f(void *,unsigned long,void *,unsigned long)",ret_addr=RETURN)
     s.add_constraints(domain)
     top=s.solver.eval_one(s.regs.rsp)
-    stack=top-(0x68 if rust else 0x78)
+    stack=top-(0x48 if repaired else 0x68 if rust else 0x78)
     canary=s.solver.eval_one(s.regs.fs)+0x28
     cookie=claripy.BVS("cookie",64)
     s.memory.store(canary,cookie,endness="Iend_LE")
@@ -94,6 +94,8 @@ def verify(image,rust,empty):
 
     starts=(0x15bc0,0x15c12) if rust else (0x6fe0,)
     end=0x15c54 if rust else 0x7038
+    if repaired:
+        starts,end=(0x15b50,),0x15b86
     ends=tuple(base+p for p in (*starts,end))
     m=project.factory.simgr(s,save_unconstrained=True)
     seen=set()
@@ -109,7 +111,12 @@ def verify(image,rust,empty):
             regs=st.regs
             mem=lambda at:st.memory.load(stack+at,8,endness="Iend_LE")
             equal(st,regs.rsp==stack)
-            if rust:
+            if repaired:
+                equal(st,regs.r14==dst,regs.r15==key,regs.rbx==n,regs.r12==length,regs.rbp==0)
+                regs.rbp=n
+                regs.r13=claripy.BVS("final_copy_size",64)
+                regs.ip=base+0x15b75
+            elif rust:
                 equal(st,mem(0)==key,mem(16)==n,mem(24)==dst,mem(32)==count,regs.r14==length)
                 if off==0x15bc0:
                     equal(st,count.UGE(2),regs.rbx==(count&~1),regs.rbp==0,regs.r12==key,regs.r15==n,
@@ -137,7 +144,9 @@ def verify(image,rust,empty):
         regs=st.regs
         assert st.globals["fills"]==st.globals["hashes"]==1
         equal(st,regs.rsp==stack)
-        if rust:
+        if repaired:
+            equal(st,regs.rax==words[0],regs.rdx==words[1],regs.rbx==n,regs.r14==dst,regs.r13==0)
+        elif rust:
             equal(st,regs.rax==words[0],regs.rdx==words[1],regs.r12==n,regs.r15==dst,regs.r13==0,
                   st.memory.load(stack+16,8,endness="Iend_LE")==n)
         else:
@@ -163,13 +172,30 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser()
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
+    cli.add_argument("--fill",type=Path,help="repaired binary copy-loop certificate")
     args=cli.parse_args()
+    hashes=release_hashes(args.original,args.candidate)
+    repaired=hashes!=DIGEST
     cases={}
     for side,image in (("c",args.original),("rust",args.candidate)):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
-        cases[side]={mode:verify(image,side=="rust",mode=="empty") for mode in ("empty","nonempty")}
+        cases[side]={mode:verify(image,side=="rust",mode=="empty",repaired and side=="rust") for mode in ("empty","nonempty")}
     for field in ("defaultKeySha256","defaultHash"):
         assert cases["c"]["empty"][field]==cases["rust"]["empty"][field]
+    if repaired:
+        fill=json.loads(args.fill.read_text())
+        assert fill["sha256"]==hashes and fill["integerLemmas"]==3
+        for side,kind,start,end in (("c","c",0x6fe0,0x7005),("rust","repaired",0x15b50,0x15b75)):
+            assert fill["cases"][kind]==dict(entry=hex(start),exit=hex(end),copyCalls=1,paths=2)
+            assert all(case["dispatch"]==[hex(start)] for case in cases[side].values())
+        args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
+            fillSha256=hashlib.sha256(args.fill.read_bytes()).hexdigest(),
+            result="Each successful public entry selects the same effective seed, starts the verified "
+                   "copy loop at offset zero and calls the seed hash exactly once after the loop, "
+                   "with the effective seed pointer, its length, and seed parameter zero. The actual "
+                   "empty-seed hash of the embedded default key agrees. For a nonempty seed the hash "
+                   "result is symbolic. Final mixing and output equivalence are separate obligations."),
+            indent=2)+"\n")
+        raise SystemExit(0)
     args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
         prerequisites=["release-secret-fill.json","release-secret-mix.json","release-secret-tail.json",
                        "release-secret-seed.json","release-long-seed-hash.json"],

@@ -1,13 +1,12 @@
 """Check XXH3_generateSecret argument rejection without mapping a caller buffer."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import claripy
 
 from prove_short_digest3 import paths, sat
-from prove_update_loop import DIGEST
+from prove_update_loop import release_hashes
 
 
 def rejected(image):
@@ -32,11 +31,11 @@ if __name__ == "__main__":
     for name in ("original","candidate","report"):
         parser.add_argument(name,type=Path)
     args = parser.parse_args()
+    hashes = release_hashes(args.original, args.candidate)
     cases = {}
     for side, image in (("c",args.original),("rust",args.candidate)):
-        assert hashlib.sha256(image.read_bytes()).hexdigest() == DIGEST[side]
         cases[side] = rejected(image)
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Any null destination, any output size below 136, or a null seed with nonzero seed size. "
                "Other argument words unrestricted.",
         result="Both binaries return XXH_ERROR (1) without accessing caller storage."),

@@ -1,6 +1,5 @@
 """Check the machine-level repeat-copy steps used before seed mixing."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -11,7 +10,7 @@ import z3
 from prove_short_digest3 import sat
 from prove_transition3 import equal
 from prove_update import Copy, load
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, release_hashes
 
 STACK=0x61001000
 
@@ -68,14 +67,17 @@ def verify(image,kind):
             self.state.globals["copies"]=idx+1
             self.clobber_volatile_registers()
             return d
-    p,hook=load(image,Record)
+    copy_name="memmove" if kind=="repaired" else "memcpy"
+    p,hook=load(image,Record,import_name=copy_name)
     base=p.loader.main_object.mapped_base
-    entry,end={"c":(0x6fe0,0x7005),"pair":(0x15bc0,0x15c12),"odd":(0x15c12,0x15c43),"even":(0x15c12,0x15c43)}[kind]
+    entry,end={"c":(0x6fe0,0x7005),"repaired":(0x15b50,0x15b75),"pair":(0x15bc0,0x15c12),"odd":(0x15c12,0x15c43),"even":(0x15c12,0x15c43)}[kind]
     st=p.factory.blank_state(addr=base+entry)
     st.add_constraints(domain)
     regs=st.regs
     regs.rsp=STACK
-    if rust:
+    if kind=="repaired":
+        regs.r14,regs.r15,regs.rbx,regs.r12,regs.rbp=dst,seed,n,k,off
+    elif rust:
         for offset,word in ((0,seed),(8,dst+k),(16,n),(24,dst),(32,1 if kind=="odd" else left),(40,k*2),(48,-k)):
             st.memory.store(STACK+offset,word,size=8,endness="Iend_LE")
         regs.r14=k
@@ -87,7 +89,7 @@ def verify(image,kind):
         regs.r13,regs.r14,regs.r12,regs.r15,regs.rbp=dst,seed,n,k,off
     original=st.memory.load(STACK,56)
     module=p.loader.main_object
-    slot=module.imports["memcpy"].rebased_addr
+    slot=module.imports[copy_name].rebased_addr
     def access(s,op):
         addr=getattr(s.inspect,"mem_"+op+"_address")
         at=addr if isinstance(addr,int) else s.solver.eval_one(addr)
@@ -107,7 +109,7 @@ def verify(image,kind):
         m.step(extra_stop_points=targets)
     else:raise RuntimeError("unexplored copy controller")
     done=m.stashes["done"]
-    repeat=remaining.UGT(k) if kind=="c" else left!=2 if kind=="pair" else claripy.BoolV(False)
+    repeat=remaining.UGT(k) if kind in ("c","repaired") else left!=2 if kind=="pair" else claripy.BoolV(False)
     for addr,guard in ((entry,repeat),(end,~repeat)):
         paths=[s for s in done if s.addr==base+addr]
         assert not sat(claripy.Or(*(claripy.And(*s.solver.constraints) for s in paths))!=claripy.And(domain,guard))
@@ -117,6 +119,8 @@ def verify(image,kind):
             equal(s,r.rsp==STACK,s.memory.load(STACK,56,inspect=False)==original)
             if kind=="c":
                 equal(s,r.rbp==off+minimum(remaining,k),r.r13==dst,r.r14==seed,r.r12==n,r.r15==k)
+            elif kind=="repaired":
+                equal(s,r.rbp==off+minimum(remaining,k),r.r14==dst,r.r15==seed,r.rbx==n,r.r12==k)
             elif kind=="pair":
                 equal(s,r.rbp==off+2*k,r.r13==off+2*k,r.rbx==left-2,r.r15==remaining-2*k,
                       r.r12==seed,r.r14==k)
@@ -130,13 +134,18 @@ if __name__=="__main__":
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
     args=cli.parse_args()
-    for side,image in (("c",args.original),("rust",args.candidate)):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(args.original,args.candidate)
+    repaired=hashes["rust"]!=DIGEST["rust"]
+    kinds=("c","repaired") if repaired else ("c","pair","odd","even")
     math=schedule()
-    cases={kind:verify(args.original if kind=="c" else args.candidate,kind) for kind in ("c","pair","odd","even")}
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,integerLemmas=math,cases=cases,
-        domain="Successful valid disjoint source and destination slices, output 136..PTRDIFF_MAX "
-               "and effective seed size 1..PTRDIFF_MAX. Standard memcpy semantics.",
-        result="C one-copy iteration, Rust two-copy iteration and odd-copy suffix request identical "
-               "seed prefixes at the scheduled offsets. Verified exact copy widths and continuation conditions. "
-               "Public entry and initial dispatch are separate obligations."),indent=2)+"\n")
+    cases={kind:verify(args.original if kind=="c" else args.candidate,kind) for kind in kinds}
+    args.report.write_text(json.dumps(dict(sha256=hashes,integerLemmas=math,cases=cases,
+        domain="Output 136..PTRDIFF_MAX, effective seed 1..PTRDIFF_MAX, valid nonwrapping "
+               "allocations separate from private stack. Each actual C memcpy has disjoint "
+               "source and destination ranges. Full allocations may overlap.",
+        result="The controllers request the same seed prefix at each scheduled offset and "
+               "terminate after exactly the output length has been written. "
+               "On the C-defined copy ranges, standard memcpy and memmove read the same "
+               "current bytes and write the same destination bytes. "
+               "Public entry, the subsequent hash and mixing are separate obligations."),
+        indent=2)+"\n")

@@ -20,6 +20,8 @@ The [XXH3 reset proof](evidence/repaired-reset3.json) also replays the complete 
 
 The [ABI proof](evidence/repaired-abi-addresses.json) covers valid caller addresses for canonical conversions, disjoint state copies, classic resets and null-input updates. The [allocator proof](evidence/repaired-allocator.json) checks creation and deallocation for all three hash families, including allocation failure and null-handle release under its Linux allocator model.
 
+The repaired secret generator rejects [invalid arguments](evidence/repaired-secret-errors.json) without accessing caller storage. For every valid output length from 136 to `PTRDIFF_MAX`, the [public entry](evidence/repaired-secret-entry.json) and [copy loops](evidence/repaired-secret-fill.json) agree on each copy and hash the effective seed after the last copy. This covers overlapping allocations whenever each individual C memcpy has disjoint ranges. For any common 128-bit seed hash, the [mixing loop](evidence/repaired-secret-mix.json) applies equal masks to each complete 16-byte segment and the [final XOR](evidence/repaired-secret-tail.json) updates the same last 16 bytes, including when they overlap a previously mixed segment. The empty-seed path also verifies the actual hash of the embedded default key. For arbitrary nonempty seeds, the post-copy hash itself is a separate proof obligation.
+
 ## Earlier build
 
 The following reports apply to the earlier Cargo binary with SHA-256 `f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0`. Its [source and reproduction guide](https://github.com/ForeverMJ/verified-data-kernels/tree/6099c7c/whole/results/libraries/xxhash) are pinned separately. The repaired binary has a different hash.

@@ -39,9 +39,9 @@ class Copy(angr.SimProcedure):
 
 
 
-def load(binary, copy_class=Copy):
+def load(binary, copy_class=Copy, *, import_name="memcpy"):
     p = angr.Project(str(binary), auto_load_libs=False, use_sim_procedures=False)
-    reloc = p.loader.main_object.imports["memcpy"]
+    reloc = p.loader.main_object.imports[import_name]
     addr = reloc.resolvedby.rebased_addr
     assert p.loader.memory.unpack_word(reloc.rebased_addr) == addr
     p.hook(addr, copy_class(), replace=True)

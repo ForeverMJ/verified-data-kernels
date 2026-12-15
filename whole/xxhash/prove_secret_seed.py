@@ -1,14 +1,13 @@
 """Check the actual initial generator hash for short seeds at arbitrary addresses."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-import hashlib
 import json
 from pathlib import Path
 
 import claripy
 from capstone.x86 import X86_OP_MEM, X86_REG_RIP
 from prove_short_digest3 import compare_products, projects
-from prove_update_loop import DIGEST
+from prove_update_loop import release_hashes
 
 
 def batch(task):
@@ -43,14 +42,13 @@ if __name__=="__main__":
     if args.jobs<1:
         parser.error("--jobs must be positive")
     images=args.original,args.candidate
-    for side,image in zip(("c","rust"),images):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
+    hashes=release_hashes(*images)
     workers=min(args.jobs,240)
     with ProcessPoolExecutor(workers) as pool:
         cases=sorted((c for group in pool.map(batch,[(images,range(i+1,241,workers)) for i in range(workers)])
                       for c in group),key=lambda c:c["length"])
     assert [c["length"] for c in cases]==list(range(1,241))
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         result="All 128 bits of the C XXH128 and Rust XXH3_128bits_withSeed seed hash agree "
                "with seed argument zero for any readable 1..240 byte input at any nonnull "
                "address with nonwrapping end, disjoint from the private stack."),indent=2)+"\n")

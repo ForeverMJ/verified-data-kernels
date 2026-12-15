@@ -1,6 +1,5 @@
 """Verify the final overlapping update of XXH3_generateSecret in both release images."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -8,18 +7,18 @@ import angr
 import claripy
 
 from prove_short_digest3 import sat
-from prove_update_loop import DIGEST
+from prove_update_loop import DIGEST, release_hashes
 
 STACK = 0x61001000
 WINDOW = 0x62001000
 RETURN = 0x70001000
 
 
-def check(image, rust):
+def check(image, rust, repaired=False):
     project = angr.Project(str(image), auto_load_libs=False, use_sim_procedures=False)
     module = project.loader.main_object
     base = module.mapped_base
-    entry = base + (0x15d5a if rust else 0x706e)
+    entry = base + (0x15c95 if repaired else 0x15d5a if rust else 0x706e)
     state = project.factory.blank_state(addr=entry)
     dst, size = [claripy.BVS(name,64) for name in ("dst","size")]
     domain = claripy.And(size.UGE(136),size.ULE((1<<63)-1),dst!=0,dst.ULE(~size))
@@ -28,7 +27,12 @@ def check(image, rust):
     old = claripy.BVS("post_loop_tail",128)
     state.regs.rsp = STACK
     state.memory.store(WINDOW,old)
-    if rust:
+    if repaired:
+        state.regs.r14,state.regs.rbx=dst,size
+        state.memory.store(STACK+16,hash_value[63:0],endness="Iend_LE")
+        state.memory.store(STACK+8,hash_value[127:64],endness="Iend_LE")
+        ret_slot=STACK+0x48
+    elif rust:
         state.regs.r15 = dst
         state.memory.store(STACK,hash_value.reversed)
         state.memory.store(STACK+16,size,endness="Iend_LE")
@@ -87,11 +91,11 @@ if __name__=="__main__":
     for name in ("original","candidate","report"):
         parser.add_argument(name,type=Path)
     args=parser.parse_args()
+    hashes=release_hashes(args.original,args.candidate)
     cases={}
     for side,image in (("c",args.original),("rust",args.candidate)):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST[side]
-        cases[side]=check(image,side=="rust")
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+        cases[side]=check(image,side=="rust",side=="rust" and hashes!=DIGEST)
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="From the post-loop state, arbitrary canonical 128-bit seed hash, every valid "
                "disjoint output range of 136..PTRDIFF_MAX bytes and arbitrary existing tail bytes.",
         result="Exactly the last 16 caller bytes are XORed with the little-endian seed hash. "
