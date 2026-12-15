@@ -71,6 +71,31 @@ def composition_arrays(path, rust):
                 (0x3a0, "8b 5c 24 f4 8d 14 9b 8d 14 93 44 01 e2 6b d2 1c "
                         "81 c2 00 ac 00 00 e9 f0 fe ff ff"),
             ])
+        # Row extraction, signed comparisons, increasing index and matched
+        # result write. The table references between blocks are resolved below.
+        if rust:
+            blocks.extend([
+                (0x3a2, "0f b7 74 ca 12 89 f1 81 e1 ff 03 00 00 48 81 f9 ff 03 00 00 "
+                        "74 48 66 45 85 f6 79 42 c1 ee 0a 83 e6 1f 0f b7 d1 48 01 f2 "
+                        "48 89 ce 0f 1f 00 48 39 d6 73 2b 48 81 fe c0 03 00 00 0f 87 80 00 00 00"),
+                (0x3e9, "45 8b 14 b2 45 39 d1 74 3e 48 ff c6 45 39 d1 7d d6 66 0f 1f 44 00 00"),
+                (0x437, "8b 0c b1 41 89 4d 00 e9 fb fd ff ff"),
+            ])
+        else:
+            blocks.extend([
+                (0x15c, "4d 85 d2 0f 84 5b 01 00 00 41 0f b7 6a 12 41 89 ec "
+                        "81 e5 ff 03 00 00 66 41 81 e4 ff 03 66 44 89 64 24 f4 "
+                        "81 fd ff 03 00 00 74 11 80 7b 13 00 0f 88 9f 01 00 00 "
+                        "0f 1f 80 00 00 00 00"),
+                (0x330, "41 0f b6 5a 13"),
+                (0x33c, "c0 eb 02 83 e3 1f 89 5c 24 f8 01 eb 89 5c 24 fc 83 eb 01 "
+                        "48 63 db 41 3b 14 9c 0f 8f 3c fe ff ff 8b 5c 24 f8 85 db "
+                        "0f 84 30 fe ff ff 44 0f b7 64 24 f4"),
+                (0x375, "4a 8d 1c a3 44 8b 64 24 fc 3b 13 0f 8c 12 fe ff ff 74 49 "
+                        "83 c5 01 48 83 c3 04 41 39 ec 75 ea e9 ff fd ff ff"),
+                (0x3d1, "48 63 ed"),
+                (0x3db, "8b 14 aa e9 c8 fe ff ff"),
+            ])
         for offset, instructions in blocks:
             expected = bytes.fromhex(instructions)
             assert read(start+offset,len(expected),5) == expected
@@ -118,6 +143,8 @@ def run(original, candidate):
             assert c_next == rust_next and c_next in class_values | {-1}
 
     covered = set()
+    row_domains = set()
+    intervals = 0
     for value in rows:
         start, length = value & 1023, (value >> 10) & 31
         if start == 1023: continue
@@ -125,6 +152,31 @@ def run(original, candidate):
         keys = arrays["second"][start:start+length]
         assert all(a < b for a,b in zip(keys,keys[1:]))
         covered.update(range(start,start+length))
+        if (start,length) in row_domains: continue
+        row_domains.add((start,length))
+        # Signed comparisons to immutable row keys partition the entire
+        # Unicode range into single keys and gaps. Each test has a constant
+        # comparison outcome throughout each interval.
+        boundaries = sorted({0,0x110000,*keys,*(v+1 for v in keys)})
+        for word,stop in zip(boundaries,boundaries[1:]):
+            assert word < stop
+            c_index = None
+            if word <= keys[-1]:
+                for offset,key in enumerate(keys):
+                    if word < key: break
+                    if word == key:
+                        c_index = start + offset
+                        break
+            rust_index = None
+            for idx in range(start,start+length):
+                key = arrays["second"][idx]
+                if word == key:
+                    rust_index = idx
+                    break
+                if word < key: break
+            want = start+keys.index(word) if word in keys else None
+            assert c_index == rust_index == want
+            intervals += 1
     assert covered == set(range(961))
     assert all(0 <= cp < 0x110000 and not 0xd800 <= cp <= 0xdfff
                for values in arrays.values() for cp in values)
@@ -238,6 +290,7 @@ def run(original, candidate):
                 hangulSyllableOffsetsChecked=11172, hangulEligibleForFinalConsonant=divisible,
                 hangulPairsReplayed=hangul, alreadyFinalPairsReplayed=rejected, combiningClasses=len(representatives),
                 appendClassStateCases=(len(class_values)+1)*len(class_values),
+                distinctLookupRows=len(row_domains), lookupIntervals=intervals,
                 barrierCases=barrier_cases,
                 barrierStep="For all words outside 0..0x10ffff both checked blocks store the "
                             "unchanged word, increment both cursors and reset the starter and "

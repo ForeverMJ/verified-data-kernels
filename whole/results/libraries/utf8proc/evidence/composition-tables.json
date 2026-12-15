@@ -12,6 +12,8 @@
   "alreadyFinalPairsReplayed": 290871,
   "combiningClasses": 56,
   "appendClassStateCases": 3192,
+  "distinctLookupRows": 391,
+  "lookupIntervals": 2100,
   "barrierCases": 9610,
   "barrierStep": "For all words outside 0..0x10ffff both checked blocks store the unchanged word, increment both cursors and reset the starter and maximum class (-1). C also clears its cached starter property.",
   "tripleOutcomes": {
