@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from build import module_names
+from check_periodic_frames import compare as compare_periodic_frames
 
 here=Path(__file__).resolve().parent
 cli=argparse.ArgumentParser()
@@ -62,4 +63,5 @@ with tempfile.TemporaryDirectory() as tmp:
     assert bounds["candidateSha256"]==digest(lib) and bounds["parameterIDsPerFunction"]==1<<32
     args.report.write_text(json.dumps(dict(pin=inventory["pin"],generatedModules=integration["rustSources"],
                  binarySha256=digest(lib),originalSha256=digest(ref),nativeReplacementAccepted=True,
-                 wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds,shortFrames=short_frames),indent=2)+"\n")
+                 wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds,shortFrames=short_frames,
+                 periodicFrames=compare_periodic_frames(ref,lib)),indent=2)+"\n")
