@@ -33,6 +33,21 @@
     "long-digest3": "ba7310579a166f7565bda4dab7307676e9154550b69615464825a600d3b72752",
     "variable-digest3": "c94831a295da8fee8010132d3db58899b36c7608429fb7c6df1ac00cc05f41ba"
   },
+  "variableKeyGeometry": {
+    "secretBytes": [
+      136,
+      9223372036854775807
+    ],
+    "quotientBits": 60,
+    "remainderBits": 3,
+    "consumedStripes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counterexampleQueriesUnsat": 6
+  },
   "shortLengths": [
     0,
     240

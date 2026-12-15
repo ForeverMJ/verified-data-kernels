@@ -7,6 +7,46 @@ from pathlib import Path
 
 
 from elftools.elf.elffile import ELFFile
+import z3
+
+
+def variable_key_geometry():
+    """Check the 64-bit arithmetic behind the variable-secret case labels."""
+    size, position = z3.BitVecs("size position", 64)
+    raw = z3.ZeroExt(4, z3.BitVec("block_count", 60))
+    remainder = z3.ZeroExt(61, z3.BitVec("secret_size_mod8", 3))
+    maximum = (1 << 63) - 1
+    largest = (maximum - 64) // 8
+    depth = z3.If(z3.Or(z3.ULT(raw, 9), z3.UGT(raw, largest)), 9, raw)
+    encoded = 64 + (depth << 3) + remainder
+    legal = z3.And(z3.UGE(size, 136), z3.ULE(size, maximum))
+    decoded = z3.LShR(size - 64, 3)
+
+    def prove(label, premise, claim):
+        solver = z3.SolverFor("QF_BV")
+        solver.add(premise, z3.Not(claim))
+        if solver.check() != z3.unsat:
+            raise ValueError(f"unproved variable-secret geometry: {label}")
+
+    prove("valid encoded length and exact inverse", True, z3.And(
+        z3.UGE(encoded, 136), z3.ULE(encoded, maximum),
+        z3.LShR(encoded - 64, 3) == depth, (encoded & 7) == remainder))
+    prove("every legal size has a representable witness", legal, z3.And(
+        z3.UGE(decoded, 9), z3.ULE(decoded, largest),
+        z3.ZeroExt(4, z3.Extract(59, 0, decoded)) == decoded,
+        64 + (decoded << 3) + (size & 7) == size))
+    for stripes in range(4):
+        # The zero-distance case accepts raw position unchanged below this
+        # threshold. Each remaining position has one fixed distance witness.
+        choices = [z3.ULT(position, decoded - stripes)]
+        choices.extend(position == decoded - d for d in range(1, stripes + 1))
+        count = sum(z3.If(choice, z3.BitVecVal(1, 8), z3.BitVecVal(0, 8))
+                    for choice in choices)
+        prove(f"stripe-position coverage for {stripes}", legal,
+              count == z3.If(z3.ULT(position, decoded), z3.BitVecVal(1, 8),
+                             z3.BitVecVal(0, 8)))
+    return dict(secretBytes=[136, maximum], quotientBits=60, remainderBits=3,
+                consumedStripes=[0, 1, 2, 3], counterexampleQueriesUnsat=6)
 
 
 def dispatch(image, rust):
@@ -97,7 +137,8 @@ def verify(directory, binaries):
         if hashlib.sha256(path.read_bytes()).hexdigest() != images[side]:
             raise ValueError(f"image hash differs from report: {path}")
         edges[side] = dispatch(path, side == "rust")
-    return dict(dispatchEdges=edges, images=images, reportSha256=reports, shortLengths=[0, 240],
+    return dict(dispatchEdges=edges, images=images, reportSha256=reports,
+                variableKeyGeometry=variable_key_geometry(), shortLengths=[0, 240],
                 longUnsignedLengths=[241, 2**64 - 1], independentLongOccupancies=[0, 256],
                 scope="Coverage of recorded case partitions. Unsigned total length selects the path, "
                       "including after modular wrap. Each constituent proof retains its address, "
