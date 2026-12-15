@@ -13,6 +13,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "615e6644cc2f0725f38dbc1fb56a205530d85988413af212e8b8852f55213238",
+    "nativeEvidence": "libraries/lz4/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/lz4/evidence/qualification.json"
   },
   {
@@ -29,6 +31,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 2,
+    "nativeBinarySha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+    "nativeEvidence": "libraries/xxhash/evidence/release-native.json",
     "wholeLibraryEvidence": "libraries/xxhash/evidence/qualification.json"
   },
   {
@@ -47,6 +51,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 3,
+    "nativeBinarySha256": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2",
+    "nativeEvidence": "libraries/deflate/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/deflate/evidence/qualification.json"
   },
   {
@@ -64,6 +70,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f",
+    "nativeEvidence": "libraries/utf8proc/evidence/release-native.json",
     "wholeLibraryEvidence": "libraries/utf8proc/evidence/qualification.json"
   },
   {
@@ -84,6 +92,8 @@
     "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
+    "nativeEvidence": "libraries/alaw/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/alaw/evidence/qualification.json",
     "counterexamples": [
       "libraries/alaw/evidence/query-alias-counterexample.json"
@@ -104,6 +114,8 @@
     "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+    "nativeEvidence": "libraries/flac/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/flac/evidence/qualification.json",
     "counterexamples": [
       "libraries/flac/evidence/decoder-permissions-counterexample.json"
@@ -123,6 +135,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 2,
+    "nativeBinarySha256": "1cb7d06c28bb7da65caea1b235806abcdd3dde81054648f5391d4197959c9171",
+    "nativeEvidence": "libraries/stb/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/stb/evidence/qualification.json"
   },
   {
@@ -143,6 +157,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "bbfbda76098fd7d0b04dd151c787413b0529a39fbad3b91a65b487c086056461",
+    "nativeEvidence": "libraries/png/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/png/evidence/qualification.json"
   },
   {
@@ -169,6 +185,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": false,
     "attempts": 1,
+    "nativeBinarySha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+    "nativeEvidence": "libraries/zstd/evidence/qualification.json",
     "wholeLibraryEvidence": "libraries/zstd/evidence/qualification.json"
   }
 ]

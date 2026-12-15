@@ -30,6 +30,29 @@ def check_generation(path, digest, gate="merged"):
         config.get("permission")!={"*":"deny"} or config.get("share")!="disabled"):
         raise ValueError(f"generation receipt does not match the qualified source and worker: {path}")
 
+def native_artifact(key, inventory, qualification, proof):
+    if key not in {"xxhash","utf8proc"}:
+        return qualification, proof.get("binarySha256") or proof["candidateSha256"]
+    release=qualification.with_name("release-native.json")
+    native=load(release)
+    symbolic=load(qualification.with_name("cargo-release-proof.json"))
+    if key=="xxhash":
+        digest=native["downstream"]["replacementSha256"]
+        reference=symbolic["originalSha256"]
+        assert native["suite"]==proof["suite"] and native["mixedStateCases"]==proof["mixedStateCases"]
+        assert native["downstream"]["cases"]==proof["downstream"]["cases"]
+    else:
+        digest=native["candidateSha256"]
+        reference=symbolic["sourceSha256"]
+        assert native["pin"]==inventory["pin"] and native["originalSha256"]==reference
+        assert native["nativeGate"]==proof["nativeGate"]
+        assert native["downstream"]["sha256"]==proof["downstream"]["sha256"]
+        tables=qualification.parents[1]/"src/tables.rs"
+        assert hashlib.sha256(tables.read_bytes()).hexdigest()==proof["unicodeTableSourceSha256"]
+    if reference!=inventory["sha256"] or digest!=symbolic["candidateSha256"]:
+        raise ValueError(f"{key} native and symbolic release images differ")
+    return release, digest
+
 def collect(jobs,dest):
     if not __debug__:
         raise RuntimeError("ledger checks require Python assertions")
@@ -98,13 +121,16 @@ def collect(jobs,dest):
                     receipt,=[p for p in qualification.parent.glob("round-*.json")
                               if (r:=load(p))["gate"]=="merged" and r["sourceSha256"]==digest]
                 check_generation(receipt,digest)
+            native,digest=native_artifact(key,inv,qualification,proof)
+            row["nativeBinarySha256"]=digest
+            row["nativeEvidence"]=str(native.relative_to(dest))
             row["nativeReplacementAccepted"]=True
             row["wholeLibraryEvidence"]=str(qualification.relative_to(dest))
             for witness_path in sorted(qualification.parent.glob("*-counterexample.json")):
                 witness=load(witness_path)
                 assert witness["pin"]==target["pin"]
                 assert any(case["original"]!=case["candidate"] for case in witness["cases"])
-                if witness["candidateSha256"]==proof["binarySha256"]:
+                if witness["candidateSha256"]==digest:
                     row["nativeReplacementAccepted"]=False
                     row.setdefault("counterexamples",[]).append(str(witness_path.relative_to(dest)))
         if attempts:write(dest/"receipts"/(key+".json"),attempts)
