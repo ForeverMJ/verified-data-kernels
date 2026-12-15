@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable,here/"build.py",args.rustc,lib,*(["--split-encoder"] if split else [])],check=True)
     assert integration["binarySha256"]==passed["binarySha256"]==integration["upstreamCLI"]["candidateSha256"]==digest(lib)
     proofs={}
-    for name,script,flags in (("headerSize",here/"prove_header_size.py",[]),("frameMagic",here/"prove_frame_magic.py",[]),("metadata",here/"prove_metadata.py",[]),("common",here/"prove_common.py",[]),("ddict",here/"prove_ddict.py",[]),
+    for name,script,flags in (("skippableErrors",here/"prove_skippable_errors.py",[]),("headerSize",here/"prove_header_size.py",[]),("frameMagic",here/"prove_frame_magic.py",[]),("metadata",here/"prove_metadata.py",[]),("common",here/"prove_common.py",[]),("ddict",here/"prove_ddict.py",[]),
                               ("hash",here.parent/"xxhash/prove.py",["--zstd"]),
                               ("sizes",here/"prove_sizes.py",["--encoder"])):
         dest=root/(name+".json")
