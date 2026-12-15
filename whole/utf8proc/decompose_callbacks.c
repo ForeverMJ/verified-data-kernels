@@ -114,6 +114,37 @@ static unsigned check_early_exits(decompose providers[2]) {
     return cases;
 }
 
+static unsigned check_input_page_end(decompose providers[2]) {
+    long page = sysconf(_SC_PAGESIZE);
+    if (page <= 0) abort();
+    uint8_t *memory = mmap(NULL, 2*(size_t)page, PROT_READ | PROT_WRITE,
+                           MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (memory == MAP_FAILED || mprotect(memory+page, (size_t)page, PROT_NONE)) abort();
+    const uint8_t samples[][4] = {{0xc2,0xa2}, {0xe2,0x82,0xac}, {0xf0,0x9f,0x98,0x80}};
+    const int32_t scalars[] = {0xa2, 0x20ac, 0x1f600};
+    unsigned cases = 0;
+    for (int width = 2; width <= 4; ++width)
+    for (int supplied = 1; supplied <= width; ++supplied)
+    for (int nul = 0; nul <= 1; ++nul) {
+        uint8_t *start = memory + page - (1 + supplied + nul);
+        start[0] = 'A';
+        memcpy(start+1, samples[width-2], (size_t)supplied);
+        if (nul) start[1+supplied] = 0;
+        for (unsigned k = 0; k < 2; ++k) {
+            int32_t words[3] = {-1, -1, -1};
+            ptrdiff_t result = providers[k](start, nul ? -1 : 1+supplied, words, 3,
+                                            nul ? UTF8PROC_NULLTERM : 0, NULL, NULL);
+            int complete = supplied == width;
+            if (result != (complete ? 2 : UTF8PROC_ERROR_INVALIDUTF8) ||
+                words[0] != 'A' || words[1] != (complete ? scalars[width-2] : -1) ||
+                words[2] != -1) abort();
+        }
+        ++cases;
+    }
+    if (munmap(memory, 2*(size_t)page)) abort();
+    return cases;
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     decompose providers[] = {load(argv[1]), load(argv[2])};
@@ -159,7 +190,7 @@ int main(int argc, char **argv) {
         cases++;
     }
     if (!calls || !invalid || !rejected) return 1;
-    printf("{\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
-           check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
+    printf("{\"inputPageEndControls\":%u,\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
+           check_input_page_end(providers),check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
     return 0;
 }

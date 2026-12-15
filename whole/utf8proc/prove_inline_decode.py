@@ -58,11 +58,32 @@ def verify(original, candidate):
                             z.ULE(before << 6,0x10ffff), (before & 0x7fe0) != 0x360)
         prove(f"accept and decoded scalar {length}", z.And(c_valid == r_valid,
                                                           z.Implies(c_valid, scalar == reg)))
+    # Original 1509..15e5 checks the last address of a complete
+    # sequence before reading any continuation. Rust 68bbb..68c32
+    # compares lengths, then tests preceding continuations in order.
+    base = z.BitVec("input_address", 64)
+    extent = z.If(avail < 0, z.BitVecVal(4, 64), avail)
+    nonwrapping = z.And(z.ULE(base, ~extent), z.ULE(base, 2**64-4))
+    for index in range(1, 4):
+        c_reads = z.Or(*[z.And(c_leads[width-1],
+                               z.ULT(base+width-1, base+extent),
+                               *[(prev & 0xc0) == 0x80 for prev in b[1:index]])
+                         for width in range(index+1, 5)])
+        rust_reads = z.Or(*[z.And(r_leads[width-1], z.UGE(avail, width),
+                                  *[prev < z.BitVecVal(192,8) for prev in b[1:index]])
+                            for width in range(index+1, 5)])
+        prove(f"same load guard at input byte {index}", z.Implies(nonwrapping, c_reads == rust_reads))
+        prove(f"counted read {index} within input extent", z.Implies(
+            z.And(avail > 0, rust_reads), z.ULT(z.BitVecVal(index,64), avail)))
+        prove(f"NUL in any earlier byte prevents reading byte {index}", z.Implies(
+            z.And(avail == -1, z.Or(*[prev == 0 for prev in b[:index]])), z.Not(rust_reads)))
     return dict(images=dict(zip(("original","candidate"),hashes)), obligations=checks,
                 scope="All four-byte bit patterns. At a decoding step, remaining length is positive "
                       "or -1 in NUL-terminated mode. Compares the original utf8proc_iterate source rules "
                       "and a manual summary of inline Rust instructions 68b44..68c6b for valid, truncated "
-                      "and malformed input. Memory is readable for the bytes each decoder examines. "
+                      "and malformed input. Continuation-load guards agree at addresses where the C end "
+                      "and base+3 comparisons do not wrap (the sentinel end is base+4). Counted reads stay "
+                      "inside the length, and sentinel reads never pass a NUL. "
                       "Callback and output handling are outside this step.")
 
 

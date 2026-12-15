@@ -8,5 +8,6 @@
     "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
   },
   "orderedPrefixControls": 48,
-  "earlyExitControls": 59
+  "earlyExitControls": 59,
+  "inputPageEndControls": 18
 }

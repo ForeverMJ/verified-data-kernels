@@ -11,7 +11,16 @@
     "lead class 3",
     "accept and decoded scalar 3",
     "lead class 4",
-    "accept and decoded scalar 4"
+    "accept and decoded scalar 4",
+    "same load guard at input byte 1",
+    "counted read 1 within input extent",
+    "NUL in any earlier byte prevents reading byte 1",
+    "same load guard at input byte 2",
+    "counted read 2 within input extent",
+    "NUL in any earlier byte prevents reading byte 2",
+    "same load guard at input byte 3",
+    "counted read 3 within input extent",
+    "NUL in any earlier byte prevents reading byte 3"
   ],
-  "scope": "All four-byte bit patterns. At a decoding step, remaining length is positive or -1 in NUL-terminated mode. Compares the original utf8proc_iterate source rules and a manual summary of inline Rust instructions 68b44..68c6b for valid, truncated and malformed input. Memory is readable for the bytes each decoder examines. Callback and output handling are outside this step."
+  "scope": "All four-byte bit patterns. At a decoding step, remaining length is positive or -1 in NUL-terminated mode. Compares the original utf8proc_iterate source rules and a manual summary of inline Rust instructions 68b44..68c6b for valid, truncated and malformed input. Continuation-load guards agree at addresses where the C end and base+3 comparisons do not wrap (the sentinel end is base+4). Counted reads stay inside the length, and sentinel reads never pass a NUL. Callback and output handling are outside this step."
 }
