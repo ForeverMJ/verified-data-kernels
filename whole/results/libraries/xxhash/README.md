@@ -14,6 +14,10 @@ The [repair receipt](evidence/boulder.json) binds the new source to Boulder and 
 
 The [release binary proof](evidence/cargo-release-proof.json) covers eleven functions over the recorded domains, including canonical conversions, two reset functions, equality and short inputs to the legacy hashes. Native replays also cover [132 overlapping generator inputs](evidence/repaired-generator-overlap.json), [shared input and secret](evidence/repaired-shared-secret.json) and [live key changes](evidence/repaired-key-lifetime.json). Whole-library equivalence remains open.
 
+The [machine-code comparison](evidence/repaired-leaves.json) certifies 18 self-contained exports against the prior Rust release. Each has identical instruction bytes, local branches and no dependency on its load address. In particular the all-length, all-seed C equivalence results for [one-shot XXH32](evidence/release-stripe32.json) and [one-shot XXH64](evidence/release-oneshot64.json) carry over on their recorded valid-input domains. Separate symbolic executions of the repaired [XXH32 digest](evidence/repaired-digest32.json) and [XXH64 digest](evidence/repaired-digest64.json) cover every valid buffer count, including arbitrary caller state contents under the recorded count and length constraints.
+
+The [XXH3 reset proof](evidence/repaired-reset3.json) also replays the complete return and state checks on the repaired binary, including the 192-byte seeded secret generator.
+
 ## Earlier build
 
 The following reports apply to the earlier Cargo binary with SHA-256 `f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0`. Its [source and reproduction guide](https://github.com/ForeverMJ/verified-data-kernels/tree/6099c7c/whole/results/libraries/xxhash) are pinned separately. The repaired binary has a different hash.

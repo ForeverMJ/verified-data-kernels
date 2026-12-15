@@ -1,0 +1,118 @@
+{
+  "sha256": {
+    "prior": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+    "repaired": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+  },
+  "functions": {
+    "XXH128_canonicalFromHash": {
+      "priorEntry": "0x14190",
+      "repairedEntry": "0x14190",
+      "size": 14,
+      "codeSha256": "f04646e55ac047c13a470e86bd9b7e5b7865f958984f6c7a1d70e5699cd34ac7"
+    },
+    "XXH128_cmp": {
+      "priorEntry": "0x141c0",
+      "repairedEntry": "0x141c0",
+      "size": 25,
+      "codeSha256": "e047988c3b0ed3daf19c9e0a04b01fe1d9bb00774e129651ae9552699808be5c"
+    },
+    "XXH128_hashFromCanonical": {
+      "priorEntry": "0x141a0",
+      "repairedEntry": "0x141a0",
+      "size": 14,
+      "codeSha256": "e5edc2996d2fe413cf475cc8e490c1fcb96ebefcc65b944b3a44891ab7aa0f8b"
+    },
+    "XXH128_isEqual": {
+      "priorEntry": "0x141b0",
+      "repairedEntry": "0x141b0",
+      "size": 15,
+      "codeSha256": "a77bce5db6b35c46d36c097fe246f4e95ccbd823416b00944787cb87157a703e"
+    },
+    "XXH32": {
+      "priorEntry": "0x16cf0",
+      "repairedEntry": "0x16c20",
+      "size": 612,
+      "codeSha256": "e1727272558f557a2a89baefc0ec0ad8f8c6d8cb09ba304a2373972b0af00f36"
+    },
+    "XXH32_canonicalFromHash": {
+      "priorEntry": "0x168a0",
+      "repairedEntry": "0x167d0",
+      "size": 5,
+      "codeSha256": "90bff0ba6e83d296ac6bf2321df53c77e8568c5f0ea98343d5428b3ebafd0f32"
+    },
+    "XXH32_copyState": {
+      "priorEntry": "0x16f80",
+      "repairedEntry": "0x16eb0",
+      "size": 23,
+      "codeSha256": "c3028fe52437659841c139ed90b21089e7047866a6d4d88e48af1aec31e30389"
+    },
+    "XXH32_digest": {
+      "priorEntry": "0x16b40",
+      "repairedEntry": "0x16a70",
+      "size": 430,
+      "codeSha256": "6ee63352aab2bf64923a14dc51cd22e5ecd642a432796f0cb93a77fb07e54ea4"
+    },
+    "XXH32_hashFromCanonical": {
+      "priorEntry": "0x168b0",
+      "repairedEntry": "0x167e0",
+      "size": 5,
+      "codeSha256": "47350982651bc4200405e3ea4ac619fdde8d57da646cd6cb30f92981c7aed324"
+    },
+    "XXH32_reset": {
+      "priorEntry": "0x16900",
+      "repairedEntry": "0x16830",
+      "size": 58,
+      "codeSha256": "3229ea192557ed4ab30a673f30360eccdaa3bdce69c09250b1bccb1913c187bd"
+    },
+    "XXH3_generateSecret_fromSeed": {
+      "priorEntry": "0x15d90",
+      "repairedEntry": "0x15cc0",
+      "size": 562,
+      "codeSha256": "03c246c14d170fd739bd2c16d0652f56917e184de9a7f81249676c17b07e5f9c"
+    },
+    "XXH64": {
+      "priorEntry": "0x17510",
+      "repairedEntry": "0x17440",
+      "size": 889,
+      "codeSha256": "fb2a6c7dbb57dd13d4382de9565d7e46f7366b7b9078e9a47c474abcb291ae3e"
+    },
+    "XXH64_canonicalFromHash": {
+      "priorEntry": "0x168c0",
+      "repairedEntry": "0x167f0",
+      "size": 7,
+      "codeSha256": "d43af84ac88ca14a0d2e3560f2f4023709e5f15617f4704625314e867df35b1a"
+    },
+    "XXH64_copyState": {
+      "priorEntry": "0x178b0",
+      "repairedEntry": "0x177e0",
+      "size": 47,
+      "codeSha256": "d95a0ab595bf389d015c79d0118ce96604a6e920b7db47cfd03b7d88ced777ca"
+    },
+    "XXH64_digest": {
+      "priorEntry": "0x17250",
+      "repairedEntry": "0x17180",
+      "size": 694,
+      "codeSha256": "8e8c6ed59a92bc58ccdfceb4d6389eec47a7e46ba3c6f7c43696de7396af1c39"
+    },
+    "XXH64_hashFromCanonical": {
+      "priorEntry": "0x168d0",
+      "repairedEntry": "0x16800",
+      "size": 7,
+      "codeSha256": "bd624770ec35465f67bcb6fa081aa411beac86696e63006ed5c7ae1ad85d63b7"
+    },
+    "XXH64_reset": {
+      "priorEntry": "0x16fc0",
+      "repairedEntry": "0x16ef0",
+      "size": 99,
+      "codeSha256": "8075c92c071e7a5d9ba380df17b6189f123f5cca22ede4e105865d394b96df81"
+    },
+    "XXH_versionNumber": {
+      "priorEntry": "0x14180",
+      "repairedEntry": "0x14180",
+      "size": 6,
+      "codeSha256": "8dcb1c3c1c5b914dee945742374a98441114a303651f4649a73781c47eae9e00"
+    }
+  },
+  "domain": "Pinned Linux AMD64 System V binaries, ordinary valid calls with corresponding entry registers, caller memory and return frame; data separate from both images, unmodified executable mappings. Instruction and exception addresses, timing and asynchronous observation excluded.",
+  "result": "Identical instruction bytes at corresponding offsets. All branches stay inside the function, no calls or image-relative data references. Instruction steps preserve the same registers, flags and memory at matching offsets through return. Prior C/Rust results transfer for the listed entries within each prior result's input domain."
+}

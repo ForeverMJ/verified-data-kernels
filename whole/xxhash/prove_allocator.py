@@ -1,13 +1,13 @@
 """Check provider-owned state lifetimes under modeled Linux allocator outcomes."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import angr
 import claripy
 
-from prove_crossing3 import DIGEST, sat
+from prove_crossing3 import sat
+from prove_update_loop import release_hashes
 
 HEAP=0x60010000
 RETURN=0x70001000
@@ -125,12 +125,12 @@ if __name__=="__main__":
     for name in ("original","candidate","report"):
         parser.add_argument(name,type=Path)
     args=parser.parse_args()
+    hashes = release_hashes(args.original, args.candidate)
     cases=[]
     for rust,image in enumerate((args.original,args.candidate)):
-        assert hashlib.sha256(image.read_bytes()).hexdigest()==DIGEST["rust" if rust else "c"]
         for family in ("XXH32","XXH64","XXH3"):
             residues=[0] if rust and family=="XXH3" else range(0,64,16)
             cases.extend(check(image,rust,family,residue) for residue in residues)
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,
+    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Valid disjoint LP64 allocations with arbitrary prior bytes and ordinary Linux malloc alignment of at least 16. Allocation success or failure is an external outcome. An owned handle is released by its allocating provider.",
         result="Failure returns null; success provides the appropriately sized and aligned state. Checked all initialized bytes, exact underlying deallocation address, zero error code, and null-handle release. XXH3 uses different allocator calls in the two providers."),indent=2)+"\n")

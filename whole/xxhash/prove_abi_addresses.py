@@ -1,6 +1,5 @@
 """Prove address-independent xxHash conversions, classic resets and complete state copies."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +7,7 @@ import claripy
 
 from prove_copy import check_tail_call
 from prove_short_digest3 import paths, sat, normalize
-from prove_update_loop import DIGEST
+from prove_update_loop import release_hashes
 from prove_update import Copy, load
 
 DST,SRC=0x60002000,0x60004000
@@ -95,9 +94,8 @@ if __name__=="__main__":
         parser.add_argument(name,type=Path)
     args=parser.parse_args()
     images=args.original,args.candidate
-    for img,side in zip(images,("c","rust")):
-        assert hashlib.sha256(img.read_bytes()).hexdigest()==DIGEST[side]
-    args.report.write_text(json.dumps(dict(sha256=DIGEST,functions=check(images),
+    hashes = release_hashes(*images)
+    args.report.write_text(json.dumps(dict(sha256=hashes,functions=check(images),
         domain="Arbitrary valid nonwrapping caller addresses, all canonical bytes, all seeds and "
                "initial state bytes. State alignment 4, 8 and 64 for XXH32, XXH64 and XXH3. "
                "Disjoint source, destination and private stack, standard libc memmove.",

@@ -17,6 +17,16 @@ DIGEST = {
     "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
     "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
 }
+
+def release_hashes(original, candidate):
+    pair = {side: hashlib.sha256(path.read_bytes()).hexdigest()
+            for side, path in (("c", original), ("rust", candidate))}
+    if pair["c"] != DIGEST["c"] or pair["rust"] not in (
+            DIGEST["rust"], "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"):
+        raise ValueError("unexpected xxHash release images")
+    return pair
+
+
 LOOPS = {
     (32,"c"): (0x88,0xe0,("eax","ecx","edx","esi")),
     (32,"rust"): (0x130,0x190,("edi","r9d","r8d","ecx")),
