@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from build import module_names
+from check_concatenated_frames import compare as compare_concatenated
 from check_skippable import compare as compare_skippable
 from check_header_sizes import compare as compare_header_sizes
 from check_periodic_frames import compare as compare_periodic_frames
@@ -66,4 +67,5 @@ with tempfile.TemporaryDirectory() as tmp:
     args.report.write_text(json.dumps(dict(pin=inventory["pin"],generatedModules=integration["rustSources"],
                  binarySha256=digest(lib),originalSha256=digest(ref),nativeReplacementAccepted=True,
                  wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds,shortFrames=short_frames,
+                 concatenatedFrames=compare_concatenated(ref,lib),
                  skippableFrames=compare_skippable(ref,lib), headerSizes=compare_header_sizes(ref,lib), periodicFrames=compare_periodic_frames(ref,lib)),indent=2)+"\n")
