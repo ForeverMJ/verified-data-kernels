@@ -55,6 +55,22 @@ int main(void){
                drwav_read_pcm_frames_s16(&reader,1,out)!=1 || memcmp(out,samples+pos*channels,2*channels))return 6;
             emit(out,2*channels);
         }
+        /* Both outputs can designate the field being queried. The pinned C
+           clears the output before reading the field. Restore it after observing. */
+        drwav_uint64 length_before = reader.totalPCMFrameCount;
+        drwav_uint64 cursor_before = reader.readCursorInPCMFrames;
+        if (!length_before || !cursor_before) return 10;
+        drwav_result length_rc = drwav_get_length_in_pcm_frames(&reader, &reader.totalPCMFrameCount);
+        drwav_result cursor_rc = drwav_get_cursor_in_pcm_frames(&reader, &reader.readCursorInPCMFrames);
+        if (length_rc != DRWAV_SUCCESS || cursor_rc != DRWAV_SUCCESS ||
+            reader.totalPCMFrameCount != 0 || reader.readCursorInPCMFrames != 0) {
+            fprintf(stderr, "aliased drwav frame queries: length=%llu cursor=%llu returns=%d,%d; expected zero fields and success\n",
+                    (unsigned long long)reader.totalPCMFrameCount,
+                    (unsigned long long)reader.readCursorInPCMFrames, (int)length_rc, (int)cursor_rc);
+            return 10;
+        }
+        reader.totalPCMFrameCount = length_before;
+        reader.readCursorInPCMFrames = cursor_before;
         if(drwav_uninit(&reader)!=DRWAV_SUCCESS)return 7;
         unsigned ch=0,rate=0;
         float *f=drwav_open_memory_and_read_pcm_frames_f32(encoded,encoded_size,&ch,&rate,&frames,NULL);

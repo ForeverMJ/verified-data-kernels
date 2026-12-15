@@ -1,0 +1,22 @@
+{
+  "harness": "whole/drwav/wave_io.c",
+  "harnessSha256": "8a96a03f5b83e49549e4f3e7ddc8c5154b471987bc91df6afcb62291b2b835e6",
+  "candidateSourceSha256": "171c7b63e06e693d0c801a2fcd05be68bb3083b61e01d2dd3e3e4ca6b8d5eb1b",
+  "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+  "candidateSha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
+  "case": "Initialized RIFF PCM reader with 515 frames, read cursor at 497. Pass each query its own public drwav_uint64 field as the output argument.",
+  "original": {
+    "length": 0,
+    "cursor": 0,
+    "lengthReturn": 0,
+    "cursorReturn": 0,
+    "clientExit": 0
+  },
+  "candidate": {
+    "length": 515,
+    "cursor": 497,
+    "lengthReturn": 0,
+    "cursorReturn": 0,
+    "clientExit": 10
+  }
+}
