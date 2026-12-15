@@ -30,3 +30,5 @@ The [single-code-point buffer replay](evidence/decomposition-buffers.json) exerc
 cc -O2 -std=gnu11 -Iwhole/results/libraries/utf8proc/include whole/utf8proc/decomposition_buffers.c -ldl -o /tmp/utf8proc-buffers
 /tmp/utf8proc-buffers ORIGINAL_SO CARGO_RELEASE_SO
 ```
+
+The [grapheme state replay](evidence/grapheme-states.json) selects one code point for each of the 19 observed combinations of grapheme boundary class and Indic conjunct class. Starting from state zero, the checker repeatedly calls the two release binaries with every representative pair at each newly reached state until the set closes. Both providers agree on all 9,025 transitions across 25 states, including the boundary decision and next state. Their stateless and null-state calls also agree on all 361 pairs. This covers arbitrary-length streams over the representative alphabet. Extending the result to other code points requires showing that both compiled entry points depend on exactly the selected property fields. Reproduce with `python3 whole/utf8proc/grapheme_states.py ORIGINAL_SO CARGO_RELEASE_SO REPORT_JSON` on glibc Linux with pyelftools.
