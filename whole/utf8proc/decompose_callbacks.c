@@ -180,6 +180,38 @@ static unsigned check_shared_buffer(decompose providers[2]) {
     return cases;
 }
 
+static int32_t replace_prefix(int32_t cp, void *opaque) {
+    session *s = opaque;
+    if (++s->count == 2) {
+        if (cp != 0x327 || s->words[1] != 'A') abort();
+        s->words[1] = 0x301;
+    }
+    return cp;
+}
+
+/* A callback changes the first output word into a combining mark. The
+   normalizer must order the resulting buffer, including that mutation. */
+static unsigned check_callback_writes(decompose providers[2]) {
+    unsigned cases = 0;
+    const uint8_t input[] = {'A', 0xcc, 0xa7, 0xff, 0};
+    for (unsigned invalid = 0; invalid <= 1; ++invalid)
+    for (int cap = 1; cap <= 3; ++cap) {
+        for (unsigned k = 0; k < 2; ++k) {
+            session s = {0};
+            ptrdiff_t result = providers[k](input, invalid ? 4 : 3, s.words+1, cap,
+                UTF8PROC_DECOMPOSE, replace_prefix, &s);
+            int sorted = !invalid && cap >= 2;
+            int32_t expected[WORDS] = {0};
+            expected[1] = sorted ? 0x327 : 0x301;
+            if (cap >= 2) expected[2] = sorted ? 0x301 : 0x327;
+            if (result != (invalid ? UTF8PROC_ERROR_INVALIDUTF8 : 2) ||
+                s.count != 2 || memcmp(s.words, expected, sizeof(expected))) abort();
+        }
+        ++cases;
+    }
+    return cases;
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     decompose providers[] = {load(argv[1]), load(argv[2])};
@@ -225,7 +257,7 @@ int main(int argc, char **argv) {
         cases++;
     }
     if (!calls || !invalid || !rejected) return 1;
-    printf("{\"sharedBufferControls\":%u,\"inputPageEndControls\":%u,\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
-           check_shared_buffer(providers),check_input_page_end(providers),check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
+    printf("{\"callbackWriteControls\":%u,\"sharedBufferControls\":%u,\"inputPageEndControls\":%u,\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
+           check_callback_writes(providers),check_shared_buffer(providers),check_input_page_end(providers),check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
     return 0;
 }
