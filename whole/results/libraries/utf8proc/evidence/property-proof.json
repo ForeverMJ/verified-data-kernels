@@ -55,6 +55,12 @@
     "Co"
   ],
   "categoryStringResult": "For every code point both return their immutable name table base plus three times the same category. All 30 terminated names match.",
+  "decompositionGraph": {
+    "propertyRecords": 8555,
+    "distinctSequences": 5265,
+    "maxSequenceSteps": 4,
+    "maxExpandedLeaves": 18
+  },
   "caseMapping": {
     "tolower": {
       "fieldOffset": 14,

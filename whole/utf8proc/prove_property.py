@@ -7,6 +7,8 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
+from decomposition_graph import graph_bounds
+
 # Each named token denotes a RIP-relative disp32. All instructions, branch
 # displacements and immediates on reachable paths must match. The C fast
 # path computes stage1[cp>>8] + (cp&255), indexes stage2, then scales by 24.
@@ -198,6 +200,7 @@ if __name__ == "__main__":
         categoryStrings=[names[i:i+2].decode("ascii") for i in range(0,len(names),3)],
         categoryStringResult="For every code point both return their immutable name table base "
                              "plus three times the same category. All 30 terminated names match.",
+        decompositionGraph=graph_bounds(first, second, original["properties"], words),
         caseMapping=case_mapping,
         caseResult="Both return the input for the sentinel, the first word for a single-word "
                    "mapping, or 0x10000 + ((first & 1023) << 10) + (second & 1023). "
