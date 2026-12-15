@@ -55,6 +55,7 @@
     "Co"
   ],
   "categoryStringResult": "For every code point both return their immutable name table base plus three times the same category. All 30 terminated names match.",
+  "decompositionLookup": "Both compiled property lookups use the verified two-stage tables. ASCII substitutions address the same records directly in Rust. Both recursive helpers read the verified sequence words.",
   "decompositionGraph": {
     "propertyRecords": 8555,
     "distinctSequences": 5265,

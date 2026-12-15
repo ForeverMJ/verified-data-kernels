@@ -130,7 +130,39 @@ def tables(path, rust, name="get_property"):
 
         pc = symbol["st_value"]
         destinations = {}
-        if name in CASE_OFFSETS:
+        if name == "decompose_char":
+            # Resolve the operands actually used in the release's inlined
+            # lookup and recursive decoder, including both Rust pointer paths.
+            sites = ({"stage1": [(0x685de, "4c8b0d")], "stage2": [(0x685fd, "4c8b25")],
+                      "properties": [(0x68627, "4c8b3d")],
+                      "sequences": [(0x683a1, "488b05"), (0x683e4, "488b05"),
+                                    (0x6840a, "488b05"), (0x68494, "4c8b35")]} if rust else
+                     {"stage1": [(0x1a71, "488d3d")], "stage2": [(0x1a55, "4c8d0d")],
+                      "properties": [(0x1a64, "488d35")], "sequences": [(0x1f15, "488d05")]})
+            helper_name = "decompose_sequence" if rust else "seqindex_write_char_decomposed"
+            helper, = [s for s in elf.get_section_by_name(".symtab").iter_symbols()
+                       if s["st_info"]["type"] == "STT_FUNC" and helper_name in s.name]
+            for key, loads in sites.items():
+                owner = helper if key == "sequences" else symbol
+                for addr, opcode in loads:
+                    assert owner["st_value"] <= addr <= owner["st_value"] + owner["st_size"] - 7
+                    assert read(addr, 3, True) == bytes.fromhex(opcode)
+                    target = addr + 7 + struct.unpack("<i", read(addr+3, 4, True))[0]
+                    assert destinations.setdefault(key, target) == target
+            if rust:
+                pc = 0x685d9
+                template = """89 df c1 ef 08 4c 8b 0d stage1 45 0f b7 0c 79 0f b6 fb 4c 01 cf
+                    48 81 ff ff b8 00 00 0f 87 80 04 00 00 4c 8b 25 stage2 41 0f b7 3c 7c
+                    4c 8d 0d panic_location 41 ba 6b 21 00 00 48 81 ff 6a 21 00 00
+                    0f 87 67 04 00 00 4c 8d 1c 7f 4c 8b 3d properties 43 0f b7 3c df"""
+                # ASCII substitutions use stage2[cp] directly (stage1[0] == 0).
+                assert read(0x687c9, 29, True) == bytes.fromhex(
+                    "89ef 410fb73c7c 4881ff6b210000 0f83ad020000 4c8d0c7f 430fb73ccf")
+            else:
+                pc = 0x1a80
+                template = """44 89 d8 45 0f b6 d3 41 89 cd c1 f8 08 48 98 0f b7 04 47
+                    44 01 d0 48 98 41 0f b7 04 41 48 8d 04 40 4c 8d 14 c6 41 0f b7 02"""
+        elif name in CASE_OFFSETS:
             field = f"{CASE_OFFSETS[name]:02x}"
             if rust:
                 # mov esi,field; call map_case; pop rcx; ret. EDI retains the input.
@@ -181,7 +213,7 @@ def tables(path, rust, name="get_property"):
             offsets = struct.unpack("<5i", read(base, 20))
             assert [base + x - symbol["st_value"] for x in offsets] == [
                 0x140, 0xfe, 0x10a, 0xfe, 0x10a]
-        if not rust and name != "get_property":
+        if not rust and name not in ("get_property", "decompose_char"):
             # The C wrapper passes EDI unchanged. Its PLT stub must bind
             # to the property function certified above under local binding.
             stub = destinations["callee"]
@@ -204,7 +236,7 @@ def tables(path, rust, name="get_property"):
         if rust:
             relocs = list(elf.get_section_by_name(".rela.dyn").iter_relocations())
             keys = list(SIZES)
-            if name in CASE_OFFSETS:
+            if name in CASE_OFFSETS or name == "decompose_char":
                 keys.append("sequences")
             for key in keys:
                 slot = destinations[key]
@@ -215,7 +247,7 @@ def tables(path, rust, name="get_property"):
                 destinations[key] = r["r_addend"]
         assert destinations["properties"] % 4 == 0
         result = {k: read(destinations[k], n) for k,n in SIZES.items()}
-        if name in CASE_OFFSETS:
+        if name in CASE_OFFSETS or name == "decompose_char":
             result["sequences"] = read(destinations["sequences"], 2 * SEQUENCE_WORDS)
         if "names" in destinations:
             result["names"] = read(destinations["names"], 30 * 3)
@@ -259,6 +291,10 @@ if __name__ == "__main__":
         case_mapping[function] = dict(fieldOffset=offset, distinctMappings=len(indexes),
                                       twoWordMappings=len(paired),
                                       sequenceSha256=hashlib.sha256(sequence).hexdigest())
+    decomposition_tables = tables(args.original, False, "decompose_char")
+    assert decomposition_tables == tables(args.candidate, True, "decompose_char")
+    assert decomposition_tables == {**original, "sequences": sequence}
+    assert first[0] == 0
     args.report.write_text(json.dumps(dict(
         sha256={k:hashlib.sha256(getattr(args,k).read_bytes()).hexdigest() for k in ("original","candidate")},
         tables={k:dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k,v in original.items()},
@@ -268,6 +304,9 @@ if __name__ == "__main__":
         categoryStrings=[names[i:i+2].decode("ascii") for i in range(0,len(names),3)],
         categoryStringResult="For every code point both return their immutable name table base "
                              "plus three times the same category. All 30 terminated names match.",
+        decompositionLookup="Both compiled property lookups use the verified two-stage tables. "
+                            "ASCII substitutions address the same records directly in Rust. "
+                            "Both recursive helpers read the verified sequence words.",
         decompositionGraph=graph_bounds(first, second, original["properties"], words),
         caseMapping=case_mapping,
         caseResult="Both return the input for the sentinel, the first word for a single-word "
