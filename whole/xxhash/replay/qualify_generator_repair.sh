@@ -35,7 +35,8 @@ mkdir -p "$out/miri"
     --ro-bind "$here" /checker --bind "$out/miri" /results --ro-bind "$out/candidate.rs" /candidate.rs \
     --setenv PATH /miri/bin:/usr/bin --setenv MIRI /miri/bin/miri --setenv MIRI_SYSROOT /sysroot \
     --setenv RUSTC /miri/bin/rustc --setenv CARGO_BUILD_JOBS 1 \
-    python3 /checker/record_generator_miri.py /results --candidate /candidate.rs
+    /bin/bash -ec 'python3 /checker/record_generator_miri.py /results --candidate /candidate.rs
+        python3 /checker/record_generator_miri.py /results/state-input --candidate /candidate.rs --state-input'
 bash "$here/../qualify.sh" "$out/candidate.rs" "$runtime" "$out/libxxhash.so" > "$out/native.json"
 "${sandbox[@]}" --ro-bind "$here" /checker --ro-bind "$base/original.so" /original.so \
     --ro-bind "$out/libxxhash.so" /replacement.so --setenv PATH /usr/bin /bin/bash -ec \
@@ -70,6 +71,13 @@ assert miri["harnessSha256"] == digest(whole / "xxhash/replay/generator_alias_mi
 assert set(miri["modes"]) == {"stacked", "tree"}
 assert all(v["status"] == "passed" and v["exitCode"] == 0 and v["logSha256"] ==
            digest(out / "miri" / (k + ".log")) for k, v in miri["modes"].items())
+state_dir = out / "miri/state-input"
+state_miri = load(state_dir / "state-input-miri.json")
+assert state_miri["sourceSha256"] == miri["sourceSha256"]
+assert state_miri["harnessSha256"] == digest(whole / "xxhash/replay/state_input_miri.rs")
+assert set(state_miri["modes"]) == {"stacked", "tree"}
+assert all(v["status"] == "passed" and v["exitCode"] == 0 and
+           v["logSha256"] == digest(state_dir / (k + ".log")) for k,v in state_miri["modes"].items())
 assert native["suite"] == prior["suite"] and native["mixedStateCases"] == prior["mixedStateCases"]
 assert native["downstream"]["cases"] == prior["downstream"]["cases"]
 matrix = native["stateInput"]

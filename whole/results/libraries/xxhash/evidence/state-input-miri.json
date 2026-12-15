@@ -1,0 +1,20 @@
+{
+  "sourceSha256": "00882b2581e282f716cf88486d6726bbb9e7c2d09dc452c459f5491881ff8c18",
+  "harnessSha256": "b5306dc87a51a5e49c12ce4c218ce1f7cf5046aed7cfc0f2ad7eee866fedd964",
+  "modes": {
+    "stacked": {
+      "status": "undefined-behavior-during-overlap",
+      "exitCode": 1,
+      "miriFlags": "",
+      "logSha256": "f1cfe4b9a1c78a2082549e2973b1e9e5c7457298511e55a0d1e59dc27655b8a0",
+      "diagnostic": "error: Undefined Behavior: attempting a read access using <3217> at alloc1178[0x28], but that tag does not exist in the borrow stack for this location"
+    },
+    "tree": {
+      "status": "undefined-behavior-during-overlap",
+      "exitCode": 1,
+      "miriFlags": "-Zmiri-tree-borrows",
+      "logSha256": "fd018e73c211851a5e988bdd7f22206caf7483c3e0984ed8fc70b7ea5a962aa6",
+      "diagnostic": "error: Undefined Behavior: reborrow through <3049> at alloc1178[0x27] is forbidden"
+    }
+  }
+}

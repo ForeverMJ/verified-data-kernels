@@ -14,6 +14,9 @@ The repaired Cargo release exports all 49 functions in the [frozen ABI](../../..
 
 A native regression enumerates every initial buffer occupancy and each nonempty state-backed range in the append and buffered-consume paths whose individual C byte copies are disjoint. For seed 7 and the checker's fixed initial bytes, 148 of 7,197 XXH32 calls and 1,192 of 46,319 XXH64 calls differ in the resulting state or digest. Both widths are required to pass during repair and release qualification. [Observed results](evidence/state-input-matrix.json) and [replay checker](../../../xxhash/replay/check_state_input_matrix.py).
 
+The state-input Miri harness first checks disjoint control inputs for both widths, then calls the 32-bit update with input inside its own state. Both Stacked Borrows and Tree Borrows report undefined behavior during that call on the published source. A repaired candidate must finish both widths in both models. [Source-bound Miri report](evidence/state-input-miri.json) and [harness](../../../xxhash/replay/state_input_miri.rs).
+
+
 
 The [repair receipt](evidence/boulder.json) binds the new source to Boulder and pure OpenCode. Both [Miri models](evidence/repaired-generator-miri.json) pass the overlapping seed regression. The [release native suite](evidence/release-native.json) passes the upstream sanity suite, four CLI comparisons, 5,984 mixed-provider state cases and five LZ4 frame workloads. Standalone rustc qualification is recorded [separately](evidence/qualification.json).
 

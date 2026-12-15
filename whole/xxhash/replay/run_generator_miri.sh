@@ -4,7 +4,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/src"
-cp "$here/generator_alias_miri.rs" "$work/src/main.rs"
+cp "${2:-$here/generator_alias_miri.rs}" "$work/src/main.rs"
 cp -- "${1:-$here/../../results/libraries/xxhash/src/lib.rs}" "$work/src/provider.rs"
 cat > "$work/Cargo.toml" <<'TOML'
 [package]

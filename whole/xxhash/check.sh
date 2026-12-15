@@ -13,6 +13,11 @@ if [[ -n ${XXHASH_MIRI_ROOT:-} ]]; then
       cat /tmp/results/stacked.log /tmp/results/tree.log >&2
       echo "XXH3_generateSecret overlap contract: the destination is seed[136..272] of a 288-byte allocation. Copy the disjoint prefix first, then hash all 288 post-copy bytes. Keep shared Rust references disjoint from writes for their full lifetime." >&2
       exit 1
+    fi
+    if ! python3 /checker/record_generator_miri.py /tmp/state-input --candidate /candidate.rs --state-input; then
+      cat /tmp/state-input/stacked.log /tmp/state-input/tree.log >&2
+      echo "XXH32_update/XXH64_update: The input may point inside the state. For the 3-byte state-backed input, fill the stripe, consume it, clear bufferedSize, then copy the tail from the live caller bytes. Preserve Rust aliasing rules for both update paths. The C memcpy ranges are disjoint." >&2
+      exit 1
     fi'
 fi
 exec bwrap --die-with-parent --unshare-all --new-session --clearenv --ro-bind /usr /usr \
