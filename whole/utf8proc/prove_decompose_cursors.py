@@ -4,7 +4,39 @@ import hashlib
 import json
 from pathlib import Path
 
+from elftools.elf.elffile import ELFFile
 import z3 as z
+
+
+def check_error_exits(path, rust):
+    # The C epilogue reads the private stack and the TLS canary. With
+    # the canary intact, both epilogues restore registers and return.
+    blocks = ({
+        0x68ce1: "4885c0 0f88a0010000",         # negative child return
+        0x68e8a: "4989c4 e953fcffff",           # preserve child's value
+        0x68e92: "49c7c4fdffffff e947fcffff",   # invalid lead
+        0x68bb4: "49c7c4fdffffff",              # inline decode errors
+        0x68ae5: "4c89e0 4883c428 5b 415c 415d 415e 415f 5d c3",
+    } if rust else {
+        0x20de: "85ff 0f88f2000000",            # bounded decode error
+        0x2167: "85ff 786d",                    # NUL-mode decode error
+        0x211f: "4885c0 787c",                  # negative child return
+        0x21d8: "48c7c0fdffffff ebbf",
+        0x21a0: "488b542438 64482b142528000000 0f8504010000 "
+                "4883c448 5b 5d 415c 415d 415e 415f c3",
+    })
+    with path.open("rb") as stream:
+        elf = ELFFile(stream)
+        symbol, = elf.get_section_by_name(".dynsym").get_symbol_by_name("utf8proc_decompose_custom")
+        section = elf.get_section(symbol["st_shndx"])
+        for pc, pattern in blocks.items():
+            code = bytes.fromhex(pattern)
+            if not symbol["st_value"] <= pc <= symbol["st_value"] + symbol["st_size"] - len(code):
+                raise ValueError(f"error exit outside function at {pc:x}")
+            stream.seek(section["sh_offset"] + pc - section["sh_addr"])
+            if stream.read(len(code)) != code:
+                raise ValueError(f"error exit differs at {pc:x}")
+    return [hex(pc) for pc in blocks]
 
 
 def verify(original, candidate):
@@ -112,6 +144,8 @@ def verify(original, candidate):
     prove("child writes exactly the new prefix suffix without touching earlier words", nonnegative,
           actual_child == z.And(pos >= prior_end, pos < new_end))
     return dict(images=images, obligations=claims,
+                checkedErrorBlocks=dict(original=check_error_exits(original, False),
+                                        candidate=check_error_exits(candidate, True)),
                 scope="Manual x86-64 cursor summaries assuming equal successful decode widths and "
                       "equal decompose_char counts. Nonnegative capacities with storage for any "
                       "positive capacity. No output-pointer equality is required at zero room. "

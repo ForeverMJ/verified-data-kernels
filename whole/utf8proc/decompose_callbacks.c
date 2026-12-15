@@ -42,6 +42,41 @@ static decompose load(const char *path) {
     return func;
 }
 
+/* Successful completion sorts the two marks. An error must leave the
+   already emitted C/Rust prefix in its pre-sort order. */
+static unsigned check_error_prefixes(decompose providers[2]) {
+    const uint8_t inputs[][16] = {"XA\xcc\x81\xcc\xa7", "XA\xcc\x81\xcc\xa7\xff",
+                                  "XA\xcc\x81\xcc\xa7\xcd\xb8"};
+    const int lengths[] = {6, 7, 8};
+    const int results[] = {6, UTF8PROC_ERROR_INVALIDUTF8, UTF8PROC_ERROR_NOTASSIGNED};
+    const int32_t prefix[] = {'f', 'f', 'i', 'A', 0x301, 0x327};
+    const unsigned options = UTF8PROC_DECOMPOSE | UTF8PROC_COMPAT | UTF8PROC_REJECTNA;
+    unsigned cases = 0;
+    for (unsigned input = 0; input < 3; ++input)
+    for (int nul = 0; nul <= 1; ++nul)
+    for (int cap = 0; cap <= 7; ++cap) {
+        for (unsigned k = 0; k < 2; ++k) {
+            session s = {0};
+            memcpy(s.input, inputs[input], sizeof(s.input));
+            for (int i = 0; i < WORDS; ++i) s.words[i] = 0x12347000 + i;
+            ptrdiff_t result = providers[k](s.input, lengths[input], s.words+1, cap,
+                options | (nul ? UTF8PROC_NULLTERM : 0), callback, &s);
+            if (result != results[input] || s.count != (input == 2 ? 5u : 4u)) abort();
+            for (int i = 0; i < WORDS; ++i) {
+                int32_t expected = 0x12347000 + i;
+                if (i >= 1 && i <= cap && i <= 6) {
+                    int index = i-1;
+                    if (input == 0 && cap >= 6 && index >= 4) index = 9-index;
+                    expected = prefix[index];
+                }
+                if (s.words[i] != expected) abort();
+            }
+        }
+        ++cases;
+    }
+    return cases;
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     decompose providers[] = {load(argv[1]), load(argv[2])};
@@ -87,7 +122,7 @@ int main(int argc, char **argv) {
         cases++;
     }
     if (!calls || !invalid || !rejected) return 1;
-    printf("{\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
-           cases,calls,invalid,rejected);
+    printf("{\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
+           check_error_prefixes(providers),cases,calls,invalid,rejected);
     return 0;
 }

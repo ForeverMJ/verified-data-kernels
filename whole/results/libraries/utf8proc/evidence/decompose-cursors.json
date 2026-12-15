@@ -18,5 +18,21 @@
     "successive truncated child prefixes have the concatenated length",
     "child writes exactly the new prefix suffix without touching earlier words"
   ],
+  "checkedErrorBlocks": {
+    "original": [
+      "0x20de",
+      "0x2167",
+      "0x211f",
+      "0x21d8",
+      "0x21a0"
+    ],
+    "candidate": [
+      "0x68ce1",
+      "0x68e8a",
+      "0x68e92",
+      "0x68bb4",
+      "0x68ae5"
+    ]
+  },
   "scope": "Manual x86-64 cursor summaries assuming equal successful decode widths and equal decompose_char counts. Nonnegative capacities with storage for any positive capacity. No output-pointer equality is required at zero room. The sequence-loop summaries compare child iteration, scalar decoding and output arguments. Callback effects, callee writes and canonical ordering are separate."
 }
