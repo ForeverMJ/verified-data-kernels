@@ -1,4 +1,4 @@
-"""Symbolically compare the two read-only inflate queries in release machine code."""
+"""Symbolically compare the read-only inflate queries in release machine code."""
 import argparse
 import hashlib
 import json
@@ -57,6 +57,11 @@ def execute(path, name, loads):
             take = {"je": x == y, "jne": x != y, "ja": z.UGT(x, y), "jbe": z.ULE(x, y)}[op]
             work.append((args[0].imm, regs.copy(), z.And(guard, take), flags, trace))
             guard = z.And(guard, z.Not(take))
+        elif op == "sete":
+            assert ins.op_str == "al" and flags is not None
+            x, y = flags
+            regs["rax"] = z.Concat(z.Extract(63, 8, regs["rax"]),
+                                   z.If(x == y, z.BitVecVal(1, 8), z.BitVecVal(0, 8)))
         elif op == "jmp":
             after = args[0].imm
         elif op in ("cmp", "test"):
@@ -94,13 +99,36 @@ def impossible(expr):
         raise ValueError(f"unproved query condition: {expr}")
 
 
+def query_result(name, loads):
+    # z_stream and inflate_state in this LP64 build. Only the low 32
+    # bits constitute the int return of inflateSyncPoint.
+    stream = z.BitVec("stream", 64)
+    state = loads[64](stream + 56)
+    mode = loads[32](state + 8)
+    valid = z.And(stream != 0, loads[64](stream + 64) != 0, loads[64](stream + 72) != 0,
+                  state != 0, loads[64](state) == stream, z.UGE(mode, 16180), z.ULE(mode, 16211))
+    if name == "inflateSyncPoint":
+        return z.If(valid, z.If(z.And(mode == 16193, loads[32](state + 104) == 0),
+                                 z.BitVecVal(1, 32), z.BitVecVal(0, 32)), z.BitVecVal(-2, 32))
+    if name == "inflateCodesUsed":
+        return z.If(valid, (loads[64](state + 160) - (state + 1384)) >> 2, z.BitVecVal(-1, 64))
+    assert name == "inflateMark"
+    back = z.SignExt(32, loads[32](state + 8316))
+    length = loads[32](state + 108)
+    count = z.If(mode == 16195, length, z.If(mode == 16204, loads[32](state + 8320) - length, 0))
+    return z.If(valid, (back << 16) + z.ZeroExt(32, count), z.BitVecVal(-65536, 64))
+
+
 def verify(original, candidate):
     loads = {w: z.Function(f"read{w}", z.BitVecSort(64), z.BitVecSort(w)) for w in (32, 64)}
     checks = {}
-    for name in ("inflateCodesUsed", "inflateMark"):
+    for name in ("inflateCodesUsed", "inflateMark", "inflateSyncPoint"):
         c, rust = [execute(p, name, loads) for p in (original, candidate)]
+        spec = query_result(name, loads)
         for paths in (c, rust):
             impossible(z.Not(z.Or(*(g for g, _, _ in paths))))
+            for guard, value, _ in paths:
+                impossible(z.And(guard, z.Extract(spec.size()-1, 0, value) != spec))
         for g, a, accesses in c:
             for h, b, other in rust:
                 # Require the same set of readable bytes at operand granularity.
@@ -108,7 +136,7 @@ def verify(original, candidate):
                 def covered(trace, available):
                     return z.And(*(z.Or(*(p == q for q, v in available if w == v)) for p, w in trace))
                 impossible(z.And(g, h, z.Not(z.And(a == b, covered(accesses, other), covered(other, accesses)))))
-        checks[name] = dict(originalPaths=len(c), candidatePaths=len(rust))
+        checks[name] = dict(originalPaths=len(c), candidatePaths=len(rust), specifiedReturnBits=spec.size())
     return dict(sha256={k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in
                         (("original", original), ("candidate", candidate))}, functions=checks,
                 scope="Linux AMD64. All stream addresses and field values with readable ordinary memory "

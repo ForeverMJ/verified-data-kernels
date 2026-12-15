@@ -6,11 +6,18 @@
   "functions": {
     "inflateCodesUsed": {
       "originalPaths": 7,
-      "candidatePaths": 7
+      "candidatePaths": 7,
+      "specifiedReturnBits": 64
     },
     "inflateMark": {
       "originalPaths": 9,
-      "candidatePaths": 9
+      "candidatePaths": 9,
+      "specifiedReturnBits": 64
+    },
+    "inflateSyncPoint": {
+      "originalPaths": 8,
+      "candidatePaths": 8,
+      "specifiedReturnBits": 32
     }
   },
   "scope": "Linux AMD64. All stream addresses and field values with readable ordinary memory at the accessed addresses and corresponding stream/state layout. Equal full 64-bit return and set of read address/width pairs. No caller writes or calls. Private return stack and immutability of input during each call assumed."
