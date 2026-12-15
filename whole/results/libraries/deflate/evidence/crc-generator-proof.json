@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "tableSha256": "a7c747cdacf907124321fc602329434a696fd09c8c531112842c5ee03eb9e877",
+  "factorCount": 32,
+  "functions": [
+    "crc32_combine_gen",
+    "crc32_combine_gen64"
+  ],
+  "domain": "Every signed 64-bit length, pinned Linux AMD64 ELF mappings and local binding.",
+  "induction": "Negative lengths return zero, zero returns 0x80000000. For a positive length both start with accumulator 0x80000000 and factor index 3. At each low set bit they multiply the accumulator by the same nonzero 32-bit table factor indexed modulo 32. The C descending mask and the Rust left-shifted factor select the same accumulator terms; both shift with polynomial 0xedb88320, and both finish the multiply at the factor's last set bit. An unset length bit skips the multiply. Both increment the index and halve the remaining length, terminating within 63 length bits. All accumulator and return values are zero-extended 32-bit values."
+}
