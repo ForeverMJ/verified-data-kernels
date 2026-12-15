@@ -22,4 +22,6 @@ The [state accessor certificate](evidence/state-accessors.json) checks the compl
 
 The [frame-query proof](evidence/query-proof.json) checks both return values and final caller memory at arbitrary valid aligned addresses, including an output pointing to the queried field. The [previous binary](evidence/query-proof-before-repair.json) failed in that case. The repair passed the 15-file upstream corpus and all four whisper.cpp workloads on the same rebuilt binary.
 
+The [write-size corpus](evidence/write-sizes.json) compares return values for 40,410 metadata-free cases, including the RIFF saturation threshold and binary64 rounding boundaries. The [floating-point environment regression](evidence/write-size-fenv-counterexample.json) records a remaining observable difference on one-frame W64.
+
 Run `bash whole/drwav/qualify_release.sh RUNTIME BOULDER_JOB OUTPUT_DIRECTORY` to build the merged source once and replay the native, upstream, downstream and symbolic checks on the same binary. The output directory must exist.

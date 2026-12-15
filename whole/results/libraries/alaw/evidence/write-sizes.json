@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "candidate": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e"
+  },
+  "cases": 40410,
+  "roundedDataSizeCases": 29180,
+  "riffSaturationCases": 14864,
+  "maximumFrameCountTested": 1152921504606846975,
+  "metadataCount": 0,
+  "scope": "Pinned Linux AMD64 ABI, default floating-point environment, PCM, finite container/width/channel/length corpus, defined signed products."
+}

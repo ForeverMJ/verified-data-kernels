@@ -1,0 +1,53 @@
+{
+  "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
+  "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+  "candidateSha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
+  "candidateSourceSha256": "201a2399184aa66a8165b9f7a8fdb8fd7e77ac0170c37def2a8047f4a908743a",
+  "harnessSha256": "55d0c58d7cb8e3e25e257207539c3869abe1bf5e2cf3ffa53853c4f8ba0483f4",
+  "function": "drwav_target_write_size_bytes",
+  "observation": "Linux x86-64 glibc fetestexcept(FE_ALL_EXCEPT), default rounding mode, W64 mono PCM8 at 48 kHz, no metadata; FE_INEXACT=32, FE_DIVBYZERO=4.",
+  "cases": [
+    {
+      "frames": 0,
+      "presetDivideByZero": false,
+      "targetSize": 104,
+      "original": 0,
+      "candidate": 0
+    },
+    {
+      "frames": 1,
+      "presetDivideByZero": false,
+      "targetSize": 106,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "frames": 9007199254740993,
+      "presetDivideByZero": false,
+      "targetSize": 9007199254741096,
+      "original": 32,
+      "candidate": 32
+    },
+    {
+      "frames": 0,
+      "presetDivideByZero": true,
+      "targetSize": 104,
+      "original": 4,
+      "candidate": 4
+    },
+    {
+      "frames": 1,
+      "presetDivideByZero": true,
+      "targetSize": 106,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "frames": 9007199254740993,
+      "presetDivideByZero": true,
+      "targetSize": 9007199254741096,
+      "original": 36,
+      "candidate": 36
+    }
+  ]
+}

@@ -89,12 +89,15 @@
       "drwav_mulaw_to_s16",
       "drwav_mulaw_to_s32"
     ],
-    "nativeReplacementAccepted": true,
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 1,
     "nativeBinarySha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
     "nativeEvidence": "libraries/alaw/evidence/qualification.json",
-    "wholeLibraryEvidence": "libraries/alaw/evidence/qualification.json"
+    "wholeLibraryEvidence": "libraries/alaw/evidence/qualification.json",
+    "counterexamples": [
+      "libraries/alaw/evidence/write-size-fenv-counterexample.json"
+    ]
   },
   {
     "key": "flac",

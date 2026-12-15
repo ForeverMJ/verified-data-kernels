@@ -1,5 +1,6 @@
 #include <dr_wav.h>
 #include <stdint.h>
+#include <fenv.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,7 +30,24 @@ static int check_fourcc(void) {
     return 1;
 }
 
-int main(void){
+static int write_size_environment(void) {
+    drwav_data_format format = { drwav_container_w64, DR_WAVE_FORMAT_PCM, 1, 48000, 8 };
+    const drwav_uint64 counts[] = { 0, 1, (UINT64_C(1) << 53) + 1 };
+    for (unsigned preset = 0; preset < 2; ++preset) {
+        for (unsigned i = 0; i < sizeof(counts)/sizeof(counts[0]); ++i) {
+            if (feclearexcept(FE_ALL_EXCEPT) ||
+                (preset && feraiseexcept(FE_DIVBYZERO))) return 11;
+            drwav_uint64 size = drwav_target_write_size_bytes(&format, counts[i], NULL, 0);
+            int flags = fetestexcept(FE_ALL_EXCEPT);
+            printf("drwav_target_write_size_bytes frames=%llu preset=%u size=%llu flags=%d\n",
+                   (unsigned long long)counts[i], preset, (unsigned long long)size, flags);
+        }
+    }
+    return 0;
+}
+
+int main(int argc, char **argv){
+    if (argc == 2 && strcmp(argv[1], "--write-size-env") == 0) return write_size_environment();
     if (!check_fourcc()) return 9;
     int16_t samples[1030];
     for(size_t i=0;i<1030;i++)samples[i]=(int16_t)(i*3937-2942);

@@ -32,10 +32,12 @@ native=("${sandbox[@]}" --ro-bind "$runtime/baselines/alaw" /base --ro-bind "$ru
     for name in reference replacement; do
         provider=/base/original.so
         if test "$name" = replacement; then provider=/replacement.so; fi
-        gcc -O2 -I/base/original /checker/wave_io.c "$provider" -o client
+        gcc -O2 -frounding-math -I/base/original /checker/wave_io.c "$provider" -lm -o client
+        ./client --write-size-env > "$name.env"
         ./client > "$name.out" 2> "$name.count"
         grep -Fxq "fourccBytePairs=262144" "$name.count"
     done
+    diff -u reference.env replacement.env
     cmp reference.out replacement.out'
 "${native[@]}" /usr/bin/python3 /checker/upstream.py /base/original /replacement.so /whisper/samples/jfk.wav \
     -I /audio-include -I /audio-include/x86_64-linux-gnu > "$out/upstream.json"
@@ -45,7 +47,7 @@ native=("${sandbox[@]}" --ro-bind "$runtime/baselines/alaw" /base --ro-bind "$ru
 export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
 export PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
-for checker in check_sample_codes prove_reader_code prove_state_accessors prove_queries prove_identifiers prove; do
+for checker in check_write_sizes check_sample_codes prove_reader_code prove_state_accessors prove_queries prove_identifiers prove; do
     python3 "$here/$checker.py" "$runtime/baselines/alaw/original.so" "$out/libdrwav.so" "$out/$checker.json"
 done
 python3 "$here/record_release.py" "$job" "$runtime/baselines/alaw/original.so" "$out"

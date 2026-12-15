@@ -20,7 +20,7 @@ def record(job, original, out):
     check_generation(receipt, source)
 
     records = {}
-    for name in ("check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
+    for name in ("check_write_sizes", "check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
                  "prove", "upstream", "downstream"):
         path = out / (name + ".json")
         report = load(path)
@@ -28,7 +28,7 @@ def record(job, original, out):
         if name in ("prove_queries", "prove_identifiers"):
             assert all(pair[side]["result"] == "equal"
                        for pair in report["functions"].values() for side in images)
-        if name in ("check_sample_codes", "prove_queries", "prove_identifiers"):
+        if name in ("check_write_sizes", "check_sample_codes", "prove_queries", "prove_identifiers"):
             assert report["sha256"] == images
         elif name in ("prove_reader_code", "prove_state_accessors"):
             assert all(report[side]["sha256"] == value for side, value in images.items())

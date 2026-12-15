@@ -11,11 +11,13 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     nm -D --defined-only --format=posix libdrwav.so > symbols
     python3 -c "import json; difference=set(json.load(open(\"/contract.json\"))[\"exported_functions\"])^{s.split()[0] for s in open(\"symbols\") if s.split()[1]==\"T\"}; assert not difference,sorted(difference)"
     for provider in /reference.so /tmp/libdrwav.so; do
-        gcc -O2 -I/original /checker/wave_io.c "$provider" -o test
+        gcc -O2 -frounding-math -I/original /checker/wave_io.c "$provider" -lm -o test
         ldd ./test | awk "{ print \$1 }" | grep -Fxq "$provider"
         stem=$(basename "$provider")
+        ./test --write-size-env > "$stem.env"
         ./test > "$stem.out" 2> "$stem.log" || { cat "$stem.log" >&2; exit 1; }
         grep -Fxq "fourccBytePairs=262144" "$stem.log"
     done
+    diff -u reference.so.env libdrwav.so.env
     cmp reference.so.out libdrwav.so.out
     printf "{\"linkedFunctions\":94,\"roundTripBytes\":%s,\"fourccBytePairs\":%s}\n" "$(wc -c <reference.so.out)" "$(sed -n s/^fourccBytePairs=//p libdrwav.so.log)"'
