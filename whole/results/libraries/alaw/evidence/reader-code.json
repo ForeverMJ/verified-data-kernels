@@ -35,7 +35,7 @@
     }
   },
   "candidate": {
-    "sha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
+    "sha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
     "functions": {
       "drwav_bytes_to_u16": {
         "loadBits": 16,

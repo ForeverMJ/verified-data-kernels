@@ -1,13 +1,23 @@
 {
   "pin": "dfbebc36e7a17a0f9511798c1bd77d96f0e74413",
-  "generatedSourceSha256": "171c7b63e06e693d0c801a2fcd05be68bb3083b61e01d2dd3e3e4ca6b8d5eb1b",
-  "binarySha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
-  "nativeReplacementAccepted": true,
-  "wholeLibraryAccepted": false,
+  "generatedSourceSha256": "201a2399184aa66a8165b9f7a8fdb8fd7e77ac0170c37def2a8047f4a908743a",
+  "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+  "binarySha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
   "initialGate": {
     "linkedFunctions": 94,
     "roundTripBytes": 28582,
     "fourccBytePairs": 262144
+  },
+  "nativeReplacementAccepted": true,
+  "wholeLibraryAccepted": false,
+  "reportSha256": {
+    "check_sample_codes": "f6f8d6de2ab5cc994b152d41fea815c087e86bf8b3c2d24b589173dcce954f8a",
+    "prove_reader_code": "506f1f336749c1d439ff29c65d8cb81bc222efe88bce53d2f57041520fc2248c",
+    "prove_queries": "c3f6ce30d05deb3f9f8afefc1131641ad7d2cd0985469e46d527e66fe57e1225",
+    "prove_identifiers": "e0537f82685b7c677c74d4de89fd882392154dfbbbbdb3739123a9315633a925",
+    "prove": "8249069aad7188708ff15bfc166f2fb3530b69d618b886ad0092d6f0f2ee00e6",
+    "upstream": "5f1d28d9832107bf2a21b1e66a027e8a7096766983bf3e4128eeb668f011da4a",
+    "downstream": "eff31bb6adfcebf84ee5bbb84ffebcd0438fefc5076ca190e33221a6ec5af6f6"
   },
   "upstream": {
     "upstream": "dr_libs_test",
@@ -46,5 +56,5 @@
       }
     ]
   },
-  "scope": "Pinned Linux x86-64 host, external linkage. Native tests cover selected files, codecs and I/O paths. Universal file, metadata, allocator and callback behavior has not been proved."
+  "scope": "Pinned Linux x86-64 external ABI. Native workloads cover selected I/O paths. The accompanying proofs cover the functions and input domains named in each report."
 }

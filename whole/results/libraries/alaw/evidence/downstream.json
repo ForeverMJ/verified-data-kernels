@@ -1,0 +1,31 @@
+{
+  "downstream": "whisper.cpp",
+  "revision": "0b9af32a8b3fa7e2ae5f15a9a08f5b10394993f5",
+  "entry": "examples/common.cpp read_wav",
+  "cases": [
+    {
+      "file": "jfk.wav",
+      "mode": "file",
+      "floatValues": 176000,
+      "sha256": "ebd52851100536db02d12c49fddd010372dcdc70243562e057553d476b706ae0"
+    },
+    {
+      "file": "jfk.wav",
+      "mode": "stdin",
+      "floatValues": 176039,
+      "sha256": "a345c1343b19ed464b067c6679dd76ab3d3e32c08bee959b0f063dea1d9cbece"
+    },
+    {
+      "file": "stereo.wav",
+      "mode": "file",
+      "floatValues": 12291,
+      "sha256": "a460dbdd1f86242c800bb8779e15cc1e490b05724ed7cb64ea3cfa7541c4dbbe"
+    },
+    {
+      "file": "stereo.wav",
+      "mode": "stdin",
+      "floatValues": 12324,
+      "sha256": "416b2c087a41aa39f071734b90927bfe6799627122f60c33914150a019b33c81"
+    }
+  ]
+}

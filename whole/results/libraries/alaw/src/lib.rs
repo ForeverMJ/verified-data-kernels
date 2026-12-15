@@ -1092,7 +1092,10 @@ macro_rules! query {
     ($name:ident,$field:ident) => {
         export!($name(w:W,p:*mut u64)->i32 {
             if p.is_null() {return -2}
-            if w.is_null() {*p=0;-2} else {*p=(*w).$field;0}
+            *p=0;
+            if w.is_null() {return -2}
+            *p=(*w).$field;
+            0
         });
     };
 }

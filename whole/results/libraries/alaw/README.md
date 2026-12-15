@@ -18,4 +18,6 @@ The first build returned one for two separate FourCC objects containing `80 41 4
 
 The symbolic check covers every pair of FourCCs and every pair of GUIDs at the addresses described in the report. It checks the 32-bit return value and caller-visible writes on both compiled libraries. [Before repair](evidence/identifier-proof-before-repair.json) · [After repair](evidence/identifier-proof.json)
 
+The [frame-query proof](evidence/query-proof.json) checks both return values and final caller memory at arbitrary valid aligned addresses, including an output pointing to the queried field. The [previous binary](evidence/query-proof-before-repair.json) failed in that case. The repair passed the 15-file upstream corpus and all four whisper.cpp workloads on the same rebuilt binary.
+
 Run `bash whole/drwav/qualify_release.sh RUNTIME BOULDER_JOB OUTPUT_DIRECTORY` to build the merged source once and replay the native, upstream, downstream and symbolic checks on the same binary. The output directory must exist.
