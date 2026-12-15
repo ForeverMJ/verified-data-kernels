@@ -14,6 +14,9 @@
     "same output pointer whenever a word can be written",
     "identical error, overflow and next output cursor",
     "successful output advance preserves the loop bound",
+    "a bounded child count cannot wrap before the outer overflow test",
+    "whole-string output stays within the per-scalar expansion envelope",
+    "no output-count overflow below the derived scalar-count threshold",
     "recursive child loops finish on the same iteration",
     "recursive child index and countdown stay paired",
     "child calls preserve capacity and positive-room address relation",
@@ -22,6 +25,8 @@
     "successive truncated child prefixes have the concatenated length",
     "child writes exactly the new prefix suffix without touching earlier words"
   ],
+  "maxWordsPerScalar": 36,
+  "safeSuccessfulScalarCount": 32025597350190193,
   "recursiveCalls": {
     "original": [
       {

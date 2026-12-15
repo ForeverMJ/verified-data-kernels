@@ -8,6 +8,9 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 import z3 as z
 
+from decomposition_graph import graph_bounds
+from prove_property import tables
+
 
 def check_control_blocks(path, rust):
     # The C epilogue reads the private stack and the TLS canary. With
@@ -160,6 +163,26 @@ def verify(original, candidate):
     prove("successful output advance preserves the loop bound",
           [*valid, count >= 0, z.Not(rust_over)],
           z.And(written + count >= written, written + count <= max_output))
+    # Re-evaluate the recursion bound on the tables actually addressed by
+    # these two decompose_char bodies. It bounds even a callback-substituted
+    # scalar, conditional on its decomposition succeeding.
+    records = tables(original, False, "decompose_char")
+    assert records == tables(candidate, True, "decompose_char")
+    def u16(name):
+        return [x for x, in struct.iter_unpack("<H", records[name])]
+    graph = graph_bounds(u16("stage1"), u16("stage2"), records["properties"], u16("sequences"))
+    bound = graph["maxOutputWordsPerScalar"]
+    bounded_count = [*valid, count >= 0, count <= bound]
+    prove("a bounded child count cannot wrap before the outer overflow test", bounded_count,
+          z.And(written + count >= written, c_over == (written + count > max_output)))
+    steps, total, delta = z.Ints("successful_scalars total_words next_words")
+    prove("whole-string output stays within the per-scalar expansion envelope",
+          [steps >= 0, total >= 0, total <= steps*bound, delta >= 0, delta <= bound],
+          z.And(total+delta >= 0, total+delta <= (steps+1)*bound))
+    prove("no output-count overflow below the derived scalar-count threshold",
+          [steps >= 0, steps < max_output//bound, total <= steps*bound, delta <= bound],
+          total+delta <= max_output)
+
     # C 1f70..1f7d counts down a 32-bit counter, initially the last
     # child index. Both Rust loops (683d0 and 684a0) maintain the current
     # index in r13 and add carry to rbp when another child is available.
@@ -213,7 +236,8 @@ def verify(original, candidate):
     actual_child = z.And(pos >= emitted, pos < emitted+stored_words)
     prove("child writes exactly the new prefix suffix without touching earlier words", nonnegative,
           actual_child == z.And(pos >= prior_end, pos < new_end))
-    return dict(images=images, obligations=claims,
+    return dict(images=images, obligations=claims, maxWordsPerScalar=bound,
+                safeSuccessfulScalarCount=max_output//bound,
                 recursiveCalls=dict(original=recursive_calls(original, False), candidate=recursive_calls(candidate, True)),
                 checkedControlBlocks=dict(original=check_control_blocks(original, False),
                                           candidate=check_control_blocks(candidate, True)),
