@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "defaultSharesZeroPointer": true,
+  "version": "1.4.0.1-motley",
+  "compileFlags": 49321,
+  "messages": {
+    "-6": "incompatible version",
+    "-5": "buffer error",
+    "-4": "insufficient memory",
+    "-3": "data error",
+    "-2": "stream error",
+    "-1": "file error",
+    "0": "",
+    "1": "stream end",
+    "2": "need dictionary",
+    "default": ""
+  },
+  "domain": "Unmodified pinned AMD64 shared objects, local ELF binding and normal relative relocations. Exact compile flags, version string and error-string bytes through the terminator for every int32 argument. Native addresses of provider-local strings may differ."
+}
