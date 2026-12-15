@@ -5,7 +5,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/src"
 cp "$here/generator_alias_miri.rs" "$work/src/main.rs"
-cp "$here/../../results/libraries/xxhash/src/lib.rs" "$work/src/provider.rs"
+cp -- "${1:-$here/../../results/libraries/xxhash/src/lib.rs}" "$work/src/provider.rs"
 cat > "$work/Cargo.toml" <<'TOML'
 [package]
 name = "xxhash-generator-alias-check"

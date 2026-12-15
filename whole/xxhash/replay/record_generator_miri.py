@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 START = "xxhash: disjoint control returned; starting overlapping call"
@@ -23,14 +24,22 @@ def classify(code, log):
     return "overlap-check-incomplete"
 
 
-def run(out):
-    source = HERE / "../../results/libraries/xxhash/src/lib.rs"
+def run(out, source):
+    # Both models must execute the bytes named by the receipt, even when a
+    # migration worker replaces its candidate between the two invocations.
+    with TemporaryDirectory() as directory:
+        snapshot = Path(directory) / "provider.rs"
+        snapshot.write_bytes(source.read_bytes())
+        return check_snapshot(out, snapshot)
+
+
+def check_snapshot(out, source):
     def digest(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
     report = dict(sourceSha256=digest(source), harnessSha256=digest(HERE/"generator_alias_miri.rs"),
                   modes={})
     for mode, flags in (("stacked", ""), ("tree", "-Zmiri-tree-borrows")):
-        result = subprocess.run(["bash", HERE/"run_generator_miri.sh"],
+        result = subprocess.run(["bash", HERE/"run_generator_miri.sh", source],
                                 env=dict(os.environ, MIRIFLAGS=flags),
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         path = out / (mode+".log")
@@ -51,6 +60,8 @@ def run(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output_directory", type=Path)
+    parser.add_argument("--candidate", type=Path,
+                        default=HERE / "../../results/libraries/xxhash/src/lib.rs")
     args = parser.parse_args()
     args.output_directory.mkdir(parents=True, exist_ok=True)
-    raise SystemExit(0 if run(args.output_directory) else 1)
+    raise SystemExit(0 if run(args.output_directory, args.candidate) else 1)
