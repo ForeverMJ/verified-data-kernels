@@ -27,4 +27,8 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
     ./compare_options /reference.so /tmp/libutf8proc.so
     cc -O2 -std=gnu11 -I/original /checker/decomposition_buffers.c -ldl -o compare_buffers
     ./compare_buffers /reference.so /tmp/libutf8proc.so
+    cc -O2 -std=gnu11 -I/original /checker/map_alloc.c -ldl -o compare_alloc
+    ./compare_alloc /reference.so > reference-alloc.txt
+    ./compare_alloc /tmp/libutf8proc.so > rust-alloc.txt
+    cmp reference-alloc.txt rust-alloc.txt
     bash /checker/downstream.sh /netcdf /netcdf-build /tmp/libutf8proc.so /tmp/out'
