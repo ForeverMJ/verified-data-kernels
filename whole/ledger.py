@@ -17,7 +17,22 @@ def write(path,value):
     tmp.write_text(json.dumps(value,indent=2)+"\n")
     tmp.replace(path)
 
+def check_generation(path, digest, gate="merged"):
+    receipt=load(path)
+    worker=receipt["info"]
+    config=worker["config"]
+    model="openai/gpt-6.2-sol"
+    if (receipt["gate"]!=gate or receipt["sourceSha256"]!=digest or
+        worker["model"]!=model or worker["pure"] is not True or worker["exit"]!=0 or
+        worker["timeout"] is not False or worker["strays"]!=0 or
+        config.get("model")!=model or config.get("plugin")!=[] or config.get("mcp")!={} or
+        config.get("instructions")!=[] or config.get("enabled_providers")!=["openai"] or
+        config.get("permission")!={"*":"deny"} or config.get("share")!="disabled"):
+        raise ValueError(f"generation receipt does not match the qualified source and worker: {path}")
+
 def collect(jobs,dest):
+    if not __debug__:
+        raise RuntimeError("ledger checks require Python assertions")
     rows=[]
     for target in load(HERE.parent/"trial/targets.json"):
         key=target["key"]
@@ -71,11 +86,18 @@ def collect(jobs,dest):
                 for name,digest in proof["generatedModules"].items():
                     module=dest/"modules"/(prefix+"-"+name)
                     receipt=module/("initial-boulder.json" if key=="deflate" and name=="wrappers" else "boulder.json")
-                    assert hashlib.sha256((module/"lib.rs").read_bytes()).hexdigest()==digest==load(receipt)["sourceSha256"]
+                    assert hashlib.sha256((module/"lib.rs").read_bytes()).hexdigest()==digest
+                    check_generation(receipt,digest,"blocked" if receipt.name=="initial-boulder.json" else "merged")
                     if receipt.name=="initial-boulder.json":
                         assert load(module/"recheck.json")["sourceSha256"]==digest
             else:
-                assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
+                digest=proof["generatedSourceSha256"]
+                assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==digest
+                receipt=qualification.parent/"boulder.json"
+                if not receipt.exists():
+                    receipt,=[p for p in qualification.parent.glob("round-*.json")
+                              if (r:=load(p))["gate"]=="merged" and r["sourceSha256"]==digest]
+                check_generation(receipt,digest)
             row["nativeReplacementAccepted"]=True
             row["wholeLibraryEvidence"]=str(qualification.relative_to(dest))
             for witness_path in sorted(qualification.parent.glob("*-counterexample.json")):
