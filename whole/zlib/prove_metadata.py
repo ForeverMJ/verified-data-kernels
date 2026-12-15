@@ -1,4 +1,4 @@
-"""Certify the pinned AMD64 code paths of zlibVersion, zlibCompileFlags and zError."""
+"""Certify the pinned AMD64 version, compile flags, error strings and public CRC table."""
 import argparse
 import hashlib
 import json
@@ -55,6 +55,17 @@ def inspect(path, rust):
                 result.extend(ch)
             return result.decode("ascii")
 
+        crc_addr = match(entry("get_crc_table"), "48 8d 05 address c3")["address"]
+        assert crc_addr % 4 == 0
+        crc_words = read(crc_addr, 256*4)
+        # The two pinned images use static, relocation-free read-only tables.
+        assert not any(crc_addr-7 <= slot < crc_addr+len(crc_words) for slot in reloc)
+        entries = unpack("<256I", crc_words)
+        for index, value in enumerate(entries):
+            remainder = index
+            for _ in range(8):
+                remainder = (remainder >> 1) ^ (0xedb88320 if remainder & 1 else 0)
+            assert value == remainder, f"wrong CRC table entry {index}"
         version = string(match(entry("zlibVersion"), "48 8d 05 literal c3")["literal"])
         if rust:
             # Two GOT-indirect calls, each result sign-extended then shifted.
@@ -85,6 +96,8 @@ def inspect(path, rust):
         targets["default"] = default
         assert targets["default"] == targets["0"] and len(set(targets.values())) == 9
         return dict(defaultSharesZeroPointer=True, version=version, compileFlags=0xa9 + (1<<14) + (1<<15),
+                    crcTable=dict(entries=len(entries), elementBits=32,
+                                  sha256=hashlib.sha256(crc_words).hexdigest()),
                     messages={key:string(addr) for key,addr in targets.items()})
 
 
@@ -101,5 +114,6 @@ if __name__ == "__main__":
         sha256={k:hashlib.sha256(getattr(args,k).read_bytes()).hexdigest() for k in ("original","candidate")},
         **expected, domain="Unmodified pinned AMD64 shared objects, local ELF binding and normal "
         "relative relocations. Exact compile flags, version string and error-string bytes through "
-        "the terminator for every int32 argument. Native addresses of provider-local strings may differ."
+        "the terminator for every int32 argument. get_crc_table returns a stable provider-local pointer "
+        "to all 256 verified read-only CRC-32 words. Provider-local addresses may differ."
     ),indent=2)+"\n")

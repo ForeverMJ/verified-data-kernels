@@ -6,6 +6,11 @@
   "defaultSharesZeroPointer": true,
   "version": "1.4.0.1-motley",
   "compileFlags": 49321,
+  "crcTable": {
+    "entries": 256,
+    "elementBits": 32,
+    "sha256": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86"
+  },
   "messages": {
     "-6": "incompatible version",
     "-5": "buffer error",
@@ -18,5 +23,5 @@
     "2": "need dictionary",
     "default": ""
   },
-  "domain": "Unmodified pinned AMD64 shared objects, local ELF binding and normal relative relocations. Exact compile flags, version string and error-string bytes through the terminator for every int32 argument. Native addresses of provider-local strings may differ."
+  "domain": "Unmodified pinned AMD64 shared objects, local ELF binding and normal relative relocations. Exact compile flags, version string and error-string bytes through the terminator for every int32 argument. get_crc_table returns a stable provider-local pointer to all 256 verified read-only CRC-32 words. Provider-local addresses may differ."
 }
