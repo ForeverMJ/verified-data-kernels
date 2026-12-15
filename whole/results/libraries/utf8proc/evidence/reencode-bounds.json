@@ -1,0 +1,22 @@
+{
+  "assumptions": "After normalization, n words occupy an aligned, valid, nonwrapping 4*n+1 byte allocation of representable size. Each iteration reads its word before emitting 0..4 bytes exclusively within its output slice and advancing by its length.",
+  "invariant": "0 <= i <= n and 0 <= written <= 4*i",
+  "obligations": {
+    "initial": "unsat",
+    "wordRead": "unsat",
+    "nextIteration": "unsat",
+    "writeBeforeUnreadSuffix": "unsat",
+    "terminalByteAndReturn": "unsat"
+  },
+  "fiveByteNegativeControl": "sat",
+  "scope": "Arithmetic composition lemma for arbitrary lengths. Binding every machine-code iteration to the read/write contract is separate.",
+  "originalSha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "cEncoderReturnLengthsAcrossPaths": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
