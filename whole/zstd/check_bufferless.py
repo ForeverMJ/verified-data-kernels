@@ -145,6 +145,41 @@ def check_checksum_bits(libs, contexts):
     return count
 
 
+def check_raw_overlap(libs, contexts):
+    # One six-byte raw block. Vary prefix length, destination displacement
+    # and capacity. The full backing buffer is compared after each call.
+    cases = 0
+    for last in (0, 1):
+        header = bytes.fromhex("28b52ffd 20 06") + (48 + last).to_bytes(3, "little")
+        for n in range(1, 7):
+            for offset in range(-6, 7):
+                for capacity in (n-1, n):
+                    for lib, ctx in zip(libs, contexts):
+                        assert lib.ZSTD_decompressBegin(ctx) == 0
+                        for chunk in (header[:5], header[5:6], header[6:]):
+                            assert lib.ZSTD_decompressContinue(ctx, None, 0, chunk, len(chunk)) == 0
+                        original = bytes(range(32))
+                        storage = ct.create_string_buffer(original, len(original))
+                        dst = 12 + offset
+                        rc = lib.ZSTD_decompressContinue(ctx, ct.byref(storage, dst), capacity,
+                                                        ct.byref(storage, 12), n)
+                        expected = bytearray(original)
+                        wanted, stage = 6, 3 if last else 2
+                        if capacity < n:
+                            assert rc == ct.c_size_t(-70).value
+                        else:
+                            assert rc == n
+                            expected[dst:dst+n] = original[12:12+n]
+                            wanted -= n
+                            if wanted == 0:
+                                wanted, stage = (0, 0) if last else (3, 1)
+                        assert storage.raw == expected
+                        assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == wanted
+                        assert lib.ZSTD_nextInputType(ctx) == stage
+                    cases += 1
+    return cases
+
+
 def check_raw_splits(libs, contexts):
     # This pin accepts partial raw block input in both regular and last-block
     # stages. Exercise every composition of each six-byte block's length.
@@ -199,12 +234,13 @@ def compare(original, candidate):
                 cases += 1
         assert stages == set(range(6))
         raw_splits = check_raw_splits(libs, contexts)
+        overlap_cases = check_raw_overlap(libs, contexts)
         empty_blocks = check_empty_blocks(libs, contexts)
         checksum_cases = check_checksum_bits(libs, contexts)
     finally:
         for lib, ctx in zip(libs, contexts):
             assert lib.ZSTD_freeDCtx(ctx) == 0
-    return dict(checksumBitAndModeCases=checksum_cases, frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
+    return dict(rawOverlapAndCapacityCases=overlap_cases, checksumBitAndModeCases=checksum_cases, frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 

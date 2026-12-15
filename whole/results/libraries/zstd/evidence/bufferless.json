@@ -1,4 +1,5 @@
 {
+  "rawOverlapAndCapacityCases": 312,
   "checksumBitAndModeCases": 64,
   "frames": 16,
   "continueCallsPerProvider": 84,
