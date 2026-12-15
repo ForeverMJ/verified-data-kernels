@@ -7,8 +7,11 @@
   "factorCount": 32,
   "functions": [
     "crc32_combine_gen",
-    "crc32_combine_gen64"
+    "crc32_combine_gen64",
+    "crc32_combine",
+    "crc32_combine64"
   ],
+  "directCalls": "For every length and both 64-bit CRC inputs, the C wrappers forward arguments to the verified generator and combiner. The Rust inlined generator uses the same factor table, initial word, length bits and polynomial recurrence. The final loop applies the generated word to low32(crc1) and XORs low32(crc2). A zero generated word returns zero. Both APIs terminate and agree, including negative and zero lengths.",
   "domain": "Every signed 64-bit length, pinned Linux AMD64 ELF mappings and local binding.",
   "induction": "Negative lengths return zero, zero returns 0x80000000. For a positive length both start with accumulator 0x80000000 and factor index 3. At each low set bit they multiply the accumulator by the same nonzero 32-bit table factor indexed modulo 32. The C descending mask and the Rust left-shifted factor select the same accumulator terms; both shift with polynomial 0xedb88320, and both finish the multiply at the factor's last set bit. An unset length bit skips the multiply. Both increment the index and halve the remaining length, terminating within 63 length bits. All accumulator and return values are zero-extended 32-bit values."
 }
