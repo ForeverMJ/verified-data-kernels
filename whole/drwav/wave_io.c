@@ -6,6 +6,7 @@
 static void emit(const void *p,size_t n){if(n && fwrite(p,1,n,stdout)!=n)exit(2);}
 /* Match the documented C parameter types on the pinned host ABI. */
 static int check_fourcc(void) {
+    unsigned checked=0;
     for (unsigned pos=0; pos<4; ++pos) {
         drwav_uint8 left[4]={'R','I','F','F'};
         char right[4]={'R','I','F','F'};
@@ -20,9 +21,11 @@ static int check_fourcc(void) {
                             pos,a,b,(unsigned)expected,(unsigned)actual);
                     return 0;
                 }
+                ++checked;
             }
         }
     }
+    fprintf(stderr,"fourccBytePairs=%u\n",checked);
     return 1;
 }
 

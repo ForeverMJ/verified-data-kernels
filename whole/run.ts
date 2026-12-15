@@ -224,7 +224,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "zlib-inflate-link":{gate:"zlib/check_link_inflate.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "zlib-inflate":{gate:"zlib/check.sh",test:"zlib/stream.c",source:"zlib/source.py",accept:v=>v.inflateSymbols===21 && v.comparedBytes===1912575},
   "stb-full":{gate:"stb/check.sh",test:"stb/decode.c",source:"stb/source.py",accept:v=>v.linkedFunctions===47 && v.decodedBytes===743596},
-  "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582},
+  "drwav-full":{gate:"drwav/check.sh",test:"drwav/wave_io.c",source:"drwav/source.py",accept:v=>v.linkedFunctions===94 && v.roundTripBytes===28582 && v.fourccBytePairs===262144},
   "xxhash-full":{gate:"xxhash/check.sh",test:"xxhash/check.py",source:"xxhash/source.py",accept:v=>v.linkedFunctions===49 && v.officialSanity===1 && v.cliComparisons===4},
   "xxhash-stream":{gate:"xxhash/check_legacy.sh",test:"xxhash/legacy.c",accept:v=>v.legacyOutputBytes===51748},
   "lz4-hash":{gate:"lz4/check_hash.sh",test:"lz4/hash.c",accept:v=>v.hashSymbols===19 && v.comparedBytes===459564},

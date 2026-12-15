@@ -9,10 +9,13 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
   --ro-bind "$base/baseline.json" /contract.json --setenv PATH /rust/bin:/usr/bin --setenv HOME /tmp --chdir /tmp \
   /bin/bash -ec 'rustc --edition 2021 -O --crate-type cdylib /port.rs -o libdrwav.so
     nm -D --defined-only --format=posix libdrwav.so > symbols
-    python3 -c "import json; missing=set(json.load(open(\"/contract.json\"))[\"exported_functions\"])-{s.split()[0] for s in open(\"symbols\") if s.split()[1]==\"T\"}; assert not missing,sorted(missing)"
+    python3 -c "import json; difference=set(json.load(open(\"/contract.json\"))[\"exported_functions\"])^{s.split()[0] for s in open(\"symbols\") if s.split()[1]==\"T\"}; assert not difference,sorted(difference)"
     for provider in /reference.so /tmp/libdrwav.so; do
         gcc -O2 -I/original /checker/wave_io.c "$provider" -o test
-        ./test > "$(basename "$provider").out"
+        ldd ./test | awk "{ print \$1 }" | grep -Fxq "$provider"
+        stem=$(basename "$provider")
+        ./test > "$stem.out" 2> "$stem.log" || { cat "$stem.log" >&2; exit 1; }
+        grep -Fxq "fourccBytePairs=262144" "$stem.log"
     done
     cmp reference.so.out libdrwav.so.out
-    printf "{\"linkedFunctions\":94,\"roundTripBytes\":%s}\n" "$(wc -c <reference.so.out)"'
+    printf "{\"linkedFunctions\":94,\"roundTripBytes\":%s,\"fourccBytePairs\":%s}\n" "$(wc -c <reference.so.out)" "$(sed -n s/^fourccBytePairs=//p libdrwav.so.log)"'
