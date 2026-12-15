@@ -21,26 +21,28 @@ def check_exports(image, inventory):
 
 
 def check_write_environment(path):
-    # W64 mono PCM8. Scaling the positive product by 1/8 is exact in
-    # binary64. Rounding frames*8 to 53 significant bits before scaling
-    # therefore gives the same frame count as rounding frames directly.
+    # Round the exact bit product to binary64 under the caller's mode.
+    # Division by eight is exact here; truncating a fractional byte sets
+    # inexact independently of rounding the product.
     expected = {}
-    for mode in (0, 1024, 2048, 3072):  # nearest, down, up, toward zero
-        for frames in (0, 1, 2**53-1, 2**53, 2**53+1, 2**53+3):
-            unit = 1 << max(0, frames.bit_length() - 53)
-            quotient, remainder = divmod(frames, unit)
-            nearest_up = 2*remainder > unit or (2*remainder == unit and quotient % 2 == 1)
-            increment = remainder != 0 and (mode == 2048 or (mode == 0 and nearest_up))
-            rounded = (quotient + increment) * unit
-            for preset in (0, 1):
-                flags = (4 if preset else 0) | (32 if remainder else 0)
-                expected[mode, frames, preset] = (104 + rounded + rounded % 8, flags, mode)
+    for bits in (8, 12):
+        for mode in (0, 1024, 2048, 3072):  # nearest, down, up, toward zero
+            for frames in (0, 1, 2**53-1, 2**53, 2**53+1, 2**53+3):
+                product = frames * bits
+                unit = 1 << max(0, product.bit_length() - 53)
+                quotient, remainder = divmod(product, unit)
+                nearest_up = 2*remainder > unit or (2*remainder == unit and quotient % 2 == 1)
+                increment = remainder != 0 and (mode == 2048 or (mode == 0 and nearest_up))
+                size, fraction = divmod((quotient + increment) * unit, 8)
+                for preset in (0, 1):
+                    flags = (4 if preset else 0) | (32 if remainder or fraction else 0)
+                    expected[mode, frames, preset, bits] = (104 + size + size % 8, flags, mode)
 
     for line in path.read_text().splitlines():
         name, *fields = line.split()
         assert name == "drwav_target_write_size_bytes"
         row = dict(field.split("=") for field in fields)
-        key = tuple(int(row[k]) for k in ("mode", "frames", "preset"))
+        key = tuple(int(row[k]) for k in ("mode", "frames", "preset", "bits"))
         observed = tuple(int(row[k]) for k in ("size", "flags", "after"))
         wanted = expected.pop(key)
         if observed != wanted:
