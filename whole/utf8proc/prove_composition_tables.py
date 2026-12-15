@@ -96,12 +96,47 @@ def composition_arrays(path, rust):
                 (0x3d1, "48 63 ed"),
                 (0x3db, "8b 14 aa e9 c8 fe ff ff"),
             ])
+        # Entry registers, lookup of the current record and lazy lookup of
+        # the starter record. The RIP-relative table operands are bound below.
+        if rust:
+            blocks.extend([
+                (0x1fd,"31 c0 4d 85 c0 0f 8e 3d 02 00 00 66 bd ff ff"),
+                (0x225,"45 31 ed 45 31 e4 eb 1d"),
+                (0x257,"44 89 c9 c1 e9 08 41 0f b7 14 4b 41 0f b6 c9 48 01 d1 "
+                       "be 00 b9 00 00 48 81 f9 00 b9 00 00 0f 83 02 02 00 00 "
+                       "0f b7 0c 4b 48 81 f9 6b 21 00 00 0f 83 c8 01 00 00 48 8d 0c 49"),
+                (0x2b7,"48 8d 14 ca"),
+                (0x35e,"81 f9 00 00 11 00 73 2f 89 ca c1 ea 08 41 0f b7 14 53 "
+                       "0f b6 c9 48 01 d1 48 81 f9 00 b9 00 00 0f 83 fa 00 00 00 "
+                       "0f b7 0c 4b 48 81 f9 6b 21 00 00 72 07 e9 bf 00 00 00 "
+                       "31 c9 48 8d 0c 49"),
+                (0x400,"48 8d 0c 87 44 89 0c 87 48 ff c0"),
+                (0x42b,"e9 0e fe ff ff"),
+            ])
+        else:
+            blocks.extend([
+                (0xce,"4c 8d 1c 87 48 89 f9 31 c0 41 b8 ff ff ff ff 45 31 d2 45 31 c9"),
+                (0xf8,"e9 bf 00 00 00"),
+                (0x100,"89 d6 0f b6 da c1 fe 08 48 63 f6 41 0f b7 34 76 01 de "
+                       "48 63 f6 41 0f b7 74 75 00 48 8d 34 76 49 8d 1c f7"),
+                (0x198,"48 8d 1c 87 89 13"),
+                (0x1af,"48 83 c0 01 48 83 c1 04 4c 39 d9 74 2a"),
+                (0x2c0,"41 89 ea 40 0f b6 ed 41 c1 fa 08 4d 63 d2 47 0f b7 14 56 "
+                       "41 01 ea 4d 63 d2 47 0f b7 54 55 00 4f 8d 14 52 4f 8d 14 d7 "
+                       "e9 79 fe ff ff"),
+            ])
         for offset, instructions in blocks:
             expected = bytes.fromhex(instructions)
             assert read(start+offset,len(expected),5) == expected
         sites = ([(0x3e2, "4c 8b 15", "second"), (0x430, "48 8b 0d", "combined")] if rust else
                  [(0x335, "4c 8d 25", "second"), (0x36e, "48 8d 1d", "second"),
                   (0x3d4, "48 8d 15", "combined")])
+        property_tables = tables(path,rust)
+        sites.extend([(0x20c,"4c 8b 1d","stage1"), (0x21e,"48 8b 1d","stage2"),
+                      (0x340,"48 8b 1d","stage2"), (0x290,"48 8b 15","properties"),
+                      (0x2b0,"48 8b 15","properties"), (0x39b,"48 8b 15","properties")] if rust else
+                     [(0xe3,"4c 8d 2d","stage2"),(0xea,"4c 8d 35","stage1"),
+                      (0xf1,"4c 8d 3d","properties")])
         arrays = {}
         for offset, prefix, key in sites:
             pc = start + offset
@@ -113,6 +148,10 @@ def composition_arrays(path, rust):
                 rel, = [r for r in elf.get_section_by_name(".rela.dyn").iter_relocations() if r["r_offset"]==addr]
                 assert rel["r_info_type"]==8 and rel["r_info_sym"]==0
                 addr = rel["r_addend"]
+            if key in property_tables:
+                data = property_tables[key]
+                assert read(addr,len(data),4) == data
+                continue
             target, = [s for s in elf.get_section_by_name(".symtab").iter_symbols()
                        if "utf8proc_combinations_"+key in s.name and s["st_value"]==addr]
             assert target["st_size"]==961*4 and target["st_info"]["type"]=="STT_OBJECT"
@@ -128,6 +167,7 @@ def run(original, candidate):
     assert props == tables(candidate,True)
     first = struct.unpack("<4352H",props["stage1"])
     second = struct.unpack("<47360H",props["stage2"])
+    assert max(first)+255 < len(second) and max(second) < len(props["properties"])//24
     rows = [r[0] for r in struct.iter_unpack("<18xH4x",props["properties"])]
     classes = [r[0] for r in struct.iter_unpack("<2xh20x",props["properties"])]
     def row(cp):
@@ -291,6 +331,11 @@ def run(original, candidate):
                 hangulPairsReplayed=hangul, alreadyFinalPairsReplayed=rejected, combiningClasses=len(representatives),
                 appendClassStateCases=(len(class_values)+1)*len(class_values),
                 distinctLookupRows=len(row_domains), lookupIntervals=intervals,
+                starterCache="C initializes its cached property pointer to NULL, looks up the "
+                             "current starter on a cache miss, and invalidates on a new starter, "
+                             "out-of-range word or successful composition. Appending a nonstarter "
+                             "preserves the starter and its cached record. Rust recomputes the "
+                             "record using the same two-stage tables and 24-byte stride.",
                 barrierCases=barrier_cases,
                 barrierStep="For all words outside 0..0x10ffff both checked blocks store the "
                             "unchanged word, increment both cursors and reset the starter and "

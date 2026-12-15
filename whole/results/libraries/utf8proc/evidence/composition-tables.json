@@ -14,6 +14,7 @@
   "appendClassStateCases": 3192,
   "distinctLookupRows": 391,
   "lookupIntervals": 2100,
+  "starterCache": "C initializes its cached property pointer to NULL, looks up the current starter on a cache miss, and invalidates on a new starter, out-of-range word or successful composition. Appending a nonstarter preserves the starter and its cached record. Rust recomputes the record using the same two-stage tables and 24-byte stride.",
   "barrierCases": 9610,
   "barrierStep": "For all words outside 0..0x10ffff both checked blocks store the unchanged word, increment both cursors and reset the starter and maximum class (-1). C also clears its cached starter property.",
   "tripleOutcomes": {
