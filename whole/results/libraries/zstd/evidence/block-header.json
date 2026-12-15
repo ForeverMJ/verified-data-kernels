@@ -7,6 +7,11 @@
     "0xa30bd",
     "0xbf857"
   ],
+  "continuityCallSites": [
+    "0xa2e43",
+    "0xbf78b"
+  ],
+  "beforeStageDispatch": "Every accepted call reaches the checked history helper with the original context, destination and capacity. Both then add the supplied input length to the same 64-bit consumed counter modulo 2^64 and range-check the unchanged stage against seven.",
   "continuity": "Pinned ZSTD_checkContinuity helper bodies leave the same four history pointers for every matching valid ordinary context, destination address and capacity. Includes window trimming. Compares final context state, excluding concurrent access and faults.",
   "entryGuard": "For every expected and supplied 64-bit length and matching context stage and block type, the same calls reach continuity processing. Rejections return -60 for stage zero with zero expected length, otherwise -72. No caller buffer access or context writes on these exits. For raw payload stages with positive expected length, any positive prefix up to that length is accepted.",
   "emptyTransition": "At the zero-payload join, matching declared and decoded sizes and checksum fields, inactive tracing. Equal return, next size and stage for empty raw and invalid empty compressed blocks. Includes unknown content size and final-size mismatch.",

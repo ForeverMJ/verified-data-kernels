@@ -47,20 +47,38 @@ def check_consumer(path, rust, parser_entry):
         # RDX points to a private 12-byte record, ESI=3, RDI is the input.
         assert prep == bytes.fromhex("488d542408 be03000000 4c89e7" if rust else
                                      "488d542414 be03000000 4c89f7")
-        if rust:
-            call = f.read(6)
-            assert call[:2] == bytes.fromhex("ff15")
-            slot = pc + 6 + struct.unpack_from("<i", call, 2)[0]
-            reloc, = (r for r in elf.get_section_by_name(".rela.dyn").iter_relocations()
-                      if r["r_offset"] == slot)
-            assert reloc["r_info_type"] == 8 and reloc["r_info_sym"] == 0
-            target = reloc["r_addend"]
-        else:
-            call = f.read(5)
-            assert call[0] == 0xe8
-            target = pc + 5 + struct.unpack_from("<i", call, 1)[0]
-        assert target == int(parser_entry, 16)
-    return hex(pc)
+        assert call_target(elf, f, pc, rust) == int(parser_entry, 16)
+        history, = elf.get_section_by_name(".symtab").get_symbol_by_name("ZSTD_checkContinuity")
+        history_pc = 0xbf78b if rust else 0xa2e43
+        assert public["st_value"] <= history_pc < public["st_value"] + public["st_size"]
+        address, = elf.address_offsets(history_pc, 6)
+        f.seek(address)
+        assert call_target(elf, f, history_pc, rust) == history["st_value"]
+        # Through the stage range check: consumed += supplied, mod 2^64.
+        # C reloads the stage after the call. Rust retains its entry value.
+        # The continuity helper's writes do not touch stage at DCtx+0x752c.
+        counter = bytes.fromhex("488bab18750000 4c01f5 4889ab18750000 4183fd07" if rust else
+                                "488bb318750000 8b932c750000 4801ee 4889b318750000 83fa07")
+        f.seek(address + (6 if rust else 5))
+        assert f.read(len(counter)) == counter
+    return hex(pc), hex(history_pc)
+
+
+def call_target(elf, f, pc, rust):
+    if rust:
+        call = f.read(6)
+        assert call[:2] == bytes.fromhex("ff15")
+        slot = pc + 6 + struct.unpack_from("<i", call, 2)[0]
+        reloc, = (r for r in elf.get_section_by_name(".rela.dyn").iter_relocations()
+                  if r["r_offset"] == slot)
+        assert reloc["r_info_type"] == 8 and reloc["r_info_sym"] == 0
+        target = reloc["r_addend"]
+    else:
+        call = f.read(5)
+        assert call[0] == 0xe8
+        target = pc + 5 + struct.unpack_from("<i", call, 1)[0]
+    return target
+
 
 
 def check_entry_guard():
@@ -178,7 +196,11 @@ def verify(original, candidate):
                          z.If(checksum != 0, read_checksum, finished), corrupt))
     r_empty = z.If(r_type == 0, r_finish, corrupt)
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
-    return dict(entries=entries, decoderCallSites=sites,
+    return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
+                continuityCallSites=[pair[1] for pair in sites],
+                beforeStageDispatch="Every accepted call reaches the checked history helper with the original "
+                "context, destination and capacity. Both then add the supplied input length to the same 64-bit "
+                "consumed counter modulo 2^64 and range-check the unchanged stage against seven.",
                 continuity="Pinned ZSTD_checkContinuity helper bodies leave the same four history pointers for every "
                 "matching valid ordinary context, destination address and capacity. Includes window trimming. "
                 "Compares final context state, excluding concurrent access and faults.",
