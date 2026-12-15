@@ -26,6 +26,14 @@ def check(original, candidate, evidence):
     assert functions == {f"XXH3_{bits}bits_withSecret{suffix}" for bits in (64, 128)
                          for suffix in ("", "andSeed")}
     assert public["maxSecretBytes"] == 64 + 8 * (((1 << 64) - 1) // 64) + 7
+    # Linux x86-64 ordinary user mappings lie in the low half of the
+    # canonical range. A contiguous object is at most as large as that
+    # entire half, even if every byte (including guard pages) were mapped.
+    for implemented_bits in (48, 57):
+        user_span = 1 << (implemented_bits - 1)
+        assert user_span <= public["maxSecretBytes"]
+        max_block_bytes = 64 * ((user_span - 64) // 8)
+        assert 0 < max_block_bytes < 1 << 64
     for bits, entries, exits in (
         ("64", ("0x36ad", "0x3702", "0x378d", "0x37dc"), ("0x36ea", "0x3740", "0x37c5", "0x3817")),
         ("128", ("0x3bbd", "0x3c13", "0x3c9c", "0x3ced"), ("0x3bfb", "0x3c50", "0x3cd6", "0x3d2a")),
