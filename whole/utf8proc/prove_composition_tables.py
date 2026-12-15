@@ -22,6 +22,15 @@ def composition_arrays(path, rust):
             return stream.read(size)
         sym, = elf.get_section_by_name(".dynsym").get_symbol_by_name("utf8proc_normalize_utf32")
         start = sym["st_value"]
+        # After appending a valid code point, C branches on zero and otherwise
+        # uses cmovl; Rust uses cmovg and ORs in the carry mask from cmp class,1.
+        blocks = ([(0x40b, "66 41 39 ef 41 0f 4f ef 66 41 83 ff 01 ba 00 00 00 00 "
+                            "19 d2 09 ea 66 45 85 ff 4c 0f 44 e9 89 d5")] if rust else
+                  [(0x19e, "66 85 f6 0f 84 a1 00 00 00 66 41 39 f0 44 0f 4c c6"),
+                   (0x248, "49 89 d9 41 b8 ff ff ff ff 45 31 d2 e9 56 ff ff ff")])
+        for offset, instructions in blocks:
+            expected = bytes.fromhex(instructions)
+            assert read(start+offset,len(expected),5) == expected
         sites = ([(0x3e2, "4c 8b 15", "second"), (0x430, "48 8b 0d", "combined")] if rust else
                  [(0x335, "4c 8d 25", "second"), (0x36e, "48 8d 1d", "second"),
                   (0x3d4, "48 8d 15", "combined")])
@@ -52,8 +61,18 @@ def run(original, candidate):
     first = struct.unpack("<4352H",props["stage1"])
     second = struct.unpack("<47360H",props["stage2"])
     rows = [r[0] for r in struct.iter_unpack("<18xH4x",props["properties"])]
+    classes = [r[0] for r in struct.iter_unpack("<2xh20x",props["properties"])]
     def row(cp):
         return rows[second[first[cp >> 8] + (cp & 255)]]
+
+    class_values = set(classes)
+    assert min(class_values) == 0 and max(class_values) <= 255
+    for previous in class_values | {-1}:
+        for current in class_values:
+            c_next = -1 if current == 0 else current if previous < current else previous
+            rust_selected = current if current > previous else previous
+            rust_next = rust_selected | (-1 if (current & 0xffff) < 1 else 0)
+            assert c_next == rust_next and c_next in class_values | {-1}
 
     covered = set()
     for value in rows:
@@ -77,13 +96,19 @@ def run(original, candidate):
             data = (c.c_int32*4)(-77,left,right,-88)
             result = lib.utf8proc_normalize_utf32(c.cast(c.byref(data,4),c.POINTER(c.c_int32)),2,8)
             assert result==1 and list(data)==[-77,want,right,-88], (left,right,want,list(data))
+    mappings = {}
+    representatives = {}
+    def combining_class(cp):
+        return classes[second[first[cp >> 8] + (cp & 255)]]
     pairs = 0
     for cp in range(0x110000):
+        representatives.setdefault(combining_class(cp), cp)
         value = row(cp)
         start = value & 1023
         if start == 1023: continue
         for index in range(start,start+((value>>10)&31)):
             check_pair(cp,arrays["second"][index],arrays["combined"][index])
+            mappings[cp, arrays["second"][index]] = arrays["combined"][index]
             pairs += 1
     hangul = 0
     for l in range(19):
@@ -94,13 +119,47 @@ def run(original, candidate):
             for t in range(1,28):
                 check_pair(base,0x11a7+t,base+t)
                 hangul += 1
+    # A stable representative per class, including class zero to replace the
+    # starter. When a representative itself composes, the third word must
+    # see the new starter and the previous blocking class stays unchanged.
+    outcomes = {}
+    for (left, right), joined in mappings.items():
+        for cls, middle in representatives.items():
+            first_result = mappings.get((left, middle))
+            if first_result is not None:
+                final = mappings.get((first_result, right))
+                if final is None:
+                    expected, length, branch = [first_result,right,right], 2, "firstOnly"
+                else:
+                    expected, length, branch = [final,middle,right], 1, "chained"
+            elif cls == 0:
+                final = mappings.get((middle, right))
+                if final is None:
+                    expected, length, branch = [left,middle,right], 3, "newStarter"
+                else:
+                    expected, length, branch = [left,final,right], 2, "newStarterComposes"
+            elif cls < combining_class(right):
+                expected, length, branch = [joined,middle,right], 2, "acrossMark"
+            else:
+                expected, length, branch = [left,middle,right], 3, "blocked"
+            for lib in providers:
+                data = (c.c_int32*5)(-77,left,middle,right,-88)
+                result = lib.utf8proc_normalize_utf32(c.cast(c.byref(data,4),c.POINTER(c.c_int32)),3,8)
+                assert result == length and list(data) == [-77,*expected,-88], (
+                    left,middle,right,branch,result,list(data))
+            outcomes[branch] = outcomes.get(branch,0) + 1
+    assert sum(outcomes.values()) == pairs * len(representatives)
+    assert all(outcomes.get(branch) for branch in ("chained","blocked","acrossMark","newStarter"))
     return dict(sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in
                         (("original",original),("candidate",candidate))},
                 records=len(rows), tableEntries=len(covered), storedPairsReplayed=pairs,
-                hangulPairsReplayed=hangul, options=8,
+                hangulPairsReplayed=hangul, combiningClasses=len(representatives),
+                appendClassStateCases=(len(class_values)+1)*len(class_values),
+                tripleOutcomes=outcomes, options=8,
                 scope="Every nonsentinel property row is nonempty, strictly sorted and in bounds. "
                       "Both load identical second/combined arrays. Native pair calls cover every "
-                      "stored mapping and algorithmic Hangul pair in isolation with composition enabled.")
+                      "stored mapping and algorithmic Hangul pair in isolation with composition enabled. For each stored pair a three-word replay inserts one "
+                      "representative of every observed combining class, checking the entire buffer.")
 
 
 if __name__ == "__main__":

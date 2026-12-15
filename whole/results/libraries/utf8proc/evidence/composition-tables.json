@@ -7,6 +7,15 @@
   "tableEntries": 961,
   "storedPairsReplayed": 961,
   "hangulPairsReplayed": 11172,
+  "combiningClasses": 56,
+  "appendClassStateCases": 3192,
+  "tripleOutcomes": {
+    "newStarter": 961,
+    "blocked": 12921,
+    "firstOnly": 706,
+    "acrossMark": 39193,
+    "chained": 35
+  },
   "options": 8,
-  "scope": "Every nonsentinel property row is nonempty, strictly sorted and in bounds. Both load identical second/combined arrays. Native pair calls cover every stored mapping and algorithmic Hangul pair in isolation with composition enabled."
+  "scope": "Every nonsentinel property row is nonempty, strictly sorted and in bounds. Both load identical second/combined arrays. Native pair calls cover every stored mapping and algorithmic Hangul pair in isolation with composition enabled. For each stored pair a three-word replay inserts one representative of every observed combining class, checking the entire buffer."
 }
