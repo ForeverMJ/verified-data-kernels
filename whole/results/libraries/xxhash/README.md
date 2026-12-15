@@ -16,6 +16,9 @@ The [release binary proof](evidence/cargo-release-proof.json) covers eleven func
 
 The [machine-code comparison](evidence/repaired-leaves.json) certifies 18 self-contained exports against the prior Rust release. Each has identical instruction bytes, local branches and no dependency on its load address. In particular the all-length, all-seed C equivalence results for [one-shot XXH32](evidence/release-stripe32.json) and [one-shot XXH64](evidence/release-oneshot64.json) carry over on their recorded valid-input domains. Separate symbolic executions of the repaired [XXH32 digest](evidence/repaired-digest32.json) and [XXH64 digest](evidence/repaired-digest64.json) cover every valid buffer count, including arbitrary caller state contents under the recorded count and length constraints.
 
+The repaired `XXH32_update` and `XXH64_update` return success and produce the same full state as C for every input length from zero to `PTRDIFF_MAX`, subject to the state invariant, alignment, and disjoint memory ranges in the underlying proofs. The transfer checks 119 and 129 instructions respectively and resolves all six copy calls to the same versioned libc import. [Transfer receipt](evidence/repaired-aligned-update.json) and [replay checker](../../../xxhash/replay/check_legacy_update_transfer.py).
+
+
 The [XXH3 reset proof](evidence/repaired-reset3.json) also replays the complete return and state checks on the repaired binary, including the 192-byte seeded secret generator.
 
 The [ABI proof](evidence/repaired-abi-addresses.json) covers valid caller addresses for canonical conversions, disjoint state copies, classic resets and null-input updates. The [allocator proof](evidence/repaired-allocator.json) checks creation and deallocation for all three hash families, including allocation failure and null-handle release under its Linux allocator model.

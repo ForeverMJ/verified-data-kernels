@@ -1,0 +1,33 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "prior": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+    "repaired": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+  },
+  "prerequisite": "release-aligned-update.json",
+  "prerequisiteSha256": "d3719c3ab3d7181d984c225149c3882c8e84f84e52a8bdaa7cc5a01544cfe9c7",
+  "functions": {
+    "XXH32_update": {
+      "instructions": 119,
+      "memcpyOffsets": [
+        "0x72",
+        "0x9f",
+        "0x1a8"
+      ],
+      "boundedProof": "release-update32.json",
+      "boundedProofSha256": "e83b784980177febf73d9d665ea23d4b5c12ff825b9b1e978f25428cd6c63512"
+    },
+    "XXH64_update": {
+      "instructions": 129,
+      "memcpyOffsets": [
+        "0x60",
+        "0xa2",
+        "0x1be"
+      ],
+      "boundedProof": "release-update64.json",
+      "boundedProofSha256": "79dfdeb42cb5188d01a0c6c5eab899477388d284236c8831b8a3f8b10644856c"
+    }
+  },
+  "domain": "Every length from 0 to PTRDIFF_MAX, arbitrary input bytes, valid aligned state with buffered count equal to total length modulo stripe, and valid disjoint nonwrapping state and input ranges. Both providers return success and produce identical full states.",
+  "assumptions": "Pinned AMD64 images, local unmodified bindings and standard disjoint memcpy. The prior proof returns on all covered paths and admits no external call except memcpy. Its returning instructions match up to code location and the verified memcpy slot. Private call frames and image addresses are outside caller data."
+}
