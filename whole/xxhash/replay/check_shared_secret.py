@@ -48,17 +48,20 @@ def compare(libs, bits, seeded):
         data = ct.create_string_buffer(raw)
         key_offset = 2048
         key = ct.addressof(data) + key_offset
-        for length in (0, 1, 3, 8, 16, 17, 32, 64, 128, 129, 239, 240, 241,
-                       255, 256, 257, 575, 576, 577, 1023, 1024, 1025, 4097):
+        lengths = [*range(242), 255, 256, 257, 575, 576, 577, 1023, 1024, 1025, 4097]
+        for length in lengths:
             for key_size in (136, 137, 191, 192, 193, 255):
+                separate_key = ct.create_string_buffer(raw[key_offset:key_offset + key_size])
                 for delta in sorted({-length, 1-length, -1, 0, 1, key_size-1, key_size}):
                     start = key_offset + delta
                     if start < 0:
                         continue
                     msg = ct.addressof(data) + start
+                    separate_msg = ct.create_string_buffer(raw[start:start + length])
                     for seed in ((0, 0x98374282dde80154) if seeded else (None,)):
                         args = [] if seed is None else [seed]
-                        outputs = []
+                        c_oneshot = providers[0][1]
+                        outputs = [digest_bytes(c_oneshot(separate_msg, length, separate_key, key_size, *args))]
                         for state, oneshot, reset, update, finish in providers:
                             outputs.append(digest_bytes(oneshot(msg, length, key, key_size, *args)))
                             if reset(state, key, key_size, *args):
@@ -92,5 +95,6 @@ if __name__ == "__main__":
         for k,p in zip(("c","rust"),images)}, results=rows,
         domain="Same backing allocation for key and input, including identical starts, containment, "
                "partial overlap and adjacent disjoint ranges. Pinned default Linux x86-64 configuration. "
-               "Compares full one-shot and two-update streaming digests from both providers."),
+               "Compares full one-shot and two-update streaming digests from both providers "
+               "against C one-shot on separate copies. Includes every length through 241."),
         indent=2)+"\n")
