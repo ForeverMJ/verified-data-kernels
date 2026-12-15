@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "options": {
+    "NFC": 11,
+    "NFD": 19,
+    "NFKC": 15,
+    "NFKD": 23,
+    "NFKC_Casefold": 1071
+  },
+  "domain": "SysV AMD64, local library binding, common libc allocator and intact stack. Both map wrappers forward all four arguments and append NULL callback and context. All five convenience entries pass the input pointer, zero length and listed options, and return the pointer written by map_custom. Their equivalence is conditional on equivalent map_custom effects including initialization of the output slot. Both free entries tail-call libc free with the unchanged pointer."
+}
