@@ -1,0 +1,25 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "tables": {
+    "stage1": {
+      "bytes": 8704,
+      "sha256": "045f6e3f93521d66d1301704225bb095beee421be22fce37ab218d5cedf17c81"
+    },
+    "stage2": {
+      "bytes": 94720,
+      "sha256": "692c99b58a69165eda2cb363839515c85ad94870a75e6b2addbddaa1c4d149a4"
+    },
+    "properties": {
+      "bytes": 205320,
+      "sha256": "644e1395eff217d21cca0f869d57456ab94580b7da3d2d8ab1c8e6f4375749e9"
+    }
+  },
+  "maxStage1": 47104,
+  "maxStage2": 8554,
+  "recordBytes": 24,
+  "propertyRecords": 8555,
+  "domain": "All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and normal dynamic relocations. In-range code points select the same table index. All other values select record zero. Every byte of every record agrees, including padding; returned addresses preserve equality and relative offsets within each provider."
+}
