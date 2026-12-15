@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "returnPaths": {
+    "original": 3,
+    "candidate": 3
+  },
+  "domain": "All signed 64-bit lengths when (options & 0x388) == 0; all 32-bit options when length <= 0. Standard private SysV stack.",
+  "result": "No input-buffer access. Returns the supplied length when all four masked bits are clear; otherwise returns zero in the checked domain."
+}
