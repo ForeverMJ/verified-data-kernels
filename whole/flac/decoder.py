@@ -29,4 +29,19 @@ for i, unit in enumerate((original,archive)):
     if result.returncode: raise ValueError(result.stdout[-2000:])
     outputs.append(result.stdout)
 assert outputs[0]==outputs[1]
-print(json.dumps(dict(moduleSymbols=len(required), upstreamChecks=outputs[1].count(b"OK\n"))))
+counts = dict(moduleSymbols=len(required), upstreamChecks=outputs[1].count(b"OK\n"))
+if codec == "decoder":
+    inventory = json.loads(Path("/inventory.json").read_text())
+    exports = sorted(set(inventory["declared_host_functions"]) |
+                     set(inventory["extra_exported_functions"]) | set(inventory["data_exports"]))
+    script = Path.cwd()/"exports.map"
+    script.write_text("{global:\n" + ";\n".join(exports) + ";\nlocal: *;};")
+    image = Path.cwd()/"libFLAC.so.14"
+    subprocess.run(["cc", "-shared", "-Wl,-z,defs", "-Wl,--version-script=" + str(script),
+                    *["-Wl,-u," + name for name in exports], *objs, archive,
+                    "-lm", "-ldl", "-lpthread", "-o", image], check=True)
+    report = Path.cwd()/"data.json"
+    subprocess.run([sys.executable, "/compare_data_exports.py", "/inventory.json",
+                    base/"original.so", image, report, "--require-matching-permissions"], check=True)
+    counts["dataObjects"] = len(json.loads(report.read_text())["initialValues"])
+print(json.dumps(counts))

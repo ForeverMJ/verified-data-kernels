@@ -68,6 +68,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     for key in ("inventory", "original", "candidate", "report"):
         cli.add_argument(key, type=Path)
+    cli.add_argument("--require-matching-permissions", action="store_true")
     args = cli.parse_args()
     inventory = json.loads(args.inventory.read_bytes())
     layout = inventory["data_object_layout"]
@@ -78,6 +79,8 @@ if __name__ == "__main__":
     differences = {k: {"original": left_access[k], "candidate": right_access[k]}
                    for k in left_access if left_access[k] != right_access[k]}
     lost_writes = [k for k,v in differences.items() if "w" in v["original"] and "w" not in v["candidate"]]
+    if args.require_matching_permissions and differences:
+        raise ValueError(f"loaded data permissions differ: {differences}")
     if lost_writes:
         raise ValueError(f"previously writable objects became read-only: {lost_writes}")
     if left != right:

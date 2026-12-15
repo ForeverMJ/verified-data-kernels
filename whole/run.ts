@@ -167,7 +167,7 @@ if(campaignName==="flac-decoder"){
   const internal=["FLAC__stream_decoder_get_input_bytes_unconsumed"]
   for(const key of Object.keys(manifest)) delete manifest[key]
   manifest.flac={api:symbols.filter(([n,k])=>k==="T" && !internal.includes(n)).map(([n])=>n),internal,source:[],
-    note:"Port the full configured stream_decoder.c state machine and its private structures. Native FLAC, no Ogg build; the Ogg APIs must preserve upstream status. Implement frame sync, all metadata and subframe paths, CRC, LPC and Rice residuals using companion functions, initialization, seek, flush/reset, finish and callback ownership across stream/FILE/filename use. Use external C symbols only for unchanged companion modules or libc. Define all these exact object symbols and types in the Rust static library: "+symbols.map(s=>s.join(" ")).join(", ")}
+    note:"Port the full configured stream_decoder.c state machine and its private structures. Native FLAC, no Ogg build; the Ogg APIs must preserve upstream status. Implement frame sync, all metadata and subframe paths, CRC, LPC and Rice residuals using companion functions, initialization, seek, flush/reset, finish and callback ownership across stream/FILE/filename use. Use external C symbols only for unchanged companion modules or libc. Preserve the loaded permissions of const decoder status pointer arrays, including after dynamic relocation. Define all these exact object symbols and types in the Rust static library: "+symbols.map(s=>s.join(" ")).join(", ")}
 }
 if(campaignName==="flac-bitio"){
   const internal=fs.readFileSync(join(here,"flac/bitio-symbols.txt"),"utf8").trim().split("\n")
@@ -214,7 +214,7 @@ const profiles:Record<string,{gate:string,test:string,source?:string,accept:(v:R
   "png-set":{gate:"png/check_set.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.setterSymbols===49 && v.getterSymbols===82 && v.upstreamImages===3 && v.versionedFunctions===271},
   "png-get":{gate:"png/check.sh",test:"png/get.py",source:"png/source.py",accept:v=>v.getterSymbols===82 && v.upstreamImages===3},
   "flac-encoder":{gate:"flac/check_encoder.sh",test:"flac/decoder.py",source:"flac/decoder_source.py",accept:v=>v.moduleSymbols===71 && v.upstreamChecks===187},
-  "flac-decoder":{gate:"flac/check_decoder.sh",test:"flac/decoder.py",source:"flac/decoder_source.py",accept:v=>v.moduleSymbols===52 && v.upstreamChecks===403},
+  "flac-decoder":{gate:"flac/check_decoder.sh",test:"flac/decoder.py",source:"flac/decoder_source.py",accept:v=>v.moduleSymbols===52 && v.upstreamChecks===403 && v.dataObjects===97},
   "flac-bitio":{gate:"flac/check_bitio.sh",test:"flac/bitio.py",source:"flac/bitio_source.py",accept:v=>v.linkedFunctions===52 && v.upstreamSuites===2 && v.upstreamChecks===61},
   "flac-iterators":{gate:"flac/check_iterators.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===45 && v.upstreamChecks===206},
   "flac-metadata":{gate:"flac/check_metadata.sh",test:"flac/metadata.py",source:"flac/metadata_source.py",accept:v=>v.moduleFunctions===51 && v.upstreamChecks===177},
