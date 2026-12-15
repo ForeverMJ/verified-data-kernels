@@ -56,12 +56,16 @@ def replay(runtime, report):
         data = json.loads(data_report.read_text())
         assert data["sha256"] == {"original": proof["sourceSha256"], "candidate": proof["candidateSha256"]}
 
+        callbacks = work / "decompose-callbacks"
+        subprocess.run(["cc","-std=gnu11","-O2","-I"+str(source),here/"decompose_callbacks.c",
+                        "-ldl","-o",callbacks],check=True)
+        callback_cases = json.loads(subprocess.check_output([callbacks,base/"original.so",candidate]))
         verify(source,runtime/"unicode-conformance",provider)
         subprocess.run(["bash",here/"downstream.sh",downstream,runtime/"netcdf-build",provider,
                         work/"client"],env=env,check=True)
         dataset = work / "client/replacement/tst_utf8.nc"
         result = dict(pin=pin, originalSha256=proof["sourceSha256"], candidateSha256=digest(candidate),
-                      nativeGate=gate, dataPermissions=data["referencePermissions"], unicodePrograms=["normtest","graphemetest","iscase"],
+                      decompositionCallbacks=callback_cases, nativeGate=gate, dataPermissions=data["referencePermissions"], unicodePrograms=["normtest","graphemetest","iscase"],
                       downstream=dict(revision=downstream_pin,test="ncdump/tst_utf8.c",
                                       bytes=dataset.stat().st_size,sha256=digest(dataset)))
     report.write_text(json.dumps(result,indent=2)+"\n")
