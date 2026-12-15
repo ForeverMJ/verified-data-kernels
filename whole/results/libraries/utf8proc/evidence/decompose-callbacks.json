@@ -1,0 +1,10 @@
+{
+  "cases": 2400,
+  "callbackSnapshots": 3728,
+  "invalidUtf8": 640,
+  "unassigned": 48,
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  }
+}
