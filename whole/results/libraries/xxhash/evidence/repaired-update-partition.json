@@ -1,0 +1,15 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "priorSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+  "repairedSha256": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9",
+  "priorPartition": "release-update-partition.json",
+  "partitionSha256": "d437122c4f17374e40df55ff152ad85aca26a91def93caa5ce544f7f5920765b",
+  "functions": {
+    "XXH3_64bits_update": 131,
+    "XXH3_128bits_update": 5,
+    "_ZN6xxhash7consume17h09346529d7c07819E": 168
+  },
+  "defaultSecretSha256": "2cf2f88bf9b71283059b6df53e5bcde20adbfd9e8d6ce2c1ab106262bb283bed",
+  "domain": "The returning paths of the pinned update partition under its original input, alignment, aliasing, memcpy and local-binding assumptions. The caller state and data are disjoint from private frames.",
+  "result": "Both public XXH3 updates retain the prior C/Rust state and status relation across append, bounded and direct processing. Instructions correspond at equal function offsets, with matching copy and internal calls, immutable vector constant and provider-local default key."
+}

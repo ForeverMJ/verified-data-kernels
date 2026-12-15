@@ -20,6 +20,8 @@ The three state-copy exports in the repaired binary copy all 48, 88 or 576 bytes
 
 The repaired `XXH32_update` and `XXH64_update` return success and produce the same full state as C for every input length from zero to `PTRDIFF_MAX`, subject to the state invariant, alignment, and disjoint memory ranges in the underlying proofs. The transfer checks 119 and 129 instructions respectively and resolves all six copy calls to the same versioned libc import. [Transfer receipt](evidence/repaired-aligned-update.json) and [replay checker](../../../xxhash/replay/check_legacy_update_transfer.py).
 
+Both repaired XXH3 update exports preserve the C return code and state relation for the buffered, bounded-stripe and direct-stripe cases in the [update partition](evidence/release-update-partition.json). The [binary transfer](evidence/repaired-update-partition.json) checks both public functions and their internal stripe consumer, including the vector constant, local default secret and copy calls. This result uses the alignment, valid-state, disjoint caller ranges and local symbol binding assumptions of the four underlying proofs. [Replay checker](../../../xxhash/replay/check_stream_update_transfer.py).
+
 
 The [XXH3 reset proof](evidence/repaired-reset3.json) also replays the complete return and state checks on the repaired binary, including the 192-byte seeded secret generator.
 
