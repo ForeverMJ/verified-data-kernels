@@ -1,0 +1,24 @@
+{
+  "pin": "f72a4023617e2d879f2ca93086fd02bc7e3149fe",
+  "originalSha256": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+  "candidateSha256": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f",
+  "nativeGate": {
+    "linkedFunctions": 31,
+    "linkedData": 1,
+    "upstreamExecutables": 7
+  },
+  "dataPermissions": {
+    "utf8proc_utf8class": "r--"
+  },
+  "unicodePrograms": [
+    "normtest",
+    "graphemetest",
+    "iscase"
+  ],
+  "downstream": {
+    "revision": "3a6b1debf1557f07b606ce3653e44f0d711203be",
+    "test": "ncdump/tst_utf8.c",
+    "bytes": 164,
+    "sha256": "13b9e3947e701c537bd87aaa7a2a243a6f574d0a850f4e137db583243c100d30"
+  }
+}

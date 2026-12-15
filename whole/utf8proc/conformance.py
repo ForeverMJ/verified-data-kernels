@@ -12,6 +12,17 @@ HASHES = {
     "DerivedCoreProperties.txt": "09c928886a178fcafd93c29e4bd59073a058e5a100b716d425cb563ab50f68c9",
 }
 
+def check_loader(executable, provider):
+    listing = subprocess.check_output(["ldd", executable], text=True)
+    paths = [line.split("=>",1)[1].split()[0] for line in listing.splitlines()
+             if line.strip().startswith("libutf8proc.so") and "=>" in line]
+    # With a provider lacking SONAME the executable can record an absolute
+    # DT_NEEDED path, which ldd prints directly.
+    paths.extend(line.strip().split()[0] for line in listing.splitlines()
+                 if line.strip().startswith("/") and Path(line.strip().split()[0]).name.startswith("libutf8proc.so"))
+    if len(paths) != 1 or Path(paths[0]).resolve() != provider.resolve():
+        raise ValueError(f"{executable} resolved utf8proc to {paths}")
+
 def verify(src, data, provider):
     for name,digest in HASHES.items():
         if hashlib.sha256((data/name).read_bytes()).hexdigest()!=digest:
@@ -25,6 +36,7 @@ def verify(src, data, provider):
             (work/(name+".txt")).write_text(match[0])
         for name,args in [("normtest",[data/"NormalizationTest.txt"]),("graphemetest",[data/"GraphemeBreakTest.txt"]),("iscase",[work/"Lowercase.txt",work/"Uppercase.txt"])]:
             subprocess.run(["gcc","-O2","-I"+str(src),src/"test"/(name+".c"),src/"test/tests.c",provider,"-Wl,-rpath,"+str(provider.parent),"-o",work/name],check=True)
+            check_loader(work/name,provider)
             subprocess.run([work/name,*args],check=True,cwd=work)
 
 if __name__=="__main__":

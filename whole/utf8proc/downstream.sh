@@ -1,7 +1,8 @@
 #!/bin/bash
 # Usage: bash downstream.sh NETCDF_SOURCE NETCDF_BUILD LIBUTF8PROC_SO EMPTY_OUTPUT
 set -eu
-src=$(realpath "$1") build=$(realpath "$2") provider=$(realpath "$3")
+here=$(cd "$(dirname "$0")" && pwd)
+src=$(realpath "$1") build=$(realpath "$2") provider=$(realpath -s "$3")
 mkdir "$4"; cd "$4"
 archive="$build/libnetcdf.a"
 test -f "$archive"
@@ -20,6 +21,9 @@ for mode in original replacement; do
     if [[ "$mode" = original ]]; then libs=("$archive"); else libs=(external.a "$provider"); fi
     gcc -I"$build" -I"$src/include" -I"$src/nc_test" "$src/ncdump/tst_utf8.c" \
         "${libs[@]}" -lm -ldl -lpthread -o "$mode/dataset"
+    if [[ "$mode" == replacement ]]; then
+        PYTHONPATH="$here" LD_LIBRARY_PATH="$(dirname "$provider")" python3 -c 'import sys; from pathlib import Path; from conformance import check_loader; check_loader(Path(sys.argv[1]),Path(sys.argv[2]))' "$mode/dataset" "$provider"
+    fi
     (cd "$mode" && LD_LIBRARY_PATH="$(dirname "$provider")" ./dataset)
 done
 cmp original/tst_utf8.nc replacement/tst_utf8.nc
