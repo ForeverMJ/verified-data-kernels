@@ -712,13 +712,22 @@ pub unsafe extern "C" fn XXH3_generateSecret(
     if dst.is_null() || n < SECRET_MIN || (seed_len != 0 && seed.is_null()) {
         return XXH_ERROR;
     }
-    let seed = if seed_len == 0 { &DEFAULT_SECRET.0[..] } else { bytes(seed.cast(), seed_len) };
+    let default_seed = &DEFAULT_SECRET.0;
+    let (seed, seed_len) = if seed_len == 0 {
+        (default_seed.as_ptr(), default_seed.len())
+    } else {
+        (seed.cast::<u8>(), seed_len)
+    };
     let d = dst.cast::<u8>();
-    for i in (0..n).step_by(seed.len()) {
-        ptr::copy_nonoverlapping(seed.as_ptr(), d.add(i), seed.len().min(n - i));
+    // Each copy reads the current seed bytes, which earlier copies may have changed.
+    let mut pos = 0;
+    while pos < n {
+        let count = seed_len.min(n - pos);
+        ptr::copy(seed, d.add(pos), count);
+        pos += count;
     }
+    let h = XXH128(seed.cast(), seed_len, 0);
     let d = slice::from_raw_parts_mut(d, n);
-    let h = XXH128(seed.as_ptr().cast(), seed.len(), 0);
     let c = canonical128(h);
     for (i, chunk) in d.chunks_exact_mut(16).enumerate() {
         xor_secret_segment(chunk, short128(&c.digest, &DEFAULT_SECRET.0, W(i as u64)));

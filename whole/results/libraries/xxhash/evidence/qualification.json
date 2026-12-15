@@ -15,7 +15,7 @@
       "XXH32_update",
       "XXH64"
     ],
-    "replacementSha256": "bb0c289b2f87abdd4921f9e5dbb6ac812ad1840d6bebd4adb62e63725ab7ab2b",
+    "replacementSha256": "3513064bf801052565bd634d547019d5f26e6d69a540144f0907a87c8bf9c716",
     "cases": [
       {
         "bytes": 0,
@@ -46,6 +46,7 @@
   },
   "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
   "nativeReplacementAccepted": true,
-  "generatedSourceSha256": "c214717ae9d75c92c68b1b395e023c6ebfa80f8b4bb386bed088000694a0b010",
+  "wholeLibraryAccepted": false,
+  "generatedSourceSha256": "00882b2581e282f716cf88486d6726bbb9e7c2d09dc452c459f5491881ff8c18",
   "upstreamSanityChecks": 49948
 }

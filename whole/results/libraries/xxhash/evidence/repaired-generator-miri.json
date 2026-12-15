@@ -1,0 +1,20 @@
+{
+  "sourceSha256": "00882b2581e282f716cf88486d6726bbb9e7c2d09dc452c459f5491881ff8c18",
+  "harnessSha256": "4a43d5942ae171bc8610ee440d26a5fabb527dc93d6a268f73eb38bd6b915133",
+  "modes": {
+    "stacked": {
+      "status": "passed",
+      "exitCode": 0,
+      "miriFlags": "",
+      "logSha256": "5aa0d83624901de7584cae41e116f92daa2837ced6ce2e59aa612a415eaaf6af",
+      "diagnostic": null
+    },
+    "tree": {
+      "status": "passed",
+      "exitCode": 0,
+      "miriFlags": "-Zmiri-tree-borrows",
+      "logSha256": "64f5eeeacf54e0be3da22e485724dc940bce195c630080724005042c2005c8de",
+      "diagnostic": null
+    }
+  }
+}

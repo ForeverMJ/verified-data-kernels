@@ -15,7 +15,7 @@
       "XXH32_update",
       "XXH64"
     ],
-    "replacementSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
+    "replacementSha256": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9",
     "cases": [
       {
         "bytes": 0,

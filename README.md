@@ -2,7 +2,7 @@
 
 Safe Rust primitives for image, speech, text, compressed-data and tensor pipelines. The crate has zero external runtime dependencies. It ships ten operations from ten pinned C upstreams. A separate verifier compares each shipping Rust function with the upstream oracle for **every input in its declared finite domain**.
 
-All ten pinned binaries pass the Linux x86-64 native replacement workloads. The repaired dr_wav also passes the [symbolic checks for aliased frame queries](whole/results/libraries/alaw/evidence/query-proof.json). For xxHash, both Miri models report [undefined behavior in the generated Rust](whole/results/libraries/xxhash/evidence/generator-miri.json) on a valid overlapping secret-generator call. FP16 has whole-library equivalence over its declared domain. The [ledger](whole/results/status.json) records the proof boundary for each library.
+All ten pinned binaries pass the Linux x86-64 native replacement workloads. The repaired dr_wav also passes the [symbolic checks for aliased frame queries](whole/results/libraries/alaw/evidence/query-proof.json). The repaired xxHash source passes the overlapping secret-generator regression under [both Miri models](whole/results/libraries/xxhash/evidence/repaired-generator-miri.json). FP16 has whole-library equivalence over its declared domain. The [ledger](whole/results/status.json) records the proof boundary for each library.
 
 ## Use
 
