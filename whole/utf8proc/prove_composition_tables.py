@@ -10,6 +10,11 @@ import struct
 from elftools.elf.elffile import ELFFile
 from prove_property import tables
 from composition_cursor import obligations
+from composition_decisions import prove_decisions
+from prove_newlines import prove as prove_newlines
+from prove_normalize_entry import verify as verify_identity
+from prove_compose_entry import verify as verify_compose_entry
+from prove_starter_cache import cache_obligations
 
 
 def composition_arrays(path, rust):
@@ -266,6 +271,8 @@ def run(original, candidate):
         quotient = (((offset & 0xffff) >> 2) * 0x4925) >> 17
         remainder = (offset - 28*quotient) & 0xffff
         assert (rotate <= 0x9249248) == (remainder == 0) == (offset % 28 == 0)
+        if remainder == 0:
+            assert offset <= 11144  # leaves room for all 27 final consonants
         divisible += int(remainder == 0)
     assert divisible == 399
     rejected = 0
@@ -335,7 +342,18 @@ def run(original, candidate):
             outcomes[branch] = outcomes.get(branch,0) + 1
     assert sum(outcomes.values()) == pairs * len(representatives)
     assert all(outcomes.get(branch) for branch in ("chained","blocked","acrossMark","newStarter"))
-    return dict(sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in
+    for p,rust in ((original,False),(candidate,True)):
+        verify_compose_entry(p,rust)
+    newlines = prove_newlines(original,candidate)
+    identity_paths = [verify_identity(p) for p in (original,candidate)]
+    return dict(normalization=dict(identityPaths=identity_paths, newlineObligations=newlines["obligations"],
+                starterCacheObligations=cache_obligations(),
+                scope="Pinned Linux AMD64, local binding and private stack. For a valid aligned nonwrapping "
+                      "buffer of arbitrary initial words with representable 4*n byte size and one-past address, "
+                      "all options yield the same final buffer and signed length. Nonpositive lengths follow "
+                      "the separately checked entry paths. Uses the hand-transcribed newline and composition "
+                      "instruction summaries, immutable Unicode tables and induction on consumed words."),
+                sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in
                         (("original",original),("candidate",candidate))},
                 records=len(rows), tableEntries=len(covered), storedPairsReplayed=pairs,
                 hangulSyllableOffsetsChecked=11172, hangulEligibleForFinalConsonant=divisible,
@@ -347,7 +365,7 @@ def run(original, candidate):
                              "out-of-range word or successful composition. Appending a nonstarter "
                              "preserves the starter and its cached record. Rust recomputes the "
                              "record using the same two-stage tables and 24-byte stride.",
-                cursorInduction=obligations(),
+                cursorInduction=obligations(), decisionEquivalence=prove_decisions(),
                 cursorScope="Given corresponding words and per-step decisions at the composition "
                             "pass entry, each append or starter replacement preserves the unread "
                             "suffix and a valid starter index; both loops advance one input word "

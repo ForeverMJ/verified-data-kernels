@@ -6,16 +6,10 @@ from pathlib import Path
 
 import z3 as z
 
-from prove_composition_tables import composition_arrays
 from prove_compose_entry import verify as verify_entry
 
 
-def prove(original, candidate):
-    # Checks the lookup, invalidation and append blocks in both releases,
-    # along with the immutable property tables and resolved table pointers.
-    assert composition_arrays(original, False) == composition_arrays(candidate, True)
-    verify_entry(original, False)
-    verify_entry(candidate, True)
+def cache_obligations():
     words = z.Array("buffer", z.IntSort(), z.IntSort())
     record = z.Function("immutable_property_index", z.IntSort(), z.IntSort())
     starter, written, read, n, cls, maximum, joined = z.Ints("starter written read n cls maximum joined")
@@ -75,6 +69,17 @@ def prove(original, candidate):
     stale.add(z.Not(invariant(z.Store(words,starter,joined),starter,written,read+1,
                               maximum,True,cached)))
     assert stale.check() == z.sat
+    return claims
+
+
+def prove(original, candidate):
+    # Checks the lookup, invalidation and append blocks in both releases,
+    # along with the immutable property tables and resolved table pointers.
+    from prove_composition_tables import composition_arrays
+    assert composition_arrays(original, False) == composition_arrays(candidate, True)
+    verify_entry(original, False)
+    verify_entry(candidate, True)
+    claims = cache_obligations()
     return dict(staleCacheNegativeControl="sat", sha256={side:hashlib.sha256(path.read_bytes()).hexdigest()
                         for side,path in (("original",original),("candidate",candidate))},
                 obligations=claims,

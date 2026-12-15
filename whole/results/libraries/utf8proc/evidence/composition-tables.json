@@ -1,4 +1,30 @@
 {
+  "normalization": {
+    "identityPaths": [
+      3,
+      3
+    ],
+    "newlineObligations": [
+      "zero cursors satisfy loop entry",
+      "identical lookahead guards",
+      "lookahead in bounds",
+      "both inspect previous output under the same in-bounds guard",
+      "same stores and next cursors",
+      "advance, terminate and preserve cursor order",
+      "all other words including unread suffix preserved",
+      "identical updated buffer"
+    ],
+    "starterCacheObligations": [
+      "empty starter and empty cache at entry",
+      "lazy lookup equals fresh Rust lookup",
+      "exactly one output action",
+      "compose preserves cache and starter relation",
+      "barrier preserves cache and starter relation",
+      "newStarter preserves cache and starter relation",
+      "appendMark preserves cache and starter relation"
+    ],
+    "scope": "Pinned Linux AMD64, local binding and private stack. For a valid aligned nonwrapping buffer of arbitrary initial words with representable 4*n byte size and one-past address, all options yield the same final buffer and signed length. Nonpositive lengths follow the separately checked entry paths. Uses the hand-transcribed newline and composition instruction summaries, immutable Unicode tables and induction on consumed words."
+  },
   "sha256": {
     "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
     "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
@@ -23,6 +49,14 @@
     "compose": "unsat",
     "exit": "unsat"
   },
+  "decisionEquivalence": [
+    "valid word and attempt guard",
+    "same Hangul pair or table fallback",
+    "same ordinary table gate",
+    "same output action",
+    "same replacement word",
+    "Hangul output stays a valid scalar"
+  ],
   "cursorScope": "Given corresponding words and per-step decisions at the composition pass entry, each append or starter replacement preserves the unread suffix and a valid starter index; both loops advance one input word and return the same output length. Valid aligned nonwrapping buffer with representable one-past address. Earlier control conversion is separate.",
   "barrierCases": 9610,
   "barrierStep": "For all words outside 0..0x10ffff both checked blocks store the unchanged word, increment both cursors and reset the starter and maximum class (-1). C also clears its cached starter property.",
