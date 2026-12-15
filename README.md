@@ -2,7 +2,7 @@
 
 Safe Rust primitives for image, speech, text, compressed-data and tensor pipelines. The crate has zero external runtime dependencies. It ships ten operations from ten pinned C upstreams. A separate verifier compares each shipping Rust function with the upstream oracle for **every input in its declared finite domain**.
 
-All ten pinned libraries passed native replacement on Linux x86-64 in the [whole-library Boulder campaign](whole/README.md). FP16 also passed whole-library equivalence over its declared input domain. The other nine have function-specific proofs and integration evidence. The [ledger](whole/results/status.json) records both verdicts for each library.
+Nine of ten pinned libraries currently pass native replacement on Linux x86-64 in the [whole-library Boulder campaign](whole/README.md). The published dr_wav candidate fails the new [FourCC regression](whole/results/libraries/alaw/evidence/fourcc-counterexample.json). FP16 also passed whole-library equivalence over its declared input domain. The other nine have function-specific proofs and integration evidence. The [ledger](whole/results/status.json) records both verdicts for each library.
 
 ## Use
 

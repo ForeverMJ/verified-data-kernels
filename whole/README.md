@@ -6,7 +6,7 @@ The Linux x86-64 inventories match exported functions to GCC declarations from t
 
 ## Native replacement results
 
-All ten pinned libraries passed the native replacement gate on Linux x86-64: FP16, xxHash, utf8proc, dr_wav, LZ4, zlib, stb_image, FLAC, libpng and Zstandard. FP16 has whole-library equivalence for its declared domain. The nine other verdicts cover the recorded tests and per-function proofs. See the [per-library ledger](results/status.json).
+Nine of ten pinned libraries pass the current native replacement gate on Linux x86-64. The published dr_wav candidate passed the original integration suite, then failed the [FourCC signed-char regression](results/libraries/alaw/evidence/fourcc-counterexample.json). FP16 has whole-library equivalence for its declared domain. The nine other verdicts cover the recorded tests and per-function proofs. See the [per-library ledger](results/status.json).
 
 The [Zstandard replacement](results/libraries/zstd) links 35 receipt-verified Boulder modules and replaces 31 upstream objects. The standalone shared library with 186 function exports reproduced the binary tested by the upstream CLI and libarchive. Its [qualification report](results/libraries/zstd/evidence/qualification.json) includes 11 upstream CLI tests, three byte-identical libarchive outputs, both parameter-bound queries over every 32-bit ID, and all 1,842,204 frames for inputs of zero through two bytes at compression levels −5 through 22. General equivalence for arbitrary streams and API call sequences remains open.
 

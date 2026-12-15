@@ -71,6 +71,13 @@ def collect(jobs,dest):
                 assert hashlib.sha256((dest/"libraries"/key/"src/lib.rs").read_bytes()).hexdigest()==proof["generatedSourceSha256"]
             row["nativeReplacementAccepted"]=True
             row["wholeLibraryEvidence"]=str(qualification.relative_to(dest))
+            for witness_path in sorted(qualification.parent.glob("*-counterexample.json")):
+                witness=load(witness_path)
+                assert witness["pin"]==target["pin"]
+                assert any(case["original"]!=case["candidate"] for case in witness["cases"])
+                if witness["candidateSha256"]==proof["binarySha256"]:
+                    row["nativeReplacementAccepted"]=False
+                    row.setdefault("counterexamples",[]).append(str(witness_path.relative_to(dest)))
         if attempts:write(dest/"receipts"/(key+".json"),attempts)
         rows.append(row)
     write(dest/"status.json",rows)
