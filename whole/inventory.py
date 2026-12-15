@@ -23,8 +23,7 @@ def declarations(work, sub, headers, exports, defines=()):
     with tempfile.TemporaryDirectory() as tmp:
         decl=Path(tmp)/"decl"
         subprocess.run(["gcc","-std=gnu11","-D_LARGEFILE64_SOURCE",*defines,"-I"+str(work/"build"),
-                        "-I"+str(work/"original"/sub),"-aux-info",decl,"-o",Path(tmp)/"api.o",
-                        "-c","-x","c","-"],input=includes,text=True,check=True)
+                        "-I"+str(work/"original"/sub),"-aux-info",decl,"-fsyntax-only","-x","c","-"],input=includes,text=True,check=True)
         funcs={}
         for line in decl.read_text().splitlines():
             match=re.search(r'\*/ (?:extern |static )?(.*?\b(\w+) \(.*\);)$',line)
@@ -43,15 +42,34 @@ def inventory(key,work):
     # Also retain data export names; ABI users can reference those without calling functions.
     nm=subprocess.check_output(["nm","-D","--defined-only","--format=posix",work/"original.so"],text=True)
     data=sorted({l.split()[0].split("@")[0] for l in nm.splitlines() if l.split()[1] in ("D","B","R","V")})
-    if key == "xxhash":
-        flag = "-DXXH_STATIC_LINKING_ONLY"
-        extended = declarations(work, sub, headers, exports, (flag,))
-        if set(extended) != exports or any(extended[name] != decl for name, decl in funcs.items()):
-            raise ValueError("xxHash extended declarations disagree with the frozen host ABI")
-        report["extended_header_profile"] = {
-            "compilerFlag": flag,
-            "additionalDeclarations": {name: extended[name] for name in sorted(exports - set(funcs))},
-        }
+    extended_flags = {
+        "xxhash": ["-DXXH_STATIC_LINKING_ONLY"],
+        "zstd": ["-DZSTD_STATIC_LINKING_ONLY", "-DZDICT_STATIC_LINKING_ONLY"],
+        "lz4": ["-DLZ4_STATIC_LINKING_ONLY=", "-DLZ4_HC_STATIC_LINKING_ONLY=", "-DLZ4F_STATIC_LINKING_ONLY="],
+    }
+    if key in extended_flags:
+        flags = extended_flags[key]
+        extended = declarations(work, sub, headers, exports, flags)
+        if any(extended.get(name) != decl for name, decl in funcs.items()):
+            raise ValueError(f"{key} extended declarations disagree with the default header")
+        profile = {"compilerFlags": flags,
+                   "additionalDeclarations": {n: extended[n] for n in sorted(set(extended) - set(funcs))}}
+        if key == "xxhash":
+            profile["compilerFlag"] = profile.pop("compilerFlags")[0]
+        report["extended_header_profile"] = profile
+        remaining = exports - set(extended)
+        if key == "lz4":
+            # The frozen shared object also exposes its bundled hash functions
+            # and legacy/private block APIs declared inside the upstream sources.
+            records = {}
+            for source in ("xxhash.h", "lz4.c", "lz4hc.c"):
+                found = declarations(work, sub, [source], remaining)
+                records.update({n: {"source": sub + "/" + source, "declaration": decl}
+                                for n, decl in found.items()})
+                remaining.difference_update(found)
+            report["additional_source_declarations"] = dict(sorted(records.items()))
+        if remaining:
+            raise ValueError(f"{key} missing ABI declarations: {sorted(remaining)}")
     return dict(**report,headers=headers,declared_host_functions=dict(sorted(funcs.items())),
                 extra_exported_functions=sorted(exports-set(funcs)),data_exports=data)
 

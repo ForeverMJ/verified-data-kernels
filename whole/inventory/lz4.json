@@ -3,6 +3,235 @@
   "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
   "profile": "Linux x86-64 host shared library",
   "sha256": "0f6c6085391865c149c7413df734dbc2ac7134e0096212c7923a55250dab90cf",
+  "extended_header_profile": {
+    "compilerFlags": [
+      "-DLZ4_STATIC_LINKING_ONLY=",
+      "-DLZ4_HC_STATIC_LINKING_ONLY=",
+      "-DLZ4F_STATIC_LINKING_ONLY="
+    ],
+    "additionalDeclarations": {
+      "LZ4_compress_HC_extStateHC_fastReset": "int LZ4_compress_HC_extStateHC_fastReset (void *, const char *, char *, int, int, int);",
+      "LZ4_compress_destSize_extState": "int LZ4_compress_destSize_extState (void *, const char *, char *, int *, int, int);",
+      "LZ4_compress_fast_extState_fastReset": "int LZ4_compress_fast_extState_fastReset (void *, const char *, char *, int, int, int);",
+      "LZ4_decompress_incomplete": "int LZ4_decompress_incomplete (const char *, char *, int *, int, const char *, int);",
+      "LZ4_favorDecompressionSpeed": "void LZ4_favorDecompressionSpeed (LZ4_streamHC_t *, int);",
+      "LZ4_setCompressionLevel": "void LZ4_setCompressionLevel (LZ4_streamHC_t *, int);"
+    }
+  },
+  "additional_source_declarations": {
+    "LZ4_compress": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress (const char *, char *, int);"
+    },
+    "LZ4_compressHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC (const char *, char *, int);"
+    },
+    "LZ4_compressHC2": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2 (const char *, char *, int, int);"
+    },
+    "LZ4_compressHC2_continue": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2_continue (void *, const char *, char *, int, int);"
+    },
+    "LZ4_compressHC2_limitedOutput": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2_limitedOutput (const char *, char *, int, int, int);"
+    },
+    "LZ4_compressHC2_limitedOutput_continue": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2_limitedOutput_continue (void *, const char *, char *, int, int, int);"
+    },
+    "LZ4_compressHC2_limitedOutput_withStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2_limitedOutput_withStateHC (void *, const char *, char *, int, int, int);"
+    },
+    "LZ4_compressHC2_withStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC2_withStateHC (void *, const char *, char *, int, int);"
+    },
+    "LZ4_compressHC_continue": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC_continue (LZ4_streamHC_t *, const char *, char *, int);"
+    },
+    "LZ4_compressHC_limitedOutput": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC_limitedOutput (const char *, char *, int, int);"
+    },
+    "LZ4_compressHC_limitedOutput_continue": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC_limitedOutput_continue (LZ4_streamHC_t *, const char *, char *, int, int);"
+    },
+    "LZ4_compressHC_limitedOutput_withStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC_limitedOutput_withStateHC (void *, const char *, char *, int, int);"
+    },
+    "LZ4_compressHC_withStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_compressHC_withStateHC (void *, const char *, char *, int);"
+    },
+    "LZ4_compress_continue": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_continue (LZ4_stream_t *, const char *, char *, int);"
+    },
+    "LZ4_compress_forceExtDict": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_forceExtDict (LZ4_stream_t *, const char *, char *, int);"
+    },
+    "LZ4_compress_limitedOutput": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_limitedOutput (const char *, char *, int, int);"
+    },
+    "LZ4_compress_limitedOutput_continue": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_limitedOutput_continue (LZ4_stream_t *, const char *, char *, int, int);"
+    },
+    "LZ4_compress_limitedOutput_withState": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_limitedOutput_withState (void *, const char *, char *, int, int);"
+    },
+    "LZ4_compress_withState": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_compress_withState (void *, const char *, char *, int);"
+    },
+    "LZ4_create": {
+      "source": "lib/lz4.c",
+      "declaration": "void *LZ4_create (char *);"
+    },
+    "LZ4_createHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "void *LZ4_createHC (const char *);"
+    },
+    "LZ4_decompress_fast_withPrefix64k": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_decompress_fast_withPrefix64k (const char *, char *, int);"
+    },
+    "LZ4_decompress_safe_forceExtDict": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_decompress_safe_forceExtDict (const char *, char *, int, int, const void *, size_t);"
+    },
+    "LZ4_decompress_safe_partial_forceExtDict": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_decompress_safe_partial_forceExtDict (const char *, char *, int, int, int, const void *, size_t);"
+    },
+    "LZ4_decompress_safe_withPrefix64k": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_decompress_safe_withPrefix64k (const char *, char *, int, int);"
+    },
+    "LZ4_freeHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_freeHC (void *);"
+    },
+    "LZ4_resetStreamState": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_resetStreamState (void *, char *);"
+    },
+    "LZ4_resetStreamStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_resetStreamStateHC (void *, char *);"
+    },
+    "LZ4_sizeofStreamState": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_sizeofStreamState (void);"
+    },
+    "LZ4_sizeofStreamStateHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "int LZ4_sizeofStreamStateHC (void);"
+    },
+    "LZ4_slideInputBuffer": {
+      "source": "lib/lz4.c",
+      "declaration": "char *LZ4_slideInputBuffer (void *);"
+    },
+    "LZ4_slideInputBufferHC": {
+      "source": "lib/lz4hc.c",
+      "declaration": "char *LZ4_slideInputBufferHC (void *);"
+    },
+    "LZ4_uncompress": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_uncompress (const char *, char *, int);"
+    },
+    "LZ4_uncompress_unknownOutputSize": {
+      "source": "lib/lz4.c",
+      "declaration": "int LZ4_uncompress_unknownOutputSize (const char *, char *, int, int);"
+    },
+    "XXH32": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH32_hash_t XXH32 (const void *, size_t, unsigned int);"
+    },
+    "XXH32_canonicalFromHash": {
+      "source": "lib/xxhash.h",
+      "declaration": "void XXH32_canonicalFromHash (XXH32_canonical_t *, XXH32_hash_t);"
+    },
+    "XXH32_copyState": {
+      "source": "lib/xxhash.h",
+      "declaration": "void XXH32_copyState (XXH32_state_t *, const XXH32_state_t *);"
+    },
+    "XXH32_createState": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH32_state_t *XXH32_createState (void);"
+    },
+    "XXH32_digest": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH32_hash_t XXH32_digest (const XXH32_state_t *);"
+    },
+    "XXH32_freeState": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH32_freeState (XXH32_state_t *);"
+    },
+    "XXH32_hashFromCanonical": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH32_hash_t XXH32_hashFromCanonical (const XXH32_canonical_t *);"
+    },
+    "XXH32_reset": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH32_reset (XXH32_state_t *, unsigned int);"
+    },
+    "XXH32_update": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH32_update (XXH32_state_t *, const void *, size_t);"
+    },
+    "XXH64": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH64_hash_t XXH64 (const void *, size_t, long long unsigned int);"
+    },
+    "XXH64_canonicalFromHash": {
+      "source": "lib/xxhash.h",
+      "declaration": "void XXH64_canonicalFromHash (XXH64_canonical_t *, XXH64_hash_t);"
+    },
+    "XXH64_copyState": {
+      "source": "lib/xxhash.h",
+      "declaration": "void XXH64_copyState (XXH64_state_t *, const XXH64_state_t *);"
+    },
+    "XXH64_createState": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH64_state_t *XXH64_createState (void);"
+    },
+    "XXH64_digest": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH64_hash_t XXH64_digest (const XXH64_state_t *);"
+    },
+    "XXH64_freeState": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH64_freeState (XXH64_state_t *);"
+    },
+    "XXH64_hashFromCanonical": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH64_hash_t XXH64_hashFromCanonical (const XXH64_canonical_t *);"
+    },
+    "XXH64_reset": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH64_reset (XXH64_state_t *, long long unsigned int);"
+    },
+    "XXH64_update": {
+      "source": "lib/xxhash.h",
+      "declaration": "XXH_errorcode XXH64_update (XXH64_state_t *, const void *, size_t);"
+    },
+    "XXH_versionNumber": {
+      "source": "lib/xxhash.h",
+      "declaration": "unsigned int XXH_versionNumber (void);"
+    }
+  },
   "headers": [
     "lz4.h",
     "lz4frame.h",
