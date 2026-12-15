@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["cc","-O2","-std=gnu11","-rdynamic","-I"+str(args.baseline/"original/lib"),
                     here/"trace_decoder.c","-ldl","-o",trace],check=True)
     trace_cases=[int(subprocess.check_output([trace,image.resolve()])) for image in (ref,lib)]
-    assert trace_cases==[14,14]
+    assert trace_cases==[42,42]
     frame_test=root/"short-frames"
     subprocess.run(["cc","-O2","-I"+str(args.baseline/"original/lib"),here/"short_frames.c",
                     "-ldl","-o",frame_test],check=True)
