@@ -2897,6 +2897,6 @@
       "pairedProducts": 23
     }
   ],
-  "domain": "Seeded state at 0x60002000 with null extSecret and 192-byte inline key. Every length 0..240, arbitrary seed, message bytes and inline key bytes.",
+  "domain": "Any valid nonwrapping 64-byte aligned seeded state address with null extSecret and 192-byte inline key. Every length 0..240, arbitrary seed, message bytes and inline key bytes.",
   "observation": "Complete 64-bit and 128-bit returns for arbitrary bufferedSize independently of totalLen, with local ELF binding."
 }
