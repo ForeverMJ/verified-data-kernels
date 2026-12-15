@@ -677,7 +677,7 @@
       "initialFillScramble": true
     }
   ],
-  "domain": "Two pinned AMD64 ELFs with byte-identical readonly default secrets at their own addresses. State at 0x60002000. Every valid update that overflows the buffer, up to PTRDIFF_MAX.",
+  "domain": "Two pinned AMD64 ELFs with byte-identical readonly default secrets at their own addresses. Any valid nonwrapping 64-byte aligned state address. Every valid update that overflows the buffer, up to PTRDIFF_MAX.",
   "prerequisites": [
     "release-direct-update3.json",
     "release-buffer3.json"
