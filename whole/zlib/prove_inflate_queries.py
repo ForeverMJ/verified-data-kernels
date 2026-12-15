@@ -1,4 +1,4 @@
-"""Symbolically compare the read-only inflate queries in release machine code."""
+"""Symbolically compare inflate state queries and checksum validation in release machine code."""
 import argparse
 import hashlib
 import json
@@ -22,12 +22,12 @@ def execute(path, name, loads):
         decoder = Cs(CS_ARCH_X86, CS_MODE_64)
         decoder.detail = True
         code = {i.address: i for i in decoder.disasm(stream.read(size), start)}
-    regs = {"rdi": z.BitVec("stream", 64)}
+    regs = {"rdi": z.BitVec("stream", 64), "rsi": z.BitVec("check", 64)}
     aliases = dict(eax="rax", edx="rdx", ecx="rcx", esi="rsi")
-    work = [(start, regs, z.BoolVal(True), None, ())]
+    work = [(start, regs, z.BoolVal(True), None, (), ())]
     returns = []
     while work:
-        pc, regs, guard, flags, trace = work.pop()
+        pc, regs, guard, flags, trace, writes = work.pop()
         ins = code[pc]
         op, args, after = ins.mnemonic, ins.operands, pc + ins.size
 
@@ -43,6 +43,12 @@ def execute(path, name, loads):
             assert arg.size * 8 == width
             if arg.type == X86_OP_MEM:
                 ptr = z.simplify(address(arg))
+                for old, data in writes:
+                    # The modeled reads use initial memory. Confirm every byte
+                    # read after a store lies outside its written word.
+                    base = ptr - old
+                    impossible(z.And(guard, z.Or(*(base == j for j in
+                               range(1 - width // 8, data.size() // 8)))))
                 trace += ((ptr, width),)
                 return loads[width](ptr)
             assert arg.type == X86_OP_REG
@@ -50,13 +56,16 @@ def execute(path, name, loads):
             return z.Extract(width - 1, 0, regs[aliases.get(reg, reg)])
 
         if op == "ret":
-            returns.append((guard, regs["rax"], trace))
+            returns.append((guard, regs["rax"], trace, writes))
             continue
         if op in ("je", "jne", "ja", "jbe"):
             x, y = flags
             take = {"je": x == y, "jne": x != y, "ja": z.UGT(x, y), "jbe": z.ULE(x, y)}[op]
-            work.append((args[0].imm, regs.copy(), z.And(guard, take), flags, trace))
+            work.append((args[0].imm, regs.copy(), z.And(guard, take), flags, trace, writes))
             guard = z.And(guard, z.Not(take))
+        elif op == "mov" and args[0].type == X86_OP_MEM:
+            assert args[0].size == 4
+            writes += ((z.simplify(address(args[0])), value(args[1], 32)),)
         elif op == "sete":
             assert ins.op_str == "al" and flags is not None
             x, y = flags
@@ -76,6 +85,10 @@ def execute(path, name, loads):
                 result = z.Extract(width - 1, 0, address(args[1]))
             elif op == "movsxd":
                 result = z.SignExt(32, value(args[1], 32))
+            elif op in ("cmove", "cmovne"):
+                x, y = flags
+                take = x == y if op == "cmove" else x != y
+                result = z.If(take, value(args[1], width), value(args[0], width))
             elif op == "mov":
                 result = value(args[1], width)
             elif op == "xor" and args[1].type == X86_OP_REG and args[0].reg == args[1].reg:
@@ -84,10 +97,11 @@ def execute(path, name, loads):
             else:
                 left, right = (value(a, width) for a in args)
                 result = {"add": lambda: left + right, "sub": lambda: left - right,
+                          "and": lambda: left & right, "or": lambda: left | right,
                           "shl": lambda: left << right, "sar": lambda: left >> right}[op]()
                 flags = None
             regs[aliases.get(dest, dest)] = result if width == 64 else z.ZeroExt(64 - width, result)
-        work.append((after, regs, guard, flags, trace))
+        work.append((after, regs, guard, flags, trace, writes))
     return returns
 
 
@@ -107,6 +121,8 @@ def query_result(name, loads):
     mode = loads[32](state + 8)
     valid = z.And(stream != 0, loads[64](stream + 64) != 0, loads[64](stream + 72) != 0,
                   state != 0, loads[64](state) == stream, z.UGE(mode, 16180), z.ULE(mode, 16211))
+    if name == "inflateValidate":
+        return z.If(valid, z.BitVecVal(0, 32), z.BitVecVal(-2, 32))
     if name == "inflateSyncPoint":
         return z.If(valid, z.If(z.And(mode == 16193, loads[32](state + 104) == 0),
                                  z.BitVecVal(1, 32), z.BitVecVal(0, 32)), z.BitVecVal(-2, 32))
@@ -122,15 +138,28 @@ def query_result(name, loads):
 def verify(original, candidate):
     loads = {w: z.Function(f"read{w}", z.BitVecSort(64), z.BitVecSort(w)) for w in (32, 64)}
     checks = {}
-    for name in ("inflateCodesUsed", "inflateMark", "inflateSyncPoint"):
+    for name in ("inflateCodesUsed", "inflateMark", "inflateSyncPoint", "inflateValidate"):
         c, rust = [execute(p, name, loads) for p in (original, candidate)]
         spec = query_result(name, loads)
         for paths in (c, rust):
-            impossible(z.Not(z.Or(*(g for g, _, _ in paths))))
-            for guard, value, _ in paths:
+            impossible(z.Not(z.Or(*(g for g, _, _, _ in paths))))
+            for guard, value, _, writes in paths:
                 impossible(z.And(guard, z.Extract(spec.size()-1, 0, value) != spec))
-        for g, a, accesses in c:
-            for h, b, other in rust:
+                if name != "inflateValidate":
+                    assert not writes
+                elif writes:
+                    assert len(writes) == 2
+                    impossible(z.And(guard, spec != 0))
+                    state = loads[64](z.BitVec("stream", 64) + 56)
+                    enabled = z.Extract(31, 0, z.BitVec("check", 64)) != 0
+                    for (ptr, data), offset in zip(writes, (16, 20)):
+                        old = loads[32](state + offset)
+                        wanted = z.If(z.And(enabled, old != 0), old | 4, old & ~4)
+                        impossible(z.And(guard, z.Or(ptr != state + offset, data != wanted)))
+                else:
+                    impossible(z.And(guard, spec == 0))
+        for g, a, accesses, _ in c:
+            for h, b, other, _ in rust:
                 # Require the same set of readable bytes at operand granularity.
                 # Read order may differ in ordinary initialized caller memory.
                 def covered(trace, available):
@@ -139,9 +168,9 @@ def verify(original, candidate):
         checks[name] = dict(originalPaths=len(c), candidatePaths=len(rust), specifiedReturnBits=spec.size())
     return dict(sha256={k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in
                         (("original", original), ("candidate", candidate))}, functions=checks,
-                scope="Linux AMD64. All stream addresses and field values with readable ordinary memory "
+                scope="Linux AMD64. All stream addresses and field values with readable ordinary memory and writable validation fields on success "
                       "at the accessed addresses and corresponding stream/state layout. Equal full "
-                      "64-bit return and set of read address/width pairs. No caller writes or calls. "
+                      "64-bit return and set of read address/width pairs. Queries are read-only; inflateValidate writes precisely wrap and reqwrap on success. No calls. "
                       "Private return stack and immutability of input during each call assumed.")
 
 

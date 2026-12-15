@@ -18,7 +18,12 @@
       "originalPaths": 8,
       "candidatePaths": 8,
       "specifiedReturnBits": 32
+    },
+    "inflateValidate": {
+      "originalPaths": 9,
+      "candidatePaths": 8,
+      "specifiedReturnBits": 32
     }
   },
-  "scope": "Linux AMD64. All stream addresses and field values with readable ordinary memory at the accessed addresses and corresponding stream/state layout. Equal full 64-bit return and set of read address/width pairs. No caller writes or calls. Private return stack and immutability of input during each call assumed."
+  "scope": "Linux AMD64. All stream addresses and field values with readable ordinary memory and writable validation fields on success at the accessed addresses and corresponding stream/state layout. Equal full 64-bit return and set of read address/width pairs. Queries are read-only; inflateValidate writes precisely wrap and reqwrap on success. No calls. Private return stack and immutability of input during each call assumed."
 }
