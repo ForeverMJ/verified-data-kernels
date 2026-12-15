@@ -15,6 +15,7 @@ def configure(lib):
         ("ZSTD_createCCtx", ptr, []), ("ZSTD_createDCtx", ptr, []),
         ("ZSTD_freeCCtx", size, [ptr]), ("ZSTD_freeDCtx", size, [ptr]),
         ("ZSTD_CCtx_setParameter", size, [ptr, ct.c_int, ct.c_int]),
+        ("ZSTD_DCtx_setParameter", size, [ptr, ct.c_int, ct.c_int]),
         ("ZSTD_compress2", size, [ptr, ptr, size, ptr, size]),
         ("ZSTD_decompressBegin", size, [ptr]), ("ZSTD_nextSrcSizeToDecompress", size, [ptr]),
         ("ZSTD_nextInputType", ct.c_uint, [ptr]),
@@ -108,6 +109,42 @@ def check_empty_blocks(libs, contexts):
     return cases
 
 
+def check_checksum_bits(libs, contexts):
+    # Reuse an upstream-produced one-byte frame with a checksum.
+    frame, = [encoded for encoded, payload in corpus(libs[0])
+              if payload == b"z" and encoded[4] & 4]
+    count = 0
+    for ignore in (0, 1):
+        for bit in range(32):
+            trailer = (int.from_bytes(frame[-4:], "little") ^ (1 << bit)).to_bytes(4, "little")
+            for lib, ctx in zip(libs, contexts):
+                assert lib.ZSTD_decompressBegin(ctx) == 0
+                assert lib.ZSTD_DCtx_setParameter(ctx, 1002, ignore) == 0
+                pos = written = 0
+                output = ct.create_string_buffer(b"ABC", 3)
+                while lib.ZSTD_nextInputType(ctx) != 4:
+                    n = lib.ZSTD_nextSrcSizeToDecompress(ctx)
+                    assert 0 < n <= len(frame) - 4 - pos
+                    produced = lib.ZSTD_decompressContinue(ctx, ct.byref(output, 1+written),
+                                                           1-written, frame[pos:pos+n], n)
+                    assert produced <= 1-written
+                    pos += n
+                    written += produced
+                assert pos == len(frame)-4 and written == 1
+                assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 4
+                rc = lib.ZSTD_decompressContinue(ctx, ct.byref(output, 2), 0, trailer, 4)
+                if ignore:
+                    assert rc == 0 and lib.ZSTD_nextSrcSizeToDecompress(ctx) == 0
+                    assert lib.ZSTD_nextInputType(ctx) == 0
+                else:
+                    assert rc == ct.c_size_t(-22).value
+                    assert lib.ZSTD_nextInputType(ctx) == 4
+                    assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 4
+                assert output.raw == b"AzC"
+            count += 1
+    return count
+
+
 def check_raw_splits(libs, contexts):
     # This pin accepts partial raw block input in both regular and last-block
     # stages. Exercise every composition of each six-byte block's length.
@@ -163,10 +200,11 @@ def compare(original, candidate):
         assert stages == set(range(6))
         raw_splits = check_raw_splits(libs, contexts)
         empty_blocks = check_empty_blocks(libs, contexts)
+        checksum_cases = check_checksum_bits(libs, contexts)
     finally:
         for lib, ctx in zip(libs, contexts):
             assert lib.ZSTD_freeDCtx(ctx) == 0
-    return dict(frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
+    return dict(checksumBitAndModeCases=checksum_cases, frames=cases, continueCallsPerProvider=calls, activeInputTypes=sorted(stages), rawSplits=raw_splits, emptyBlockLayouts=empty_blocks,
                 originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
 

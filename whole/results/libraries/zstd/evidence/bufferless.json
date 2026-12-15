@@ -1,4 +1,5 @@
 {
+  "checksumBitAndModeCases": 64,
   "frames": 16,
   "continueCallsPerProvider": 84,
   "activeInputTypes": [
