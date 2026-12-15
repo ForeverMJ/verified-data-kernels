@@ -1,0 +1,5 @@
+{
+  "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
+  "candidateSha256": "f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0",
+  "scope": "Hand-transcribed pinned AMD64 instruction summaries, local binding, valid stable inputs, standard libc. Equal return for every size, capacity and header word. On success both copy the same payload from src+8 to dst when nonempty and requested, then optionally store the variant from the original magic. Copy ranges must be disjoint for C memcpy. The variant output may alias the destination. No caller writes on error. Header read order and count may differ; assumes readable ordinary nonvolatile storage."
+}
