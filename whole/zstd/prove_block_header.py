@@ -97,11 +97,35 @@ def verify(original, candidate):
     borrow_c = z.If(z.ULT(c_fields[1], 1), z.BitVecVal(1, 32), z.BitVecVal(0, 32))
     borrow_r = z.If(z.ULT(r_fields[1], 1), z.BitVecVal(1, 32), z.BitVecVal(0, 32))
     impossible((-borrow_c + 4) != (4 - borrow_r))
+    declared, decoded = z.BitVecs("frame_content_size decoded_size", 64)
+    checksum = z.BitVec("frame_checksum_flag", 32)
+    # Compare (return code, expected bytes, stage) from the empty payload
+    # join. Both already stored expected=0; the incoming stage is blockHeader.
+    def outcome(rc, expected, stage):
+        return z.Concat(z.BitVecVal(rc, 64), z.BitVecVal(expected, 64), z.BitVecVal(stage, 32))
+    corrupt = outcome(-20, 0, 2)
+    another_header = outcome(0, 3, 2)
+    read_checksum = outcome(0, 4, 5)
+    finished = outcome(0, 0, 0)
+    # C a3103..a3158, a3204, a32f0 and the untraced a3420 -> a2fe8 exit.
+    c_empty = z.If(c_type != 0, corrupt, z.If(c_fields[1] == 0, another_header,
+                   z.If(z.And(declared != -1, decoded != declared), corrupt,
+                        z.If(checksum == 0, finished, read_checksum))))
+    # Rust bfbf0..bfc0e calls finish_block with lastBlock != 0; bf600
+    # dispatches on last, the unknown-size sentinel, equality and checksum.
+    r_finish = z.If(r_fields[1] == 0, another_header,
+                    z.If(z.Or(declared == -1, declared == decoded),
+                         z.If(checksum != 0, read_checksum, finished), corrupt))
+    r_empty = z.If(r_type == 0, r_finish, corrupt)
+    impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=sites,
+                emptyTransition="At the zero-payload join, matching declared and decoded sizes and checksum fields, "
+                "inactive tracing. Equal return, next size and stage for empty raw and invalid empty "
+                "compressed blocks. Includes unknown content size and final-size mismatch.",
                 nonemptyTransition="From the public block-header case with matching context limits, "
                 "both call this parser with length three. Accepted nonempty payloads set matching "
                 "expected size, type, original size and stage (3 for regular, 4 for last). "
-                "Zero-size handling, earlier context changes and payload consumption excluded.", originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+                "Earlier context changes and payload consumption excluded.", originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
                 scope="Manual AMD64 instruction summaries bound to complete local function bodies. All "
                       "24-bit headers and 64-bit input sizes. Below three bytes neither reads nor writes "
