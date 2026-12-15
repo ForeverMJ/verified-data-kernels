@@ -1,7 +1,7 @@
 {
   "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
   "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
-  "domain": "Linux AMD64, aligned state at 0x60002000, totalLen anywhere in 241..UINT64_MAX. Each buffer occupancy 0..256, stripe positions listed per case, all buffer and accumulator bytes. Arbitrary 192-byte inline secret or 136-byte external secret at 0x60008003.",
+  "domain": "Linux AMD64, any valid nonwrapping 64-byte aligned state address, totalLen anywhere in 241..UINT64_MAX. Each buffer occupancy 0..256, stripe positions listed per case, all buffer and accumulator bytes. Arbitrary 192-byte inline secret or 136-byte external secret at any valid disjoint nonwrapping address.",
   "observation": "Read-only state and equal full digest return. Standard disjoint memcpy contract; each fortified copy must fit its destination capacity.",
   "cases": [
     {
