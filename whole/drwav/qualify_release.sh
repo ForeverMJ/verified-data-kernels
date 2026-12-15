@@ -37,8 +37,9 @@ native=("${sandbox[@]}" --ro-bind "$runtime/baselines/alaw" /base --ro-bind "$ru
         ./client > "$name.out" 2> "$name.count"
         grep -Fxq "fourccBytePairs=262144" "$name.count"
     done
-    diff -u reference.env replacement.env
-    cmp reference.out replacement.out'
+    diff -u reference.env replacement.env >&2
+    cmp reference.out replacement.out
+    cat reference.env' > "$out/write-size-env.txt"
 "${native[@]}" /usr/bin/python3 /checker/upstream.py /base/original /replacement.so /whisper/samples/jfk.wav \
     -I /audio-include -I /audio-include/x86_64-linux-gnu > "$out/upstream.json"
 "${native[@]}" /bin/bash -ec '

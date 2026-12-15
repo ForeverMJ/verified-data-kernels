@@ -19,7 +19,17 @@ def record(job, original, out):
                 if load(p)["gate"] == "merged" and load(p)["sourceSha256"] == source]
     check_generation(receipt, source)
 
-    records = {}
+    environment = out / "write-size-env.txt"
+    rows = [dict(field.split("=") for field in line.split()[1:])
+            for line in environment.read_text().splitlines()]
+    # glibc x86-64 fenv constants on the pinned target.
+    expected = {(mode, frames, preset) for mode in (0, 1024, 2048, 3072)
+                for frames in (0, 1, 2**53-1, 2**53, 2**53+1, 2**53+3)
+                for preset in (0, 1)}
+    assert len(rows) == len(expected)
+    assert {(int(r["mode"]), int(r["frames"]), int(r["preset"])) for r in rows} == expected
+    assert all(r["mode"] == r["after"] for r in rows)
+    records = {"write-size-env.txt": digest(environment)}
     for name in ("check_write_sizes", "check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
                  "prove", "upstream", "downstream"):
         path = out / (name + ".json")

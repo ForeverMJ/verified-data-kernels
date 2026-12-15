@@ -32,15 +32,20 @@ static int check_fourcc(void) {
 
 static int write_size_environment(void) {
     drwav_data_format format = { drwav_container_w64, DR_WAVE_FORMAT_PCM, 1, 48000, 8 };
-    const drwav_uint64 counts[] = { 0, 1, (UINT64_C(1) << 53) + 1 };
-    for (unsigned preset = 0; preset < 2; ++preset) {
-        for (unsigned i = 0; i < sizeof(counts)/sizeof(counts[0]); ++i) {
-            if (feclearexcept(FE_ALL_EXCEPT) ||
-                (preset && feraiseexcept(FE_DIVBYZERO))) return 11;
-            drwav_uint64 size = drwav_target_write_size_bytes(&format, counts[i], NULL, 0);
-            int flags = fetestexcept(FE_ALL_EXCEPT);
-            printf("drwav_target_write_size_bytes frames=%llu preset=%u size=%llu flags=%d\n",
-                   (unsigned long long)counts[i], preset, (unsigned long long)size, flags);
+    const drwav_uint64 boundary = UINT64_C(1) << 53;
+    const drwav_uint64 counts[] = { 0, 1, boundary - 1, boundary, boundary + 1, boundary + 3 };
+    const int modes[] = { FE_TONEAREST, FE_DOWNWARD, FE_UPWARD, FE_TOWARDZERO };
+    for (unsigned m = 0; m < sizeof(modes)/sizeof(modes[0]); ++m) {
+        for (unsigned preset = 0; preset < 2; ++preset) {
+            for (unsigned i = 0; i < sizeof(counts)/sizeof(counts[0]); ++i) {
+                if (fesetround(modes[m]) || feclearexcept(FE_ALL_EXCEPT) ||
+                    (preset && feraiseexcept(FE_DIVBYZERO))) return 11;
+                drwav_uint64 size = drwav_target_write_size_bytes(&format, counts[i], NULL, 0);
+                int flags = fetestexcept(FE_ALL_EXCEPT);
+                int after = fegetround();
+                printf("drwav_target_write_size_bytes mode=%d frames=%llu preset=%u size=%llu flags=%d after=%d\n",
+                       modes[m], (unsigned long long)counts[i], preset, (unsigned long long)size, flags, after);
+            }
         }
     }
     return 0;

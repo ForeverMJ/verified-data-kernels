@@ -3,18 +3,12 @@
   "originalSha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
   "candidateSha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
   "candidateSourceSha256": "201a2399184aa66a8165b9f7a8fdb8fd7e77ac0170c37def2a8047f4a908743a",
-  "harnessSha256": "55d0c58d7cb8e3e25e257207539c3869abe1bf5e2cf3ffa53853c4f8ba0483f4",
+  "harnessSha256": "2e33e7828ad1f55f952ad72fe50c2a30466d943b722ff625cff39c106481d6dc",
   "function": "drwav_target_write_size_bytes",
-  "observation": "Linux x86-64 glibc fetestexcept(FE_ALL_EXCEPT), default rounding mode, W64 mono PCM8 at 48 kHz, no metadata; FE_INEXACT=32, FE_DIVBYZERO=4.",
+  "observation": "W64 mono PCM8 at 48 kHz without metadata, Linux x86-64 glibc. Across 48 calls per image, sizes and exit rounding modes agreed. Listed cases differ in sticky flags. Modes 0/1024/2048/3072 are nearest/down/up/toward zero. FE_INEXACT=32 and FE_DIVBYZERO=4.",
   "cases": [
     {
-      "frames": 0,
-      "presetDivideByZero": false,
-      "targetSize": 104,
-      "original": 0,
-      "candidate": 0
-    },
-    {
+      "mode": 0,
       "frames": 1,
       "presetDivideByZero": false,
       "targetSize": 106,
@@ -22,20 +16,15 @@
       "candidate": 32
     },
     {
-      "frames": 9007199254740993,
+      "mode": 0,
+      "frames": 9007199254740991,
       "presetDivideByZero": false,
-      "targetSize": 9007199254741096,
-      "original": 32,
+      "targetSize": 9007199254741102,
+      "original": 0,
       "candidate": 32
     },
     {
-      "frames": 0,
-      "presetDivideByZero": true,
-      "targetSize": 104,
-      "original": 4,
-      "candidate": 4
-    },
-    {
+      "mode": 0,
       "frames": 1,
       "presetDivideByZero": true,
       "targetSize": 106,
@@ -43,10 +32,107 @@
       "candidate": 36
     },
     {
-      "frames": 9007199254740993,
+      "mode": 0,
+      "frames": 9007199254740991,
       "presetDivideByZero": true,
-      "targetSize": 9007199254741096,
-      "original": 36,
+      "targetSize": 9007199254741102,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 1024,
+      "frames": 1,
+      "presetDivideByZero": false,
+      "targetSize": 106,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 1024,
+      "frames": 9007199254740991,
+      "presetDivideByZero": false,
+      "targetSize": 9007199254741102,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 1024,
+      "frames": 1,
+      "presetDivideByZero": true,
+      "targetSize": 106,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 1024,
+      "frames": 9007199254740991,
+      "presetDivideByZero": true,
+      "targetSize": 9007199254741102,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 2048,
+      "frames": 1,
+      "presetDivideByZero": false,
+      "targetSize": 106,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 2048,
+      "frames": 9007199254740991,
+      "presetDivideByZero": false,
+      "targetSize": 9007199254741102,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 2048,
+      "frames": 1,
+      "presetDivideByZero": true,
+      "targetSize": 106,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 2048,
+      "frames": 9007199254740991,
+      "presetDivideByZero": true,
+      "targetSize": 9007199254741102,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 3072,
+      "frames": 1,
+      "presetDivideByZero": false,
+      "targetSize": 106,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 3072,
+      "frames": 9007199254740991,
+      "presetDivideByZero": false,
+      "targetSize": 9007199254741102,
+      "original": 0,
+      "candidate": 32
+    },
+    {
+      "mode": 3072,
+      "frames": 1,
+      "presetDivideByZero": true,
+      "targetSize": 106,
+      "original": 4,
+      "candidate": 36
+    },
+    {
+      "mode": 3072,
+      "frames": 9007199254740991,
+      "presetDivideByZero": true,
+      "targetSize": 9007199254741102,
+      "original": 4,
       "candidate": 36
     }
   ]
