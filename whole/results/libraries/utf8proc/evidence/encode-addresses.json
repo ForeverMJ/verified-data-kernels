@@ -1,0 +1,82 @@
+{
+  "fixedProofSha256": "e6ff81fac2caef0c07f15bc80e55c5bd1a7e1952646d48a84a92df9088ebd746",
+  "stores": {
+    "original": [
+      {
+        "pc": "0x16c0",
+        "bytes": 1,
+        "index": null,
+        "offset": 0
+      },
+      {
+        "pc": "0x1716",
+        "bytes": 4,
+        "index": null,
+        "offset": 0
+      },
+      {
+        "pc": "0x172e",
+        "bytes": 1,
+        "index": null,
+        "offset": 1
+      },
+      {
+        "pc": "0x1732",
+        "bytes": 1,
+        "index": null,
+        "offset": 0
+      },
+      {
+        "pc": "0x1748",
+        "bytes": 1,
+        "index": null,
+        "offset": 0
+      },
+      {
+        "pc": "0x1758",
+        "bytes": 1,
+        "index": null,
+        "offset": 2
+      },
+      {
+        "pc": "0x175f",
+        "bytes": 1,
+        "index": null,
+        "offset": 1
+      }
+    ],
+    "candidate": [
+      {
+        "pc": "0x6783d",
+        "bytes": 1,
+        "index": null,
+        "offset": 0
+      },
+      {
+        "pc": "0x67879",
+        "bytes": 1,
+        "index": "rax",
+        "offset": -1
+      },
+      {
+        "pc": "0x67892",
+        "bytes": 1,
+        "index": "rax",
+        "offset": -2
+      },
+      {
+        "pc": "0x678ac",
+        "bytes": 1,
+        "index": "rax",
+        "offset": -3
+      },
+      {
+        "pc": "0x678ba",
+        "bytes": 1,
+        "index": null,
+        "offset": 0
+      }
+    ]
+  },
+  "scope": "Every valid writable four-byte destination, with a nonwrapping end, disjoint from the private return stack and immutable image storage. The address is preserved in RSI and used only as a base of ordinary unaligned stores. Their offsets, stored values, branch decisions and return value are independent of that base. The linked release proof compares the signed return and all four resulting bytes for arbitrary initial bytes and code points."
+}
