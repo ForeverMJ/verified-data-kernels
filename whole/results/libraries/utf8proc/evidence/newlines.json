@@ -13,10 +13,11 @@
     "zero cursors satisfy loop entry",
     "identical lookahead guards",
     "lookahead in bounds",
-    "same word and next read index",
+    "both inspect previous output under the same in-bounds guard",
+    "same stores and next cursors",
     "advance, terminate and preserve cursor order",
     "all other words including unread suffix preserved",
     "identical updated buffer"
   ],
-  "scope": "Manually transcribed newline-pass summaries for positive signed lengths, valid aligned nonwrapping buffers, either newline option set, STRIPCC clear. Both append one word, stop when the next read index reaches length, and pass the write count to the compose-bit check (C 2399, Rust 690d0). Composition and stripping require separate evidence."
+  "scope": "Manually transcribed newline-pass summaries for positive signed lengths, valid aligned nonwrapping buffers, any of mask 0x380 set. Both handle CRLF, replacement, tab, dropped controls and CHARBOUND rewind, stop when the next read index reaches length, and pass the write count to the compose-bit check (C 2399, Rust 690d0). Subsequent composition requires separate evidence."
 }
