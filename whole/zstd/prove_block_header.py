@@ -63,6 +63,28 @@ def check_consumer(path, rust, parser_entry):
     return hex(pc)
 
 
+def check_entry_guard():
+    # C a2db1..a2e38: a raw payload uses CMOVA then replaces zero by one.
+    # Rust bf714..bf778: CMOVAE chooses the minimum and ADC adds the carry
+    # from CMP minimum,1. Both reject before calling checkContinuity.
+    stage, kind = z.BitVecs("entry_stage entry_block_type", 32)
+    expected, supplied = z.BitVecs("entry_expected entry_supplied", 64)
+    c_raw = z.And(z.ULE(stage - 3, 1), kind == 0)
+    c_min = z.If(z.UGT(expected, supplied), supplied, expected)
+    c_wanted = z.If(c_raw, z.If(c_min == 0, 1, c_min), expected)
+    rust_raw = z.And(stage != 0, z.ULE(stage + 0xfffffffd, 1), kind == 0)
+    rust_min = z.If(z.UGE(expected, supplied), supplied, expected)
+    adjusted = rust_min + z.If(z.ULT(rust_min, 1), z.BitVecVal(1, 64), z.BitVecVal(0, 64))
+    rust_wanted = z.If(rust_raw, adjusted, expected)
+    # A zero result below represents reaching the next basic block only.
+    c = z.If(z.And(stage == 0, expected == 0), -60, z.If(supplied == c_wanted, 0, -72))
+    rust = z.If(z.And(stage == 0, expected == 0), -60, z.If(supplied != rust_wanted, -72, 0))
+    impossible(c != rust)
+    impossible(c_raw != z.And(z.Or(stage == 3, stage == 4), kind == 0))
+    impossible(z.And(c_raw, expected != 0,
+                     (c == 0) != z.And(supplied != 0, z.ULE(supplied, expected))))
+
+
 def verify(original, candidate):
     entries = [check_body(path, rust) for path, rust in ((original, False), (candidate, True))]
     length = z.BitVec("length", 64)
@@ -86,6 +108,7 @@ def verify(original, candidate):
     impossible(c_ret != r_ret)
     sites = [check_consumer(path, rust, entry) for path, rust, entry in
              ((original, False, entries[0]), (candidate, True, entries[1]))]
+    check_entry_guard()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
     # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
     # write expected, block type and RLE size before branching on zero.
@@ -119,6 +142,10 @@ def verify(original, candidate):
     r_empty = z.If(r_type == 0, r_finish, corrupt)
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=sites,
+                entryGuard="For every expected and supplied 64-bit length and matching context stage and block type, "
+                "the same calls reach continuity processing. Rejections return -60 for stage zero with zero "
+                "expected length, otherwise -72. No caller buffer access or context writes on these exits. "
+                "For raw payload stages with positive expected length, any positive prefix up to that length is accepted.",
                 emptyTransition="At the zero-payload join, matching declared and decoded sizes and checksum fields, "
                 "inactive tracing. Equal return, next size and stage for empty raw and invalid empty "
                 "compressed blocks. Includes unknown content size and final-size mismatch.",

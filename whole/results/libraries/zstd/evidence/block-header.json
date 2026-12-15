@@ -7,6 +7,7 @@
     "0xa30bd",
     "0xbf857"
   ],
+  "entryGuard": "For every expected and supplied 64-bit length and matching context stage and block type, the same calls reach continuity processing. Rejections return -60 for stage zero with zero expected length, otherwise -72. No caller buffer access or context writes on these exits. For raw payload stages with positive expected length, any positive prefix up to that length is accepted.",
   "emptyTransition": "At the zero-payload join, matching declared and decoded sizes and checksum fields, inactive tracing. Equal return, next size and stage for empty raw and invalid empty compressed blocks. Includes unknown content size and final-size mismatch.",
   "nonemptyTransition": "From the public block-header case with matching context limits, both call this parser with length three. Accepted nonempty payloads set matching expected size, type, original size and stage (3 for regular, 4 for last). Earlier context changes and payload consumption excluded.",
   "originalSha256": "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4",
