@@ -27,7 +27,7 @@ def qualify(base,png,candidate):
         cases=[("encode",HERE/"encode.c",[]),("stream",HERE/"stream.c",sorted(fixtures.glob("*.def"))),
                ("wrappers",HERE/"wrappers.c",[]),("gzip",HERE/"gzip.c",[]),
                ("allocation",HERE/"allocation.c",[]), ("state-queries",HERE/"state_queries.c",[]),
-               ("crc-combine",HERE/"crc_combine_client.c",[]),
+               ("crc-combine",HERE/"crc_combine_client.c",[]), ("crc-short",HERE/"crc_short_client.c",[]),
                ("callbacks",HERE/"callbacks.c",sorted(fixtures.glob("-15_*.def"))),
                ("upstream-example",base/"original/test/example.c",[])]
         envs={}

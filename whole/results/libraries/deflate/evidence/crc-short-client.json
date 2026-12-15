@@ -1,0 +1,13 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "driverSha256": "21a97074d34a195d3936518e4dac9a33227421af5922ac9f40f14f772b876420",
+  "casesPerProvider": 337930,
+  "functions": [
+    "crc32",
+    "crc32_z"
+  ],
+  "scope": "Five initial CRC words on Linux AMD64. Null and nonnull empty input, every one- and two-byte input, and each varied byte position for lengths three and four. Compared complete unsigned long returns to a bitwise CRC-32 oracle."
+}
