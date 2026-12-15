@@ -1,0 +1,37 @@
+   Compiling xxhash-generator-alias-check v0.1.0 (/tmp/tmp.jyo2LTdbsU)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running `/home/taotao/workspace/dev/.migration-runtime/tools/miri-20250918/toolchain/bin/cargo-miri runner target/miri/x86_64-unknown-linux-gnu/debug/xxhash-generator-alias-check`
+xxhash: disjoint control returned; starting overlapping call
+error: Undefined Behavior: trying to retag from <30329> for SharedReadOnly permission at alloc276[0x88], but that tag does not exist in the borrow stack for this location
+   --> src/provider.rs:721:20
+    |
+721 |     let h = XXH128(seed.as_ptr().cast(), seed.len(), 0);
+    |                    ^^^^ this error occurs as part of retag at alloc276[0x0..0x120]
+    |
+    = help: this indicates a potential bug in the program: it performed an invalid operation, but the Stacked Borrows rules it violated are still experimental
+    = help: see https://github.com/rust-lang/unsafe-code-guidelines/blob/master/wip/stacked-borrows.md for further information
+help: <30329> was created by a SharedReadOnly retag at offsets [0x0..0x120]
+   --> src/provider.rs:715:66
+    |
+715 |     let seed = if seed_len == 0 { &DEFAULT_SECRET.0[..] } else { bytes(seed.cast(), seed_len) };
+    |                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: <30329> was later invalidated at offsets [0x88..0x110] by a write access
+   --> src/provider.rs:718:9
+    |
+718 |         ptr::copy_nonoverlapping(seed.as_ptr(), d.add(i), seed.len().min(n - i));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: BACKTRACE (of the first span):
+    = note: inside `provider::XXH3_generateSecret` at src/provider.rs:721:20: 721:24
+note: inside `main`
+   --> src/main.rs:41:22
+    |
+ 41 |           let status = provider::XXH3_generateSecret(
+    |  ______________________^
+ 42 | |             base.add(OUT).cast(), OUT, base.cast(), KEY,
+ 43 | |         );
+    | |_________^
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+

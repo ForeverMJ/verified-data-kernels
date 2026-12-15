@@ -1,0 +1,20 @@
+{
+  "sourceSha256": "c214717ae9d75c92c68b1b395e023c6ebfa80f8b4bb386bed088000694a0b010",
+  "harnessSha256": "4a43d5942ae171bc8610ee440d26a5fabb527dc93d6a268f73eb38bd6b915133",
+  "modes": {
+    "stacked": {
+      "status": "undefined-behavior-during-overlap",
+      "exitCode": 1,
+      "miriFlags": "",
+      "logSha256": "62705c206531d4e71ef70906631a02dcea3837b5b076d1a4041f397fb017ab22",
+      "diagnostic": "error: Undefined Behavior: trying to retag from <30329> for SharedReadOnly permission at alloc276[0x88], but that tag does not exist in the borrow stack for this location"
+    },
+    "tree": {
+      "status": "undefined-behavior-during-overlap",
+      "exitCode": 1,
+      "miriFlags": "-Zmiri-tree-borrows",
+      "logSha256": "630092a1eece1741987b4738fe37fe72a1a3257fb8d900343bafb1caa82588f9",
+      "diagnostic": "error: Undefined Behavior: reborrow through <29400> at alloc276[0x88] is forbidden"
+    }
+  }
+}

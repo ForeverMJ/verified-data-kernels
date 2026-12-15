@@ -48,3 +48,4 @@ export PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
 for checker in check_sample_codes prove_reader_code prove_queries prove_identifiers prove; do
     python3 "$here/$checker.py" "$runtime/baselines/alaw/original.so" "$out/libdrwav.so" "$out/$checker.json"
 done
+python3 "$here/record_release.py" "$job" "$runtime/baselines/alaw/original.so" "$out"

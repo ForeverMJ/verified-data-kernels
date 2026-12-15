@@ -1,0 +1,49 @@
+"""Bind the replayed dr_wav checks to the merged source and both ELF images."""
+import hashlib
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ledger import HERE, check_generation, load, write
+
+
+def record(job, original, out):
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    inventory = load(HERE / "inventory/alaw.json")
+    images = dict(original=digest(original), candidate=digest(out / "libdrwav.so"))
+    assert images["original"] == inventory["sha256"]
+    source = digest(out / "candidate.rs")
+    receipt, = [p for p in job.glob("round-*/receipt.json")
+                if load(p)["gate"] == "merged" and load(p)["sourceSha256"] == source]
+    check_generation(receipt, source)
+
+    records = {}
+    for name in ("check_sample_codes", "prove_reader_code", "prove_queries", "prove_identifiers",
+                 "prove", "upstream", "downstream"):
+        path = out / (name + ".json")
+        report = load(path)
+        records[name] = digest(path)
+        if name in ("prove_queries", "prove_identifiers"):
+            assert all(pair[side]["result"] == "equal"
+                       for pair in report["functions"].values() for side in images)
+        if name in ("check_sample_codes", "prove_queries", "prove_identifiers"):
+            assert report["sha256"] == images
+        elif name == "prove_reader_code":
+            assert all(report[side]["sha256"] == value for side, value in images.items())
+        elif name == "prove":
+            assert all(report[side + "Sha256"] == value for side, value in images.items())
+    write(out / "qualification.json", dict(
+        pin=inventory["pin"], generatedSourceSha256=source, originalSha256=images["original"],
+        binarySha256=images["candidate"], initialGate=load(receipt)["counts"],
+        nativeReplacementAccepted=True, wholeLibraryAccepted=False, reportSha256=records,
+        upstream=load(out / "upstream.json"), downstream=load(out / "downstream.json"),
+        scope="Pinned Linux x86-64 external ABI. Native workloads cover selected I/O paths. "
+              "The accompanying proofs cover the functions and input domains named in each report."))
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("release checks require assertions")
+    record(*map(Path, sys.argv[1:]))

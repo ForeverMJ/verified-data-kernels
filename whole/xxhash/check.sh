@@ -1,6 +1,19 @@
 #!/bin/bash
 set -eu
 here=$(cd "$(dirname "$0")" && pwd); base=$(dirname "$3")
+if [[ -n ${XXHASH_MIRI_ROOT:-} ]]; then
+  bwrap --die-with-parent --unshare-all --new-session --clearenv --ro-bind /usr /usr \
+    --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --proc /proc --dev /dev --tmpfs /tmp --ro-bind "$XXHASH_MIRI_ROOT/toolchain" /miri \
+    --ro-bind "$XXHASH_MIRI_ROOT/sysroot" /sysroot --ro-bind "$here/replay" /checker \
+    --ro-bind "$2" /candidate.rs --setenv PATH /miri/bin:/usr/bin --setenv HOME /tmp \
+    --setenv CARGO_HOME /tmp/cargo --setenv MIRI /miri/bin/miri --setenv RUSTC /miri/bin/rustc \
+    --setenv MIRI_SYSROOT /sysroot --setenv CARGO_BUILD_JOBS 1 --chdir /tmp \
+    /bin/bash -ec 'if ! python3 /checker/record_generator_miri.py /tmp/results --candidate /candidate.rs; then
+      cat /tmp/results/stacked.log /tmp/results/tree.log >&2
+      exit 1
+    fi'
+fi
 exec bwrap --die-with-parent --unshare-all --new-session --clearenv --ro-bind /usr /usr \
   --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
   --dir /etc --ro-bind /etc/alternatives /etc/alternatives --ro-bind /etc/ld.so.cache /etc/ld.so.cache \
