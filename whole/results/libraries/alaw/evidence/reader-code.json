@@ -31,6 +31,19 @@
         "loadBits": 64,
         "loadAndRetHex": "488b07c3",
         "throughPLT": "drwav_bytes_to_u64"
+      },
+      "drwav_bytes_to_f32": {
+        "loadBits": 32,
+        "returnRegister": "XMM0[31:0]",
+        "throughPLT": "drwav_bytes_to_u32"
+      },
+      "drwav_fmt_get_format": {
+        "nullResult": 0,
+        "formatTagOffset": 0,
+        "extensibleTag": 65534,
+        "subFormatOffset": 24,
+        "returnBits": 16,
+        "throughPLT": "drwav_bytes_to_u16"
       }
     }
   },
@@ -66,8 +79,21 @@
         "loadBits": 64,
         "loadAndRetHex": "488b07c3",
         "throughPLT": null
+      },
+      "drwav_bytes_to_f32": {
+        "loadBits": 32,
+        "returnRegister": "XMM0[31:0]",
+        "throughPLT": null
+      },
+      "drwav_fmt_get_format": {
+        "nullResult": 0,
+        "formatTagOffset": 0,
+        "extensibleTag": 65534,
+        "subFormatOffset": 24,
+        "returnBits": 16,
+        "throughPLT": null
       }
     }
   },
-  "domain": "Unmodified Linux AMD64 SysV executable mappings, with PLT slots resolved to the named functions in the same image. Any readable 2-, 4- or 8-byte object at any valid address and alignment, valid call frame. Both bodies load the same little-endian bits from RDI into the return register and return without writing memory."
+  "domain": "Unmodified Linux AMD64 SysV executable mappings, with PLT slots resolved to the named functions in the same image. Any readable 2-, 4- or 8-byte object at any valid address and alignment, valid call frame. Both bodies load the same little-endian bits from RDI into the return register and return without writing memory. The format accessor accepts a null pointer or any valid readable format structure and returns the primary tag unless it is 65534, in which case it returns the 16-bit little-endian subformat. No caller bytes change."
 }
