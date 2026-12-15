@@ -56,6 +56,8 @@ def record(job, original, out):
         path = out / (name + ".json")
         report = load(path)
         records[name] = digest(path)
+        if name == "downstream":
+            assert report["providerSha256"] == {"pinned": images["original"], "replacement": images["candidate"]}
         if name in ("prove_queries", "prove_identifiers"):
             assert all(pair[side]["result"] == "equal"
                        for pair in report["functions"].values() for side in images)
