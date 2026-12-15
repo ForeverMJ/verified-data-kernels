@@ -46,7 +46,17 @@ def native_artifact(key, inventory, qualification, proof):
         reference=symbolic["sourceSha256"]
         assert native["pin"]==inventory["pin"] and native["originalSha256"]==reference
         assert native["nativeGate"]==proof["nativeGate"]
-        assert native["downstream"]["sha256"]==proof["downstream"]["sha256"]
+        assert native["unicodePrograms"]==proof["conformancePrograms"]
+        consumer=proof["downstream"]
+        assert native["downstream"]==dict(revision=consumer["revision"],test=consumer["test"],
+                                          bytes=consumer["equalDatasetBytes"],sha256=consumer["sha256"])
+        pair=dict(original=reference,candidate=digest)
+        callbacks=load(qualification.with_name("decompose-callbacks.json"))
+        assert callbacks.pop("sha256")==pair
+        assert native["decompositionCallbacks"]==callbacks
+        data=load(qualification.with_name("data-exports.json"))
+        assert data["pin"]==inventory["pin"] and data["sha256"]==pair
+        assert not data["permissionDifferences"] and native["dataPermissions"]==data["referencePermissions"]
         tables=qualification.parents[1]/"src/tables.rs"
         assert hashlib.sha256(tables.read_bytes()).hexdigest()==proof["unicodeTableSourceSha256"]
     if reference!=inventory["sha256"] or digest!=symbolic["candidateSha256"]:
