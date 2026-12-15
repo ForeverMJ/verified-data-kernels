@@ -44,7 +44,7 @@ bash "$here/../qualify.sh" "$out/candidate.rs" "$runtime" "$out/libxxhash.so" > 
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
 python3 "$here/../prove.py" "$base/original.so" "$out/libxxhash.so" "$out/release-proof.json"
-python3 "$here/../prove_oneshot3_short.py" "$base/original.so" "$out/libxxhash.so" "$out/oneshot-short.json" --jobs 1
+python3 "$here/../prove_oneshot3_short.py" "$base/original.so" "$out/libxxhash.so" "$out/oneshot-short.json" --jobs 1 --native-report "$out/native.json"
 python3 - "$out" "$whole" <<'PY'
 from pathlib import Path
 import hashlib, json, sys

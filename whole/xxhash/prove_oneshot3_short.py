@@ -1,13 +1,15 @@
 """Compare all nine XXH3 one-shot exports for messages through 240 bytes."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import hashlib
 import json
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import claripy
 from prove_short_digest3 import SECRET, compare_products, projects
-from prove_update_loop import release_hashes
+from prove_update_loop import DIGEST, release_hashes
 
 def shot(projs,imgs,n,bits,mode,null=False):
     seed=claripy.BVS("seed",64,explicit_name=True)
@@ -66,16 +68,30 @@ def check_coverage(cases):
         raise ValueError("incomplete or duplicated XXH3 short one-shot coverage")
 
 
+def verified_images(original, candidate, native_report):
+    if native_report is None:
+        return release_hashes(original, candidate)
+    hashes = {k: hashlib.sha256(p.read_bytes()).hexdigest()
+              for k, p in (("c", original), ("rust", candidate))}
+    native = json.loads(native_report.read_text())
+    if hashes["c"] != DIGEST["c"] or hashes["rust"] != native["downstream"]["replacementSha256"]:
+        raise ValueError("short proof inputs differ from the pinned C or native-tested Rust image")
+    return hashes
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
     cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--native-report",type=Path,help="Bind a new repair to its completed downstream replay")
     args=cli.parse_args()
+    if not __debug__:
+        raise RuntimeError("proofs require Python assertions")
     if args.jobs<1:
         cli.error("jobs must be positive")
     imgs=args.original,args.candidate
-    hashes=release_hashes(*imgs)
+    hashes=verified_images(*imgs,args.native_report)
     workers=min(args.jobs,241)
     if workers == 1:
         cases = partition((imgs, range(241)))
@@ -85,6 +101,8 @@ if __name__=="__main__":
             cases = [case for batch in pool.map(partition, tasks) for case in batch]
     check_coverage(cases)
     cases.sort(key=lambda c:(c["name"],c["length"],c["nullInput"]))
-    args.report.write_text(json.dumps(dict(sha256=hashes,cases=cases,
+    with NamedTemporaryFile(mode="w", dir=args.report.parent, delete=False) as tmp:
+        tmp.write(json.dumps(dict(sha256=hashes,cases=cases,
         domain="Linux AMD64, lengths 0..240, all bytes at arbitrary nonnull nonwrapping input addresses, null pointer also checked at length zero. All seeds, caller secrets of every valid size at arbitrary valid disjoint nonwrapping addresses, arbitrary contents. ELF-local call binding.",
         observation="Complete 64-bit or 128-bit one-shot return, including XXH128 alias."),indent=2)+"\n")
+    Path(tmp.name).replace(args.report)
