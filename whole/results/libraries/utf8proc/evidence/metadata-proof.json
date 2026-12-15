@@ -1,0 +1,18 @@
+{
+  "sha256": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "strings": {
+    "version": "2.12.0",
+    "unicode_version": "18.0.0",
+    "default": "An unknown error occurred while processing UTF-8 data.",
+    "-5": "Invalid options for UTF-8 processing chosen.",
+    "-4": "Unassigned Unicode code point found in UTF-8 string.",
+    "-3": "Invalid UTF-8 string",
+    "-2": "UTF-8 string is too long to be processed.",
+    "-1": "Memory for processing UTF-8 data could not be allocated."
+  },
+  "classTableSha256": "282c5644e9b64bb058135d996e22f27cb9dc82b5b4f8ce88cd16a8ce96d889f9",
+  "domain": "Unmodified pinned AMD64 images with ordinary ELF mappings. Every 64-bit error argument, both version queries and every index of the read-only 256-byte exported class table. Returned strings include their terminators and retain distinct stable provider-local addresses for distinct messages and versions."
+}
