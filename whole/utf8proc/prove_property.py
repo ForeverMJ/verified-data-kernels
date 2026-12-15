@@ -44,6 +44,28 @@ C_FIELDS = {
 }
 
 
+CASE_OFFSETS = {"tolower": 14, "toupper": 12, "totitle": 16}
+SEQUENCE_WORDS = 0x33e9
+C_CASE = """
+f3 0f 1e fa 53 89 fb e8 callee 0f b7 40 FIELD 66 83 f8 ff 75 0a
+89 d8 5b c3 66 0f 1f 44 00 00 0f b7 d0 48 8d 0d sequences
+0f b7 1c 51 89 da 66 81 e2 00 f8 66 81 fa 00 d8 75 da
+0f b7 44 41 02 c1 e3 0a 81 e3 00 fc 0f 00 25 ff 03 00 00
+09 d8 8d 98 00 00 01 00 89 d8 5b c3
+"""
+RUST_CASE = """
+50 81 ff 00 00 11 00 73 4b 89 f8 c1 e8 08 48 8b 0d stage1
+0f b7 0c 41 40 0f b6 c7 48 01 c8 48 3d 00 b9 00 00 0f 83 a2 00 00 00
+48 8b 0d stage2 0f b7 04 41 48 3d 6b 21 00 00 72 17
+48 8d 15 panic_location be 6b 21 00 00 48 89 c7 ff 15 panic 31 c0
+48 8d 04 40 48 c1 e0 03 48 03 05 properties 0f b7 04 06
+48 3d ff ff 00 00 74 44 3d e8 33 00 00 77 41 48 8b 0d sequences
+0f b7 3c 41 89 fa 81 e2 00 f8 00 00 81 fa 00 d8 00 00 75 22
+3d e8 33 00 00 74 49 0f b7 44 41 02 c1 e7 0a 81 e7 00 fc 0f 00
+25 ff 03 00 00 01 c7 81 c7 00 00 01 00 89 f8 59 c3
+"""
+
+
 def tables(path, rust, name="get_property"):
     with path.open("rb") as stream:
         elf = ELFFile(stream)
@@ -62,7 +84,17 @@ def tables(path, rust, name="get_property"):
 
         pc = symbol["st_value"]
         destinations = {}
-        if rust:
+        if name in CASE_OFFSETS:
+            field = f"{CASE_OFFSETS[name]:02x}"
+            if rust:
+                # mov esi,field; call map_case; pop rcx; ret. EDI retains the input.
+                assert read(pc, 7, True) == bytes.fromhex(f"50 be {field} 00 00 00 e8")
+                assert read(pc+11, 2, True) == bytes.fromhex("59 c3")
+                pc += 11 + struct.unpack("<i", read(pc+7, 4, True))[0]
+                template = RUST_CASE
+            else:
+                template = C_CASE.replace("FIELD", field)
+        elif rust:
             first, second, result = RUST_RESULTS[name]
             template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
         elif name == "get_property":
@@ -80,7 +112,8 @@ def tables(path, rust, name="get_property"):
                 disp, = struct.unpack("<i", read(pc, 4, True))
                 pc += 4
                 destinations[token] = pc + disp
-        assert pc <= symbol["st_value"] + symbol["st_size"]
+        if not (rust and name in CASE_OFFSETS):
+            assert pc <= symbol["st_value"] + symbol["st_size"]
         if not rust and name != "get_property":
             # The C wrapper passes EDI unchanged. Its PLT stub must bind
             # to the property function certified above under local binding.
@@ -95,18 +128,25 @@ def tables(path, rust, name="get_property"):
                 assert target.name == "utf8proc_category"
                 return {"names": read(destinations["names"], 30 * 3)}
             assert target.name == "utf8proc_get_property"
+            if name in CASE_OFFSETS:
+                return {"sequences": read(destinations["sequences"], 2 * SEQUENCE_WORDS)}
             return None
         if rust:
             relocs = list(elf.get_section_by_name(".rela.dyn").iter_relocations())
-            for name in SIZES:
-                slot = destinations[name]
+            keys = list(SIZES)
+            if name in CASE_OFFSETS:
+                keys.append("sequences")
+            for key in keys:
+                slot = destinations[key]
                 assert any(s["p_type"] == "PT_GNU_RELRO" and
                            0 <= slot-s["p_vaddr"] <= s["p_memsz"]-8 for s in segments)
                 r, = [r for r in relocs if r["r_offset"] == slot]
                 assert r["r_info_type"] == 8 and r["r_info_sym"] == 0
-                destinations[name] = r["r_addend"]
+                destinations[key] = r["r_addend"]
         assert destinations["properties"] % 4 == 0
         result = {k: read(destinations[k], n) for k,n in SIZES.items()}
+        if name in CASE_OFFSETS:
+            result["sequences"] = read(destinations["sequences"], 2 * SEQUENCE_WORDS)
         if "names" in destinations:
             result["names"] = read(destinations["names"], 30 * 3)
         return result
@@ -134,6 +174,21 @@ if __name__ == "__main__":
     categories = [record[0] for record in struct.iter_unpack("<h22x", original["properties"])]
     assert min(categories) >= 0 and max(categories) < 30
     assert names[2::3] == bytes(30) and 0 not in names[0::3] + names[1::3]
+    case_mapping = {}
+    for function, offset in CASE_OFFSETS.items():
+        sequence = tables(args.original, False, function)["sequences"]
+        actual = tables(args.candidate, True, function)
+        assert actual.pop("sequences") == sequence and actual == original
+        words = struct.unpack(f"<{SEQUENCE_WORDS}H", sequence)
+        indexes = {v[0] for v in struct.iter_unpack(
+            f"<{offset}xH{22-offset}x", original["properties"])}
+        indexes.discard(0xffff)  # Both providers return the original input.
+        assert max(indexes) < len(words)
+        paired = {i for i in indexes if words[i] & 0xf800 == 0xd800}
+        assert all(i + 1 < len(words) for i in paired)
+        case_mapping[function] = dict(fieldOffset=offset, distinctMappings=len(indexes),
+                                      twoWordMappings=len(paired),
+                                      sequenceSha256=hashlib.sha256(sequence).hexdigest())
     args.report.write_text(json.dumps(dict(
         sha256={k:hashlib.sha256(getattr(args,k).read_bytes()).hexdigest() for k in ("original","candidate")},
         tables={k:dict(bytes=len(v), sha256=hashlib.sha256(v).hexdigest()) for k,v in original.items()},
@@ -143,6 +198,10 @@ if __name__ == "__main__":
         categoryStrings=[names[i:i+2].decode("ascii") for i in range(0,len(names),3)],
         categoryStringResult="For every code point both return their immutable name table base "
                              "plus three times the same category. All 30 terminated names match.",
+        caseMapping=case_mapping,
+        caseResult="Both return the input for the sentinel, the first word for a single-word "
+                   "mapping, or 0x10000 + ((first & 1023) << 10) + (second & 1023). "
+                   "The two low-bit fields are disjoint, so the C OR and Rust addition agree.",
         maxStage1=max(first), maxStage2=max(second), recordBytes=24, propertyRecords=8555,
         domain="All 2^32 argument bit patterns in EDI; unmodified pinned Linux AMD64 images and "
                "normal dynamic relocations and locally bound library calls. In-range code points select the same table index. "
