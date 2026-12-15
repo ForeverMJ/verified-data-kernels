@@ -59,6 +59,9 @@
   "decompositionGraph": {
     "propertyRecords": 8555,
     "distinctSequences": 5265,
+    "checkedChildAdditions": 7933,
+    "maxSequenceWordOffset": 36,
+    "maxSequenceByteOffset": 144,
     "maxSequenceSteps": 4,
     "maxExpandedLeaves": 18,
     "assignedSequenceTargetScalars": 3631,

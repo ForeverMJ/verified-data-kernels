@@ -17,6 +17,7 @@ def graph_bounds(first, second, properties, words):
         return index
 
     sequence_targets = set()
+    sequence_prefixes = {}
 
     @cache
     def decode(index):
@@ -66,12 +67,24 @@ def graph_bounds(first, second, properties, words):
             children = [visit(child) for child in decode(index)]
             depth = max(depth, 1 + max(d for d, _, _ in children))
             leaves = max(leaves, sum(n for _, n, _ in children))
-            output_words = max(output_words, sum(w for _, _, w in children))
+            # Each successful child count lies between zero and its bound.
+            # The compiled helpers add these counts in child order, including
+            # after capacity is exhausted. Check every intermediate offset.
+            prefix_words = 0
+            for _, _, child_bound in children:
+                prefix_words += child_bound
+                if 4 * prefix_words > (1 << 63) - 1:
+                    raise ValueError(f"word offset exceeds signed LP64 range at sequence {index}")
+            sequence_prefixes[index] = (len(children), prefix_words)
+            output_words = max(output_words, prefix_words)
         active.remove(i)
         return depth, leaves, output_words
 
     bounds = [visit(i) for i in range(len(fields))]
     return dict(propertyRecords=len(bounds), distinctSequences=decode.cache_info().currsize,
+                checkedChildAdditions=sum(n for n, _ in sequence_prefixes.values()),
+                maxSequenceWordOffset=max(w for _, w in sequence_prefixes.values()),
+                maxSequenceByteOffset=4 * max(w for _, w in sequence_prefixes.values()),
                 maxSequenceSteps=max(d for d, _, _ in bounds),
                 maxExpandedLeaves=max(n for _, n, _ in bounds),
                 assignedSequenceTargetScalars=len(sequence_targets),
