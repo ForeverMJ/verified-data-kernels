@@ -80,6 +80,9 @@ assert all(v["status"] == "passed" and v["exitCode"] == 0 and
            v["logSha256"] == digest(state_dir / (k + ".log")) for k,v in state_miri["modes"].items())
 assert native["suite"] == prior["suite"] and native["mixedStateCases"] == prior["mixedStateCases"]
 assert native["downstream"]["cases"] == prior["downstream"]["cases"]
+shared = native["sharedSecret"]
+assert shared["sha256"] == {"c": overlap["images"]["c"], "rust": binary}
+assert shared["results"] == load(evidence / "repaired-shared-secret.json")["results"]
 matrix = native["stateInput"]
 assert matrix["sha256"] == {"original": overlap["images"]["c"], "candidate": binary}
 assert [(r["width"], r["cases"], r["mismatches"]) for r in matrix["cases"]] == [(32,7197,0), (64,46319,0)]

@@ -19,10 +19,11 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv --ro-bind /u
       rustc -O --edition=2021 --crate-type=cdylib /candidate.rs -o /tmp/libxxhash.so
     fi
     ln -s libxxhash.so libxxhash.so.0
+    python3 /checker/replay/check_shared_secret.py /reference.so /tmp/libxxhash.so shared-secret.json
     python3 /checker/replay/check_state_input.py /reference.so /tmp/libxxhash.so
     python3 /checker/replay/check_state_input_matrix.py /reference.so /tmp/libxxhash.so > state-input.json || { cat state-input.json >&2; exit 1; }
     python3 /checker/check.py > suite.json
     gcc -O2 -I/upstream /checker/state_exchange.c -ldl -o exchange
     ./exchange /reference.so /tmp/libxxhash.so > exchange-count
     python3 /checker/downstream.py /lz4 /tmp/libxxhash.so downstream.json
-    python3 -c "import json; print(json.dumps(dict(stateInput=json.load(open(\"state-input.json\")),suite=json.load(open(\"suite.json\")),mixedStateCases=int(open(\"exchange-count\").read()),downstream=json.load(open(\"downstream.json\"))),indent=2))"'
+    python3 -c "import json; print(json.dumps(dict(sharedSecret=json.load(open(\"shared-secret.json\")),stateInput=json.load(open(\"state-input.json\")),suite=json.load(open(\"suite.json\")),mixedStateCases=int(open(\"exchange-count\").read()),downstream=json.load(open(\"downstream.json\"))),indent=2))"'

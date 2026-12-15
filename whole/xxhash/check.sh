@@ -27,6 +27,7 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv --ro-bind /u
   --ro-bind "$3" /reference.so --ro-bind "$2" /candidate.rs --ro-bind "$here" /checker \
   --ro-bind "$base/baseline.json" /contract.json --setenv PATH /rust/bin:/usr/bin --setenv HOME /tmp --chdir /tmp \
   /bin/bash -ec 'rustc --edition=2021 -O --crate-type=cdylib /candidate.rs -o libxxhash.so
+    python3 /checker/replay/check_shared_secret.py /reference.so /tmp/libxxhash.so shared-secret.json
     python3 /checker/replay/check_state_input.py /reference.so /tmp/libxxhash.so
     python3 /checker/replay/check_state_input_matrix.py /reference.so /tmp/libxxhash.so > state-input.json || { cat state-input.json >&2; exit 1; }
     python3 /checker/check.py'
