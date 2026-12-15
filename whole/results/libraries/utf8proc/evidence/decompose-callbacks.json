@@ -9,5 +9,6 @@
   },
   "orderedPrefixControls": 48,
   "earlyExitControls": 59,
-  "inputPageEndControls": 18
+  "inputPageEndControls": 18,
+  "sharedBufferControls": 560
 }

@@ -145,6 +145,41 @@ static unsigned check_input_page_end(decompose providers[2]) {
     return cases;
 }
 
+/* UTF-8 input may view the object representation of the aligned word buffer.
+   Re-read the next byte after each output store, including in the oracle. */
+static unsigned check_shared_buffer(decompose providers[2]) {
+    unsigned cases = 0;
+    for (int start = 12; start <= 19; ++start)
+    for (int dst = 2; dst <= 6; ++dst)
+    for (int capacity = 0; capacity <= 6; ++capacity)
+    for (int nul = 0; nul <= 1; ++nul) {
+        session initial = {0}, oracle;
+        memcpy((unsigned char *)initial.words + start, "ABCDE", 6);
+        oracle = initial;
+        unsigned char *bytes = (unsigned char *)oracle.words + start;
+        while (nul || oracle.count < 5) {
+            unsigned i = oracle.count;
+            if (i >= CALLS) abort();
+            int32_t cp = bytes[i];
+            if (nul && !cp) break;
+            oracle.events[i].argument = cp;
+            memcpy(oracle.events[i].words, oracle.words, sizeof(oracle.words));
+            if ((int)i < capacity) oracle.words[dst+i] = cp;
+            ++oracle.count;
+        }
+        for (unsigned k = 0; k < 2; ++k) {
+            session actual = initial;
+            ptrdiff_t result = providers[k]((unsigned char *)actual.words + start, 5,
+                actual.words + dst, capacity, nul ? UTF8PROC_NULLTERM : 0, callback, &actual);
+            if (result != (ptrdiff_t)oracle.count || actual.count != oracle.count ||
+                memcmp(actual.words, oracle.words, sizeof(oracle.words)) ||
+                memcmp(actual.events, oracle.events, oracle.count * sizeof(observation))) abort();
+        }
+        ++cases;
+    }
+    return cases;
+}
+
 int main(int argc, char **argv) {
     if (argc != 3) return 2;
     decompose providers[] = {load(argv[1]), load(argv[2])};
@@ -190,7 +225,7 @@ int main(int argc, char **argv) {
         cases++;
     }
     if (!calls || !invalid || !rejected) return 1;
-    printf("{\"inputPageEndControls\":%u,\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
-           check_input_page_end(providers),check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
+    printf("{\"sharedBufferControls\":%u,\"inputPageEndControls\":%u,\"earlyExitControls\":%u,\"orderedPrefixControls\":%u,\"cases\":%u,\"callbackSnapshots\":%u,\"invalidUtf8\":%u,\"unassigned\":%u}\n",
+           check_shared_buffer(providers),check_input_page_end(providers),check_early_exits(providers),check_error_prefixes(providers),cases,calls,invalid,rejected);
     return 0;
 }
