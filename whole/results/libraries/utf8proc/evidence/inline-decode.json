@@ -1,0 +1,17 @@
+{
+  "images": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "obligations": [
+    "lead class 1",
+    "accept and decoded scalar 1",
+    "lead class 2",
+    "accept and decoded scalar 2",
+    "lead class 3",
+    "accept and decoded scalar 3",
+    "lead class 4",
+    "accept and decoded scalar 4"
+  ],
+  "scope": "All four-byte bit patterns. At a decoding step, remaining length is positive or -1 in NUL-terminated mode. Compares the original utf8proc_iterate source rules and a manual summary of inline Rust instructions 68b44..68c6b for valid, truncated and malformed input. Memory is readable for the bytes each decoder examines. Callback and output handling are outside this step."
+}
