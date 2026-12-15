@@ -72,6 +72,9 @@ assert all(v["status"] == "passed" and v["exitCode"] == 0 and v["logSha256"] ==
            digest(out / "miri" / (k + ".log")) for k, v in miri["modes"].items())
 assert native["suite"] == prior["suite"] and native["mixedStateCases"] == prior["mixedStateCases"]
 assert native["downstream"]["cases"] == prior["downstream"]["cases"]
+matrix = native["stateInput"]
+assert matrix["sha256"] == {"original": overlap["images"]["c"], "candidate": binary}
+assert [(r["width"], r["cases"], r["mismatches"]) for r in matrix["cases"]] == [(32,7197,0), (64,46319,0)]
 previous_overlap = load(evidence / "release-generator-overlap.json")
 assert all(overlap[k] == previous_overlap[k] for k in ("cases", "outputSha256", "distinguishHashOrdering"))
 print(json.dumps(dict(sourceSha256=miri["sourceSha256"], candidateSha256=binary,
