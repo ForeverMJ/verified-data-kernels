@@ -1,0 +1,19 @@
+{
+  "images": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "reportSha256": {
+    "secret-entry": "bf2076f82976a2ccfc66cf413654b57e3fc4f61e82314818c250cfb8b7c7108e",
+    "secret-fill": "593677b7b9cab4d013a889f6c263b7f69f123d5c9dc4f61b0056845d9c56b10a"
+  },
+  "obligations": [
+    "single copy of output length",
+    "zero copied bytes preserve memory",
+    "every read byte remains in the untouched seed prefix",
+    "one byte extends the copied prefix and leaves all other bytes intact",
+    "hash sees the post-fill seed at every seed offset",
+    "destination bytes equal the original seed prefix"
+  ],
+  "scope": "Memory lemma under standard disjoint memcpy. Output starts at least one output length after seed start, but inside the longer seed. Ranges do not wrap. The one copy produces the same full backing memory, including the seed bytes read by the subsequent hash. Source-language Rust aliasing is separate."
+}
