@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
@@ -30,6 +31,38 @@ def check_body(path, rust):
     return hex(pc)
 
 
+def check_consumer(path, rust, parser_entry):
+    # The register and stack-field summaries refer to these exact releases.
+    pinned = ("f28ab14aa604bfa8837fdc6b66810b71c03f0d41bb3dec4f427485575ac1a5f0" if rust else
+              "5b40170a9b09d931c28c18f16c838a2d1bd5e550aac70b6f57e384802f9b06d4")
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == pinned
+    with path.open("rb") as f:
+        elf = ELFFile(f)
+        public, = elf.get_section_by_name(".dynsym").get_symbol_by_name("ZSTD_decompressContinue")
+        pc = 0xbf857 if rust else 0xa30bd
+        assert public["st_value"] <= pc < public["st_value"] + public["st_size"]
+        offset, = elf.address_offsets(pc-13, 19)
+        f.seek(offset)
+        prep = f.read(13)
+        # RDX points to a private 12-byte record, ESI=3, RDI is the input.
+        assert prep == bytes.fromhex("488d542408 be03000000 4c89e7" if rust else
+                                     "488d542414 be03000000 4c89f7")
+        if rust:
+            call = f.read(6)
+            assert call[:2] == bytes.fromhex("ff15")
+            slot = pc + 6 + struct.unpack_from("<i", call, 2)[0]
+            reloc, = (r for r in elf.get_section_by_name(".rela.dyn").iter_relocations()
+                      if r["r_offset"] == slot)
+            assert reloc["r_info_type"] == 8 and reloc["r_info_sym"] == 0
+            target = reloc["r_addend"]
+        else:
+            call = f.read(5)
+            assert call[0] == 0xe8
+            target = pc + 5 + struct.unpack_from("<i", call, 1)[0]
+        assert target == int(parser_entry, 16)
+    return hex(pc)
+
+
 def verify(original, candidate):
     entries = [check_body(path, rust) for path, rust in ((original, False), (candidate, True))]
     length = z.BitVec("length", 64)
@@ -51,7 +84,24 @@ def verify(original, candidate):
     r_ret = z.If(r_short, short, z.If(r_type == 1, z.ZeroExt(32,r_type),
                                      z.If(r_type == 3, error, z.ZeroExt(32,r_size))))
     impossible(c_ret != r_ret)
-    return dict(entries=entries, originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+    sites = [check_consumer(path, rust, entry) for path, rust, entry in
+             ((original, False, entries[0]), (candidate, True, entries[1]))]
+    limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
+    # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
+    # write expected, block type and RLE size before branching on zero.
+    c_accept = z.And(z.ULE(c_ret, -120), z.UGE(limit, c_ret), c_ret != 0)
+    r_accept = z.And(z.ULE(r_ret, -120), z.ULE(r_ret, limit), r_ret != 0)
+    impossible(z.And(length == 3, c_accept != r_accept))
+    # C a3340 uses SBB EAX,EAX then adds 4. Rust bfaac sets EAX=4
+    # before SBB EAX,0. Both CMP their parser's lastBlock field with 1.
+    borrow_c = z.If(z.ULT(c_fields[1], 1), z.BitVecVal(1, 32), z.BitVecVal(0, 32))
+    borrow_r = z.If(z.ULT(r_fields[1], 1), z.BitVecVal(1, 32), z.BitVecVal(0, 32))
+    impossible((-borrow_c + 4) != (4 - borrow_r))
+    return dict(entries=entries, decoderCallSites=sites,
+                nonemptyTransition="From the public block-header case with matching context limits, "
+                "both call this parser with length three. Accepted nonempty payloads set matching "
+                "expected size, type, original size and stage (3 for regular, 4 for last). "
+                "Zero-size handling, earlier context changes and payload consumption excluded.", originalSha256=hashlib.sha256(original.read_bytes()).hexdigest(),
                 candidateSha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
                 scope="Manual AMD64 instruction summaries bound to complete local function bodies. All "
                       "24-bit headers and 64-bit input sizes. Below three bytes neither reads nor writes "
