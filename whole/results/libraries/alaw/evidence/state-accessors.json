@@ -1,0 +1,49 @@
+{
+  "original": {
+    "sha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "drwav_version": {
+      "orderedNonNullStores": [
+        0,
+        14,
+        7
+      ],
+      "storeBits": 32
+    },
+    "drwav_version_string": {
+      "readOnlyString": "0.14.7",
+      "imageRelativeAddress": "0x1017a"
+    },
+    "drwav_take_ownership_of_metadata": {
+      "returnInitialPointerOffset": 184,
+      "clearedByteRange": [
+        184,
+        196
+      ],
+      "endExclusive": true
+    }
+  },
+  "candidate": {
+    "sha256": "68ef3d89aadddff0fcf0768f5b690fe11c9e77cd40f69367c09f85b8bf1c437e",
+    "drwav_version": {
+      "orderedNonNullStores": [
+        0,
+        14,
+        7
+      ],
+      "storeBits": 32
+    },
+    "drwav_version_string": {
+      "readOnlyString": "0.14.7",
+      "imageRelativeAddress": "0x72cc"
+    },
+    "drwav_take_ownership_of_metadata": {
+      "returnInitialPointerOffset": 184,
+      "clearedByteRange": [
+        184,
+        196
+      ],
+      "endExclusive": true
+    }
+  },
+  "domain": "Unmodified AMD64 SysV text and read-only mappings, ordinary caller memory separate from the call frame. Version accepts all nullable valid uint32 output addresses including aliases. String observation is its stable address within each image and NUL-terminated contents. Ownership requires a valid writable state and covers every initial metadata pointer and count. All other caller bytes retain their initial values."
+}
