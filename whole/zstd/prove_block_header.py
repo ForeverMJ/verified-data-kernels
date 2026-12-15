@@ -62,7 +62,7 @@ def check_consumer(path, rust, parser_entry):
         f.seek(address + (6 if rust else 5))
         assert f.read(len(counter)) == counter
         check_skip_dispatch(elf, f, rust)
-        check_raw_copy_call(elf, f, rust)
+        check_payload_calls(elf, f, rust)
         update, = elf.get_section_by_name(".symtab").get_symbol_by_name("ZSTD_XXH64_update")
         update_pc = 0xbfc3c if rust else 0xa33f3
         offset, = elf.address_offsets(update_pc, 6)
@@ -100,7 +100,7 @@ def check_skip_dispatch(elf, f, rust):
         impossible(z.Concat(*reversed(copied[4:])) != z.Concat(*reversed(size_bytes)))
 
 
-def check_raw_copy_call(elf, f, rust):
+def check_payload_calls(elf, f, rust):
     # Both jump-table entries for regular/last payload reach the same
     # dispatch. The kind-zero branch leads to the copy below.
     table = 0x1a396c if rust else 0xc6d20
@@ -109,13 +109,16 @@ def check_raw_copy_call(elf, f, rust):
     assert all(table + delta == (0xbf7c6 if rust else 0xa2e80)
                for delta in struct.unpack("<ii", f.read(8)))
     if rust:
-        pc = 0xbfb16
-        setup = bytes.fromhex("4889cf 4c89e6 4c89f2")
-        section = ".rela.dyn"
+        check_libc_call(elf, f, rust, "memmove", 0xbfb16, "4889cf 4c89e6 4c89f2")
+        check_libc_call(elf, f, rust, "memset", 0xbfbe2, "410fb63424 4889cf 4989d6")
     else:
-        pc = 0xa2ebe
-        setup = bytes.fromhex("4889ea 4c89f6 4c89ef 4989ec")
-        section = ".rela.plt"
+        check_libc_call(elf, f, rust, "memmove", 0xa2ebe, "4889ea 4c89f6 4c89ef 4989ec")
+        check_libc_call(elf, f, rust, "memset", 0xa32ce, "0fb6f0 4c89e2 4c89ef")
+
+
+def check_libc_call(elf, f, rust, name, pc, setup):
+    setup = bytes.fromhex(setup)
+    section = ".rela.dyn" if rust else ".rela.plt"
     offset, = elf.address_offsets(pc-len(setup), len(setup)+6)
     f.seek(offset)
     assert f.read(len(setup)) == setup
@@ -132,7 +135,7 @@ def check_raw_copy_call(elf, f, rust):
     relocs = elf.get_section_by_name(section)
     reloc, = (r for r in relocs.iter_relocations() if r["r_offset"] == slot)
     assert reloc["r_info_type"] == (6 if rust else 7)
-    assert elf.get_section(relocs["sh_link"]).get_symbol(reloc["r_info_sym"]).name == "memmove"
+    assert elf.get_section(relocs["sh_link"]).get_symbol(reloc["r_info_sym"]).name == name
 
 
 def check_raw_copy_guards():
@@ -144,6 +147,24 @@ def check_raw_copy_guards():
     rust_rc = z.If(z.UGT(n, capacity), -70, z.If(z.And(n != 0, dst == 0), -74, 0))
     impossible(z.And(reachable, c_rc != rust_rc))
     impossible(z.And(reachable, z.Or(z.UGT(n, -120), z.UGT(expected-n, expected))))
+
+
+def check_rle_guards():
+    # C a32a8..a32e8, a3355, a33fd and Rust bfac4, bfbc9..bfbeb,
+    # bfc10, bf80c and bfb31. Zero-size memset writes no output bytes.
+    size = z.ZeroExt(43, z.BitVec("rle_header_size", 21))
+    limit = z.ZeroExt(32, z.BitVec("rle_limit", 32))
+    cap, dst = z.BitVecs("rle_capacity rle_dst", 64)
+    c_capacity = z.ULT(cap, size)
+    c_null = z.And(dst == 0, size != 0)
+    c_fill = z.And(z.Not(c_capacity), dst != 0)
+    c_rc = z.If(c_capacity, -70, z.If(c_null, -74, z.If(z.ULT(limit, size), -20, 0)))
+    fits = z.ULE(size, cap)
+    rust_fill = z.And(fits, size != 0, dst != 0)
+    rust_rc = z.If(fits, z.If(size == 0, 0, z.If(dst == 0, -74,
+                   z.If(z.ULE(size, limit), 0, -20))), -70)
+    impossible(c_rc != rust_rc)
+    impossible(z.If(c_fill, size, 0) != z.If(rust_fill, size, 0))
 
 
 def check_raw_finish():
@@ -275,6 +296,7 @@ def verify(original, candidate):
              ((original, False, entries[0]), (candidate, True, entries[1]))]
     check_entry_guard()
     check_raw_copy_guards()
+    check_rle_guards()
     check_raw_finish()
     check_continuity()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
@@ -311,6 +333,11 @@ def verify(original, candidate):
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
                 continuityCallSites=[pair[1] for pair in sites],
+                rlePayload="On stages 3/4 with an accepted readable RLE payload byte, for all 21-bit sizes, "
+                "both clear expected, reject insufficient capacity (-70) or a null destination for nonzero output "
+                "(-74), otherwise fill the same range with the original source byte before checking the block "
+                "limit (-20 on overflow). Assumes valid ordinary storage disjoint from context; source may be "
+                "inside destination. Zero-sized fills have no memory effect. Ends at the decoded-size update.",
                 rawFinish="After a valid positive raw copy within the block limit, with checksum validation "
                 "disabled and tracing inactive, both advance decoded size and output end alike. All prefix "
                 "lengths agree on return, expected length and stage through partial, ordinary and final blocks, "

@@ -148,7 +148,7 @@ def check_checksum_bits(libs, contexts):
 def check_rle_payloads(libs, contexts):
     cases = 0
     for last in (0, 1):
-        for size in (0, 1, 2, 31, 255):
+        for size in (0, 1, 2, 31, 255, 1024, 1025):
             header = bytes.fromhex("28b52ffd 00 00") + (
                 (size << 3) | 2 | last).to_bytes(3, "little")
             for null_dst in (False, True):
@@ -169,10 +169,14 @@ def check_rle_payloads(libs, contexts):
                                 assert rc == ct.c_size_t(error).value
                                 assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 0
                             else:
-                                assert rc == size
                                 old[1:1+size] = bytes([byte]) * size
-                                assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == (0 if last else 3)
-                                assert lib.ZSTD_nextInputType(ctx) == (0 if last else 1)
+                                if size > 1024:  # frame window from the descriptor above
+                                    assert rc == ct.c_size_t(-20).value
+                                    assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == 0
+                                else:
+                                    assert rc == size
+                                    assert lib.ZSTD_nextSrcSizeToDecompress(ctx) == (0 if last else 3)
+                                    assert lib.ZSTD_nextInputType(ctx) == (0 if last else 1)
                             assert buf.raw == old
                         cases += 1
     return cases
