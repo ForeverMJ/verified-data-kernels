@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "original": "88b99ab8da434531e7c9ea2dbb2022ef11478aa3897c15c4647a74f129222944",
+    "candidate": "7a0ff704747df35c284c220a5f44be88b23adcc63492699258e531a1466a68a2"
+  },
+  "functions": {
+    "inflateCodesUsed": {
+      "originalPaths": 7,
+      "candidatePaths": 7
+    },
+    "inflateMark": {
+      "originalPaths": 9,
+      "candidatePaths": 9
+    }
+  },
+  "scope": "Linux AMD64. All stream addresses and field values with readable ordinary memory at the accessed addresses and corresponding stream/state layout. Equal full 64-bit return and set of read address/width pairs. No caller writes or calls. Private return stack and immutability of input during each call assumed."
+}
