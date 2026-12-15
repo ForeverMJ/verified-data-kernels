@@ -247,7 +247,7 @@ const git=(cwd:string,...args:string[])=>execFileSync("git",["-C",cwd,...args],{
 for(const key of selected) if(!(key in manifest)) throw Error("Unknown target "+key)
 const specs=(selected.length?selected:Object.keys(manifest)).map(key=>({id:key,problem:"lib.rs",tests:profile.test,milestone:full?"complete-abi-upstream-checkpoint":(campaignName??"first-api-family"),timeoutMs:(drwav||stb||campaignName==="zlib-inflate"||campaignName==="zlib-encode"||campaignName==="zstd-encode14")?900000:600000}))
 initializeJob(output,{L2:specs})
-const assignments=dispatch(await loadTasks(output),3)
+const assignments=dispatch(await loadTasks(output),1)
 async function migrate({task,workerId,branch}:any){
   const key=task.id, spec=manifest[key], base=join(baselines,key), dir=join(output,key), repo=join(dir,"product")
   fs.mkdirSync(repo,{recursive:true})
@@ -266,7 +266,8 @@ async function migrate({task,workerId,branch}:any){
     const oldRepo=join(repairDir,"../product")
     const oldContract=JSON.parse(fs.readFileSync(join(oldRepo,"contract.json"),"utf8"))
     if(oldContract.pin!==baseline.pin || JSON.stringify(oldContract.api)!==JSON.stringify(spec.api) || JSON.stringify(oldContract.internal)!==JSON.stringify(spec.internal))throw Error("repair contract mismatch")
-    previous=execFileSync("git",["-C",oldRepo,"show",branch+"-"+old.round+":lib.rs"],{encoding:"utf8"})
+    const seedBranch="agent/goal-w"+old.workerId+"-"+key+"-"+old.round
+    previous=execFileSync("git",["-C",oldRepo,"show",seedBranch+":lib.rs"],{encoding:"utf8"})
     if(hash(previous)!==old.sourceSha256)throw Error("repair source digest mismatch")
     feedback=fs.readFileSync(join(repairDir,"gate.log"),"utf8").slice(-3500)
     if(process.env.MIGRATION_REPLAY_GATE==="1"){
@@ -351,5 +352,11 @@ async function migrate({task,workerId,branch}:any){
   },3)
   record(join(dir,"result.json"),{key,pin:baseline.pin,wholeLibraryAccepted:false,familyAccepted:accepted,api:spec.api,report})
 }
-const queue=[...assignments]
-await Promise.all(Array.from({length:3},async()=>{while(queue.length){const assignment=queue.shift();try{await migrate(assignment)}catch(error){console.error(assignment.task.id,String(error));process.exitCode=1}}}))
+for (const assignment of assignments) {
+  try {
+    await migrate(assignment)
+  } catch (error) {
+    console.error(assignment.task.id,String(error))
+    process.exitCode=1
+  }
+}
