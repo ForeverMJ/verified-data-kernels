@@ -63,6 +63,11 @@ def check_consumer(path, rust, parser_entry):
         assert f.read(len(counter)) == counter
         check_skip_dispatch(elf, f, rust)
         check_raw_copy_call(elf, f, rust)
+        update, = elf.get_section_by_name(".symtab").get_symbol_by_name("ZSTD_XXH64_update")
+        update_pc = 0xbfc3c if rust else 0xa33f3
+        offset, = elf.address_offsets(update_pc, 6)
+        f.seek(offset)
+        assert call_target(elf, f, update_pc, rust) == update["st_value"]
     return hex(pc), hex(history_pc)
 
 
@@ -139,6 +144,35 @@ def check_raw_copy_guards():
     rust_rc = z.If(z.UGT(n, capacity), -70, z.If(z.And(n != 0, dst == 0), -74, 0))
     impossible(z.And(reachable, c_rc != rust_rc))
     impossible(z.And(reachable, z.Or(z.UGT(n, -120), z.UGT(expected-n, expected))))
+
+
+def check_raw_finish():
+    # Starting after the successful positive copy and block-limit check.
+    # With checksum validation disabled, both unconditionally increment
+    # decoded and assign previousDstEnd=dst+n. The remaining comparisons
+    # below summarize C a2f07..a2f39/a33a4 and Rust bfc55..bfc77/bf600.
+    n, expected, decoded, declared = z.BitVecs("finish_n finish_expected decoded_before declared_size", 64)
+    stage, checksum = z.BitVecs("finish_stage finish_checksum", 32)
+    remaining = expected - n
+    valid = z.And(n != 0, z.ULE(n, expected), z.ULE(expected, (1 << 21)-1),
+                  z.Or(stage == 3, stage == 4))
+    def result(count, wanted, state):
+        return z.Concat(count, wanted, state)
+    zero, three, four, error = [z.BitVecVal(x, 64) for x in (0, 3, 4, -20)]
+    idle, header, trailer = [z.BitVecVal(x, 32) for x in (0, 2, 5)]
+    c = z.If(remaining != 0, result(n, remaining, stage),
+             z.If(stage != 4, result(n, three, header),
+                  z.If(z.And(declared != -1, declared != decoded+n), result(error, zero, stage),
+                       z.If(checksum == 0, result(n, zero, idle), result(n, four, trailer)))))
+    # Rust finish_block returns either a size_t error or zero. The public
+    # caller substitutes the byte count for a non-error result.
+    mismatch = z.And(stage == 4, z.Not(z.Or(declared == -1, n+decoded == declared)))
+    rc = z.If(mismatch, error, zero)
+    next_count = z.If(stage != 4, three, z.If(z.Or(mismatch, checksum == 0), zero, four))
+    next_stage = z.If(stage != 4, header, z.If(mismatch, stage, z.If(checksum != 0, trailer, idle)))
+    rust = z.If(remaining == 0, result(z.If(z.UGT(rc, -120), rc, n), next_count, next_stage),
+                result(n, remaining, stage))
+    impossible(z.And(valid, c != rust))
 
 
 def call_target(elf, f, pc, rust):
@@ -241,6 +275,7 @@ def verify(original, candidate):
              ((original, False, entries[0]), (candidate, True, entries[1]))]
     check_entry_guard()
     check_raw_copy_guards()
+    check_raw_finish()
     check_continuity()
     limit = z.ZeroExt(32, z.BitVec("context_block_limit", 32))
     # C a30c2..a3103; Rust bf85d..bf86d and bfa71..bfaa6. Both
@@ -276,6 +311,11 @@ def verify(original, candidate):
     impossible(z.And(length == 3, c_ret == 0, c_empty != r_empty))
     return dict(entries=entries, decoderCallSites=[pair[0] for pair in sites],
                 continuityCallSites=[pair[1] for pair in sites],
+                rawFinish="After a valid positive raw copy within the block limit, with checksum validation "
+                "disabled and tracing inactive, both advance decoded size and output end alike. All prefix "
+                "lengths agree on return, expected length and stage through partial, ordinary and final blocks, "
+                "including declared-size mismatch and pending checksum. With validation enabled both call their "
+                "local XXH64 update on the output range; its effects are a separate obligation.",
                 rawCopy="For positive accepted raw prefixes through the 21-bit block length on stages 3/4, "
                 "insufficient destination capacity returns -70 and a null destination with sufficient capacity "
                 "returns -74, before copying or decrementing expected. Otherwise both call libc memmove(dst, "
