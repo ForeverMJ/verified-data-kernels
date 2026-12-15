@@ -54,6 +54,11 @@ with tempfile.TemporaryDirectory() as tmp:
         proof=read(dest)
         assert proof["candidateSha256"]==digest(lib)
         proofs[name]=proof
+    trace=root/"trace-decoder"
+    subprocess.run(["cc","-O2","-std=gnu11","-rdynamic","-I"+str(args.baseline/"original/lib"),
+                    here/"trace_decoder.c","-ldl","-o",trace],check=True)
+    trace_cases=[int(subprocess.check_output([trace,image.resolve()])) for image in (ref,lib)]
+    assert trace_cases==[14,14]
     frame_test=root/"short-frames"
     subprocess.run(["cc","-O2","-I"+str(args.baseline/"original/lib"),here/"short_frames.c",
                     "-ldl","-o",frame_test],check=True)
@@ -68,5 +73,5 @@ with tempfile.TemporaryDirectory() as tmp:
     args.report.write_text(json.dumps(dict(pin=inventory["pin"],generatedModules=integration["rustSources"],
                  binarySha256=digest(lib),originalSha256=digest(ref),nativeReplacementAccepted=True,
                  wholeLibraryAccepted=False,integration=integration,proofs=proofs,parameterBounds=bounds,shortFrames=short_frames,
-                 bufferless=compare_bufferless(ref,lib), concatenatedFrames=compare_concatenated(ref,lib),
+                 decoderTraceCasesPerProvider=trace_cases[0], bufferless=compare_bufferless(ref,lib), concatenatedFrames=compare_concatenated(ref,lib),
                  skippableFrames=compare_skippable(ref,lib), headerSizes=compare_header_sizes(ref,lib), periodicFrames=compare_periodic_frames(ref,lib)),indent=2)+"\n")
