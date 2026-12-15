@@ -18,5 +18,6 @@
     2,
     3,
     4
-  ]
+  ],
+  "cController": "After normalize_utf32, a negative return propagates. Otherwise both loops read one four-byte word before writing. Plain mode advances the output by the scalar encoder return. Marker mode writes one byte for -1, skips other negative or above-range inputs, and writes 1/2/3/4 bytes for the signed nonnegative ranges ending at 0x7f/0x7ff/0xffff/0x10ffff. Every path advances by its write width. Both loops terminate at n words, append zero at the output cursor and return the byte length."
 }
