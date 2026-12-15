@@ -27,6 +27,7 @@ def qualify(base,png,candidate):
         cases=[("encode",HERE/"encode.c",[]),("stream",HERE/"stream.c",sorted(fixtures.glob("*.def"))),
                ("wrappers",HERE/"wrappers.c",[]),("gzip",HERE/"gzip.c",[]),
                ("allocation",HERE/"allocation.c",[]), ("state-queries",HERE/"state_queries.c",[]),
+               ("crc-combine",HERE/"crc_combine_client.c",[]),
                ("callbacks",HERE/"callbacks.c",sorted(fixtures.glob("-15_*.def"))),
                ("upstream-example",base/"original/test/example.c",[])]
         envs={}
@@ -53,7 +54,7 @@ def qualify(base,png,candidate):
             [sys.executable,HERE/"python_client.py",root/label/"libz.so.1"],env=env))
             for label,env in envs.items()]
         assert python_results[0]==python_results[1]
-        crc=json.loads(subprocess.check_output([sys.executable,HERE/"crc.py",reference,candidate]))
+        crc=json.loads(subprocess.check_output([sys.executable,HERE/"crc.py",reference,candidate],timeout=90))
         return dict(pin=json.loads((base/"baseline.json").read_text())["pin"],originalSha256=digest(reference),
                     candidateSha256=digest(candidate),exports={"functions":95,"data":2},tests=results,crc=crc,cpython=python_results[0],
                     downstream=compare(png,base,candidate))
