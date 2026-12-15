@@ -13,6 +13,7 @@
   "wholeLibraryAccepted": false,
   "reportSha256": {
     "write-size-env.txt": "74cb4e28a8ec30331a81cedbc7c4b365c45ceb80602b2e2b9b2af69cccde116d",
+    "prove_w64_size": "7cf205bea0e327ab1986ea846fdced6d1a29ff727603c1a33586910c8bfa3048",
     "check_write_sizes": "7d63ef5c5cda5e1d60b71bd12e6d0060bbc076a28c7c587b364b80f849646284",
     "check_sample_codes": "4f0162f41d2602b78970c012088abaa2e63e0ba5dd78a6a244812f53ee40a6ed",
     "prove_reader_code": "9b69103ff87f2d54afa095cd991389b370edb46b92e9f9b69cacf0726b32053c",

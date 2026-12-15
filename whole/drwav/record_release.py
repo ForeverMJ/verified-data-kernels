@@ -67,7 +67,7 @@ def record(job, original, out):
     environment = out / "write-size-env.txt"
     check_write_environment(environment)
     records = {"write-size-env.txt": digest(environment)}
-    for name in ("check_write_sizes", "check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
+    for name in ("prove_w64_size", "check_write_sizes", "check_sample_codes", "prove_reader_code", "prove_state_accessors", "prove_queries", "prove_identifiers",
                  "prove", "upstream", "downstream"):
         path = out / (name + ".json")
         report = load(path)
@@ -80,7 +80,7 @@ def record(job, original, out):
         if name in ("prove_queries", "prove_identifiers"):
             assert all(pair[side]["result"] == "equal"
                        for pair in report["functions"].values() for side in images)
-        if name in ("check_write_sizes", "check_sample_codes", "prove_queries", "prove_identifiers"):
+        if name in ("prove_w64_size", "check_write_sizes", "check_sample_codes", "prove_queries", "prove_identifiers"):
             assert report["sha256"] == images
         elif name in ("prove_reader_code", "prove_state_accessors"):
             assert all(report[side]["sha256"] == value for side, value in images.items())

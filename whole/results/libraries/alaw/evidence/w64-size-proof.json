@@ -1,0 +1,231 @@
+{
+  "sha256": {
+    "original": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "candidate": "16a8282dfdedd33957be8710e4473c69fc81dc738016805d31ee6897f309d932"
+  },
+  "traces": {
+    "original": [
+      {
+        "offset": 0,
+        "instruction": "endbr64"
+      },
+      {
+        "offset": 4,
+        "instruction": "mov rax, rdi"
+      },
+      {
+        "offset": 7,
+        "instruction": "push rbx"
+      },
+      {
+        "offset": 8,
+        "instruction": "mov r8, rsi"
+      },
+      {
+        "offset": 11,
+        "instruction": "mov rdi, rdx"
+      },
+      {
+        "offset": 14,
+        "instruction": "mov esi, dword ptr [rax + 8]"
+      },
+      {
+        "offset": 17,
+        "instruction": "mov edx, dword ptr [rax + 0x10]"
+      },
+      {
+        "offset": 20,
+        "instruction": "pxor xmm0, xmm0"
+      },
+      {
+        "offset": 24,
+        "instruction": "movsd xmm1, constant(0x1.0000000000000p+63)"
+      },
+      {
+        "offset": 32,
+        "instruction": "imul rsi, r8"
+      },
+      {
+        "offset": 36,
+        "instruction": "imul rsi, rdx"
+      },
+      {
+        "offset": 40,
+        "instruction": "cvtsi2sd xmm0, rsi"
+      },
+      {
+        "offset": 45,
+        "instruction": "mulsd xmm0, constant(0x1.0000000000000p-3)"
+      },
+      {
+        "offset": 53,
+        "instruction": "comisd xmm0, xmm1"
+      },
+      {
+        "offset": 57,
+        "instruction": "jae fallthrough"
+      },
+      {
+        "offset": 59,
+        "instruction": "mov edx, dword ptr [rax]"
+      },
+      {
+        "offset": 61,
+        "instruction": "cvttsd2si rbx, xmm0"
+      },
+      {
+        "offset": 66,
+        "instruction": "test edx, edx"
+      },
+      {
+        "offset": 68,
+        "instruction": "je fallthrough"
+      },
+      {
+        "offset": 70,
+        "instruction": "cmp edx, 2"
+      },
+      {
+        "offset": 73,
+        "instruction": "je taken"
+      },
+      {
+        "offset": 168,
+        "instruction": "mov rax, rbx"
+      },
+      {
+        "offset": 171,
+        "instruction": "and eax, 7"
+      },
+      {
+        "offset": 174,
+        "instruction": "lea rax, [rbx + rax + 0x68]"
+      },
+      {
+        "offset": 179,
+        "instruction": "pop rbx"
+      },
+      {
+        "offset": 180,
+        "instruction": "ret"
+      }
+    ],
+    "candidate": [
+      {
+        "offset": 0,
+        "instruction": "push r15"
+      },
+      {
+        "offset": 2,
+        "instruction": "push r14"
+      },
+      {
+        "offset": 4,
+        "instruction": "push rbx"
+      },
+      {
+        "offset": 5,
+        "instruction": "test rdi, rdi"
+      },
+      {
+        "offset": 8,
+        "instruction": "je fallthrough"
+      },
+      {
+        "offset": 10,
+        "instruction": "mov eax, dword ptr [rdi + 8]"
+      },
+      {
+        "offset": 13,
+        "instruction": "mov r8d, dword ptr [rdi + 0x10]"
+      },
+      {
+        "offset": 17,
+        "instruction": "imul rsi, rax"
+      },
+      {
+        "offset": 21,
+        "instruction": "imul r8, rsi"
+      },
+      {
+        "offset": 25,
+        "instruction": "movsd xmm0, constant(0x1.0000000000000p-3)"
+      },
+      {
+        "offset": 33,
+        "instruction": "cvtsi2sd xmm1, r8"
+      },
+      {
+        "offset": 38,
+        "instruction": "mulsd xmm1, xmm0"
+      },
+      {
+        "offset": 42,
+        "instruction": "cvttsd2si r14, xmm1"
+      },
+      {
+        "offset": 47,
+        "instruction": "mov eax, dword ptr [rdi]"
+      },
+      {
+        "offset": 49,
+        "instruction": "test eax, eax"
+      },
+      {
+        "offset": 51,
+        "instruction": "je fallthrough"
+      },
+      {
+        "offset": 53,
+        "instruction": "cmp eax, 2"
+      },
+      {
+        "offset": 56,
+        "instruction": "je taken"
+      },
+      {
+        "offset": 114,
+        "instruction": "mov eax, r14d"
+      },
+      {
+        "offset": 117,
+        "instruction": "and eax, 7"
+      },
+      {
+        "offset": 120,
+        "instruction": "lea rbx, [r14 + rax]"
+      },
+      {
+        "offset": 124,
+        "instruction": "add rbx, 0x68"
+      },
+      {
+        "offset": 128,
+        "instruction": "jmp taken"
+      },
+      {
+        "offset": 191,
+        "instruction": "mov rax, rbx"
+      },
+      {
+        "offset": 194,
+        "instruction": "pop rbx"
+      },
+      {
+        "offset": 195,
+        "instruction": "pop r14"
+      },
+      {
+        "offset": 197,
+        "instruction": "pop r15"
+      },
+      {
+        "offset": 199,
+        "instruction": "ret"
+      }
+    ]
+  },
+  "domain": "Linux AMD64 SysV, valid nonnull format with W64 container (2), identical arguments, defined nonnegative signed frame and intermediate products, all MXCSR rounding modes and initial sticky flags with exceptions masked.",
+  "derivation": "Both paths multiply the same zero-extended format fields and frame count. Every product through INT64_MAX converts to a finite double no larger than 2^63 under any rounding direction. Multiplication by 1/8 is exact and gives at most 2^60, so the C compare with 2^63 is ordered, raises no exception and always falls through. Both paths execute the same scalar conversions and multiply, then return 104 + bytes + (bytes & 7).",
+  "observation": "Equal full return and final MXCSR; neither path accesses metadata or writes caller data. Assumes ordinary private stack and immutable images."
+}
