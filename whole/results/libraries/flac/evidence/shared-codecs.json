@@ -1,0 +1,11 @@
+{
+  "originalSha256": "29bfaa5efa9511c3b1fb42cc3ab0ea8aaa10e76ac3e523771d546815d818d496",
+  "candidateSha256": "a7cffea03e986edb0080c29fd1c1cf0081cec3f086bab5ed90b4bbf760dfef2c",
+  "upstreamTests": [
+    "test_decoders",
+    "test_encoders"
+  ],
+  "outputBytes": 37234,
+  "okLines": 590,
+  "outputSha256": "e36de0374af37753ae0bf0fc8a0c6e5314bd3eae3c77a42fa7903af4a16e460f"
+}

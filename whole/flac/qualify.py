@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from build import MODULES
+from shared_codecs import verify as verify_shared_codecs
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
@@ -43,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     "--require-matching-permissions"], check=True)
     data = json.loads(data_report.read_text())
     assert data["sha256"] == {"original": digest(ref), "candidate": digest(lib)}
-    reports = {"dataExports": data}
+    reports = {"dataExports": data, "sharedCodecTests": verify_shared_codecs(base, lib)}
     for name, checker, extra in (("streams", here/"streams.py", [args.flac_cli]),
                                  ("scalar", here.parent/"prove_scalars.py", []),
                                  ("residual", here/"prove_residual.py", [])):
