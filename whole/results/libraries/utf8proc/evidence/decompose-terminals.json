@@ -1,0 +1,17 @@
+{
+  "images": {
+    "original": "5f2fb00ee04b32b73b259632d4718369786297bcb3e70848eec6b387f84642cc",
+    "candidate": "d956964d42eb47ad2ad76911319c0841b19bd447f05dd8aa7d945a6bc50f473f"
+  },
+  "hangulSyllables": 11172,
+  "obligations": [
+    "identical normalization dispatch to Hangul",
+    "same destination byte footprint for 1 output words",
+    "zero capacity suppresses all 1-word terminal writes",
+    "same destination byte footprint for 2 output words",
+    "zero capacity suppresses all 2-word terminal writes",
+    "same destination byte footprint for 3 output words",
+    "zero capacity suppresses all 3-word terminal writes"
+  ],
+  "scope": "Manual summaries of the two pinned Linux AMD64 releases. Hangul dispatch and output values, and byte footprints of ordinary, boundary and Hangul terminals for nonnegative capacities backed by valid storage. Boundary selection, recursive calls and writes to caller boundary state are separate."
+}
