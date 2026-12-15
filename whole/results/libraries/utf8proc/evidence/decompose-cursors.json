@@ -9,7 +9,12 @@
     "same remaining word capacity",
     "same output pointer whenever a word can be written",
     "identical error, overflow and next output cursor",
-    "successful output advance preserves the loop bound"
+    "successful output advance preserves the loop bound",
+    "recursive child loops finish on the same iteration",
+    "recursive child index and countdown stay paired",
+    "child calls preserve capacity and positive-room address relation",
+    "zero room stays zero throughout recursive descent",
+    "both recursive loops decode the same child scalar"
   ],
-  "scope": "Manual x86-64 cursor summaries assuming equal successful decode widths and equal decompose_char counts. Nonnegative capacities with storage for any positive capacity. No output-pointer equality is required at zero room. Callback effects, callee writes and canonical ordering are separate."
+  "scope": "Manual x86-64 cursor summaries assuming equal successful decode widths and equal decompose_char counts. Nonnegative capacities with storage for any positive capacity. No output-pointer equality is required at zero room. The sequence-loop summaries compare child iteration, scalar decoding and output arguments. Callback effects, callee writes and canonical ordering are separate."
 }

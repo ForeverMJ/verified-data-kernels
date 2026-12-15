@@ -58,10 +58,51 @@ def verify(original, candidate):
     prove("successful output advance preserves the loop bound",
           [*valid, count >= 0, z.Not(rust_over)],
           z.And(written + count >= written, written + count <= max_output))
+    # C 1f70..1f7d counts down a 32-bit counter, initially the last
+    # child index. Both Rust loops (683d0 and 684a0) maintain the current
+    # index in r13 and add carry to rbp when another child is available.
+    index, last = z.BitVecs("child_index last_child", 64)
+    sequence = [z.ULE(index, last), z.ULE(last, 65535)]
+    countdown = z.Extract(31, 0, last-index)
+    next_index = z.If(z.ULT(index, last), index + 1, index)
+    c_more = countdown != 0
+    rust_more = z.And(z.ULT(index, last), z.ULE(next_index, last))
+    prove("recursive child loops finish on the same iteration", sequence,
+          c_more == rust_more)
+    prove("recursive child index and countdown stay paired",
+          [*sequence, c_more], z.And(next_index == index+1,
+          countdown-1 == z.Extract(31, 0, last-next_index)))
+
+    # The caller pointers can already differ at zero capacity. Rust
+    # specializes the loop on its base at 683b3 and passes (NULL,0) on
+    # the null branch. Re-establish the relation before each child call.
+    rust_base = z.BitVec("recursive_rust_base", 64)
+    recursive = [*valid, z.Implies(capacity > 0, rust_base == base)]
+    has_room = z.And(rust_base != 0, capacity > written)
+    child_room = z.If(has_room, capacity-written, 0)
+    child_pointer = z.If(has_room, rust_base+4*written, 0)
+    prove("child calls preserve capacity and positive-room address relation",
+          recursive, z.And(child_room == c_room,
+          z.Implies(c_room > 0, child_pointer == c_pointer)))
+    prove("zero room stays zero throughout recursive descent",
+          [*recursive, capacity == 0], z.And(c_room == 0, child_room == 0))
+
+    # C 1f7d..1fad combines two disjoint fields with OR, Rust 683eb..
+    # 68443 and 684b4..68503 use addition. Both advance one extra word
+    # on the same tag. Table-index bounds are checked by the graph replay.
+    first, second = z.BitVecs("sequence_first sequence_second", 16)
+    high = (z.ZeroExt(16, first) << 10) & 0xffc00
+    low = z.ZeroExt(16, second) & 0x3ff
+    pair = (first & 0xf800) == 0xd800
+    c_scalar = z.If(pair, (high | low) + 65536, z.ZeroExt(16, first))
+    rust_scalar = z.If((z.ZeroExt(16,first) & 0xf800) == 0xd800,
+                       high + low + 65536, z.ZeroExt(16, first))
+    prove("both recursive loops decode the same child scalar", [], c_scalar == rust_scalar)
     return dict(images=images, obligations=claims,
                 scope="Manual x86-64 cursor summaries assuming equal successful decode widths and "
                       "equal decompose_char counts. Nonnegative capacities with storage for any "
                       "positive capacity. No output-pointer equality is required at zero room. "
+                      "The sequence-loop summaries compare child iteration, scalar decoding and output arguments. "
                       "Callback effects, callee writes and canonical ordering are separate.")
 
 
