@@ -1,0 +1,225 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0"
+  },
+  "cases": [
+    {
+      "bits": 64,
+      "seed": null,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "030d9ef40b7af7701e673db358d86c0c78fef10dccc57420b3bfe1137e074f9c"
+    },
+    {
+      "bits": 64,
+      "seed": null,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "c6f8b992387b0ffdf9bc3468b0c32ef60231495ef81280470b9092d6efa9e6ac"
+    },
+    {
+      "bits": 64,
+      "seed": null,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "6478a65d1ad76544eacba0eedf46097a34a1fa4efda39e7eec8456e1cc4110d5"
+    },
+    {
+      "bits": 64,
+      "seed": null,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "791affa0690980a5743a62f256143d88458559e9a05f0c6fea7ec20b03c42cd5"
+    },
+    {
+      "bits": 64,
+      "seed": 0,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "780861000f45d85eadd0a9b2760e511c5d95ca50249dc20cea305468abbbbfbb"
+    },
+    {
+      "bits": 64,
+      "seed": 0,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "d4fa2d42c3e22c882a925aed20116c677846a98bca2a10a124c183123a9a4499"
+    },
+    {
+      "bits": 64,
+      "seed": 0,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "ffa301ae7cf640ecea6d0be6131604c19b463650de2b4bb9bbfa491adf032d0b"
+    },
+    {
+      "bits": 64,
+      "seed": 0,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "9d241636f7d40bdc4c849783cb497ed7fc8f2bdf82cfabfb56f6841e8aed142e"
+    },
+    {
+      "bits": 64,
+      "seed": 10968308547320283476,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "6125cd330237db51c10662a99fcb287821d21b984707451eb53ec02046bc1518"
+    },
+    {
+      "bits": 64,
+      "seed": 10968308547320283476,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "1e2ee3d87609497ad7daa5688a9443a4fd43f930f36b4dcb63a216df71989aa2"
+    },
+    {
+      "bits": 64,
+      "seed": 10968308547320283476,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "62235ac173c6ad29c7ea30ba3b44965847ea7b61e0858f1803bdca01146e6666"
+    },
+    {
+      "bits": 64,
+      "seed": 10968308547320283476,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "e8ac3a8a4ff6ac43a71ef914dec4cb7670eb51939905ae86326c108054cd2dea"
+    },
+    {
+      "bits": 128,
+      "seed": null,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "c30c4cb20989864712fb6c3de89819d3ad8dec74a3c35e0d24684b981d3c16c3"
+    },
+    {
+      "bits": 128,
+      "seed": null,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "02457eed0b7f17caf983474abd44d53eca840ce01937a7605eb619d533c984a0"
+    },
+    {
+      "bits": 128,
+      "seed": null,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "05c2feef08806e6dfb7b9d4220283bc5ef0cac0eed0e66dde36773cbb581ee04"
+    },
+    {
+      "bits": 128,
+      "seed": null,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 8,
+      "digestSha256": "72f3ef8677333cc05863c01f42322f0f5762f0abe8cd97506476248b190b937d"
+    },
+    {
+      "bits": 128,
+      "seed": 0,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "4c2b0b220280e1b24dbcd08a5331a44a579c4aa5af0ddd67a8f73e4cbf051ae8"
+    },
+    {
+      "bits": 128,
+      "seed": 0,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "0753ded0526a4c8d598409c728a9ad19f237857873944aadf143008ac323ea75"
+    },
+    {
+      "bits": 128,
+      "seed": 0,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "c2022dfac93d5f63478f7ba18ed52df9ce40f8d90994b7393a84a7f13d1e14ef"
+    },
+    {
+      "bits": 128,
+      "seed": 0,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "5c5f116f44ad05bb1841450c9d1525d0ece444acc9aec4f5a10d659ffcf1b39f"
+    },
+    {
+      "bits": 128,
+      "seed": 10968308547320283476,
+      "keyBytes": 136,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "6d86bdf7e9721be759e89838bf94a5b5b09c96c87045e7148545e7f2d6eba3c6"
+    },
+    {
+      "bits": 128,
+      "seed": 10968308547320283476,
+      "keyBytes": 137,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "12f6c62ed7a6d549daf2ad0a8da22189878cf13dc4a6f3d120b786252a36f185"
+    },
+    {
+      "bits": 128,
+      "seed": 10968308547320283476,
+      "keyBytes": 192,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "65f235740c04f3a468c9809c30770a528e5fc7b88575b60ca3b32ebc9ddb1ba0"
+    },
+    {
+      "bits": 128,
+      "seed": 10968308547320283476,
+      "keyBytes": 255,
+      "updates": 10,
+      "snapshots": 21,
+      "digestChangesAfterEdit": 7,
+      "digestSha256": "12ad4c83414e9bc27407ccd16de5139c42907f3558660f6f22bc608a42327ec4"
+    }
+  ],
+  "scope": "Live external key at the same address for both providers, edited between calls. Initially zeroed caller-owned aligned states, input begins inside the external key. Compares all 576 state bytes and the complete digest at each snapshot."
+}
