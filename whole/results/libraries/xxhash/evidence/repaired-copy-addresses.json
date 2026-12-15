@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+  },
+  "stateBytes": {
+    "XXH32_copyState": 48,
+    "XXH64_copyState": 88,
+    "XXH3_copyState": 576
+  },
+  "domain": "Linux AMD64 System V, DF clear, valid naturally aligned disjoint states at arbitrary nonwrapping addresses distinct from private frames. All initial source and destination bytes.",
+  "result": "Each copies the entire source object representation into the destination. Source bytes are preserved and there are no other caller-data writes. Embedded pointers are copied verbatim.",
+  "assumption": "Standard libc memmove semantics for the repaired XXH3 tail call."
+}
