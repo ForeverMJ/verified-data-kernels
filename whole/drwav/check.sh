@@ -19,7 +19,12 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
         grep -Fxq "fourccBytePairs=262144" "$stem.log"
     done
     if ! cmp -s reference.so.env libdrwav.so.env; then
-        diff -U0 reference.so.env libdrwav.so.env | head -6 >&2
+        while IFS= read -r original && IFS= read -r candidate <&3; do
+            if test "$original" != "$candidate"; then
+                printf "reference %s\ncandidate %s\n" "$original" "$candidate" >&2
+                break
+            fi
+        done < reference.so.env 3< libdrwav.so.env
         for provider in /reference.so /tmp/libdrwav.so; do
             echo "$provider floating-point instructions:" >&2
             objdump -d --no-show-raw-insn --disassemble=drwav_target_write_size_bytes "$provider" |
