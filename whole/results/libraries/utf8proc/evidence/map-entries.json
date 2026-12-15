@@ -10,6 +10,7 @@
     "NFKD": 23,
     "NFKC_Casefold": 1071
   },
+  "decompose": "Both decompose wrappers preserve all five caller arguments, pass NULL for callback and context, call the local decompose_custom and return its full result. The two C iterate calls and both providers' decompose_char calls resolve locally.",
   "mapCustom": "Conditional on equivalent decompose_custom and reencode effects, ABI-preserving calls and corresponding allocator outcomes, both controllers clear the output before sizing, issue identical calls and forward all seven decomposition arguments. For a nonnegative sizing result s the first allocation requests 4*s+1 modulo 2^64. Both reject a negative second return before comparing it with s, making the following signed and unsigned order tests equivalent. Excess length frees and returns -2. Allocation failure returns -1. Negative callee results propagate and an existing allocation is freed. On success both request encoded length+1 and publish the resized pointer or the original on shrink failure.",
   "domain": "SysV AMD64, local library binding, common libc allocator and intact stack. Both map wrappers forward all four arguments and append NULL callback and context. All five convenience entries pass the input pointer, zero length and listed options, and return the pointer written by map_custom. Their equivalence is conditional on equivalent map_custom effects including initialization of the output slot. Both free entries tail-call libc free with the unchanged pointer."
 }
