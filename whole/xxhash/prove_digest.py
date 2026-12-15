@@ -12,11 +12,11 @@ from prove_scalars import paths, sat
 from bitvectors import normalize
 
 
-def verify(original, candidate, bits):
+def verify(original, candidate, bits, prefix=""):
     address = claripy.BVS("caller_state_address",64,explicit_name=True)
     stripe = bits // 2
     size, count_offset = (48, 40) if bits == 32 else (88, 72)
-    name = f"XXH{bits}_digest"
+    name = f"{prefix}XXH{bits}_digest"
     cases = []
     for count in range(stripe):
         state = [claripy.BVS(f"s{i}", 8, explicit_name=True) for i in range(size)]
@@ -46,8 +46,9 @@ if __name__=="__main__":
     for arg in ("original","candidate","report"):
         cli.add_argument(arg,type=Path)
     cli.add_argument("bits",type=int,choices=(32,64))
+    cli.add_argument("--zstd", action="store_true", help="Use the Zstd-local XXH symbol")
     args=cli.parse_args()
-    result=verify(args.original,args.candidate,args.bits)
+    result=verify(args.original,args.candidate,args.bits,"ZSTD_" if args.zstd else "")
     result.update(abi="Linux AMD64 System V", originalSha256=hashlib.sha256(args.original.read_bytes()).hexdigest(),
                   candidateSha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest())
     args.report.write_text(json.dumps(result,indent=2)+"\n")
