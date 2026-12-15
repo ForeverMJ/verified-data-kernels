@@ -28,12 +28,15 @@
       "XXH32",
       "XXH64"
     ],
-    "nativeReplacementAccepted": true,
+    "nativeReplacementAccepted": false,
     "wholeLibraryAccepted": false,
     "attempts": 2,
     "nativeBinarySha256": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9",
     "nativeEvidence": "libraries/xxhash/evidence/release-native.json",
-    "wholeLibraryEvidence": "libraries/xxhash/evidence/qualification.json"
+    "wholeLibraryEvidence": "libraries/xxhash/evidence/qualification.json",
+    "counterexamples": [
+      "libraries/xxhash/evidence/state-input-counterexample.json"
+    ]
   },
   {
     "key": "deflate",

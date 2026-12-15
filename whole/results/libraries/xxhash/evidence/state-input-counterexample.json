@@ -1,0 +1,30 @@
+{
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9",
+  "cases": [
+    {
+      "function": "XXH32_update",
+      "original": {
+        "tail": "5100",
+        "digest": 2135165118
+      },
+      "candidate": {
+        "tail": "510f",
+        "digest": 306723584
+      }
+    },
+    {
+      "function": "XXH64_update",
+      "original": {
+        "tail": "5100",
+        "digest": 1029033840064074658
+      },
+      "candidate": {
+        "tail": "511f",
+        "digest": 2926667359435081118
+      }
+    }
+  ],
+  "pin": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+  "harnessSha256": "77b766f1cdaec3fcd4d685581f89e6f7c1372060df5dc39d8fb3ae3293fcfb91"
+}

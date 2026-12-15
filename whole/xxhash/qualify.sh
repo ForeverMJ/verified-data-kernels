@@ -19,6 +19,7 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv --ro-bind /u
       rustc -O --edition=2021 --crate-type=cdylib /candidate.rs -o /tmp/libxxhash.so
     fi
     ln -s libxxhash.so libxxhash.so.0
+    python3 /checker/replay/check_state_input.py /reference.so /tmp/libxxhash.so
     python3 /checker/check.py > suite.json
     gcc -O2 -I/upstream /checker/state_exchange.c -ldl -o exchange
     ./exchange /reference.so /tmp/libxxhash.so > exchange-count
