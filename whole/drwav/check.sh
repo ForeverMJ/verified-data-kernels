@@ -16,6 +16,7 @@ exec bwrap --die-with-parent --unshare-all --new-session --clearenv \
         stem=$(basename "$provider")
         ./test --write-size-env > "$stem.env"
         ./test > "$stem.out" 2> "$stem.log" || { cat "$stem.log" >&2; exit 1; }
+        grep -Fxq "metadataSizeCases=216" "$stem.log"
         grep -Fxq "fourccBytePairs=262144" "$stem.log"
     done
     if ! cmp -s reference.so.env libdrwav.so.env; then

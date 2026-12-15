@@ -35,6 +35,7 @@ native=("${sandbox[@]}" --ro-bind "$runtime/baselines/alaw" /base --ro-bind "$ru
         gcc -O2 -frounding-math -I/base/original /checker/wave_io.c "$provider" -lm -o client
         ./client --write-size-env > "$name.env"
         ./client > "$name.out" 2> "$name.count"
+        grep -Fxq "metadataSizeCases=216" "$name.count"
         grep -Fxq "fourccBytePairs=262144" "$name.count"
     done
     diff -u reference.env replacement.env >&2

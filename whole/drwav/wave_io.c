@@ -55,8 +55,52 @@ static int write_size_environment(void) {
     return 0;
 }
 
+/* Count a padded seven-byte inst chunk and an odd/even custom RIFF chunk. */
+static int check_metadata_sizes(void) {
+    unsigned checked = 0;
+    drwav_uint8 payload[] = {1, 2, 3, 4};
+    drwav_metadata metadata[2] = {0};
+    metadata[0].type = drwav_metadata_type_inst;
+    metadata[1].type = drwav_metadata_type_unknown;
+    memcpy(metadata[1].data.unknown.id, "xtra", 4);
+    metadata[1].data.unknown.chunkLocation = drwav_metadata_location_top_level;
+    metadata[1].data.unknown.pData = payload;
+
+    const drwav_container containers[] = {drwav_container_riff, drwav_container_rf64, drwav_container_w64};
+    for (unsigned c = 0; c < 3; ++c) {
+        drwav_data_format format = {containers[c], DR_WAVE_FORMAT_PCM, 1, 48000, 8};
+        for (unsigned bytes = 1; bytes <= sizeof(payload); ++bytes) {
+            metadata[1].data.unknown.dataSizeInBytes = bytes;
+            for (unsigned count = 0; count <= 2; ++count) {
+                unsigned extra = (count >= 1 ? 16 : 0) + (count == 2 ? 8 + bytes + bytes % 2 : 0);
+                unsigned header = containers[c] == drwav_container_rf64 ? 72 : 36;
+                drwav_uint64 boundary = (drwav_uint64)UINT32_MAX - header - extra;
+                const drwav_uint64 frames[] = {0, 1, boundary-2, boundary-1, boundary, boundary+1};
+                for (unsigned i = 0; i < sizeof(frames)/sizeof(frames[0]); ++i) {
+                    drwav_uint64 n = frames[i];
+                    drwav_uint64 chunk = header + extra + n + n % 2;
+                    drwav_uint64 expected = containers[c] == drwav_container_w64
+                        ? 104 + n + n % 8 : 8 + (chunk > UINT32_MAX ? (drwav_uint64)UINT32_MAX : chunk);
+                    drwav_uint64 actual = drwav_target_write_size_bytes(&format, n, metadata, count);
+                    if (actual != expected) {
+                        fprintf(stderr, "drwav_target_write_size_bytes container=%u frames=%llu metadataCount=%u customBytes=%u expected=%llu actual=%llu\n",
+                                (unsigned)containers[c], (unsigned long long)n, count, bytes,
+                                (unsigned long long)expected, (unsigned long long)actual);
+                        return 0;
+                    }
+                    ++checked;
+                }
+            }
+        }
+    }
+    fprintf(stderr, "metadataSizeCases=%u\n", checked);
+    return 1;
+}
+
 int main(int argc, char **argv){
     if (argc == 2 && strcmp(argv[1], "--write-size-env") == 0) return write_size_environment();
+    if (argc == 2 && strcmp(argv[1], "--metadata-sizes") == 0) return check_metadata_sizes() ? 0 : 12;
+    if (!check_metadata_sizes()) return 12;
     if (!check_fourcc()) return 9;
     int16_t samples[1030];
     for(size_t i=0;i<1030;i++)samples[i]=(int16_t)(i*3937-2942);
