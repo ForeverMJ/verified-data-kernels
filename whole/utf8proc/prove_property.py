@@ -90,6 +90,28 @@ RUST_GRAPHEME = """
 """
 
 
+# The Rust stateless decision uses AL=1 and the masked class bytes in ECX
+# and EDX. Its only subsequent data load is a five-entry relative jump table.
+RUST_STATELESS = """
+50 81 ff 00 00 11 00 73 3d 89 f8 c1 e8 08 48 8b 0d stage1
+0f b7 04 41 40 0f b6 ff 48 01 c7 48 81 ff 00 b9 00 00 0f 83 38 01 00 00
+48 8b 05 stage2 0f b7 3c 78 48 81 ff 6b 21 00 00 72 07 e9 2d 01 00 00
+31 ff 48 8d 04 7f 48 8b 15 properties 0f b6 4c c2 15 81 fe 00 00 11 00
+73 45 89 f0 c1 e8 08 48 8b 3d right_stage1 0f b7 04 47 40 0f b6 fe
+48 01 c7 48 81 ff 00 b9 00 00 0f 83 e1 00 00 00 48 8b 05 right_stage2
+0f b7 3c 78 48 81 ff 6b 21 00 00 0f 83 d7 00 00 00 b0 01 83 e1 3f
+75 0b 59 c3 31 ff b0 01 83 e1 3f 74 f5 48 8d 34 7f 0f b6 54 f2 15
+83 e2 3f 80 f9 02 75 09 80 fa 03 75 04 31 c0 59 c3 80 f9 01 40 0f 95 c6
+80 f9 05 40 0f 92 c7 40 84 fe 75 c8 8d 72 fe 40 80 fe 03 72 bf 89 c8
+83 c0 fa 83 f8 04 77 32 48 8d 35 dispatch 48 63 04 86 48 01 f0 ff e0
+8d 42 f9 3c 02 72 bf 80 f9 08 75 16 8d 42 fb 3c 0a 73 47 0f b6 c0
+be 89 02 00 00 0f a3 c6 72 a6 eb 38 83 fa 0e 77 0a b8 20 50 00 00
+0f a3 d0 72 95 80 f9 0d 74 90 80 f9 14 75 1f 80 fa 13 74 86 eb 18
+8d 42 fb 3c 0a 73 11 0f b6 c0 be b7 02 00 00 0f a3 c6 0f 82 6c ff ff ff
+80 f1 0b 80 f2 0b 08 ca 0f 95 c0 59 c3
+"""
+
+
 def tables(path, rust, name="get_property"):
     with path.open("rb") as stream:
         elf = ELFFile(stream)
@@ -120,6 +142,8 @@ def tables(path, rust, name="get_property"):
                 template = C_CASE.replace("FIELD", field)
         elif name == "grapheme_break_stateful":
             template = RUST_GRAPHEME if rust else C_GRAPHEME
+        elif name == "grapheme_break":
+            template = RUST_STATELESS if rust else "f3 0f 1e fa 31 d2 e9 callee"
         elif rust:
             first, second, result = RUST_RESULTS[name]
             template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
@@ -150,6 +174,13 @@ def tables(path, rust, name="get_property"):
                     assert destinations[stage] == destinations["right_" + stage]
             else:
                 assert destinations["callee"] == destinations["second_callee"]
+        if rust and name == "grapheme_break":
+            for stage in ("stage1", "stage2"):
+                assert destinations[stage] == destinations["right_" + stage]
+            base = destinations["dispatch"]
+            offsets = struct.unpack("<5i", read(base, 20))
+            assert [base + x - symbol["st_value"] for x in offsets] == [
+                0x140, 0xfe, 0x10a, 0xfe, 0x10a]
         if not rust and name != "get_property":
             # The C wrapper passes EDI unchanged. Its PLT stub must bind
             # to the property function certified above under local binding.
@@ -163,6 +194,9 @@ def tables(path, rust, name="get_property"):
             if name == "category_string":
                 assert target.name == "utf8proc_category"
                 return {"names": read(destinations["names"], 30 * 3)}
+            if name == "grapheme_break":
+                assert target.name == "utf8proc_grapheme_break_stateful"
+                return None
             assert target.name == "utf8proc_get_property"
             if name in CASE_OFFSETS:
                 return {"sequences": read(destinations["sequences"], 2 * SEQUENCE_WORDS)}

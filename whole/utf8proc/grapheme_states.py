@@ -28,6 +28,8 @@ def run(original, candidate):
     assert max(first) + 255 < len(second) and max(second) < len(data["properties"]) // 24
     tables(original, False, "grapheme_break_stateful")
     assert tables(candidate, True, "grapheme_break_stateful") == data
+    tables(original, False, "grapheme_break")
+    assert tables(candidate, True, "grapheme_break") == data
     representatives = {}
     for cp in range(0x110000):
         record = second[first[cp >> 8] + (cp & 255)]
@@ -69,7 +71,7 @@ def run(original, candidate):
                                "same boundary and Indic classes before entering the transition helper. "
                                "Under local binding and the SysV ABI, the closure covers every input "
                                "pair sequence with NULL or a valid disjoint state initially zero.",
-                statelessDomain="Public stateless calls compared on the listed representatives.")
+                statelessDomain="All signed 32-bit pairs. C forwards NULL state to the verified stateful entry. Rust reduces both inputs to the low six bits of property byte 21 and dispatches on those classes.")
 
 
 if __name__ == "__main__":
