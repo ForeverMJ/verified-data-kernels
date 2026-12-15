@@ -5,7 +5,11 @@
   },
   "reportSha256": {
     "secret-entry": "bf2076f82976a2ccfc66cf413654b57e3fc4f61e82314818c250cfb8b7c7108e",
-    "secret-fill": "593677b7b9cab4d013a889f6c263b7f69f123d5c9dc4f61b0056845d9c56b10a"
+    "secret-fill": "593677b7b9cab4d013a889f6c263b7f69f123d5c9dc4f61b0056845d9c56b10a",
+    "secret-mix": "d9ec05a92640843db1eecb1b01b80a76876109bf7fac74327425d62b9baf5455",
+    "secret-tail": "716b4879f04c521f39e84d33a8dd620e988106ba5bbd7c3f30376f587b18859a",
+    "secret-seed": "c99fdc7b6bd240b0fcf0b6ee8a98f992c54199786f1cb83f8481226ebae88533",
+    "long-seed-hash": "77eff22d1e93a94999a5e9b4d5534a5e480c28b37e086807362b8e4e645d68de"
   },
   "obligations": [
     "single copy of output length",
@@ -13,7 +17,11 @@
     "every read byte remains in the untouched seed prefix",
     "one byte extends the copied prefix and leaves all other bytes intact",
     "hash sees the post-fill seed at every seed offset",
-    "destination bytes equal the original seed prefix"
+    "destination bytes equal the original seed prefix",
+    "zero mixed segments preserve post-fill memory",
+    "each complete segment extends the mixed prefix",
+    "returned destination includes both masks wherever segment and tail overlap",
+    "return preserves every address outside the destination"
   ],
-  "scope": "Memory lemma under standard disjoint memcpy. Output starts at least one output length after seed start, but inside the longer seed. Ranges do not wrap. The one copy produces the same full backing memory, including the seed bytes read by the subsequent hash. Source-language Rust aliasing is separate."
+  "scope": "Memory lemma under standard disjoint memcpy. Output starts at least one output length after seed start, but inside the longer seed. Ranges do not wrap. The one copy produces the same full backing memory, including the seed bytes read by the subsequent hash. Under the linked local-ELF hash, segment and tail summaries, the returned destination and exterior frame agree bytewise. Caller memory is separate from private stack and image storage. Source-language Rust aliasing is separate."
 }
