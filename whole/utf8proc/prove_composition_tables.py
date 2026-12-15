@@ -46,6 +46,31 @@ def composition_arrays(path, rust):
                         "4c 39 d9 75 d6"),
                 (0x123, "0f b7 73 02 4d 85 c9 74 6c 66 44 39 c6 7e 66"),
             ])
+        # Hangul range checks, both strength-reduced modulo-28 tests,
+        # successful writes to the existing starter, and the fallback edges.
+        if rust:
+            blocks.append((0x2bb, """
+                41 8b 4d 00 44 0f b7 72 12 41 8d 91 9f ee ff ff 83 fa 14 77 2e
+                44 8d 91 00 ef ff ff 41 83 fa 13 73 21 43 8d 0c 92 41 8d 0c 8a
+                01 d1 8d 14 c9 8d 14 52 01 d1 81 c1 00 ac 00 00 41 89 4d 00
+                e9 40 ff ff ff 8d 91 00 54 ff ff 81 fa a4 2b 00 00 73 52
+                45 8d 91 58 ee ff ff 41 83 fa 1a 77 4d 44 0f b7 d2 41 c1 ea 02
+                45 69 d2 25 49 00 00 41 c1 ea 11 4c 89 db 47 8d 1c d2
+                47 8d 1c 5b 45 01 d3 44 29 da 49 89 db 48 8b 1d c1 e1 03 00
+                66 85 d2 75 1a 44 01 c9 81 c1 59 ee ff ff 41 89 4d 00 e9 e0 fe ff ff
+            """))
+        else:
+            blocks.extend([
+                (0x132, "41 8b 29 44 8d a5 00 ef ff ff 44 89 64 24 f4 41 83 fc 12 "
+                        "0f 87 15 01 00 00 44 8d a2 9f ee ff ff 41 83 fc 14 0f 86 44 02 00 00"),
+                (0x260, "44 8d a5 00 54 ff ff 41 81 fc a3 2b 00 00 0f 87 e8 fe ff ff "
+                        "45 69 e4 b7 6d db b6 41 81 c4 90 24 49 12 41 c1 cc 02 "
+                        "41 81 fc 48 92 24 09 0f 87 c9 fe ff ff 44 8d a2 58 ee ff ff "
+                        "41 83 fc 1a 0f 87 b8 fe ff ff 8d 94 15 59 ee ff ff 41 89 11 "
+                        "45 31 d2 e9 fd fe ff ff"),
+                (0x3a0, "8b 5c 24 f4 8d 14 9b 8d 14 93 44 01 e2 6b d2 1c "
+                        "81 c2 00 ac 00 00 e9 f0 fe ff ff"),
+            ])
         for offset, instructions in blocks:
             expected = bytes.fromhex(instructions)
             assert read(start+offset,len(expected),5) == expected
@@ -128,6 +153,30 @@ def run(original, candidate):
             check_pair(cp,arrays["second"][index],arrays["combined"][index])
             mappings[cp, arrays["second"][index]] = arrays["combined"][index]
             pairs += 1
+    # Both preceding unsigned range tests limit the offset to [0,11172).
+    # Exhaust this domain before comparing the C rotate-and-compare and
+    # Rust reciprocal quotient/remainder with mathematical divisibility.
+    divisible = 0
+    for offset in range(11172):
+        product = (offset * 0xb6db6db7 + 0x12492490) & 0xffffffff
+        rotate = (product >> 2) | ((product & 3) << 30)
+        quotient = (((offset & 0xffff) >> 2) * 0x4925) >> 17
+        remainder = (offset - 28*quotient) & 0xffff
+        assert (rotate <= 0x9249248) == (remainder == 0) == (offset % 28 == 0)
+        divisible += int(remainder == 0)
+    assert divisible == 399
+    rejected = 0
+    for offset in range(11172):
+        if offset % 28 == 0:
+            continue
+        syllable = 0xac00 + offset
+        for trailing in range(0x11a8,0x11c3):
+            for lib in providers:
+                data = (c.c_int32*4)(-77,syllable,trailing,-88)
+                count = lib.utf8proc_normalize_utf32(
+                    c.cast(c.byref(data,4),c.POINTER(c.c_int32)),2,8)
+                assert count == 2 and list(data) == [-77,syllable,trailing,-88]
+            rejected += 1
     hangul = 0
     for l in range(19):
         for v in range(21):
@@ -186,7 +235,8 @@ def run(original, candidate):
     return dict(sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in
                         (("original",original),("candidate",candidate))},
                 records=len(rows), tableEntries=len(covered), storedPairsReplayed=pairs,
-                hangulPairsReplayed=hangul, combiningClasses=len(representatives),
+                hangulSyllableOffsetsChecked=11172, hangulEligibleForFinalConsonant=divisible,
+                hangulPairsReplayed=hangul, alreadyFinalPairsReplayed=rejected, combiningClasses=len(representatives),
                 appendClassStateCases=(len(class_values)+1)*len(class_values),
                 barrierCases=barrier_cases,
                 barrierStep="For all words outside 0..0x10ffff both checked blocks store the "
