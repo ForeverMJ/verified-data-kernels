@@ -26,7 +26,7 @@ def qualify(base,png,candidate):
         subprocess.run([sys.executable,HERE/"streams.py",fixtures],check=True)
         cases=[("encode",HERE/"encode.c",[]),("stream",HERE/"stream.c",sorted(fixtures.glob("*.def"))),
                ("wrappers",HERE/"wrappers.c",[]),("gzip",HERE/"gzip.c",[]),
-               ("allocation",HERE/"allocation.c",[]),
+               ("allocation",HERE/"allocation.c",[]), ("state-queries",HERE/"state_queries.c",[]),
                ("callbacks",HERE/"callbacks.c",sorted(fixtures.glob("-15_*.def"))),
                ("upstream-example",base/"original/test/example.c",[])]
         envs={}
