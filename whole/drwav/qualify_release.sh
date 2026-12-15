@@ -45,6 +45,6 @@ native=("${sandbox[@]}" --ro-bind "$runtime/baselines/alaw" /base --ro-bind "$ru
 export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
 export PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
-for checker in prove_identifiers prove; do
+for checker in prove_reader_code prove_identifiers prove; do
     python3 "$here/$checker.py" "$runtime/baselines/alaw/original.so" "$out/libdrwav.so" "$out/$checker.json"
 done

@@ -1,0 +1,73 @@
+{
+  "original": {
+    "sha256": "6f910339a09ab99f6c4a10e192d60e0f29f3d3b9dcfb2ce05f75f55a56d5f877",
+    "functions": {
+      "drwav_bytes_to_u16": {
+        "loadBits": 16,
+        "loadAndRetHex": "0fb707c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s16": {
+        "loadBits": 16,
+        "loadAndRetHex": "0fb707c3",
+        "throughPLT": "drwav_bytes_to_u16"
+      },
+      "drwav_bytes_to_u32": {
+        "loadBits": 32,
+        "loadAndRetHex": "8b07c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s32": {
+        "loadBits": 32,
+        "loadAndRetHex": "8b07c3",
+        "throughPLT": "drwav_bytes_to_u32"
+      },
+      "drwav_bytes_to_u64": {
+        "loadBits": 64,
+        "loadAndRetHex": "488b07c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s64": {
+        "loadBits": 64,
+        "loadAndRetHex": "488b07c3",
+        "throughPLT": "drwav_bytes_to_u64"
+      }
+    }
+  },
+  "candidate": {
+    "sha256": "79dd6f1023c35be3200aea5c7dcd7791d6a57b7489ec78787dfd568777b53c22",
+    "functions": {
+      "drwav_bytes_to_u16": {
+        "loadBits": 16,
+        "loadAndRetHex": "0fb707c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s16": {
+        "loadBits": 16,
+        "loadAndRetHex": "0fb707c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_u32": {
+        "loadBits": 32,
+        "loadAndRetHex": "8b07c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s32": {
+        "loadBits": 32,
+        "loadAndRetHex": "8b07c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_u64": {
+        "loadBits": 64,
+        "loadAndRetHex": "488b07c3",
+        "throughPLT": null
+      },
+      "drwav_bytes_to_s64": {
+        "loadBits": 64,
+        "loadAndRetHex": "488b07c3",
+        "throughPLT": null
+      }
+    }
+  },
+  "domain": "Unmodified Linux AMD64 SysV executable mappings, with PLT slots resolved to the named functions in the same image. Any readable 2-, 4- or 8-byte object at any valid address and alignment, valid call frame. Both bodies load the same little-endian bits from RDI into the return register and return without writing memory."
+}
