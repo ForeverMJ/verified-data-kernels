@@ -1,27 +1,19 @@
 """Compare a full-buffer consume followed by a bounded nonempty tail."""
+from proof_checkpoint import resumable
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
 from pathlib import Path
 
-import angr
 import claripy
 import inline_copy3
+from inline_copy3 import check_lengths
 from direct_input3 import DirectInput
 from prove_reset3 import default_secret
 from prove_crossing3 import BufferCopy, STATE, SOURCE, DIGEST, paths, sat, load, normalize
 
 BUF=STATE+256
-
-
-def check_lengths(task):
-    image,lengths=task
-    project=angr.Project(str(image),auto_load_libs=False,use_sim_procedures=False)
-    for length in lengths:
-        for first in (False,True):
-            inline_copy3.check(project,length,first)
-    return list(lengths)
 
 
 def equal(s,*conditions):
@@ -44,9 +36,11 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
         length=space+tail
     raw_input=claripy.BVS("input_address",64,explicit_name=True)
     source_ptr=claripy.If(claripy.Or(raw_input==0,raw_input.UGT(~length)),claripy.BVV(SOURCE,64),raw_input)
+    raw_state=claripy.BVS("caller_state",64,explicit_name=True)
+    state_ptr=claripy.If(claripy.And(raw_state!=0,(raw_state&63)==0,raw_state.ULE((1<<64)-1-576)),raw_state,claripy.BVV(STATE,64))
+    buf_ptr=state_ptr+256
     secret_size=136 if external else 192
     per_block=(secret_size-64)//8
-    key=0x60008003 if external else 0
     windows=[]
     if distance is None:
         crossing=position+4>=per_block
@@ -62,28 +56,34 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
         crossing=distance!=0
         raw_pos=claripy.BVS("stripe_pos",64,explicit_name=True)
         pos=block-distance if crossing else claripy.If(raw_pos.ULT(block-4),raw_pos,claripy.BVV(0,64))
+    key=claripy.BVV(0,64)
+    if external:
+        raw_key=claripy.BVS("caller_secret",64,explicit_name=True)
+        key=claripy.If(claripy.And(raw_key!=0,raw_key.ULE(~size)),raw_key,claripy.BVV(0x60008003,64))
+    if distance is not None:
         windows=[(key+size-88,claripy.BVS("key_end",88*8,explicit_name=True),key,size),
                  (key+pos*8,claripy.BVS("key_stripes",88*8,explicit_name=True),key,size)]
     fields=claripy.BVS("initial",576*8,explicit_name=True).chop(8)
-    for offset,v in ((512,used[31:0]),(520,pos),(536,block),(544,size-64),(568,claripy.BVV(key,64))):
+    for offset,v in ((512,used[31:0]),(520,pos),(536,block),(544,size-64),(568,key)):
         fields[offset:offset+v.size()//8]=v.reversed.chop(8)
     state=claripy.Concat(*fields)
     full,final=(claripy.BVS(name,2048,explicit_name=True) for name in ("filled","final"))
     old=state.get_bytes(256,256)
-    copies=[] if empty else [(BUF+used,source_ptr,space,old,full)]
+    copies=[] if empty else [(buf_ptr+used,source_ptr,space,old,full)]
     before_tail=old if empty else full
     tail_src=source_ptr+space
     next_pos=pos if empty else pos+4-block if crossing else pos+4
     direct_inputs=[]
     if direct:
-        segment=DirectInput(tail_src,remaining,size,key if external else STATE+64,next_pos)
+        segment=DirectInput(tail_src,remaining,size,key if external else state_ptr+64,next_pos,state_ptr)
         tail_src=segment.cursor
         next_pos=segment.result_pos
         before_tail=claripy.Concat(before_tail.get_bytes(0,192),segment.buffer_tail)
         windows.append((tail_src-64,segment.buffer_tail,source_ptr,length))
         direct_inputs=[segment.result,segment.result_pos]
-    copies.append((BUF,tail_src,tail,before_tail,final))
-    regions=[(key,claripy.BVS("key",secret_size*8,explicit_name=True))] if external else []
+    copies.append((buf_ptr,tail_src,tail,before_tail,final))
+    if external:
+        windows.append((key,claripy.BVS("key_head",secret_size*8,explicit_name=True),key,size))
     def apply_copy(s,dst,src,size):
         index=s.globals.get("copy_index",0)
         assert index<2
@@ -99,11 +99,11 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
             return dst
 
     def inline(s,first):
-        equal(s,s.regs.d==1,s.regs.r8==BUF,s.regs.rbx==STATE)
+        equal(s,s.regs.d==1,s.regs.r8==buf_ptr,s.regs.rbx==state_ptr)
         if first:
             equal(s,s.regs.rdx==used,s.regs.rax==space,s.regs.r9==space,s.regs.r11==s.regs.rsi)
             apply_copy(s,s.regs.r8+s.regs.rdx,s.regs.rsi,s.regs.rax)
-            s.regs.r12=BUF
+            s.regs.r12=buf_ptr
             s.regs.rdx=claripy.BVS("inline_rdx",64)
         else:
             apply_copy(s,s.regs.r8,s.regs.r11,s.regs.rdx)
@@ -147,11 +147,11 @@ def transition(images,bits,position,external,distance=None,residue=None,direct=F
                     incoming.extend((pair[63:0],pair[127:64]))
                     setattr(s.regs,f"xmm{i}",claripy.Concat(lanes[2*i+1],lanes[2*i]))
         stops={base+off:capture for off in ((0x2dfa,) if side==0 else (0x15330,))} if crossing and not empty else {}
-        out=paths(image,f"XXH3_{bits}bits_update",[STATE,source_ptr,length],signature="int f(void *,void *,unsigned long)",
-                  buffer=(STATE,state),write=True,include_write_return=True,width=32,project=project,permitted_hook=hook,
-                  permitted_hooks=allowed,inputs=[*direct_inputs,state,source_ptr,length,full,final,*lanes,*(v for _,v in regions),*(w[1] for w in windows)],
-                  max_steps=600,stack_canary=True,extra_read_buffers=regions,checkpoints=stops,symbolic_read_windows=windows,
-                  resolve_unique_addresses=bool(windows))
+        out=paths(image,f"XXH3_{bits}bits_update",[state_ptr,source_ptr,length],signature="int f(void *,void *,unsigned long)",
+                  buffer=(STATE,state),read_buffer=(STATE,state),read_base=state_ptr,write_base=state_ptr,write=True,include_write_return=True,width=32,project=project,permitted_hook=hook,
+                  permitted_hooks=allowed,inputs=[*direct_inputs,state_ptr,key,state,source_ptr,length,full,final,*lanes,*(w[1] for w in windows)],
+                  max_steps=600,stack_canary=True,checkpoints=stops,symbolic_read_windows=windows,
+                  resolve_unique_addresses=bool(windows),relative_window_bounds=True)
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
         assert len(incoming)==(8 if crossing and not empty else 0)
         before_scramble.append(incoming)
@@ -191,6 +191,7 @@ if __name__=="__main__":
     for key in ("original","candidate","report"):
         cli.add_argument(key,type=Path)
     cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--checkpoint-dir", type=Path, help="trusted local cache for completed proof cases")
     args=cli.parse_args()
     if args.jobs<1:
         cli.error("jobs must be positive")
@@ -202,10 +203,11 @@ if __name__=="__main__":
     variable_tasks=[(images,b,None,True,d,r) for d in range(5)
                     for r in (range(8) if d>1 else (None,)) for b in (64,128)]
     with ProcessPoolExecutor(workers) as pool:
+        dispatch=resumable(run_case,args.checkpoint_dir,DIGEST)
+        cases=list(pool.map(dispatch,tasks))
+        variable=list(pool.map(dispatch,variable_tasks))
         lengths=sorted(n for batch in pool.map(check_lengths,[(images[0],range(i,257,workers)) for i in range(workers)]) for n in batch)
         assert lengths==list(range(257))
-        cases=list(pool.map(run_case,tasks))
-        variable=list(pool.map(run_case,variable_tasks))
     args.report.write_text(json.dumps(dict(sha256=DIGEST,inlineCopyLengths=lengths,cases=cases,variableExternalSecret=variable,
-        domain="State 0x60002000, any disjoint nonnull readable input with a nonwrapping end address. Any occupied byte count u in 1..256 and update length 256-u+t for any t in 1..256. Every stripe position, arbitrary state and bytes. 192-byte inline secret or external secret of any valid size 136..PTRDIFF_MAX at 0x60008003.",
+        domain="Any valid 64-byte aligned caller state, any disjoint nonnull readable input with a nonwrapping end address. Any occupied byte count u in 1..256 and update length 256-u+t for any t in 1..256. Every stripe position, arbitrary state and bytes. 192-byte inline secret or external secret of any valid size 136..PTRDIFF_MAX at any valid disjoint nonwrapping address.",
         observation="Equal success code and all 576 state bytes. C inline copies independently verified; Rust memcpy assumes standard disjoint semantics."),indent=2)+"\n")

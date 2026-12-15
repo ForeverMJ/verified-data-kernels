@@ -5,7 +5,8 @@ from prove_crossing3 import STATE, sat, normalize
 
 
 class DirectInput:
-    def __init__(self, source, length, size, key, position):
+    def __init__(self, source, length, size, key, position, state_address):
+        self.state_address=state_address
         self.source=source
         self.size=size
         self.key=key
@@ -38,7 +39,7 @@ class DirectInput:
                 conditions.extend([r.rdi==acc,r.rsi==slot,r.rdx==self.block,r.rcx==self.source,
                                    r.r8==self.stripe_bytes,r.r9==key,word(stack)==self.size])
             else:
-                conditions.extend([r.rbx==STATE,r.r8==STATE+256,r.r11==self.source,r.r15==self.end,
+                conditions.extend([r.rbx==self.state_address,r.r8==self.state_address+256,r.r11==self.source,r.r15==self.end,
                                    r.rbp==key,word(STATE+536)==self.block,word(STATE+544)==self.size-64])
             assert not s.solver.satisfiable(extra_constraints=[claripy.Not(claripy.And(*conditions))])
             self.incoming.append(s.memory.load(acc,64))
@@ -49,7 +50,7 @@ class DirectInput:
                     setattr(r,reg,claripy.BVS("consume_"+reg,64))
             else:
                 r.r11=self.cursor
-                r.rax=STATE+448
+                r.rax=self.state_address+448
                 # Batch locals in the bottom two stack words are dead here.
                 s.memory.store(stack,claripy.BVS("batch_locals",128),size=16)
                 for reg in ("rdi","rsi","rdx","rcx","r9","r10","r12","r13","r14","rbp"):

@@ -1,4 +1,5 @@
 """Check public XXH3 update wrappers with a direct-input batch of arbitrary length."""
+from proof_checkpoint import resumable
 import argparse
 import hashlib
 import json
@@ -24,6 +25,7 @@ if __name__=="__main__":
     for name in ("original","candidate","report"):
         cli.add_argument(name,type=Path)
     cli.add_argument("--jobs",type=int,default=1)
+    cli.add_argument("--checkpoint-dir", type=Path, help="trusted local cache for completed proof cases")
     args=cli.parse_args()
     if args.jobs<1:
         cli.error("jobs must be positive")
@@ -45,11 +47,11 @@ if __name__=="__main__":
     batches.append(prove_batch3.check(images[0],False,True,partial=True))
     frame=consume_frame3.verify(angr.Project(str(images[1]),auto_load_libs=False,use_sim_procedures=False))
     with ProcessPoolExecutor(workers) as pool:
+        cases=list(pool.map(resumable(verify,args.checkpoint_dir,DIGEST),tasks))
         lengths=sorted(n for group in pool.map(check_lengths,[(images[0],range(i,257,workers))
                           for i in range(workers)]) for n in group)
         assert lengths==list(range(257))
-        cases=list(pool.map(verify,tasks))
     args.report.write_text(json.dumps(dict(sha256=DIGEST,cases=cases,stripeLoops=stripe_loops,
         batchController=batches,rustFrame=frame,inlineCopyLengths=lengths,
-        domain="All valid nonoverlapping input ranges through PTRDIFF_MAX that leave over 256 bytes for direct processing. State at 0x60002000. Arbitrary inline 192-byte key or caller secret at 0x60008003 of any valid length. Matching initial states with valid geometry.",
+        domain="All valid nonoverlapping input ranges through PTRDIFF_MAX that leave over 256 bytes for direct processing. Any valid 64-byte aligned caller state address. Arbitrary inline 192-byte key or caller secret of any valid length at any valid disjoint nonwrapping address. Matching initial states with valid geometry.",
         observation="Compared direct-batch input and key addresses, number of stripes, all incoming accumulator lanes and initial position. After applying the stripe and batch relations, checked preceding-stripe retention, tail copy, complete 576-byte state and return. Uses the C inline byte-copy lemmas and standard disjoint memcpy semantics."),indent=2)+"\n")

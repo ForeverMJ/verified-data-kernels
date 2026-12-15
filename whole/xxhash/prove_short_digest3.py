@@ -17,6 +17,13 @@ from bitvectors import normalize
 SECRET=0x60008003
 
 
+def caller_address(name, size, alignment, fallback):
+    raw=claripy.BVS(name,64,explicit_name=True)
+    extent=claripy.BVV(size,64) if isinstance(size,int) else size
+    valid=claripy.And(raw!=0,(raw&(alignment-1))==0,raw.ULE(~extent))
+    return claripy.If(valid,raw,claripy.BVV(fallback,64))
+
+
 def check(providers,images,bits,n,seeded,inline_secret=False,local_default=False):
     fields=claripy.BVS("initial_state",576*8,explicit_name=True).chop(8)
     secret=claripy.BVS("external_secret",136*8,explicit_name=True)
@@ -34,13 +41,20 @@ def check(providers,images,bits,n,seeded,inline_secret=False,local_default=False
     fields[544:552]=limit.reversed.chop(8)
     if not seeded:
         fields[552:560]=[claripy.BVV(0,8)]*8
+    state_ptr=caller_address("state_address",576,64,STATE)
+    windows=[]
+    if not inline_secret and not local_default:
+        key=caller_address("key_address",size,1,SECRET)
+        fields[568:576]=key.reversed.chop(8)
+        windows=[(key,secret,key,size)]
     state=claripy.Concat(*fields)
-    products=compare_digest(providers,images,bits,state,[] if inline_secret or local_default else [(SECRET,secret)],local_default=local_default)
+    products=compare_digest(providers,images,bits,state,[],local_default=local_default,
+                            extra_inputs=[secret],read_windows=windows,state_address=state_ptr)
     return dict(length=n,mode="default" if local_default else "inline seeded" if inline_secret else "seeded" if seeded else "external secret",returnBits=bits,pairedProducts=products)
 
 
-def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=(),local_default=False):
-    call=(f"XXH3_{bits}bits_digest",[STATE],"unsigned long f(void *)")
+def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_stops=None,extra_inputs=(),read_windows=(),local_default=False,state_address=None):
+    call=(f"XXH3_{bits}bits_digest",[STATE if state_address is None else state_address],"unsigned long f(void *)")
     local_buffers = {}
     if local_default:
         keys = [default_secret(project, bool(side)) for side, (project, _) in enumerate(providers)]
@@ -48,11 +62,12 @@ def compare_digest(providers,images,bits,state,regions,allowed_hooks=None,extra_
         for image, (address, _) in zip(images, keys):
             local_state = claripy.Concat(state.get_bytes(0,568), claripy.BVV(address,64).reversed)
             local_buffers[image] = STATE, local_state
-    return compare_products(providers,images,bits,call,(STATE,state),regions,[state,*extra_inputs],
-                            allowed_hooks,extra_stops,read_windows,local_buffers)
+    inputs=[state,*extra_inputs] if state_address is None else [state,state_address,*extra_inputs]
+    return compare_products(providers,images,bits,call,(STATE,state),regions,inputs,
+                            allowed_hooks,extra_stops,read_windows,local_buffers,read_base=state_address)
 
 
-def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_hooks=None,extra_stops=None,read_windows=(),local_buffers=None):
+def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_hooks=None,extra_stops=None,read_windows=(),local_buffers=None,read_base=None):
     """Match traced multiply operands, then compare the complete return."""
     name,args,signature=call
     returns=[]
@@ -106,7 +121,7 @@ def compare_products(providers,images,bits,call,buffer,regions,inputs,allowed_ho
         out=paths(image,name,args,signature=signature,
                   read_buffer=local_buffers[image] if local_buffers else buffer,extra_read_buffers=regions,inputs=[*inputs,*(v for _,v in regions),*replacements],
                   width=bits,project=project,stack_canary=True,max_steps=400,checkpoints=checkpoints,
-                  resolve_unique_addresses=True,symbolic_read_windows=read_windows,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
+                  resolve_unique_addresses=True,symbolic_read_windows=read_windows,read_base=read_base,relative_window_bounds=read_base is not None,permitted_hooks=allowed_hooks[image] if allowed_hooks else ())
         assert len(out)==1 and not sat(claripy.Not(out[0][0]))
         returns.append(out[0][1])
         traces.append(trace)
@@ -173,5 +188,5 @@ if __name__=="__main__":
                          key=lambda case:(case["length"],case["returnBits"],case["mode"]))
     args.report.write_text(json.dumps(dict(originalSha256=hashlib.sha256(images[0].read_bytes()).hexdigest(),
         candidateSha256=hashlib.sha256(images[1].read_bytes()).hexdigest(),cases=cases,
-        domain="Fixed aligned state address, unaligned valid disjoint caller secret of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All bufferedSize values independently of totalLen, all message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
+        domain="Any valid 64-byte aligned state address and arbitrary valid disjoint nonwrapping caller secret address. Caller secrets of any size from 136 through PTRDIFF_MAX. Only the first 136 caller-secret bytes are mapped as external input. All bufferedSize values independently of totalLen, all message bytes and secret bytes; every 64-bit seed in useSeed mode. State is read-only. Internal calls resolve locally.",
         observation="Complete 64-bit return or both words of the 128-bit return."),indent=2)+"\n")

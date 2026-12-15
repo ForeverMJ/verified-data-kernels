@@ -35,7 +35,7 @@ if __name__ == "__main__":
     cases.sort(key=lambda case: (case["length"], case["returnBits"]))
     args.report.write_text(json.dumps(dict(sha256=DIGEST, cases=cases,
         domain=("Default state with each ELF’s own 192-byte key and a zero seed. Every length 0..240, "
-                "all message bytes at the recorded state address 0x60002000." if args.default_secret else
-                "Seeded state at 0x60002000 with null extSecret and 192-byte inline key. "
+                "all message bytes at any valid nonwrapping 64-byte aligned state address." if args.default_secret else
+                "Any valid nonwrapping 64-byte aligned seeded state address with null extSecret and 192-byte inline key. "
                "Every length 0..240, arbitrary seed, message bytes and inline key bytes."),
         observation="Complete 64-bit and 128-bit returns for arbitrary bufferedSize independently of totalLen, with local ELF binding."), indent=2) + "\n")

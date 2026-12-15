@@ -16,7 +16,7 @@ def sat(condition):
     solver.add(condition)
     return solver.satisfiable()
 
-def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=(),write_base=None):
+def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inputs=None,output_word=None,stack_canary=False,max_steps=100,include_write_return=False,read_buffer=None,read_base=None,project=None,permitted_hook=None,checkpoints=None,extra_read_buffers=(),resolve_unique_addresses=False,permitted_hooks=(),symbolic_read_windows=(),write_base=None,relative_window_bounds=False):
     p=project if project is not None else angr.Project(str(binary),auto_load_libs=False,use_sim_procedures=False)
     module=p.loader.main_object
     assert p.arch.name=="AMD64"
@@ -56,8 +56,19 @@ def paths(binary,name,args,*,signature=None,buffer=None,width=32,write=False,inp
                         pieces[i]=contents.get_byte(offset)
                         supplied=True
                 if supplied:
-                    assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
-                        addr.ULT(start),addr.UGT(start+length-size))])
+                    if relative_window_bounds and isinstance(start,claripy.ast.BV) and start.symbolic:
+                        # Keep the common symbolic base out of the access-size proof.
+                        # A nonwrapping allocation and an in-bounds relative offset
+                        # imply both absolute endpoint inequalities.
+                        extent=claripy.BVV(length,addr.size()) if isinstance(length,int) else length
+                        assert not s.solver.satisfiable(extra_constraints=[start.UGT(~extent)])
+                        # eval_upto above proved addr-window equals this unique offset.
+                        relative=claripy.simplify(window-start)+offsets[0]
+                        assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
+                            extent.ULT(size),relative.UGT(extent-size))])
+                    else:
+                        assert not s.solver.satisfiable(extra_constraints=[claripy.Or(
+                            addr.ULT(start),addr.UGT(start+length-size))])
                 if all(piece is not None for piece in pieces):
                     value=claripy.Concat(*pieces) if size>1 else pieces[0]
                     endness=s.inspect.mem_read_endness

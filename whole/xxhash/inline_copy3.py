@@ -19,8 +19,10 @@ def check(p,length,first):
     src=claripy.BVS("source_address",64)
     offset=256-length if first else 0
     s.regs.d=1
-    s.regs.r8=BUF
-    s.regs.rbx=STATE
+    state_address=claripy.Concat(claripy.BVS("aligned_state_address",58),claripy.BVV(0,6))
+    buffer_address=state_address+256
+    s.regs.r8=buffer_address
+    s.regs.rbx=state_address
     s.regs.r11=src
     if first:
         s.regs.rdx=offset
@@ -48,8 +50,9 @@ def check(p,length,first):
             assert at+n<=length
             st.inspect.mem_read_address=SOURCE+at
         else:
-            at=st.solver.eval_one(addr)
-            assert BUF+offset<=at and at+n<=BUF+offset+length
+            at=st.solver.eval_one(addr-buffer_address)
+            assert offset<=at and at+n<=offset+length
+            st.inspect.mem_write_address=BUF+at
     for kind in ("read","write"):
         s.inspect.b("mem_"+kind,when=angr.BP_BEFORE,action=lambda st,k=kind:memory(st,k))
     m=p.factory.simgr(s,save_unconstrained=True)
@@ -70,6 +73,46 @@ def check(p,length,first):
     if offset+length<256: parts.append(old.get_bytes(offset+length,256-length-offset))
     expected=claripy.Concat(*parts)
     assert not sat(blob!=expected) and sat(blob!=(expected^1))
-    if first: assert not sat(out.regs.r12!=BUF)
+    if first: assert not sat(out.regs.r12!=buffer_address)
     for reg,value in before.items():
         assert not sat(getattr(out.regs,reg)!=value),(reg,length,first)
+
+
+def check_lengths(task):
+    image,lengths=task
+    project=angr.Project(str(image),auto_load_libs=False,use_sim_procedures=False)
+    for length in lengths:
+        for first in (False,True):
+            check(project,length,first)
+    return list(lengths)
+
+
+if __name__ == "__main__":
+    import argparse
+    from concurrent.futures import ProcessPoolExecutor
+    import hashlib
+    import json
+    from pathlib import Path
+    from prove_update_loop import DIGEST
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("original", type=Path)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("--jobs", type=int, default=1)
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("jobs must be positive")
+    digest = hashlib.sha256(args.original.read_bytes()).hexdigest()
+    assert digest == DIGEST["c"]
+    workers = min(257, args.jobs)
+    tasks = [(args.original, range(i,257,workers)) for i in range(workers)]
+    with ProcessPoolExecutor(workers) as pool:
+        lengths = sorted(n for part in pool.map(check_lengths,tasks) for n in part)
+    assert lengths == list(range(257))
+    args.report.write_text(json.dumps(dict(originalSha256=digest, lengths=lengths,
+        regions={"prefix":PREFIX,"suffix":SUFFIX}, checkedCases=2*len(lengths),
+        domain="Any valid 64-byte aligned state and valid disjoint readable source. "
+               "Each copy length from zero to 256, arbitrary source and initial buffer bytes.",
+        observation="Exact final buffer bytes, confined reads and writes, "
+                    "and preservation of the registers required by the public update proof."),
+        indent=2)+"\n")

@@ -31,7 +31,7 @@ if __name__ == "__main__":
         cases = list(pool.map(verify, tasks))
     args.report.write_text(json.dumps(dict(sha256=DIGEST, cases=cases,
         domain="Two pinned AMD64 ELFs with byte-identical readonly default secrets at their own addresses. "
-               "State at 0x60002000. Every valid update that overflows the buffer, up to PTRDIFF_MAX.",
+               "Any valid nonwrapping 64-byte aligned state address. Every valid update that overflows the buffer, up to PTRDIFF_MAX.",
         prerequisites=["release-direct-update3.json", "release-buffer3.json"],
         observation="Both public updates preserve each ELF's exact secret pointer, agree on every other "
                     "state byte and return success. Each applied batch checks the local key address."), indent=2) + "\n")
