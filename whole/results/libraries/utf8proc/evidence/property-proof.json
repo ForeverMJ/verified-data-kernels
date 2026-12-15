@@ -101,6 +101,10 @@
       "sequenceSha256": "190447d7ac8ec34754c2c6c836dce8ddc5965fc90f71c69871189a0abb12d0f1"
     }
   },
+  "casePredicates": {
+    "lowerTrueRecords": 2739,
+    "upperTrueRecords": 2026
+  },
   "caseResult": "Both return the input for the sentinel, the first word for a single-word mapping, or 0x10000 + ((first & 1023) << 10) + (second & 1023). The two low-bit fields are disjoint, so the C OR and Rust addition agree.",
   "maxStage1": 47104,
   "maxStage2": 8554,

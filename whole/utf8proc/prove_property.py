@@ -39,7 +39,20 @@ RUST_RESULTS = {
     "charwidth": ("3b", "25", "48 8b 0d properties 8b 44 c1 14 c1 e8 04 83 e0 03 59 c3"),
     "charwidth_ambiguous": ("3b", "25", "48 8b 0d properties 0f b6 44 c1 14 24 40 c0 e8 06 59 c3"),
 }
+RUST_PREDICATE = """
+50 31 c0 81 ff 00 00 11 00 73 49 89 f9 c1 e9 08 48 8b 15 stage1 0f b7 0c 4a
+40 0f b6 ff 48 01 cf 48 81 ff 00 b9 00 00 73 ERR1 48 8b 0d stage2 0f b7 3c 79
+48 81 ff 6b 21 00 00 73 ERR2 48 8d 0c 7f 48 8b 15 properties 66 83 7c ca FIELD ff
+74 17 59 c3 31 ff 48 8d 0c 7f 48 8b 15 zero_record 66 83 7c ca FIELD ff 75 e9 48 8d 0c ca
+"""
+RUST_PREDICATE_END = {
+    "islower": ("4e", "48", "0e", "31 c0 66 83 79 0c ff 0f 95 c0 59 c3"),
+    "isupper": ("54", "4e", "0c", "66 83 79 0e ff 74 de 31 c0 66 83 39 03 0f 95 c0 59 c3"),
+}
 C_FIELDS = {
+    "islower": "0f b7 50 0e 66 39 50 0c 0f 95 c1 31 c0 66 83 fa ff 0f 94 c0 48 83 c4 08 21 c8 c3",
+    "isupper": "0f b7 50 0c 66 39 50 0e 74 06 66 83 fa ff 74 0b 31 c0 48 83 c4 08 c3 "
+               "0f 1f 40 00 66 83 38 03 0f 95 c0 48 83 c4 08 0f b6 c0 c3",
     "category": "0f bf 00 48 83 c4 08 c3",
     "charwidth": "0f b6 40 14 48 83 c4 08 c0 e8 04 83 e0 03 c3",
     "charwidth_ambiguous": "0f b6 40 14 48 83 c4 08 c0 e8 06 83 e0 01 c3",
@@ -197,6 +210,9 @@ def tables(path, rust, name="get_property"):
             template = RUST_GRAPHEME if rust else C_GRAPHEME
         elif name == "grapheme_break":
             template = RUST_STATELESS if rust else "f3 0f 1e fa 31 d2 e9 callee"
+        elif rust and name in RUST_PREDICATE_END:
+            err1, err2, field, end = RUST_PREDICATE_END[name]
+            template = RUST_PREDICATE.replace("ERR1", err1).replace("ERR2", err2).replace("FIELD", field) + end
         elif rust:
             first, second, result = RUST_RESULTS[name]
             template = RUST_INDEX.replace("stage_error", first).replace("property_error", second) + result
@@ -215,6 +231,8 @@ def tables(path, rust, name="get_property"):
                 disp, = struct.unpack("<i", read(pc, 4, True))
                 pc += 4
                 destinations[token] = pc + disp
+        if rust and name in RUST_PREDICATE_END:
+            assert destinations["zero_record"] == destinations["properties"]
         if not (rust and name in CASE_OFFSETS):
             assert pc <= symbol["st_value"] + symbol["st_size"]
         if name == "grapheme_break_stateful":
@@ -297,6 +315,16 @@ if __name__ == "__main__":
     categories = [record[0] for record in struct.iter_unpack("<h22x", original["properties"])]
     assert min(categories) >= 0 and max(categories) < 30
     assert names[2::3] == bytes(30) and 0 not in names[0::3] + names[1::3]
+    # C first compares the two sequence indexes. Rust checks each
+    # sentinel separately. Category 3 (titlecase) is excluded by isupper.
+    predicates = dict(lowerTrueRecords=0, upperTrueRecords=0)
+    for category, upper, lower in struct.iter_unpack("<h10xHH8x", original["properties"]):
+        c_lower = int(lower == 0xffff) & int(upper != lower)
+        c_upper = int(upper != lower and upper == 0xffff and category != 3)
+        assert c_lower == int(lower == 0xffff and upper != 0xffff)
+        assert c_upper == int(upper == 0xffff and lower != 0xffff and category != 3)
+        predicates["lowerTrueRecords"] += c_lower
+        predicates["upperTrueRecords"] += c_upper
     case_mapping = {}
     for function, offset in CASE_OFFSETS.items():
         sequence = tables(args.original, False, function)["sequences"]
@@ -329,7 +357,7 @@ if __name__ == "__main__":
                             "ASCII substitutions address the same records directly in Rust. "
                             "Both recursive helpers read the verified sequence words and call the public decompose_char under local binding.",
         decompositionGraph=graph_bounds(first, second, original["properties"], words),
-        caseMapping=case_mapping,
+        caseMapping=case_mapping, casePredicates=predicates,
         caseResult="Both return the input for the sentinel, the first word for a single-word "
                    "mapping, or 0x10000 + ((first & 1023) << 10) + (second & 1023). "
                    "The two low-bit fields are disjoint, so the C OR and Rust addition agree.",
