@@ -9,8 +9,11 @@ def check(original, candidate, evidence):
     hashes = {key: hashlib.sha256(path.read_bytes()).hexdigest()
               for key, path in (("c", original), ("rust", candidate))}
 
+    repaired = hashes["rust"] == "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+    prefix = "repaired-" if repaired else "release-"
+
     def read(name):
-        record = json.loads((evidence / ("release-" + name + ".json")).read_text())
+        record = json.loads((evidence / (prefix + name + ".json")).read_text())
         if "sha256" in record:
             assert record["sha256"] == hashes, name
         else:
@@ -20,7 +23,9 @@ def check(original, candidate, evidence):
     public = read("long-external-hash")
     stripes = read("oneshot3-stripes")
     acc = read("long-acc3")
-    batch = read("direct-update3")
+    batch_name = "batch3" if repaired else "direct-update3"
+    batch = read(batch_name)
+    assert set(public["prerequisites"]) == {prefix+n+".json" for n in ("oneshot3-stripes","long-acc3",batch_name)}
     steps = {case["entry"]: case for case in stripes["cases"]}
     functions = {case["name"] for case in public["cases"]}
     assert functions == {f"XXH3_{bits}bits_withSecret{suffix}" for bits in (64, 128)
@@ -49,8 +54,15 @@ def check(original, candidate, evidence):
             assert step["kind"] == ("scramble" if start == scramble else "stripe")
             displacement = step["dataDisplacement"], step["keyDisplacement"]
             assert displacement == ((64, 71) if start == last else (0, 0))
-    assert stripes["rustStripe"] in batch["stripeLoops"]
-    assert stripes["rustBlock"] in batch["batchController"]
+    if repaired:
+        stripe = stripes["rustStripe"]
+        assert stripe["lanes"] == 8 and (stripe["inputAdvance"], stripe["secretAdvance"]) == (64, 8)
+        assert stripe["exit"] == stripes["rustBlock"]["entry"] and stripe["head"] in stripes["rustBlock"]["exits"]
+        assert stripes["rustBlock"] in batch["cases"]
+        assert batch["rustFrame"]["commit"] in stripes["rustBlock"]["exits"]
+    else:
+        assert stripes["rustStripe"] in batch["stripeLoops"]
+        assert stripes["rustBlock"] in batch["batchController"]
     assert acc["result"]["finalLanes"] == len(acc["result"]["initialLanes"]) == 8
     print("Matched four public returns, eight C loop regions and Rust stripe/batch receipts.")
 

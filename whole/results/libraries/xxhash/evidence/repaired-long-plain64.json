@@ -1,0 +1,39 @@
+{
+  "sha256": {
+    "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "rust": "c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9"
+  },
+  "geometry": {
+    "stripesPerBlock": 16,
+    "stripeBytes": 64,
+    "blockBytes": 1024,
+    "finalKeyOffset": 121
+  },
+  "controller": {
+    "init": {
+      "0x342d": 1,
+      "0x3505": 1
+    },
+    "full": {
+      "0x342d": 1,
+      "0x347c": 1
+    },
+    "scramble": {
+      "0x342d": 1,
+      "0x3505": 1,
+      "0x3557": 1
+    },
+    "partial": {
+      "0x3505": 1,
+      "0x3557": 1
+    }
+  },
+  "pairedProducts": 6,
+  "prerequisites": [
+    "repaired-oneshot3-stripes.json",
+    "repaired-long-acc3.json",
+    "repaired-batch3.json"
+  ],
+  "domain": "XXH3_64bits with the default secret, any valid disjoint nonwrapping input of 241..PTRDIFF_MAX bytes, all input byte values.",
+  "result": "Equal complete 64-bit return. Both use the same initial lanes, consume all complete 16-stripe blocks with scrambling, process the remaining complete stripes, apply the same final overlapping stripe and merge the lanes using the same 192-byte key."
+}
