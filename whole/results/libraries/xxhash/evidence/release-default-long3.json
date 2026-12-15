@@ -1,7 +1,7 @@
 {
   "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
   "candidateSha256": "f4e2135ad386f4f74637ecb62ba9f013cf951239ee8237a8bf4ec24fec191bf0",
-  "domain": "Linux AMD64, state at 0x60002000 with each pinned ELF\u2019s immutable 192-byte default key. Every total length 241..UINT64_MAX, buffer occupancy 0..256 and legal stripe position. Arbitrary state bytes outside the specified fields.",
+  "domain": "Linux AMD64, state at any valid nonwrapping 64-byte aligned address with each pinned ELF\u2019s immutable 192-byte default key. Every total length 241..UINT64_MAX, buffer occupancy 0..256 and legal stripe position. Arbitrary state bytes outside the specified fields.",
   "observation": "Read-only state and equal full digest return. Standard disjoint memcpy contract; each fortified copy must fit its destination capacity.",
   "cases": [
     {
