@@ -4,6 +4,8 @@
 #include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
 typedef utf8proc_ssize_t (*decomposer)(int32_t, int32_t *, utf8proc_ssize_t,
                                       unsigned int, int32_t *);
@@ -24,6 +26,11 @@ int main(int argc, char **argv) {
         UTF8PROC_CASEFOLD, UTF8PROC_DECOMPOSE | UTF8PROC_COMPAT | UTF8PROC_CASEFOLD,
         UTF8PROC_DECOMPOSE | UTF8PROC_COMPAT | UTF8PROC_CASEFOLD | UTF8PROC_CHARBOUND
     };
+    long page_size = sysconf(_SC_PAGESIZE);
+    if (page_size <= 0) return 2;
+    int32_t *guard = mmap(NULL, (size_t)page_size, PROT_NONE,
+                          MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+    if (guard == MAP_FAILED) return 2;
     uint64_t queries = 0, buffers = 0;
     for (size_t m = 0; m < sizeof(modes)/sizeof(modes[0]); ++m) {
         for (int32_t cp = 0; cp < 0x110000; ++cp) {
@@ -32,6 +39,16 @@ int main(int argc, char **argv) {
             ptrdiff_t actual = rust(cp, NULL, 0, modes[m], &other);
             if (n != actual || state != other || n < 0 || n > 60) {
                 fprintf(stderr, "length/state mismatch U+%04X mode %u\n", cp, modes[m]);
+                return 1;
+            }
+            /* A zero-room subcall may receive a nonnull output pointer in C
+               and NULL in Rust. No read or write of the protected page is valid. */
+            int32_t ref_guard_state = 0, rust_guard_state = 0;
+            ptrdiff_t ref_guard = ref(cp, guard, 0, modes[m], &ref_guard_state);
+            ptrdiff_t rust_guard = rust(cp, guard, 0, modes[m], &rust_guard_state);
+            if (ref_guard != n || rust_guard != n ||
+                ref_guard_state != state || rust_guard_state != state) {
+                fprintf(stderr, "zero-room pointer mismatch U+%04X mode %u\n", cp, modes[m]);
                 return 1;
             }
             ++queries;
@@ -54,6 +71,7 @@ int main(int argc, char **argv) {
             }
         }
     }
-    printf("{\"lengthQueries\":%" PRIu64 ",\"bufferComparisons\":%" PRIu64 "}\n", queries, buffers);
+    if (munmap(guard, (size_t)page_size) != 0) return 2;
+    printf("{\"zeroRoomProtectedPointerPairs\":%" PRIu64 ",\"lengthQueries\":%" PRIu64 ",\"bufferComparisons\":%" PRIu64 "}\n", queries, queries, buffers);
     return 0;
 }

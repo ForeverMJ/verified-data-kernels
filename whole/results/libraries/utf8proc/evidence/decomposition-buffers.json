@@ -15,5 +15,6 @@
     1044,
     3092
   ],
-  "capacities": "Zero through required length plus one, inclusive, and NULL with zero capacity."
+  "capacities": "Zero through required length plus one, inclusive, and NULL with zero capacity.",
+  "zeroRoomProtectedPointerPairs": 5570560
 }
