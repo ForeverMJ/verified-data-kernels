@@ -1,0 +1,30 @@
+{
+  "pin": "782eea126dc5c755827be751a099eb01826175cf",
+  "candidate": "c44e1c6e788bcc4895e6cc840c36691da7113703",
+  "sourceSha256": "8f571334031ed0a3f8d43279047685321eef3bf7d88eb076d4be3f1e68e7ab64",
+  "evidence": "https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
+  "workerModel": "openai/gpt-6.2-sol",
+  "functions": [
+    "fp16_alt_from_fp32_value",
+    "fp16_alt_to_fp32_bits",
+    "fp16_alt_to_fp32_value",
+    "fp16_ieee_from_fp32_value",
+    "fp16_ieee_to_fp32_bits",
+    "fp16_ieee_to_fp32_value",
+    "fp32_from_bits",
+    "fp32_to_bits",
+    "fp64_from_bits",
+    "fp64_to_bits"
+  ],
+  "upstreamTests": 66,
+  "downstream": {
+    "pin": "70a77f485e8b934224f3a79efd8edcd84cd377b8",
+    "build": "complete scalar backend",
+    "api": "nnp_fully_connected_inference_f16f32",
+    "calls": 64,
+    "outputs": 828,
+    "equal_bytes": 3312,
+    "sha256": "4a146d2b0b49654f8d30c7820a7d96386e64e7b53add1e18bd3b41fb3c214060"
+  },
+  "scope": "Pinned Linux AMD64 host conversions, round-to-nearest-even, returned bits. Specified signed-zero results for two inputs where the C leading-zero operation is undefined. Excludes floating-point exception flags and other target ABIs."
+}

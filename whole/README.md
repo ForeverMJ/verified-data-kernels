@@ -1,6 +1,6 @@
 # Whole-library migration campaign
 
-The original ten revisions are frozen in `trial/targets.json`. FP16 has a separately published whole-library result. The ledger records separately which rows passed native whole-library substitution and which passed whole-domain equivalence. See [status](results/status.json), [per-attempt receipts](results/receipts) and [candidate source](results/candidates).
+The original ten revisions are frozen in `trial/targets.json`. FP16 has a separately published whole-library result. To verify the [FP16 receipt](results/proofs/fp16-host.json), run `python3 whole/audit_fp16.py FP16_PORT_CHECKOUT REPORT_JSON` with the published main and Boulder candidate branches available. The audit checks Git provenance, the generated source digest, the rejected mutation and the recorded upstream, downstream and exhaustive test results. The ledger records separately which rows passed native whole-library substitution and which passed whole-domain equivalence. See [status](results/status.json), [per-attempt receipts](results/receipts) and [candidate source](results/candidates).
 
 The Linux x86-64 inventories match exported functions to GCC declarations from the selected headers. They also record additional function and data exports for review. Public macros, extended build modes and ABI layout obligations need separate checks. A family's sampled differential pass does not establish equivalence over arbitrary inputs or a complete library.
 

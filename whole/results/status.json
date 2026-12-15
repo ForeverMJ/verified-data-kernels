@@ -148,7 +148,8 @@
     "nativeReplacementAccepted": true,
     "wholeLibraryAccepted": true,
     "evidence": "https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
-    "candidate": "c44e1c6e788bcc4895e6cc840c36691da7113703"
+    "candidate": "c44e1c6e788bcc4895e6cc840c36691da7113703",
+    "wholeLibraryEvidence": "proofs/fp16-host.json"
   },
   {
     "key": "zstd",

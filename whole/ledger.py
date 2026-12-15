@@ -22,9 +22,16 @@ def collect(jobs,dest):
     for target in load(HERE.parent/"trial/targets.json"):
         key=target["key"]
         if key=="fp16":
+            path=dest/"proofs/fp16-host.json"
+            receipt=path if path.exists() else HERE/"results/proofs/fp16-host.json"
+            if hashlib.sha256(receipt.read_bytes()).hexdigest() != "f56b76ddbd89ca082d7d6962db54521b9611fd8b476c847c3ed4c30bdc40d3f9":
+                raise ValueError("FP16 receipt differs from the audited release")
+            proof=load(receipt)
+            if not path.exists(): write(path,proof)
+            assert proof["pin"]==target["pin"]
             rows.append(dict(key=key,pin=target["pin"],nativeReplacementAccepted=True,wholeLibraryAccepted=True,
-                             evidence="https://github.com/ForeverMJ/fp16-port/tree/136c9287de326ff65b32deda3c3b75a92610f175/evidence/boulder-fp16",
-                             candidate="c44e1c6e788bcc4895e6cc840c36691da7113703"))
+                             evidence=proof["evidence"],candidate=proof["candidate"],
+                             wholeLibraryEvidence=str(path.relative_to(dest))))
             continue
         inv=load(HERE/"inventory"/(key+".json"))
         assert inv["pin"]==target["pin"]
