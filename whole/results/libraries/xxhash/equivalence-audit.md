@@ -2,6 +2,8 @@
 
 Pinned scalar Linux AMD64 external ABI. Candidate ELF SHA-256 `c181daf053e61d940dde41712063336d959dfc058d11b3d5f3904f27e03231d9`. All 49 function names come from the [inventory](../../../inventory/xxhash.json). This index identifies relevant evidence and its limits. Whole-library acceptance is open.
 
+A [subsequent Boulder candidate](state-input-repair/candidate.rs) fixes the two recorded counterexamples. Its [native replay](state-input-repair/native.json) covers all 58,368 enumerated state-backed layouts, the upstream suite and five LZ4 workloads. Its [symbolic update proof](state-input-repair/state-input-proof.json) compares the full status and state across four layouts with symbolic initial bytes. The table below remains bound to the earlier ELF. Rebuild the new candidate by substituting its source for `src/lib.rs` in a separate copy of this Cargo package and running `cargo build --release --locked` with Rust 1.90.
+
 | Export | Current scope or gap | Evidence |
 |---|---|---|
 | `XXH128` | Short and long paths; apply each report’s input and key address/size bounds. | [repaired-oneshot3-short](evidence/repaired-oneshot3-short.json), [repaired-long-seed-hash](evidence/repaired-long-seed-hash.json), [repaired-long-nonzero128](evidence/repaired-long-nonzero128.json) |

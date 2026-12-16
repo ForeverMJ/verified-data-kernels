@@ -43,6 +43,7 @@ bash "$here/../qualify.sh" "$out/candidate.rs" "$runtime" "$out/libxxhash.so" > 
     'python3 /checker/check_generate_secret_alias.py /original.so /replacement.so /tmp/report && cat /tmp/report' > "$out/overlap.json"
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$runtime/tools/angr-compat:$runtime/tools/symbolic"
+python3 "$here/../prove_state_input.py" "$base/original.so" "$out/libxxhash.so" "$out/state-input-proof.json"
 python3 "$here/../prove.py" "$base/original.so" "$out/libxxhash.so" "$out/release-proof.json"
 python3 "$here/../prove_oneshot3_short.py" "$base/original.so" "$out/libxxhash.so" "$out/oneshot-short.json" --jobs 1 --native-report "$out/native.json" --checkpoint-dir "$out/short-checkpoints"
 python3 - "$out" "$whole" <<'PY'
@@ -61,6 +62,12 @@ native = load(out / "native.json")
 overlap = load(out / "overlap.json")
 miri = load(out / "miri/generator-miri.json")
 binary = digest(out / "libxxhash.so")
+state_proof = load(out / "state-input-proof.json")
+assert state_proof["sha256"] == {"original": load(whole / "inventory/xxhash.json")["sha256"], "candidate": binary}
+assert [(r["width"], r["buffered"], r["offset"], r["length"], r["differentReturnOrState"])
+        for r in state_proof["cases"]] == [
+            (32, 15, 38, 3, "unsat"), (32, 1, 10, 31, "unsat"),
+            (64, 31, 70, 3, "unsat"), (64, 1, 10, 63, "unsat")]
 short = load(out / "oneshot-short.json")
 assert short["sha256"] == {"c": load(whole / "inventory/xxhash.json")["sha256"], "rust": binary}
 proof = load(out / "release-proof.json")

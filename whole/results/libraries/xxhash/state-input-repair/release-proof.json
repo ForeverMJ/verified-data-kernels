@@ -1,0 +1,444 @@
+{
+  "abi": "Linux x86-64 System V",
+  "originalSha256": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+  "candidateSha256": "0fd79df9d8809c3950c4da7e7601a28f515813ca0e602e2c3790ed1dcb3aba8a",
+  "functions": {
+    "XXH32_hashFromCanonical": {
+      "allValueBits": 32,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH32_canonicalFromHash": {
+      "allValueBits": 32,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64_hashFromCanonical": {
+      "allValueBits": 64,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003",
+        "0x60002004",
+        "0x60002005",
+        "0x60002006",
+        "0x60002007"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64_canonicalFromHash": {
+      "allValueBits": 64,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003",
+        "0x60002004",
+        "0x60002005",
+        "0x60002006",
+        "0x60002007"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH128_hashFromCanonical": {
+      "allValueBits": 128,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003",
+        "0x60002004",
+        "0x60002005",
+        "0x60002006",
+        "0x60002007",
+        "0x60002008",
+        "0x60002009",
+        "0x6000200a",
+        "0x6000200b",
+        "0x6000200c",
+        "0x6000200d",
+        "0x6000200e",
+        "0x6000200f"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH128_canonicalFromHash": {
+      "allValueBits": 128,
+      "bufferAddresses": [
+        "0x60002000",
+        "0x60002001",
+        "0x60002002",
+        "0x60002003",
+        "0x60002004",
+        "0x60002005",
+        "0x60002006",
+        "0x60002007",
+        "0x60002008",
+        "0x60002009",
+        "0x6000200a",
+        "0x6000200b",
+        "0x6000200c",
+        "0x6000200d",
+        "0x6000200e",
+        "0x6000200f"
+      ],
+      "paths": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH32_reset": {
+      "seedBits": 32,
+      "stateBytes": 48,
+      "initialState": "arbitrary",
+      "stateAddress": "0x60002000",
+      "compared": "return code and every final state byte",
+      "paths": [
+        1,
+        1
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64_reset": {
+      "seedBits": 64,
+      "stateBytes": 88,
+      "initialState": "arbitrary",
+      "stateAddress": "0x60002000",
+      "compared": "return code and every final state byte",
+      "paths": [
+        1,
+        1
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH128_isEqual": {
+      "paths": [
+        1,
+        1
+      ],
+      "allValueBits": 256,
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH32": {
+      "cases": [
+        {
+          "length": 0,
+          "bufferAddress": "0x0",
+          "allInputBits": 32,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 1,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 40,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 2,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 48,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 3,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 56,
+          "cPaths": 1,
+          "rustPaths": 1
+        }
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    },
+    "XXH64": {
+      "cases": [
+        {
+          "length": 0,
+          "bufferAddress": "0x0",
+          "allInputBits": 64,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 1,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 72,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 2,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 80,
+          "cPaths": 1,
+          "rustPaths": 1
+        },
+        {
+          "length": 3,
+          "bufferAddress": "0x60001101",
+          "allInputBits": 88,
+          "cPaths": 1,
+          "rustPaths": 1
+        }
+      ],
+      "difference": "unsat",
+      "bitFlipControl": "sat"
+    }
+  }
+}

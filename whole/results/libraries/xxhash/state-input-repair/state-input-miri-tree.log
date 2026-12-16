@@ -1,0 +1,5 @@
+   Compiling xxhash-generator-alias-check v0.1.0 (/tmp/tmp.zRLvFtdX8z)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running `/miri/bin/cargo-miri runner target/miri/x86_64-unknown-linux-gnu/debug/xxhash-generator-alias-check`
+xxhash: disjoint control returned; starting overlapping call
+xxhash: classic state-backed updates and digests verified

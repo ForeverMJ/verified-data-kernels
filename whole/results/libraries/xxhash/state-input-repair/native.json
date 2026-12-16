@@ -1,0 +1,92 @@
+{
+  "sharedSecret": {
+    "sha256": {
+      "c": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+      "rust": "0fd79df9d8809c3950c4da7e7601a28f515813ca0e602e2c3790ed1dcb3aba8a"
+    },
+    "results": {
+      "64-bit-secret": {
+        "cases": 10542,
+        "digestSha256": "2f50bcffe606e7d6d1689a936c1935a59d0169268e832ec1ea7ce008e7219e7a"
+      },
+      "64-bit-secret-and-seed": {
+        "cases": 21084,
+        "digestSha256": "2b60d204213996b04dbd842d601082c64394342b8fcad2ded132ac15ef7d7485"
+      },
+      "128-bit-secret": {
+        "cases": 10542,
+        "digestSha256": "3ecb8c6b90f1f998a85f465a655b66be906014f995f62da7da550e8373600ae2"
+      },
+      "128-bit-secret-and-seed": {
+        "cases": 21084,
+        "digestSha256": "9e37d5ec85f32416cf2798fdc8a0b479c049206a32414ed21692081e052b52be"
+      }
+    },
+    "domain": "Same backing allocation for key and input, including identical starts, containment, partial overlap and adjacent disjoint ranges. Pinned default Linux x86-64 configuration. Compares full one-shot and two-update streaming digests from both providers against C one-shot on separate copies. Includes every length through 241."
+  },
+  "stateInput": {
+    "sha256": {
+      "original": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+      "candidate": "0fd79df9d8809c3950c4da7e7601a28f515813ca0e602e2c3790ed1dcb3aba8a"
+    },
+    "cases": [
+      {
+        "width": 32,
+        "cases": 7833,
+        "mismatches": 0,
+        "first": null
+      },
+      {
+        "width": 64,
+        "cases": 50535,
+        "mismatches": 0,
+        "first": null
+      }
+    ]
+  },
+  "suite": {
+    "linkedFunctions": 49,
+    "officialSanity": 1,
+    "cliComparisons": 4
+  },
+  "mixedStateCases": 5984,
+  "downstream": {
+    "downstream": "lz4/lz4",
+    "pin": "da5269951e8ca02cafc0b3ed4eea79a8292d9c03",
+    "externalSymbols": [
+      "XXH32",
+      "XXH32_digest",
+      "XXH32_reset",
+      "XXH32_update",
+      "XXH64"
+    ],
+    "replacementSha256": "0fd79df9d8809c3950c4da7e7601a28f515813ca0e602e2c3790ed1dcb3aba8a",
+    "cases": [
+      {
+        "bytes": 0,
+        "frameBytes": 15,
+        "frameSha256": "1829a9507d05badea902f965a15399c2e319389efb3577ddd9a70063d1c68a5b"
+      },
+      {
+        "bytes": 1,
+        "frameBytes": 24,
+        "frameSha256": "1d7e528e2af7cf4d205f3b85bffd1ca01244bec7672ccfa21b737c4f83a04317"
+      },
+      {
+        "bytes": 65536,
+        "frameBytes": 545,
+        "frameSha256": "c80da23af86252b245e5fabf8a14c36a7930e4a5794610a5a367710ce05272fb"
+      },
+      {
+        "bytes": 180000,
+        "frameBytes": 180039,
+        "frameSha256": "7b4b797fa267b837379c7355d8d6452465eb8a4d6856b9a929927bf1a525d1c6"
+      },
+      {
+        "bytes": 323192,
+        "frameBytes": 9578,
+        "frameSha256": "bff82d33074a3164471f43bb2b07dd9b06084da8eef2829cfbcc042b484a40eb"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "sha256": {
+    "original": "f3a4a07695af39277c913f310f79ef5ce1ee51eef07e3cbf52415da6b2161ea9",
+    "candidate": "0fd79df9d8809c3950c4da7e7601a28f515813ca0e602e2c3790ed1dcb3aba8a"
+  },
+  "cases": [
+    {
+      "width": 32,
+      "buffered": 15,
+      "offset": 38,
+      "length": 3,
+      "differentReturnOrState": "unsat"
+    },
+    {
+      "width": 32,
+      "buffered": 1,
+      "offset": 10,
+      "length": 31,
+      "differentReturnOrState": "unsat"
+    },
+    {
+      "width": 64,
+      "buffered": 31,
+      "offset": 70,
+      "length": 3,
+      "differentReturnOrState": "unsat"
+    },
+    {
+      "width": 64,
+      "buffered": 1,
+      "offset": 10,
+      "length": 63,
+      "differentReturnOrState": "unsat"
+    }
+  ],
+  "domain": "Fixed aligned state address and listed input layouts. Arbitrary common initial state bytes with specified buffered count and congruent low length bits. Standard disjoint memcpy and ELF-local code.",
+  "observation": "32-bit status and every final state byte."
+}

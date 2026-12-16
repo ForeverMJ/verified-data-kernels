@@ -18,6 +18,9 @@ const auth = join(process.env.HOME!, ".local/share/opencode/auth.json")
 if (existsSync(auth)) symlinkSync(auth, join(data, "auth.json"))
 const config = { model, plugin: [], mcp: {}, instructions: [], share: "disabled", permission: { "*": "deny" }, enabled_providers: [model.split("/")[0]] }
 const env = {
+  // The capped xxHash repair shares a 2 GiB cgroup with Boulder. Give
+  // JavaScriptCore a smaller GC sizing hint than the WSL host's RAM.
+  ...(process.env.XXHASH_MIRI_ROOT ? { BUN_JSC_forceRAMSize: "536870912" } : {}),
   HOME: root, XDG_DATA_HOME: join(root, "data"), XDG_CONFIG_HOME: join(root, "config"),
   XDG_CACHE_HOME: join(root, "cache"), XDG_STATE_HOME: join(root, "state"),
   OPENCODE_CONFIG_DIR: join(root, "config/opencode"), OPENCODE_CONFIG_CONTENT: JSON.stringify(config),
