@@ -8,11 +8,13 @@ rustc --edition=2021 -O --crate-type=cdylib src/lib.rs -o libxxhash.so
 
 Link callers to the shared library and use the normal external-linking mode of xxhash.h. The upstream header's inline implementation mode embeds C in the caller.
 
+The [equivalence audit](equivalence-audit.md) indexes the proof scope and outstanding obligations by export.
+
 The repaired Cargo release exports all 49 functions in the [frozen ABI](../../../inventory/xxhash.json). From this directory run `cargo build --release --locked` with Rust 1.90. Copy the shared object to a separate directory as `libxxhash.so.0` and set the client’s `LD_LIBRARY_PATH` to that directory.
 
 **Native replacement acceptance is currently revoked.** A classic streaming update can legally read bytes of its own state when the individual C byte copies are disjoint. With one byte of space left, appending three bytes from the penultimate buffer byte gives different final digests in both widths. C clears the buffered count before copying the two-byte tail. The repaired Rust release leaves the old count visible to that copy. The disjoint-state proofs below retain their stated domains. [Counterexample](evidence/state-input-counterexample.json) and [reproducer](../../../xxhash/replay/check_state_input.py).
 
-A native regression enumerates every initial buffer occupancy and each nonempty state-backed range in the append and buffered-consume paths whose individual C byte copies are disjoint. For seed 7 and the checker's fixed initial bytes, 148 of 7,197 XXH32 calls and 1,192 of 46,319 XXH64 calls differ in the resulting state or digest. Both widths are required to pass during repair and release qualification. [Observed results](evidence/state-input-matrix.json) and [replay checker](../../../xxhash/replay/check_state_input_matrix.py).
+A native regression enumerates every initial buffer occupancy and each nonempty state-backed range inside the state whose individual C byte copies are disjoint and whose directly consumed stripes avoid the restrict-qualified accumulators. For seed 7 and the checker's fixed initial bytes, 724 of 7,833 XXH32 calls and 5,224 of 50,535 XXH64 calls differ in the resulting state or digest. Both widths are required to pass during repair and release qualification. [Observed results](evidence/state-input-matrix.json) and [replay checker](../../../xxhash/replay/check_state_input_matrix.py).
 
 The state-input Miri harness first checks disjoint control inputs for both widths, then calls the 32-bit update with input inside its own state. Both Stacked Borrows and Tree Borrows report undefined behavior during that call on the published source. A repaired candidate must finish both widths in both models. [Source-bound Miri report](evidence/state-input-miri.json) and [harness](../../../xxhash/replay/state_input_miri.rs).
 

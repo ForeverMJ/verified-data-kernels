@@ -9,17 +9,19 @@ from pathlib import Path
 def layouts(size, buffer, stripe, used):
     for n in range(1, size+1):
         space = stripe-used
-        # Direct consumption of a stripe from the caller input is a separate
-        # code path. Here all reads of that input are explicit C byte copies.
         prefix = space if used and n >= space else 0
-        tail = n-prefix
-        if tail >= stripe:
-            continue
+        direct, tail = divmod(n-prefix, stripe)
+        consumed = direct * stripe
         for start in range(size-n+1):
             if prefix and abs(start-(buffer+used)) < prefix:
                 continue
-            target = buffer if prefix else buffer+used
-            if tail and abs(start+prefix-target) < tail:
+            # consumeLong has restrict-qualified accumulator and input pointers.
+            # Only bytes actually read as stripes must be disjoint from acc.
+            stripe_start = start + prefix
+            if consumed and stripe_start < buffer and stripe_start + consumed > buffer - stripe:
+                continue
+            target = buffer if prefix or consumed else buffer+used
+            if tail and abs(stripe_start+consumed-target) < tail:
                 continue
             yield start, n
 

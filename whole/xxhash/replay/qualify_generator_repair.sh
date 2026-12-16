@@ -88,7 +88,7 @@ assert shared["sha256"] == {"c": overlap["images"]["c"], "rust": binary}
 assert shared["results"] == load(evidence / "repaired-shared-secret.json")["results"]
 matrix = native["stateInput"]
 assert matrix["sha256"] == {"original": overlap["images"]["c"], "candidate": binary}
-assert [(r["width"], r["cases"], r["mismatches"]) for r in matrix["cases"]] == [(32,7197,0), (64,46319,0)]
+assert [(r["width"], r["cases"], r["mismatches"]) for r in matrix["cases"]] == [(32,7833,0), (64,50535,0)]
 previous_overlap = load(evidence / "release-generator-overlap.json")
 assert all(overlap[k] == previous_overlap[k] for k in ("cases", "outputSha256", "distinguishHashOrdering"))
 print(json.dumps(dict(sourceSha256=miri["sourceSha256"], candidateSha256=binary,
