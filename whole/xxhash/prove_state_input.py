@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import claripy
+from claripy.errors import ClaripySolverInterruptError
 from prove_update import load, normalize, paths, sat
 
 ADDRESS = 0x60002000
@@ -28,7 +29,19 @@ def compare_layout(projects, bits, used, offset, length):
         outputs.append([(guard, normalize(value)) for guard, value in outcomes])
     differs = claripy.Or(*(claripy.And(a, b, x != y)
                            for a, x in outputs[0] for b, y in outputs[1]))
-    return "sat" if sat(differs) else "unsat"
+    try:
+        return "sat" if sat(differs) else "unsat"
+    except ClaripySolverInterruptError:
+        # A difference in the combined status and struct must occur in a byte.
+        # Preserve each path guard and compare all bytes, including padding.
+        for a, x in outputs[0]:
+            for b, y in outputs[1]:
+                for i in range(size + 4):
+                    left = normalize(claripy.simplify(x.get_byte(i)))
+                    right = normalize(claripy.simplify(y.get_byte(i)))
+                    if sat(claripy.And(a, b, left != right)):
+                        return "sat"
+        return "unsat"
 
 
 def check(original, candidate):
